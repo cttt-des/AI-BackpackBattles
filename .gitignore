@@ -7,7 +7,7 @@ __pycache__/
 build/
 build_gui/
 *.spec
-dist/*
+/dist/
 
 # ============ 日志与临时文件 ============
 logs/
@@ -67,13 +67,10 @@ decompiled_full/**/*.gde
 decompiled_full/**/*.gdc
 
 # ============ 本地运行输出（含冻结录制，清理前核对依赖并归档）============
-# 含 output/oracle/expand/（扩样语料/重放/对齐账本）、output/_expand/（取证窗口/
-# 裸流对位产物）、output/_recovery/（godot 日志）——全部可由 verify_oracle.py
-# 与 tools/_np51_* 工具重新生成。
-output/*
-**/output/*
-# 例外：perf 基线与计分卡入库（docs/性能优化执行路径.md S0 验收要求）
-!output/perf/
+# 冻结原始录制与实验输出留在本地；原始录制不能仅靠源码重新生成。
+/output/
+**/output/
+# 可发布的摘要与验收清单放 docs/validation；冻结原始证据保留本地。
 
 # ============ 备份文件 ============
 *.bak*
@@ -153,9 +150,46 @@ assets/_audit/
 /_archive/
 /backpack_native/*.dll
 
-# Local profiling, packaged runtimes and release staging (verified snapshots remain tracked).
-/output/_v1110/native_perf50/
-/output/release_source_v*/
-/dist/
+# Profiling artifacts (verified summaries remain tracked).
 *.gcda
 *.gcno
+
+# Repository hygiene: local evidence and generated binaries never enter the source tree.
+/native_sim_cpp/**/*.dll
+/native_sim_cpp/**/*.dylib
+*.o
+*.obj
+*.gch
+*.pch
+/oracle/**
+!/oracle/**/
+!/oracle/**/*.gd
+!/oracle/**/*.tscn
+!/oracle/**/*.material
+!/oracle/**/*.tres
+!/oracle/**/*.gdshader
+!/oracle/**/*.csv
+!/oracle/**/*.shader
+!/oracle/**/*.cfg
+!/oracle/**/*.txt
+!/oracle/**/*.godot
+!/oracle/**/*.gdnlib
+!/oracle/**/*.gdns
+!/oracle/**/*.md
+!/oracle/**/*.json
+!/oracle/**/*.py
+!/oracle/**/*.bat
+!/oracle/**/*.ps1
+!/oracle/**/*.h
+!/oracle/**/*.hpp
+!/oracle/**/*.cpp
+!/oracle/**/*.c
+!/oracle/**/*.sh
+!/oracle/**/*.yml
+!/oracle/**/*.yaml
+!/oracle/**/*.toml
+!/oracle/**/*.ini
+/oracle/**/.import/
+/oracle/**/.godot/
+/oracle/**/.autoconverted/
+/oracle/**/output/

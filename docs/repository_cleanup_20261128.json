@@ -1,0 +1,15 @@
+{
+  "previous_head": "0dcd3e5c8bc4beccc98b3dfded633b852f5d725d",
+  "removed_from_git": 119412,
+  "by_directory": {
+    "dist": 4,
+    "native_sim_cpp": 4,
+    "oracle": 12901,
+    "output": 106503
+  },
+  "local_data_preserved": true,
+  "git_history_rewritten": false,
+  "local_backup": "D:\\CodexNativeBuilds\\release-0.6.2",
+  "stable_source_files": 714,
+  "scope": "Generated experiments, duplicated native binaries, Godot import caches and binary game resources excluded from the branch. Historical text inputs and local frozen evidence preserved."
+}

@@ -1,7 +1,12 @@
 # Preserve the exact bytes used by the native runtime SHA-256 manifest.
 backpack_native/sim.py -text
 backpack_native/gd_core_runtime.json -text
+backpack_native/manifest.json -text whitespace=cr-at-eol
 
 # Preserve source snapshot bytes and migration inventory hashes on every checkout.
 /decompiled_full/** -text
 /decompiled_legacy/1.1.7/** -text
+
+# Frozen stable native source and validation manifests.
+/native_sim_cpp/versions/1.1.10/** -text whitespace=cr-at-eol
+/docs/validation/** -text whitespace=cr-at-eol
