@@ -6,7 +6,9 @@ struct ActiveCooldownEntry {
     Gd__gd_core__CoreItem* owner;
     const GdArr* gems;
     uint32_t item_index,gem_index,sockets;
+    uint8_t row_flags;
 };
+static_assert(sizeof(ActiveCooldownEntry) == 32);
 struct ActiveCooldownCache {
     const Gd__gd_core__CoreCharacter* character=nullptr;
     const GdArr* items=nullptr;
@@ -39,7 +41,7 @@ inline void active_cooldown_scan_items(const GdArr* items,uint32_t start,uint32_
     for(uint32_t i=start;i<count;++i) {
         const GdVal slot=items->data[i];
         auto* item=static_cast<Gd__gd_core__CoreItem*>(slot.obj);
-        if(active_cooldown_truth(item->f__cooldown_active))item_tick(item);
+        if(active_cooldown_truth(item->f__cooldown_active))item_tick(item,0);
         const GdVal gems_value=item->f_gems;
         const GdArr* gems=gems_value.kind==GdVal::Kind::Arr?gems_value.arr:nullptr;
         const uint32_t sockets=gems?gems->len:0;
@@ -79,13 +81,18 @@ __attribute__((noinline)) inline bool active_cooldown_build(BattleCtx& ctx,
     auto* entries=ctx.arena.alloc_array<ActiveCooldownEntry>(size_t(active));uint32_t n=0;
     for(uint32_t i=0;i<items->len;++i) {
         auto* item=static_cast<Gd__gd_core__CoreItem*>(items->data[i].obj);
-        if(item->f__cooldown_active.b)entries[n++]={item,nullptr,i,UINT32_MAX,0};
+        if(item->f__cooldown_active.b) {
+            const auto* row=item->native_call_row_;
+            const uint8_t rf=(!ctx.native_resolved_audit && ctx.native_resolved_dispatch && row && row->metadata)
+                ? static_cast<uint8_t>(1u | ((row->type_mask & uint64_t{1}) ? 2u : 0u)) : uint8_t{0};
+            entries[n++]={item,nullptr,i,UINT32_MAX,0,rf};
+        }
         const auto* gems=item->f_gems.arr;
         for(uint32_t j=0;j<gems->len;++j) {
             const auto& value=gems->data[j];
             if(value.kind==GdVal::Kind::Obj && value.obj) {
                 auto* gem=static_cast<Gd__gd_core__CoreItem*>(value.obj);
-                if(gem->f__cooldown_active.b)entries[n++]={gem,gems,i,j,gems->len};
+                if(gem->f__cooldown_active.b)entries[n++]={gem,gems,i,j,gems->len,0};
             }
         }
     }
@@ -141,7 +148,7 @@ inline bool active_cooldown_visit(BattleCtx& ctx,Gd__gd_core__CoreCharacter* cha
         // Entry eligibility is Bool true; any intervening tracked store is
         // detected immediately after the preceding callback and resumes the
         // original suffix. The physical tick still retains its own checks.
-        if(entry.gem_index==UINT32_MAX)item_tick(entry.owner);else gem_tick(entry.owner);
+        if(entry.gem_index==UINT32_MAX)item_tick(entry.owner,entry.row_flags);else gem_tick(entry.owner);
         if(watch.version!=structure || watch.cooldown_version!=eligibility ||
            !native_timer_active_ready(watch)) {
             active_cooldown_count(ctx,5);
@@ -158,8 +165,17 @@ inline bool active_cooldown_visit(BattleCtx& ctx,Gd__gd_core__CoreCharacter* cha
 }
 inline bool active_cooldown_phase(BattleCtx& ctx,Gd__gd_core__CoreCharacter* character,
                                   NativeFrameSegmentSnapshot& snapshot,const GdVal& delta) {
+    const bool trust_rows = ctx.native_resolved_dispatch && !ctx.native_resolved_audit;
+    const bool collect = ctx.native_resolved_collect;
+    const double dval = delta.as_float();
     return active_cooldown_visit(ctx,character,
-        [&](Gd__gd_core__CoreItem* item){native_frame_segment_tick(item,snapshot,delta);},
+        [&](Gd__gd_core__CoreItem* item,uint8_t rf){
+            if(trust_rows && (rf & 1u)) [[likely]] {
+                native_frame_segment_tick_trusted(item,snapshot,collect,(rf & 2u) != 0,dval);
+            } else {
+                native_frame_segment_tick(item,snapshot,delta);
+            }
+        },
         [&](Gd__gd_core__CoreItem* gem){snapshot.clear();gem->fn_physicsTick(&delta,1);});
 }
 }

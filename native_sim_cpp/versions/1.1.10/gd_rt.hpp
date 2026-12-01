@@ -314,26 +314,54 @@ inline bool native_scalar_truth(const GdVal& v) {
 
 bool gd_eq(const GdVal& a, const GdVal& b);
 inline bool gd_ne(const GdVal& a, const GdVal& b) { return !gd_eq(a, b); }
-bool gd_lt(const GdVal& a, const GdVal& b);
-bool gd_le(const GdVal& a, const GdVal& b);
+bool gd_lt_slow(const GdVal& a, const GdVal& b);
+bool gd_le_slow(const GdVal& a, const GdVal& b);
+inline bool gd_lt(const GdVal& a, const GdVal& b) {
+    if (a.is_num() && b.is_num()) [[likely]] return a.as_float() < b.as_float();
+    return gd_lt_slow(a, b);
+}
+inline bool gd_le(const GdVal& a, const GdVal& b) {
+    if (a.is_num() && b.is_num()) [[likely]] return a.as_float() <= b.as_float();
+    return gd_le_slow(a, b);
+}
 inline bool gd_gt(const GdVal& a, const GdVal& b) { return gd_lt(b, a); }
 inline bool gd_ge(const GdVal& a, const GdVal& b) { return gd_le(b, a); }
 uint64_t gd_val_hash(const GdVal& v);
 const GdStr* gd_to_str(BattleArena& arena, const GdVal& v);
-GdVal gd_coerce_int(const GdVal& v);
-GdVal gd_coerce_float(const GdVal& v);
-GdVal gd_coerce_bool(const GdVal& v);
+inline GdVal gd_coerce_int(const GdVal& v) { return GdVal::from_int(v.as_int()); }
+inline GdVal gd_coerce_float(const GdVal& v) { return GdVal::from_float(v.as_float()); }
+inline GdVal gd_coerce_bool(const GdVal& v) { return GdVal::from_bool(native_scalar_truth(v)); }
 
 // ─────────────────────────── Math & Builtins ───────────────────────────
 inline double f32_d(double x) {
     return static_cast<double>(static_cast<float>(x));
 }
-GdVal gd_add(BattleCtx& ctx, const GdVal& a, const GdVal& b);
-GdVal gd_sub(const GdVal& a, const GdVal& b);
-GdVal gd_mul(const GdVal& a, const GdVal& b);
+GdVal gd_add_slow(BattleCtx& ctx, const GdVal& a, const GdVal& b);
+GdVal gd_sub_slow(const GdVal& a, const GdVal& b);
+GdVal gd_mul_slow(const GdVal& a, const GdVal& b);
+GdVal gd_neg_slow(const GdVal& a);
+inline GdVal gd_add(BattleCtx& ctx, const GdVal& a, const GdVal& b) {
+    if (a.kind == GdVal::Kind::Int && b.kind == GdVal::Kind::Int) [[likely]] return GdVal::from_int(a.i + b.i);
+    if (a.is_num() && b.is_num()) [[likely]] return GdVal::from_float(a.as_float() + b.as_float());
+    return gd_add_slow(ctx, a, b);
+}
+inline GdVal gd_sub(const GdVal& a, const GdVal& b) {
+    if (a.kind == GdVal::Kind::Int && b.kind == GdVal::Kind::Int) [[likely]] return GdVal::from_int(a.i - b.i);
+    if (a.is_num() && b.is_num()) [[likely]] return GdVal::from_float(a.as_float() - b.as_float());
+    return gd_sub_slow(a, b);
+}
+inline GdVal gd_mul(const GdVal& a, const GdVal& b) {
+    if (a.kind == GdVal::Kind::Int && b.kind == GdVal::Kind::Int) [[likely]] return GdVal::from_int(a.i * b.i);
+    if (a.is_num() && b.is_num()) [[likely]] return GdVal::from_float(a.as_float() * b.as_float());
+    return gd_mul_slow(a, b);
+}
+inline GdVal gd_neg(const GdVal& a) {
+    if (a.kind == GdVal::Kind::Int) return GdVal::from_int(-a.i);
+    if (a.kind == GdVal::Kind::Float) return GdVal::from_float(-a.f);
+    return gd_neg_slow(a);
+}
 GdVal gd_div(BattleCtx& ctx, const GdVal& a, const GdVal& b);
 GdVal gd_mod(BattleCtx& ctx, const GdVal& a, const GdVal& b);
-GdVal gd_neg(const GdVal& a);
 GdVal gd_pos(const GdVal& a);
 GdVal gd_bitand(const GdVal& a, const GdVal& b);
 GdVal gd_bitor(const GdVal& a, const GdVal& b);
@@ -370,7 +398,11 @@ GdVal gd_range(BattleArena& arena, const GdVal* args, int argc);
 GdVal gd_str_fn(BattleArena& arena, const GdVal* args, int argc);
 GdVal gd_fmt(BattleArena& arena, const GdVal& fmt, const GdVal& args);
 GdVal gd_in(const GdVal& needle, const GdVal& haystack);
-GdVal gd_iter_seq(BattleArena& arena, const GdVal& x);
+GdVal gd_iter_seq_slow(BattleArena& arena, const GdVal& x);
+inline GdVal gd_iter_seq(BattleArena& arena, const GdVal& x) {
+    if (x.kind == GdVal::Kind::Arr) [[likely]] return x;
+    return gd_iter_seq_slow(arena, x);
+}
 
 // ─────────────────────────── Containers ───────────────────────────
 
@@ -422,7 +454,7 @@ struct GdArr {
         }
         return a;
     }
-    static GdArr* from_init(BattleArena& arena, std::initializer_list<GdVal> vals);
+    static inline GdArr* from_init(BattleArena& arena, std::initializer_list<GdVal> vals);
     void push_back(BattleArena& arena, const GdVal& v);
     void insert_at(BattleArena& arena, int64_t pos, const GdVal& v);
     void append_array(BattleArena& arena, const GdArr* o);
@@ -441,6 +473,21 @@ struct GdArr {
     GdVal get_idx(int64_t idx) const;
     void set_idx(int64_t idx, const GdVal& v);
 };
+
+inline GdArr* GdArr::create(BattleArena& arena, uint32_t reserve_cap) {
+    auto* a = arena.make<GdArr>();
+    if (reserve_cap > 0) {
+        a->data = arena.alloc_array<GdVal>(reserve_cap);
+        a->cap = reserve_cap;
+    }
+    return a;
+}
+
+inline GdArr* GdArr::from_init(BattleArena& arena, std::initializer_list<GdVal> vals) {
+    auto* a = create(arena, static_cast<uint32_t>(vals.size()));
+    for (const auto& v : vals) a->data[a->len++] = v;
+    return a;
+}
 
 struct GdDictEntry {
     GdVal key;
@@ -547,7 +594,17 @@ struct GdRng {
         if (proto == 0u) return 0.0;
         int clz = __builtin_clz(proto);
         float mantissa = static_cast<float>(pcg.next_u32() | 0x80000001u);
-        return static_cast<double>(std::ldexp(mantissa, -32 - clz));
+        static constexpr float kPow2[32] = {
+            0x1.0p-32f, 0x1.0p-33f, 0x1.0p-34f, 0x1.0p-35f,
+            0x1.0p-36f, 0x1.0p-37f, 0x1.0p-38f, 0x1.0p-39f,
+            0x1.0p-40f, 0x1.0p-41f, 0x1.0p-42f, 0x1.0p-43f,
+            0x1.0p-44f, 0x1.0p-45f, 0x1.0p-46f, 0x1.0p-47f,
+            0x1.0p-48f, 0x1.0p-49f, 0x1.0p-50f, 0x1.0p-51f,
+            0x1.0p-52f, 0x1.0p-53f, 0x1.0p-54f, 0x1.0p-55f,
+            0x1.0p-56f, 0x1.0p-57f, 0x1.0p-58f, 0x1.0p-59f,
+            0x1.0p-60f, 0x1.0p-61f, 0x1.0p-62f, 0x1.0p-63f,
+        };
+        return static_cast<double>(mantissa * kPow2[clz]);
     }
 
     double randd() {

@@ -81,6 +81,7 @@ struct Gd__gd_core__CoreItem : public gd::GdObj {
     bool native_bridge_gems_header_used_ = false;
     bool native_display_header_used_ = false;
     bool native_display_values_used_ = false;
+    mutable bool native_speed_override_maybe_ = false;
     gd::GdArr* native_make_display_array(gd::BattleCtx& battle) {
         if(battle.native_inline_timer_headers && !native_display_header_used_ &&
            battle.arena.owns_storage(this,sizeof(*this))) {

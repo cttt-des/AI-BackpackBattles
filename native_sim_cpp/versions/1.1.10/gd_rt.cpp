@@ -15,7 +15,7 @@
 
 namespace gd {
 bool native_try_extra_callback(BattleCtx&,GdObj*,SymId,const GdVal*,int,GdVal&);
-bool native_try_object_route(BattleCtx&,GdObj*,SymId,const GdVal*,int,GdVal&);
+bool native_try_init_dispatch(BattleCtx&,GdObj*,const GdVal*,int);
 
 struct FastInternedSymbol {
     std::string_view text;
@@ -392,8 +392,8 @@ bool gd_eq(const GdVal& a, const GdVal& b) {
     return false;
 }
 
-bool gd_lt(const GdVal& a, const GdVal& b) {
-    if (a.is_num() && b.is_num()) return a.as_float() < b.as_float();
+__attribute__((noinline))
+bool gd_lt_slow(const GdVal& a, const GdVal& b) {
     if (a.kind == GdVal::Kind::Str && b.kind == GdVal::Kind::Str) {
         return std::string_view(a.str->data, a.str->len) < std::string_view(b.str->data, b.str->len);
     }
@@ -404,8 +404,8 @@ bool gd_lt(const GdVal& a, const GdVal& b) {
     return false;
 }
 
-bool gd_le(const GdVal& a, const GdVal& b) {
-    if (a.is_num() && b.is_num()) return a.as_float() <= b.as_float();
+__attribute__((noinline))
+bool gd_le_slow(const GdVal& a, const GdVal& b) {
     if (a.kind == GdVal::Kind::Str && b.kind == GdVal::Kind::Str) {
         return std::string_view(a.str->data, a.str->len) <= std::string_view(b.str->data, b.str->len);
     }
@@ -525,14 +525,9 @@ const GdStr* gd_to_str(BattleArena& arena, const GdVal& v) {
     return make_str(arena, s);
 }
 
-GdVal gd_coerce_int(const GdVal& v) { return GdVal::from_int(v.as_int()); }
-GdVal gd_coerce_float(const GdVal& v) { return GdVal::from_float(v.as_float()); }
-GdVal gd_coerce_bool(const GdVal& v) { return GdVal::from_bool(gd_truth(v)); }
-
 // ─────────────────────────── Arithmetic & Builtins ───────────────────────────
-GdVal gd_add(BattleCtx& ctx, const GdVal& a, const GdVal& b) {
-    if (a.kind == GdVal::Kind::Int && b.kind == GdVal::Kind::Int) return GdVal::from_int(a.i + b.i);
-    if (a.is_num() && b.is_num()) return GdVal::from_float(a.as_float() + b.as_float());
+__attribute__((noinline))
+GdVal gd_add_slow(BattleCtx& ctx, const GdVal& a, const GdVal& b) {
     if (a.kind == GdVal::Kind::Vec2 && b.kind == GdVal::Kind::Vec2) return GdVal::from_vec2(a.v2 + b.v2);
     if (a.kind == GdVal::Kind::Str && b.kind == GdVal::Kind::Str) {
         return GdVal::from_str(str_concat(ctx.arena, a.str, b.str));
@@ -546,16 +541,14 @@ GdVal gd_add(BattleCtx& ctx, const GdVal& a, const GdVal& b) {
     return GdVal::null();
 }
 
-GdVal gd_sub(const GdVal& a, const GdVal& b) {
-    if (a.kind == GdVal::Kind::Int && b.kind == GdVal::Kind::Int) return GdVal::from_int(a.i - b.i);
-    if (a.is_num() && b.is_num()) return GdVal::from_float(a.as_float() - b.as_float());
+__attribute__((noinline))
+GdVal gd_sub_slow(const GdVal& a, const GdVal& b) {
     if (a.kind == GdVal::Kind::Vec2 && b.kind == GdVal::Kind::Vec2) return GdVal::from_vec2(a.v2 - b.v2);
     return GdVal::null();
 }
 
-GdVal gd_mul(const GdVal& a, const GdVal& b) {
-    if (a.kind == GdVal::Kind::Int && b.kind == GdVal::Kind::Int) return GdVal::from_int(a.i * b.i);
-    if (a.is_num() && b.is_num()) return GdVal::from_float(a.as_float() * b.as_float());
+__attribute__((noinline))
+GdVal gd_mul_slow(const GdVal& a, const GdVal& b) {
     if (a.kind == GdVal::Kind::Vec2 && b.kind == GdVal::Kind::Vec2) return GdVal::from_vec2(a.v2 * b.v2);
     if (a.kind == GdVal::Kind::Vec2 && b.is_num()) return GdVal::from_vec2(a.v2 * b.as_float());
     if (a.is_num() && b.kind == GdVal::Kind::Vec2) return GdVal::from_vec2(b.v2 * a.as_float());
@@ -583,10 +576,9 @@ GdVal gd_mod(BattleCtx& ctx, const GdVal& a, const GdVal& b) {
     return GdVal::null();
 }
 
-GdVal gd_neg(const GdVal& a) {
-    if (a.kind == GdVal::Kind::Int) return GdVal::from_int(-a.i);
+__attribute__((noinline))
+GdVal gd_neg_slow(const GdVal& a) {
     if (a.kind == GdVal::Kind::Bool) return GdVal::from_int(-(a.b ? 1 : 0));
-    if (a.kind == GdVal::Kind::Float) return GdVal::from_float(-a.f);
     if (a.kind == GdVal::Kind::Vec2) return GdVal::from_vec2(-a.v2);
     return GdVal::null();
 }
@@ -801,8 +793,8 @@ GdVal gd_in(const GdVal& needle, const GdVal& haystack) {
     return GdVal::from_bool(false);
 }
 
-GdVal gd_iter_seq(BattleArena& arena, const GdVal& x) {
-    if (x.kind == GdVal::Kind::Arr) return x;
+__attribute__((noinline))
+GdVal gd_iter_seq_slow(BattleArena& arena, const GdVal& x) {
     if (x.kind == GdVal::Kind::Dict) return GdVal::from_arr(x.dict ? x.dict->keys(arena) : GdArr::create(arena));
     if (x.kind == GdVal::Kind::Enum) return GdVal::from_arr(x.en ? x.en->keys_arr(arena) : GdArr::create(arena));
     if (x.kind == GdVal::Kind::Float) {
@@ -827,20 +819,7 @@ GdVal gd_iter_seq(BattleArena& arena, const GdVal& x) {
 }
 
 // ─────────────────────────── GdArr ───────────────────────────
-GdArr* GdArr::create(BattleArena& arena, uint32_t reserve_cap) {
-    auto* a = arena.make<GdArr>();
-    if (reserve_cap > 0) {
-        a->data = arena.alloc_array<GdVal>(reserve_cap);
-        a->cap = reserve_cap;
-    }
-    return a;
-}
 
-GdArr* GdArr::from_init(BattleArena& arena, std::initializer_list<GdVal> vals) {
-    auto* a = create(arena, static_cast<uint32_t>(vals.size()));
-    for (const auto& v : vals) a->data[a->len++] = v;
-    return a;
-}
 
 void GdArr::push_back(BattleArena& arena, const GdVal& v) {
     NativeTimerMutation native_mutation(timer_watch);
@@ -1359,8 +1338,10 @@ GdVal construct_class(BattleCtx& ctx, const GdClassMeta* cls, const GdVal* args,
         obj = cls->alloc_fn(ctx);
         obj->init_fields(ctx);
     }
-    GdVal dummy;
-    obj->call_method(ctx, SYM__init, args, argc, dummy);
+    if (!native_try_init_dispatch(ctx, obj, args, argc)) {
+        GdVal dummy;
+        obj->call_method(ctx, SYM__init, args, argc, dummy);
+    }
     return GdVal::from_obj(obj);
 }
 
@@ -1640,10 +1621,12 @@ GdVal call_method(BattleCtx& ctx, const GdVal& recv, SymId m, const GdVal* args,
         case GdVal::Kind::Obj: {
             if (!recv.obj) return GdVal::null();
             native_timer_observe_object(ctx,recv.obj);
+            if (m == SYM_has_method) {
+                return GdVal::from_bool(argc >= 1 && recv.obj->has_own_method(val_to_sym(args[0])));
+            }
             // Dispatch user/generated methods first so subclass overrides win if any
             GdVal out = GdVal::null();
             if (try_native_resolved_dispatch(ctx,recv.obj,m,args,argc,out,0)) return out;
-            if (native_try_object_route(ctx,recv.obj,m,args,argc,out)) return out;
             if (recv.obj->call_method(ctx, m, args, argc, out)) return out;
             // Godot Object builtins
             switch (m) {

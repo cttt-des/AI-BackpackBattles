@@ -7,12 +7,27 @@
 #include "gen/hdrs/Gd__gd_core__CoreContext.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreCharacter.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreBuff.hpp"
+#include "gen/hdrs/Gd__gd_core__CoreRng.hpp"
 #include "gen/hdrs/Gd__gd_core_items__Gems__Gem.hpp"
 namespace gd {
+inline bool native_trace_diag_enabled(const GdVal& ctx_val) {
+    if (ctx_val.kind == GdVal::Kind::Obj && ctx_val.obj &&
+            ctx_val.obj->meta() == &META_Gd__gd_core__CoreContext) {
+        const auto& rng_val = static_cast<const Gd__gd_core__CoreContext*>(ctx_val.obj)->f_rng;
+        if (rng_val.kind == GdVal::Kind::Obj && rng_val.obj &&
+                rng_val.obj->meta() == &META_Gd__gd_core__CoreRng) {
+            const auto* rng = static_cast<const Gd__gd_core__CoreRng*>(rng_val.obj);
+            return native_scalar_truth(rng->f_oracle_trace) &&
+                   native_scalar_truth(rng->f__stacktrace);
+        }
+    }
+    return true;
+}
 using NativeResolvedFn = GdVal (*)(GdObj*, const GdVal*, int);
 using NativePropertyFn = GdVal GdObj::*;
 struct NativePropertyRow { std::array<NativePropertyFn,64> getters; };
-struct NativeMethodRow { const GdClassMeta* metadata; const NativePropertyRow* properties; uint64_t type_mask; std::array<NativeResolvedFn,128> methods; };
+struct NativeSecondaryRow { std::array<NativeResolvedFn,160> methods; };
+struct NativeMethodRow { const GdClassMeta* metadata; const NativePropertyRow* properties; const NativeSecondaryRow* secondary; uint64_t type_mask; std::array<NativeResolvedFn,128> methods; };
 inline constexpr auto native_resolved_slots=[] { std::array<int8_t,static_cast<size_t>(SYM_GEN_Dragon_2878)+1> value{}; value.fill(-1);
     value[SYM_GEN_trigger_143]=0;
     value[SYM_GEN_doCooldownEffect_144]=1;
@@ -143,6 +158,171 @@ inline constexpr auto native_resolved_slots=[] { std::array<int8_t,static_cast<s
     value[SYM_GEN_giveRandomBuffs_369]=126;
     value[SYM_GEN_combatEndDeferred_1335]=127;
     return value; }();
+inline constexpr unsigned NATIVE_SEC_INIT_SLOT = 97;
+inline constexpr auto native_secondary_slots=[] {
+    std::array<int16_t,static_cast<size_t>(SYM_GEN_Dragon_2878)+1> value{}; value.fill(-1);
+    value[SYM_GEN_canDamage_89]=0;
+    value[SYM_GEN_getBaseMinDamage_152]=1;
+    value[SYM_GEN_setCooldownActive_97]=2;
+    value[SYM_GEN_combatEnd_131]=3;
+    value[SYM_GEN_pickRandomElement_1746]=4;
+    value[SYM_GEN_canAffect_color_290]=5;
+    value[SYM_GEN_getTypedDamageFactor_155]=6;
+    value[SYM_GEN_getBuffDamageMod_1258]=7;
+    value[SYM_GEN_getBlock_204]=8;
+    value[SYM_GEN_showCooldownSmooth_793]=9;
+    value[SYM_GEN_rebuildTimerSeen_139]=10;
+    value[SYM_GEN_onPostCombatStart_129]=11;
+    value[SYM_GEN_onPreCombatStart_125]=12;
+    value[SYM_GEN_cacheAffectedItemsForCombat_119]=13;
+    value[SYM_GEN_disconnectCombat_502]=14;
+    value[SYM_GEN_initSockets_388]=15;
+    value[SYM_GEN_onCombatEnd_132]=16;
+    value[SYM_GEN_postCombatStart_128]=17;
+    value[SYM_GEN_preCombatStart_124]=18;
+    value[SYM_GEN_addItemCells_1617]=19;
+    value[SYM_GEN_getAffectedCellsAfterRotate_primary_410]=20;
+    value[SYM_GEN_getAffectedCellsAfterRotate_secondary_411]=21;
+    value[SYM_GEN_onAddToInventory_419]=22;
+    value[SYM_GEN_getLucky_1237]=23;
+    value[SYM_GEN_staminaChanged_233]=24;
+    value[SYM_GEN_spawnLabel_379]=25;
+    value[SYM_GEN_getRelativeHealth_302]=26;
+    value[SYM_GEN_isBattleRageItem_85]=27;
+    value[SYM_GEN_getCurrentHealth_1154]=28;
+    value[SYM_GEN_onAffectedItemAdded_435]=29;
+    value[SYM_GEN_getSpikes_1223]=30;
+    value[SYM_GEN_getBaseChance2_169]=31;
+    value[SYM_GEN_getAccuracy_194]=32;
+    value[SYM_GEN_getBaseAccuracy_193]=33;
+    value[SYM_GEN_getBaseStaminaCost_111]=34;
+    value[SYM_GEN_isEmpty_923]=35;
+    value[SYM_GEN_getStaminaCost_112]=36;
+    value[SYM_GEN_rollDoubleAttackEffect_187]=37;
+    value[SYM_GEN_dealtDamage_224]=38;
+    value[SYM_GEN_applyTemporaryMaxHealthGain_1161]=39;
+    value[SYM_GEN_getItemInCell_1607]=40;
+    value[SYM_GEN_changeMaxHealthTemporary_1162]=41;
+    value[SYM_GEN_flushLoggingQueue_1591]=42;
+    value[SYM_GEN_setLoggingMode_1588]=43;
+    value[SYM_GEN_playActivateAnimation_1142]=44;
+    value[SYM_GEN_getBuffAccuracyMod_1259]=45;
+    value[SYM_GEN_updateItem_1553]=46;
+    value[SYM_GEN_preDealDamage_early_222]=47;
+    value[SYM_GEN_canActivate_91]=48;
+    value[SYM_GEN_getCritChancePercent_178]=49;
+    value[SYM_GEN_getMinDamage_156]=50;
+    value[SYM_GEN_getMaxDamage_157]=51;
+    value[SYM_GEN_bare_draw_seq_1742]=52;
+    value[SYM_GEN_randIntRange_1764]=53;
+    value[SYM_GEN_pickRandomStacks_358]=54;
+    value[SYM_GEN_preDealDamage_late_223]=55;
+    value[SYM_GEN_connectEvent_1595]=56;
+    value[SYM_GEN_getCritTokens_182]=57;
+    value[SYM_GEN_changeCritChancePercent_181]=58;
+    value[SYM_GEN_getChance2_172]=59;
+    value[SYM_GEN_setDamage_1551]=60;
+    value[SYM_GEN_addBonusDamage_161]=61;
+    value[SYM_GEN_onItemTypeChanged_458]=62;
+    value[SYM_GEN_canTriggerSpikes_1532]=63;
+    value[SYM_GEN_init_1022]=64;
+    value[SYM_GEN_reactToItemTypeChange_457]=65;
+    value[SYM_GEN_isA_245]=66;
+    value[SYM_GEN_canBlockDamageRes_1943]=67;
+    value[SYM_GEN__rotVecQuarterTurns_322]=68;
+    value[SYM_GEN_modifyParam_191]=69;
+    value[SYM_GEN_changeAmplificiationChancePercent_allBuffs_197]=70;
+    value[SYM_GEN_getRarity_236]=71;
+    value[SYM_GEN_activateCooldown_98]=72;
+    value[SYM_GEN_canTriggerVampirism_1533]=73;
+    value[SYM_GEN_gainsBuffs_296]=74;
+    value[SYM_GEN_getTopLeftCell_443]=75;
+    value[SYM_GEN_onStateChanged_383]=76;
+    value[SYM_GEN_giveStaminaRegeneration_1270]=77;
+    value[SYM_GEN_snapshotItemState_1385]=78;
+    value[SYM_GEN_reactsToCharges_299]=79;
+    value[SYM_GEN_isNeutral_246]=80;
+    value[SYM_GEN_giveMana_capped_335]=81;
+    value[SYM_GEN_isCooldownActive_96]=82;
+    value[SYM_GEN_getPrice_392]=83;
+    value[SYM_GEN_getMostStacks_361]=84;
+    value[SYM_GEN_isVulnerable_1291]=85;
+    value[SYM_GEN_onAffectedItemInsideAdded_928]=86;
+    value[SYM_GEN_getItemsAndGems_1604]=87;
+    value[SYM_GEN_isOwnedByOpponent_251]=88;
+    value[SYM_GEN__filter_1665]=89;
+    value[SYM_GEN__sideItems_1663]=90;
+    value[SYM_GEN_isTypeInInventory_805]=91;
+    value[SYM_GEN_isCrafted_800]=92;
+    value[SYM_GEN_advanceCooldownPercent_146]=93;
+    value[SYM_GEN_gainStamina_1164]=94;
+    value[SYM_GEN_giveStamina_318]=95;
+    value[SYM_GEN__nativeF32_1502]=96;
+    value[gd::SYM__init]=97;
+    value[gd::SYM_getTriggerPriority]=98;
+    value[gd::SYM_set_state]=99;
+    value[gd::SYM_fill]=100;
+    value[gd::SYM_empty]=101;
+    value[gd::SYM_randi_range]=102;
+    value[gd::SYM_shuffle]=103;
+    value[SYM_GEN_activateItems_1322]=104;
+    value[SYM_GEN_dealFatigueDamage_1328]=105;
+    value[SYM_GEN_giveRegeneration_214]=106;
+    value[SYM_GEN_inflictPoison_211]=107;
+    value[SYM_GEN_stealRandomBuff_373]=108;
+    value[SYM_GEN_giveStacksTemporary_202]=109;
+    value[SYM_GEN_removeRandomBuffs_372]=110;
+    value[SYM_GEN_advanceCooldownSeconds_147]=111;
+    value[SYM_GEN_removeBlock_205]=112;
+    value[SYM_GEN_loseBlock_206]=113;
+    value[SYM_GEN_takeFatigueDamage_1196]=114;
+    value[SYM_GEN_takeDamage_1148]=115;
+    value[SYM_GEN_isItemInInventory_1671]=116;
+    value[SYM_GEN_isItemInInventory_opponent_1672]=117;
+    value[SYM_GEN_useStacks_1219]=118;
+    value[SYM_GEN_gainStacksTemporary_1218]=119;
+    value[SYM_GEN_gainMana_1246]=120;
+    value[SYM_GEN_stun_330]=121;
+    value[SYM_GEN_loseHealth_1157]=122;
+    value[SYM_GEN_drainStamina_117]=123;
+    value[SYM_GEN_loseBlind_1243]=124;
+    value[SYM_GEN_getDebuffStacks_1216]=125;
+    value[SYM_GEN_countItemsInInventoryOfType_1668]=126;
+    value[SYM_GEN_countItemsInInventoryOfType_opponent_1669]=127;
+    value[SYM_GEN_gainTemporary_1031]=128;
+    value[SYM_GEN_addDynamicType_242]=129;
+    value[SYM_GEN_fromDict_1726]=130;
+    value[SYM_GEN_tryUseMana_333]=131;
+    value[SYM_GEN_giveAllBuffs_370]=132;
+    value[SYM_GEN_sendCharge_320]=133;
+    value[SYM_GEN_giveEmpower_217]=134;
+    value[SYM_GEN_inflictCold_351]=135;
+    value[SYM_GEN_inflictBlind_213]=136;
+    value[SYM_GEN_inflictRandomDebuffs_357]=137;
+    value[SYM_GEN_consume_381]=138;
+    value[SYM_GEN_pickRandomStacksToGive_359]=139;
+    value[SYM_GEN_setItem_1550]=140;
+    value[SYM_GEN_getAffectedGoldValue_494]=141;
+    value[SYM_GEN_checkTrigger_1821]=142;
+    value[SYM_GEN_consumePotion_1848]=143;
+    value[SYM_GEN_getItemsInAffectedCells_422]=144;
+    value[SYM_GEN_onItemRemoved_438]=145;
+    value[SYM_GEN_getDescription_642]=146;
+    value[SYM_GEN_discard_764]=147;
+    value[SYM_GEN_setStat_115]=148;
+    value[SYM_GEN_onFusingFinished_848]=149;
+    value[SYM_GEN_isInInventory_971]=150;
+    value[SYM_GEN_gainBlock_1222]=151;
+    value[SYM_GEN_gainHeat_1253]=152;
+    value[SYM_GEN_getBuffStacks_1215]=153;
+    value[SYM_GEN_setCraftedEffects_2379]=154;
+    value[SYM_GEN_setGem_396]=155;
+    value[SYM_GEN_setFaceDirectionInstant_467]=156;
+    value[SYM_GEN_logEvent_1357]=157;
+    value[SYM_GEN_emitAndLog_1594]=158;
+    value[SYM_GEN_defer_1482]=159;
+    return value;
+}();
 bool native_resolved_row_matches(const GdObj*,const NativeMethodRow*);
 inline constexpr std::array<const GdClassMeta*,8> native_type_targets={&META_Gd__gd_core_items__Gems__Gem,&META_Gd__gd_core__CoreItem,&META_Gd__gd_core_items__Item,&META_Gd__gd_core_items__Exclusive__Chess__ChessPiece,&META_Gd__gd_core_items__Card,&META_Gd__gd_core_items__Dagger,&META_Gd__gd_core_items__Goobert,&META_Gd__gd_core_items__RangerCollar};
 
@@ -283,11 +463,12 @@ inline
 #endif
 GdVal native_inline_call(BattleCtx& ctx,const GdVal& recv,SymId method,const GdVal* args,int argc) {
     const int slot=method<native_resolved_slots.size()?native_resolved_slots[method]:-1;
-    if(slot>=0 && ctx.native_resolved_dispatch && recv.kind==GdVal::Kind::Obj && recv.obj) {
+    const int sec_slot=slot<0 && method<native_secondary_slots.size()?native_secondary_slots[method]:-1;
+    if((slot>=0 || sec_slot>=0) && ctx.native_resolved_dispatch && recv.kind==GdVal::Kind::Obj && recv.obj) {
         const NativeMethodRow* row=recv.obj->native_call_row_;
         // Audit before reading the row, just like the original dispatcher.
         if(row && (!ctx.native_resolved_audit || native_resolved_row_matches(recv.obj,row))) {
-            const auto function=row->methods[slot];
+            const NativeResolvedFn function=(slot>=0)?row->methods[slot]:(row->secondary?row->secondary->methods[sec_slot]:nullptr);
             if(function) {
                 if(ctx.native_resolved_collect) {++ctx.native_resolved_counts[0];if(slot>=112)native_inline_hot_slot_hit(0);}
                 return function(recv.obj,args,argc);
@@ -417,38 +598,71 @@ struct NativeFrameSegmentSnapshot {
 inline void native_frame_segment_hit_if(bool collect,unsigned index) {
     if(collect)native_frame_segment_hit(index);
 }
-inline void native_frame_segment_tick(Gd__gd_core__CoreItem* item,
-        NativeFrameSegmentSnapshot& snapshot,const GdVal& delta_value) {
+__attribute__((noinline, cold))
+inline void native_frame_segment_slow_fallback(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot, const GdVal& delta_value, bool collect) {
+    snapshot.clear();
+    native_frame_segment_hit_if(collect, 5);
+    item->fn_physicsTick(&delta_value, 1);
+}
 
-    const auto* row=item->native_call_row_;
-    auto* battle=item->rt_ctx_;
-    const bool collect=battle && battle->native_resolved_collect;
-    if(!battle || !battle->native_resolved_dispatch || !row ||
-       (battle->native_resolved_audit && !native_resolved_row_matches(item,row)) || !row->metadata) {
-        snapshot.clear();native_frame_segment_hit_if(collect,5);
-        item->fn_physicsTick(&delta_value,1);return;
-    }
-    native_frame_segment_hit_if(collect,0);
+__attribute__((noinline, cold))
+inline GdVal native_frame_segment_gem_character(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot, bool collect) {
+    snapshot.clear();
+    native_frame_segment_hit_if(collect, 6);
+    return static_cast<Gd__gd_core_items__Gems__Gem*>(item)->fn_character(nullptr, 0);
+}
 
-    if (!([&] { const auto& active = item->f__cooldown_active; if (active.kind == gd::GdVal::Kind::Bool) [[likely]] return active.b; return gd::native_scalar_truth(active); }())) return;
-    auto& context = *static_cast<Gd__gd_core__CoreContext*>(item->f_ctx.obj);
-    const auto blocked = item->f__cooldown_blocked_epoch.as_int();
-    if (blocked >= 0 && blocked == context.f_timer_pass_epoch.as_int()) return;
+__attribute__((noinline, cold))
+inline double native_frame_segment_get_speed_fallback(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot) {
+    snapshot.clear();
+    return item->fn_getSpeed(nullptr, 0).as_float();
+}
 
-    // Entry proved this exact cached row. Until this point only direct
-    // fields, scalar conversions and counter functions were evaluated:
-    // no user callback or row/context write can invalidate that proof.
-    // Preserve the original successful type-query diagnostic at its old point.
-    if (collect) native_type_constructor_hit(0);
-    const auto receiver = (row->type_mask & uint64_t{1}) != 0
-        ? (snapshot.clear(), native_frame_segment_hit_if(collect,6), static_cast<Gd__gd_core_items__Gems__Gem*>(item)->fn_character(nullptr, 0))
-        : item->f_character_;
-    const auto* character = receiver.kind == gd::GdVal::Kind::Obj
-        ? static_cast<const Gd__gd_core__CoreCharacter*>(receiver.obj) : nullptr;
-    if (character && snapshot.stunned(character,collect)) return;
+__attribute__((noinline, cold))
+inline void native_frame_segment_show_cooldown(Gd__gd_core__CoreItem* item,
+        Gd__gd_core__CoreContext& context, NativeFrameSegmentSnapshot& snapshot,
+        double left, bool collect) {
+    const gd::GdVal progress[] = {gd::GdVal::from_obj(item), gd::GdVal::from_float(1.0 - left / item->f_iterationCooldown.as_float())};
+    snapshot.clear();
+    native_frame_segment_hit_if(collect, 7);
+    gd::native_inline_call(*item->rt_ctx_, context.f_hooks, SYM_GEN_showCooldown_794, progress, 2);
+}
 
+__attribute__((noinline, cold))
+inline void native_frame_segment_trigger(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot, bool collect) {
+    snapshot.clear();
+    native_frame_segment_hit_if(collect, 8);
+    gd::native_inline_call(*item->rt_ctx_, gd::GdVal::from_obj(item), SYM_GEN_trigger_143, nullptr, 0);
+}
+
+inline double native_frame_segment_buff_speed(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot, const Gd__gd_core__CoreCharacter* character, bool collect) {
+    const auto* buffs = character->f_buffs.dict;
+    const auto stacks = [&](int64_t type) {
+        const auto slot = static_cast<uint32_t>(type - 100);
+        const auto* entries = buffs->entries;
+        if (slot < buffs->len && entries[slot].key.i == type)
+            return static_cast<const Gd__gd_core__CoreBuff*>(entries[slot].val.obj)->f_current.as_int();
+        const auto stack = buffs->get(gd::GdVal::from_int(type));
+        return stack.kind == gd::GdVal::Kind::Obj && stack.obj
+            ? static_cast<const Gd__gd_core__CoreBuff*>(stack.obj)->f_current.as_int() : int64_t{0};
+    };
+    const auto bonus = item->f_speedScale.as_float() + snapshot.speed_increment(character, collect, [&] {
+        return static_cast<double>(stacks(107) - stacks(110)) * 0.02;
+    });
+    const auto modified = bonus >= 0.0 ? 1.0 + bonus : 1.0 / (1.0 - bonus);
+    return modified < 0.1 ? 0.1 : (modified > 10.0 ? 10.0 : modified);
+}
+
+__attribute__((noinline, cold))
+inline double native_frame_segment_override_left(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot, const Gd__gd_core__CoreCharacter* character,
+        bool collect, double delta) {
     const auto* display = item->f_statDisplayOverrides.arr;
-    // Null覆盖不读取其无用载荷；非Null仍按原时点复制，保留回调前快照。
     const auto override = display && display->len > 3 && !display->data[3].is_null()
         ? display->data[3] : gd::GdVal::null();
     double speed = 1.0;
@@ -456,36 +670,60 @@ inline void native_frame_segment_tick(Gd__gd_core__CoreItem* item,
     if (uses_override) {
         speed = override.as_float();
     } else if (gd::native_scalar_truth(item->f_placed) && !item->f_character_.is_null()) {
-        if (character) {
-            const auto* buffs = character->f_buffs.dict;
-            const auto stacks = [&](int64_t type) {
-                const auto slot = static_cast<uint32_t>(type - 100);
-                const auto* entries = buffs->entries;
-                if (slot < buffs->len && entries[slot].key.i == type)
-                    return static_cast<const Gd__gd_core__CoreBuff*>(entries[slot].val.obj)->f_current.as_int();
-                const auto stack = buffs->get(gd::GdVal::from_int(type));
-                return stack.kind == gd::GdVal::Kind::Obj && stack.obj
-                    ? static_cast<const Gd__gd_core__CoreBuff*>(stack.obj)->f_current.as_int() : int64_t{0};
-            };
-            const auto bonus = item->f_speedScale.as_float() + snapshot.speed_increment(character,collect,[&] {return static_cast<double>(stacks(107) - stacks(110)) * 0.02;});
-            const auto modified = bonus >= 0.0 ? 1.0 + bonus : 1.0 / (1.0 - bonus);
-            speed = modified < 0.1 ? 0.1 : (modified > 10.0 ? 10.0 : modified);
-        } else {
-            snapshot.clear(); speed = item->fn_getSpeed(nullptr, 0).as_float();
-        }
+        speed = character ? native_frame_segment_buff_speed(item, snapshot, character, collect)
+                          : native_frame_segment_get_speed_fallback(item, snapshot);
     }
+    return uses_override && !override.is_num() ? 0.0 : item->f_triggerTime.as_float() - delta * speed;
+}
 
-    const auto delta = delta_value.as_float();
-    const auto left = uses_override && !override.is_num() ? 0.0 : item->f_triggerTime.as_float() - delta * speed;
-    item->f_triggerTime = gd::GdVal::from_float(left);
-    auto& gd_ctx = *item->rt_ctx_;
-    if (gd::native_scalar_truth(context.f_show_cooldown_progress)) {
-        const gd::GdVal progress[] = {gd::GdVal::from_obj(item), gd::GdVal::from_float(1.0 - left / item->f_iterationCooldown.as_float())};
-        snapshot.clear(); native_frame_segment_hit_if(collect,7);
-        gd::native_inline_call(gd_ctx, context.f_hooks, SYM_GEN_showCooldown_794, progress, 2);
+__attribute__((always_inline))
+inline void native_frame_segment_tick_trusted(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot, bool collect, bool is_gem, double delta) {
+    native_frame_segment_hit_if(collect, 0);
+    if (!([&] { const auto& active = item->f__cooldown_active; if (active.kind == gd::GdVal::Kind::Bool) [[likely]] return active.b; return gd::native_scalar_truth(active); }())) return;
+    auto& context = *static_cast<Gd__gd_core__CoreContext*>(item->f_ctx.obj);
+    const auto blocked = item->f__cooldown_blocked_epoch.as_int();
+    if (blocked >= 0 && blocked == context.f_timer_pass_epoch.as_int()) return;
+
+    if (collect) [[unlikely]] native_type_constructor_hit(0);
+    const auto receiver = is_gem
+        ? native_frame_segment_gem_character(item, snapshot, collect)
+        : item->f_character_;
+    const auto* character = receiver.kind == gd::GdVal::Kind::Obj
+        ? static_cast<const Gd__gd_core__CoreCharacter*>(receiver.obj) : nullptr;
+    if (character && snapshot.stunned(character, collect)) return;
+
+    double left;
+    if (item->native_speed_override_maybe_) [[unlikely]] {
+        left = native_frame_segment_override_left(item, snapshot, character, collect, delta);
+    } else {
+        double speed = 1.0;
+        if (gd::native_scalar_truth(item->f_placed) && !item->f_character_.is_null()) {
+            speed = character ? native_frame_segment_buff_speed(item, snapshot, character, collect)
+                              : native_frame_segment_get_speed_fallback(item, snapshot);
+        }
+        left = item->f_triggerTime.as_float() - delta * speed;
     }
-    if (item->f_triggerTime.as_float() <= 0.0) { snapshot.clear(); native_frame_segment_hit_if(collect,8); gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(item), SYM_GEN_trigger_143, nullptr, 0); }
-    return;
+    item->f_triggerTime = gd::GdVal::from_float(left);
+    if (gd::native_scalar_truth(context.f_show_cooldown_progress)) [[unlikely]] {
+        native_frame_segment_show_cooldown(item, context, snapshot, left, collect);
+    }
+    if (item->f_triggerTime.as_float() <= 0.0) [[unlikely]] {
+        native_frame_segment_trigger(item, snapshot, collect);
+    }
+}
+
+inline void native_frame_segment_tick(Gd__gd_core__CoreItem* item,
+        NativeFrameSegmentSnapshot& snapshot,const GdVal& delta_value) {
+    const auto* row=item->native_call_row_;
+    auto* battle=item->rt_ctx_;
+    const bool collect=battle && battle->native_resolved_collect;
+    if(!battle || !battle->native_resolved_dispatch || !row ||
+       (battle->native_resolved_audit && !native_resolved_row_matches(item,row)) || !row->metadata) {
+        native_frame_segment_slow_fallback(item, snapshot, delta_value, collect);
+        return;
+    }
+    native_frame_segment_tick_trusted(item, snapshot, collect, (row->type_mask & uint64_t{1}) != 0, delta_value.as_float());
 }
 
 } // namespace gd

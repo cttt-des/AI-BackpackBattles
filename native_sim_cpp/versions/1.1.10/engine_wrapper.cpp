@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "gd_rt.hpp"
+#include "native_inline_dispatch.hpp"
 #include "gen/class_metas.hpp"
 #include "gen/sym_ids.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreCharacter.hpp"
@@ -378,7 +379,7 @@ struct NativeBattleHooks final : public Gd__gd_core__CoreHooks {
             } else {
                 gd::GdVal orig;
                 if (ev->get_prop(g_syms.origin, orig) && orig.kind == gd::GdVal::Kind::Obj && orig.obj) {
-                    gd::GdVal ch = gd::call_method(gd_ctx, orig, g_syms.character, nullptr, 0);
+                    gd::GdVal ch = gd::native_inline_call(gd_ctx, orig, SYM_GEN_character_74, nullptr, 0);
                     if (ch.kind == gd::GdVal::Kind::Obj && ch.obj) {
                         auto* chr = static_cast<Gd__gd_core__CoreCharacter*>(ch.obj);
                         pid = static_cast<int>(chr->f_playerId.as_int());
@@ -400,7 +401,7 @@ struct NativeBattleHooks final : public Gd__gd_core__CoreHooks {
         } else if (etype == 3) {
             gd::GdVal orig;
             if (ev->get_prop(g_syms.origin, orig) && orig.kind == gd::GdVal::Kind::Obj && orig.obj) {
-                gd::GdVal ch = gd::call_method(gd_ctx, orig, g_syms.character, nullptr, 0);
+                gd::GdVal ch = gd::native_inline_call(gd_ctx, orig, SYM_GEN_character_74, nullptr, 0);
                 if (ch.kind == gd::GdVal::Kind::Obj && ch.obj) {
                     int pid = static_cast<int>(static_cast<Gd__gd_core__CoreCharacter*>(ch.obj)->f_playerId.as_int());
                     if (pid == 0) gd_ctx.player_misses += 1;
@@ -892,7 +893,7 @@ static gd::GdVal build_single_item_obj(
     }
 
     gd::GdVal setup_args[3] = {gd::GdVal::from_obj(ctx_obj), gd::GdVal::from_obj(descr), gd::GdVal::from_obj(chr)};
-    gd::call_method(battle, iv, g_syms.setup, setup_args, 3);
+    gd::native_inline_call(battle, iv, SYM_GEN_setup_72, setup_args, 3);
 
     auto* ci = static_cast<Gd__gd_core__CoreItem*>(item);
     int32_t _n_sockets = (proto_index_sockets >= 0) ? proto_index_sockets : proto.sockets;
@@ -916,7 +917,7 @@ static gd::GdVal build_single_item_obj(
     }
     ci->f_chargeFrame = gd::GdVal::from_arr(cf);
 
-    gd::call_method(battle, iv, g_syms._readyInit, nullptr, 0);
+    gd::native_inline_call(battle, iv, SYM_GEN__readyInit_140, nullptr, 0);
     return iv;
 }
 
@@ -932,7 +933,7 @@ static void apply_ring_effects(gd::BattleCtx& battle, gd::GdVal item,
         entries->push_back(battle.arena, gd::GdVal::from_dict(effect));
     }
     auto argument = gd::GdVal::from_arr(entries);
-    gd::call_method(battle, item, g_syms.setCraftedEffects, &argument, 1);
+    gd::native_inline_call(battle, item, SYM_GEN_setCraftedEffects_2379, &argument, 1);
 }
 
 static void build_side_items(
@@ -975,7 +976,7 @@ static void build_side_items(
             apply_ring_effects(battle, iv, pi.effects + pi.n_effects, pi.n_placement_effects);
 
         gd::GdVal add_args[2] = {iv, gd::GdVal::from_arr(occ)};
-        gd::call_method(battle, chr->f_inventory, g_syms.addItem, add_args, 2);
+        gd::native_inline_call(battle, chr->f_inventory, SYM_GEN_addItem_1618, add_args, 2);
 
         for (uint8_t gi = 0; gi < pi.n_gems; ++gi) {
             int32_t gid = pi.gems[gi];
@@ -991,7 +992,7 @@ static void build_side_items(
             gd::GdVal gv = build_single_item_obj(
                 battle, ctx_obj, chr, 7 /* CoreConst.Owner.Socket */, gproto, gdescr, 0, -1, 0, 0, -1, gocc, gcol, gaff);
             gd::GdVal sg_args[2] = {gd::GdVal::from_int(gi), gv};
-            gd::call_method(battle, iv, g_syms.setGem, sg_args, 2);
+            gd::native_inline_call(battle, iv, SYM_GEN_setGem_396, sg_args, 2);
         }
 
         if (pi.n_effects > 0 && pi.n_effects <= 8)

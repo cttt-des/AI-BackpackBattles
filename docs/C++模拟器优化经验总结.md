@@ -4,11 +4,11 @@
 
 ## 当前事实
 
-- **稳定发布仍为 v0.6.2（未发布新版本）**，内核面向游戏1.1.10。生产DLL仍为CEA，SHA-256：`cea3c1c81a9294e05f0aac3b609ee4e474aa7019a1bf766ad12c22d876fe4b52`。
-- 权威源码是`native_sim_cpp/versions/1.1.10/`，[逐文件清单](validation/native_1_1_10_source.json)包含714个文件；[完整验收总账](validation/native_1_1_10_full_gate.json)为914基线＋1690扩展，共2604场逐事件一致。该结论有冻结输入、宿主RNG观察边界和录制来源范围，不能扩写成对所有可能输入的形式证明。
+- **本地活动基线已收口至 `v3_pgo`（对外 GitHub Release 资产包仍为 v0.6.2 CEA）**，内核面向游戏1.1.10。当前活动 DLL SHA-256 为 `d9dad837c0c9731a41b19368c4e7a269bb0c8cccb7488603cd91b408b8b11906`（原生产 CEA `cea3c1c81a9294e05f0aac3b609ee4e474aa7019a1bf766ad12c22d876fe4b52` 不再本地备份，可通过 Git 历史提交 `5f93b0449` / `6c334f917` 回滚）。
+- 权威源码是`native_sim_cpp/versions/1.1.10/`，[逐文件清单](validation/native_1_1_10_source.json)包含714个文件（已合入 `v3_pgo` 23份修改）；[完整验收总账](validation/native_1_1_10_full_gate.json)为914基线＋1690扩展，共2604场逐事件一致。该结论有冻结输入、宿主RNG观察边界和录制来源范围，不能扩写成对所有可能输入的形式证明。
 - 11月28日至30日的时间线、伤害状态、完整伤害消费者和纯tick免检候选均未识别到足以部署的净收益，未进入稳定版。连接存储改写经成本评估停止，没有实现。
-- **未发布已验收实验候选（2026-12-01，`v3_pgo`）：** 经11月30日`v2`（`candidate_pgo.dll`，`7af82d74...`，相对CEA `+13.61%` CPU / `+12.57%` 墙钟）与12月1日三轮结构减冗余与内联累计（Opt #1 派发统一与851处`super.`去虚化、Opt #2 `native_frame_segment_tick`瘦身与`row_flags`/冷分支外移、Opt #3 `gd_rt.hpp`标量/容器快路内联消除Win64 24B sret拷贝），产出的`v3_pgo.dll`（`d9dad837...`，仅保留于本地`output/_v1110/`）通过`real200`（174,920事件）、`training600`及**2,604/2,604**严格语料门禁（`914`+`1,690`，`winner_mismatch=0`）；12对校准ABBA/BAAB相对`v2 candidate_pgo`中位降低**+7.24% CPU / +7.71% 墙钟 / +6.88% 周期**，相对生产CEA中位降低**+20.52% CPU / +20.29% 墙钟 / +19.87% 周期**（`credible_common_improvement=true`）。详情见[2026-12-01优化记录](archive/simulator/C++模拟器结构减冗余与内联优化记录_2026-12-01.md)。
-- 后续待评估方向（尚未实施）：**Phase A1**（围绕`v3_pgo`剖面残余热点`CoreCombat::fn_physicsTick` 8.03%、`GdDict::get/set/find_index`合计5.71%、`gd_eq` 1.82%、`tickMotion`/`targeted_timer_tick`/`fn__tickChargePath`）与 **Route B**（更高层热字段去动态化、战前装配局部减冗余，以及训练供给层跨批`pack_side`复用）。所有方向均须先过机制预算与同源对照，不预设必胜。
+- **已合入本地主线的优化记录（2026-12-01，`v3_pgo`）：** 经11月30日`v2`（`candidate_pgo.dll`，`7af82d74...`，相对CEA `+13.61%` CPU / `+12.57%` 墙钟）与12月1日三轮结构减冗余与内联累计（Opt #1 派发统一与851处`super.`去虚化、Opt #2 `native_frame_segment_tick`瘦身与`row_flags`/冷分支外移、Opt #3 `gd_rt.hpp`标量/容器快路内联消除Win64 24B sret拷贝），产出的`v3_pgo.dll`（`d9dad837...`）已通过`real200`（174,920事件）、`training600`及**2,604/2,604**严格语料门禁（`914`+`1,690`，`winner_mismatch=0`）；12对校准ABBA/BAAB相对`v2 candidate_pgo`中位降低**+7.24% CPU / +7.71% 墙钟 / +6.88% 周期**，相对原CEA中位降低**+20.52% CPU / +20.29% 墙钟 / +19.87% 周期**（`credible_common_improvement=true`）。详情见[2026-12-01优化记录](archive/simulator/C++模拟器结构减冗余与内联优化记录_2026-12-01.md)。
+- 后续待评估方向已整理至[下一步优化规划（2026-12-01）](C++模拟器下一步优化规划_2026-12-01.md)：Track 1（Python 供给层跨批 `pack_side` 复用）、Track 2（沿 `v3_pgo` 的 `build_side_items` 拆账、热字典闭环与代码生成静态化）及 Track 3（远期纯静态 POD/SoA 状态机重写）。所有方向均须先过机制预算与同源对照，不预设必胜。
 
 当前版本和实验终态只维护本页。要复核某个历史数字，查原报告与哈希绑定的收据；不要继续在旧交接、旧规划和总台账三处同步追加现状。
 
