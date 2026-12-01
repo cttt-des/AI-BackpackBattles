@@ -1,5 +1,7 @@
 # 工具入口
 
+Codex 与 Antigravity 的可见会话协作使用 `native_collab.py`，启动和换会话恢复见[协作协议](../docs/native_collaboration.md)。任务、证据哈希与交接持久化在本地队列中。
+
 当前维护命令按用途选择；参数用各入口`--help`核对。不要从逐轮脚本名称推断哪个是当前版本。
 
 | 用途 | 维护入口 |

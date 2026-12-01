@@ -1,0 +1,135 @@
+"""Broker regressions: cross-session handoff, races, stale evidence and locks."""
+import concurrent.futures
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+MODULE = Path(__file__).resolve().parents[1] / "native_collab.py"
+spec = importlib.util.spec_from_file_location("native_collab", MODULE)
+collab = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(collab)
+
+
+class BrokerTests(unittest.TestCase):
+    def setUp(self):
+        temporary = Path("D:/CodexNativeBuilds/work")
+        temporary.mkdir(parents=True, exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(prefix="collab_test_", dir=temporary)
+        self.root = Path(self.temporary.name)
+        source = self.root / "native_sim_cpp/versions/1.1.10"
+        source.mkdir(parents=True)
+        (source / "engine.cpp").write_text("baseline", encoding="utf-8")
+        validation = self.root / "docs/validation"
+        validation.mkdir(parents=True)
+        dll_sha = None
+        for directory in ("backpack_native", "dist/native_1_1_10"):
+            folder = self.root / directory
+            folder.mkdir(parents=True)
+            for name in ("libgdcore.dll", "sim.py", "gd_core_runtime.json"):
+                (folder / name).write_bytes(b"fixture")
+            hashes = {p.name: collab.digest(p) for p in folder.iterdir()}
+            dll_sha = hashes["libgdcore.dll"]
+            (folder / "manifest.json").write_text(json.dumps({"sha256": hashes}))
+        (validation / "native_1_1_10_source.json").write_text(json.dumps({
+            "dll_sha256": dll_sha, "files": {"engine.cpp": collab.digest(source / "engine.cpp")}}))
+        (validation / "native_1_1_10_full_gate.json").write_text("{}")
+        (self.root / "evidence.txt").write_text("frozen evidence")
+        self.broker = collab.Broker(self.root)
+
+    def tearDown(self):
+        self.broker.close()
+        self.temporary.cleanup()
+
+    def send(self, **kwargs):
+        return self.broker.send("codex", "gemini", "discovery", "Investigate any C++ hotspot", **kwargs)
+
+    def test_cross_session_handoff(self):
+        task = self.send()
+        claim = self.broker.next("gemini")
+        self.broker.close()
+        self.broker = collab.Broker(self.root)
+        result = self.broker.finish(task, claim["token"], {
+            "summary": "Three hypotheses with source evidence", "decision": "done",
+            "evidence": ["evidence.txt"], "handoff": {"kind": "review", "text": "Review these hypotheses"}})
+        peer = self.broker.next("codex")
+        self.assertEqual(peer["id"], result["handoff"])
+        self.assertEqual(peer["task"]["parent"], task)
+        self.assertIn("evidence.txt", peer["task"]["evidence"])
+
+    def test_competing_claims_do_not_duplicate(self):
+        self.send()
+        def claim():
+            other = collab.Broker(self.root)
+            try:
+                return other.next("gemini")["status"]
+            finally:
+                other.close()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as workers:
+            results = list(workers.map(lambda _: claim(), range(2)))
+        self.assertCountEqual(results, ["running", "claimed"])
+
+    def test_dedup_and_changed_request(self):
+        task = self.send(key="initial")
+        self.assertEqual(task, self.send(key="initial"))
+        with self.assertRaises(ValueError):
+            self.broker.send("codex", "gemini", "plan", "different", key="initial")
+
+    def test_changed_source_marks_stale(self):
+        self.send()
+        (self.root / "native_sim_cpp/versions/1.1.10/engine.cpp").write_text("changed")
+        self.assertEqual(self.broker.next("gemini")["status"], "stale")
+
+    def test_changed_attachment_marks_stale(self):
+        self.send(paths=["evidence.txt"])
+        (self.root / "evidence.txt").write_text("changed")
+        self.assertEqual(self.broker.next("gemini")["status"], "stale")
+
+    def test_finish_is_atomic_and_requires_owner(self):
+        task = self.send()
+        claim = self.broker.next("gemini")
+        with self.assertRaises(ValueError):
+            self.broker.finish(task, "wrong", {"summary": "x", "decision": "go"})
+        with self.assertRaises(ValueError):
+            self.broker.finish(task, claim["token"], {
+                "summary": "x", "decision": "go", "handoff": {"kind": "invalid", "text": "x"}})
+        self.assertEqual(self.broker.show(task)["state"], "running")
+        self.assertEqual(len(self.broker.status()["tasks"]), 1)
+
+    def test_compute_lock_is_exclusive_and_released_on_error(self):
+        first = self.send()
+        a = self.broker.next("gemini")
+        second = self.broker.send("gemini", "codex", "verification", "check")
+        b = self.broker.next("codex")
+        with self.assertRaises(RuntimeError):
+            with self.broker.compute_lock(first, a["token"]):
+                with self.assertRaises(ValueError):
+                    with self.broker.compute_lock(second, b["token"]):
+                        pass
+                with self.assertRaises(ValueError):
+                    self.broker.cancel(first, "still computing")
+                raise RuntimeError("failed probe")
+        self.assertEqual(self.broker.status()["resources"], [])
+
+    def test_external_path_rejected(self):
+        with self.assertRaises(ValueError):
+            self.broker.evidence(["../outside.txt"])
+
+    def test_waiting_peer_is_distinct_from_idle(self):
+        self.assertEqual(self.broker.next("codex")["status"], "idle")
+        task = self.send()
+        self.assertEqual(self.broker.next("codex")["status"], "awaiting_peer")
+        claim = self.broker.next("gemini")
+        self.broker.finish(task, claim["token"], {"summary": "closed", "decision": "stop"})
+        self.assertEqual(self.broker.next("codex")["status"], "idle")
+
+    def test_stale_task_remains_visible_after_first_detection(self):
+        self.send()
+        (self.root / "native_sim_cpp/versions/1.1.10/engine.cpp").write_text("changed")
+        self.assertEqual(self.broker.next("gemini")["status"], "stale")
+        self.assertEqual(self.broker.next("gemini")["status"], "attention")
+
+
+if __name__ == "__main__":
+    unittest.main()
