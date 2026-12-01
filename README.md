@@ -56,13 +56,13 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 该结论针对冻结阵容、初态和已观测宿主 RNG 边界重放；参照主要来自恢复工程运行于复制的发行版 EXE，扩展中保留 785 场 Godot 3.6 录制。新增版本、机制和场景仍需对应语料验证。无录制批量模拟使用固定启动模型，已有单场、单线程和双线程确定性检查。**v0.6.2 复用哈希绑定的既有全量验收；重新验证发布包，不将失败的性能原型作为提速发布。**
 
-[稳定内核逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [修复与验收记录](docs/战斗触发与时序四方对齐计划.md) · [性能优化清单](docs/C++模拟器性能优化清单.md)
+[稳定内核逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [修复与验收记录](docs/战斗触发与时序四方对齐计划.md) · [优化经验与当前结论](docs/C++模拟器优化经验总结.md)
 
 历史“1690 场三方对齐”指旧管线的 914 基线加 776 扩样；新版的 2604 场是 914 基线加 1690 扩展，阅读报告时请核对口径。
 
 ## v0.6.2 稳定版
 
-本版发布已验收的 CEA 内核，DLL SHA-256 为 `cea3c1c81a9294e05f0aac3b609ee4e474aa7019a1bf766ad12c22d876fe4b52`。近期专用状态原型没有识别到可信净收益，因此不包含在发布包中。详见 [发布说明](docs/release_v0.6.2.md) 和 [消费者评估](docs/C++模拟器伤害消费者与测量校准_2026-11-28.md)。
+本版发布已验收的 CEA 内核，DLL SHA-256 为 `cea3c1c81a9294e05f0aac3b609ee4e474aa7019a1bf766ad12c22d876fe4b52`。**当前稳定发布仍为 v0.6.2（暂无新发布）。** 近期专用伤害状态、完整消费者与纯tick免检候选均未识别到可信净收益，因此不包含在发布包中；2026-12-01 新增一轮未发布的已验收实验候选 `v3_pgo`（仅留本地 `output/_v1110/`），已通过 2,604 场门禁与 12 对校准 ABBA 对照，详情见 [发布说明](docs/release_v0.6.2.md)、[统一优化总结](docs/C++模拟器优化经验总结.md) 和 [2026-12-01 优化记录](docs/archive/simulator/C++模拟器结构减冗余与内联优化记录_2026-12-01.md)。
 
 主分支退出跟踪历史实验、重复 DLL、Godot 导入缓存与二进制游戏资源；本地冻结证据仍保留，未重写 Git 历史。只需当前代码时可用 `git clone --depth 1`。
 
@@ -158,7 +158,8 @@ simulator/、gd_core*/         旧模拟器、转写与验证管线
 native_sim_cpp/              旧 C++ 构建链及比较工具输入
 trainer/、gripper/            摆盘研究与历史采集
 assets/、lineups/             运行时资源与示例阵容
-tools/、docs/                 生成、逆向、验证与文档
+tools/、docs/                 当前工具和文档入口分别见各自 README
+docs/archive/simulator/      必要原始证据报告与历史总台账
 output/_v1110/               仅本地保留的构建、冻结录制与历史实验（不入库）
 native_sim_cpp/versions/1.1.10/  已验收 CEA 内核源码快照
 dist/                        本机发布包及训练运行时
@@ -182,6 +183,8 @@ python tools/verify_native_release.py
 
 本地冻结录制、完整游戏资源与数据库需要单独保管。历史归档映射见 [归档清单](docs/workspace_archive_20261119.json)；恢复旧工具时需同时恢复它依赖的输入。
 
+模拟器优化文档现统一为[经验总结](docs/C++模拟器优化经验总结.md)与[操作规范](docs/native_simulator_workflow.md)。重复规划、失效交接、一次性包装器和旧探针直接删除；保留2026-11-30既有18篇独立证据报告（连同2026-12-01新增实验记录共19篇）及必要的支持/测量/验证代码，不保留垃圾归档。逐文件SHA、删除依据与替代入口见[整理清单](docs/validation/repository_cleanup_20261130.json)。使用`python tools/repository_check.py list`查询，`verify --require-local`校验，`show`查保留原文；不会执行旧代码。稳定源码、原始录制、冻结bundle、运行时及旧wheel发布依赖原位保留。完整导航见[文档入口](docs/README.md)和[工具入口](tools/README.md)。
+
 发布构建从**已暂存的 Git 树**导出输入，避免夹带本地旧内核修改。旧 Cython 扩展从经过 SHA-256 校验的 v0.6.1 官方 wheel 原样继承；请先下载该文件。所有打包与校验中间文件位于 `D:/CodexNativeBuilds/work`，结束后清理。原始录制及实验 DLL 只保留在本机 `output/`，不要用 `git clean -fdx` 删除这些输入。
 
 ## 文档导航
@@ -189,7 +192,7 @@ python tools/verify_native_release.py
 | 主题 | 文档 |
 |---|---|
 | 源码迁移与来源 | [迁移清单](docs/decompiled_sources_20261124.json)、[1.1.10 来源](docs/decompiled_source_manifest_1.1.10.json)、[旧版对齐](docs/version_alignment.md) |
-| 战斗修复与性能 | [四方对齐计划](docs/战斗触发与时序四方对齐计划.md)、[性能清单](docs/C++模拟器性能优化清单.md) |
+| 战斗修复与性能 | [四方对齐计划](docs/战斗触发与时序四方对齐计划.md)、[优化总结](docs/C++模拟器优化经验总结.md)、[操作规范](docs/native_simulator_workflow.md)、[历史索引](docs/archive/simulator/README.md) |
 | 训练与样本 | [训练路径](docs/训练路径规划.md)、[初步报告](trainer/训练初步报告.md)、[标尺任务](docs/摆盘标尺样本采集_开发任务书.md) |
 | 格式与记录器 | [架构](docs/simulator_architecture.md)、[语料格式](docs/corpus_official_format.md)、[记录器](docs/recorder_design.md) |
 | 机制与历史验证 | [gd_core 真值](docs/gd_core_truth.md)、[机制真值](docs/engine_truth.md)、[RNG](docs/rng_truth.md)、[np24](docs/np24_fix.md) |

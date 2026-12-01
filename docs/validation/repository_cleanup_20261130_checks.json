@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "inventory_sha256": "56b41af1c17ee9f31cc0aad346bef7369d25f7040c065a6f35187406aa366795",
+  "protected_files_verified": 15,
+  "stable_source_manifest_sha256": "ab4b6acbefb34876767d24245e37632711a51964fee25338e8cd0379b96e328e",
+  "native_python_AST_and_recorded_imports_verified": 40,
+  "maintained_entrypoints_AST_verified": 4,
+  "current_entry_documents_checked": [
+    "README.md",
+    "docs/README.md",
+    "docs/C++模拟器优化经验总结.md",
+    "docs/native_simulator_workflow.md",
+    "tools/README.md",
+    "docs/archive/simulator/README.md",
+    "docs/perf_core_cases.md"
+  ],
+  "local_markdown_links_verified": 111,
+  "missing_current_links": [],
+  "deleted_records_absent": 2923,
+  "garbage_archives_removed": true,
+  "obsolete_oneoff_and_microbenchmark_directories_removed": true,
+  "HEAD_and_user_index_unchanged": true,
+  "user_original_modified_files_unchanged": true,
+  "no_native_build_or_benchmark": true,
+  "managed_workspaces_empty": true,
+  "final_documents_sha256": {
+    "README.md": "57942618216952dbd133e301b2ff4387be2a05bcddabc216017c818b89b79b4e",
+    "docs/README.md": "2b908e0a650cbc3997375c9f1fa506748384b4fa46461d325d065e9903b84104",
+    "docs/C++模拟器优化经验总结.md": "829ffcbaa03ae07632d410a96e6a283447187d16330a7bf702f457a86e5cd960",
+    "docs/native_simulator_workflow.md": "f775dbff244b03d728fc932637d14fd8feda8c33da64681cf245be42144a5484",
+    "tools/README.md": "12756822425bf4e376bdebb4110aa8fbf635e8fa7e4fbb72e78df9ced93bfe9a",
+    "docs/archive/simulator/README.md": "30dcf58f83debe37bba1ef7d69dc94356996fdae10c4f967d70e6cb94f7d2edf",
+    "docs/perf_core_cases.md": "efbfbb498deff0ce5ef4d778afe44883816b13878213e0a2ab449a9581d181b8"
+  },
+  "read_only_checker_sha256": "5df7542436cf48d4bfab65ef7044de9549a08c77678b20ddd685aec061dbde53",
+  "checker_accepts_explicit_inventory_configuration": true
+}

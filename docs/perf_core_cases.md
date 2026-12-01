@@ -1,7 +1,9 @@
 # 确定性回归精选集（60 场）
 
+> 历史旧Python/Cython精选集（2026-11-09）。本文的1690全量是旧口径；当前1.1.10发布门槛与证据复用规则见[原生操作规范](native_simulator_workflow.md)。已完成的一次性抽取工具已删除，保留数据JSON与当时选取依据，不再提供旧工具恢复。
+
 > 用途：每次性能优化后，先用这 60 场快速过闸，全绿再跑 1690 全量。
-> 生成脚本：[tools/_perf_pick_core.py](tools/_perf_pick_core.py)｜数据：[docs/perf_core_cases.json](perf_core_cases.json)｜id 列表：[output/perf/core_cases.txt](../output/perf/core_cases.txt)
+> 原生成脚本：`tools/_perf_pick_core.py`（已删除）｜数据：[docs/perf_core_cases.json](perf_core_cases.json)｜id 列表：[output/perf/core_cases.txt](../output/perf/core_cases.txt)
 
 ## 1 精选集口径
 
@@ -62,7 +64,7 @@
 | 文件 | 改动 |
 |---|---|
 | [simulator/gd_core_engine.py](../simulator/gd_core_engine.py) | `GDCoreEngine.__init__` 新增 `p_stats` / `o_stats`（Optional），装配前把夹具真值写进 `character_stats` 结果；**传 None = 原行为**，产品路径零影响 |
-| [tools/verify_oracle.py](tools/verify_oracle.py) | py 腿构造引擎时传入夹具的 `stamina` / `health` / `regen`（双侧） |
+| [tools/verify_oracle.py](../tools/verify_oracle.py) | py 腿构造引擎时传入夹具的 `stamina` / `health` / `regen`（双侧） |
 
 ### 3.3 验证证据（2026-11-09 22:12 实测）
 
@@ -125,4 +127,4 @@ python -X utf8 tools/verify_oracle.py --cases "$IDS" --force --skip-fixtures \
 | [output/perf/core_cases_redness.json](../output/perf/core_cases_redness.json) | 14 场回归红名单 + 历史状态对照 |
 | [output/perf/coverage_1690.json](../output/perf/coverage_1690.json) | 1690 场全量覆盖抽取（`tools/_perf_extract_cov.py` 产物） |
 | [output/perf/alignment_core_cases.json](../output/perf/alignment_core_cases.json) | 本集最近一次三方对齐账本 |
-| [tools/_perf_extract_cov.py](tools/_perf_extract_cov.py) / [tools/_perf_pick_core.py](tools/_perf_pick_core.py) | 抽取与选取脚本（可重跑复现） |
+| `tools/_perf_extract_cov.py` / `tools/_perf_pick_core.py`（已删除） | 已完成的历史抽取与选取工具；数据记录保留，不能据此宣称当前验收通过 |
