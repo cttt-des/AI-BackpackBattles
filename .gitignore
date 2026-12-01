@@ -83,6 +83,18 @@ tools/_*
 !tools/_np46_rerecord.py
 !tools/_np51_bare_align.py
 !tools/_np51_oracle_bare.py
+# Required or reusable helpers of maintained legacy tools; preserve source in clones.
+!tools/_purepy_arm.py
+!tools/_dll_env.py
+!tools/_noise_floor.py
+!tools/_np21_gate.py
+!tools/_np23_shard_verify.py
+!tools/_np25_u_align.py
+!tools/_np51_chain_align.py
+!tools/_np51_trace_align.py
+!tools/_np51_trace_align2.py
+!tools/_np_compare_par.py
+!tools/_scan_caseid.py
 tools/candidates_*.txt
 tools/Combat.gde
 tools/__pycache__/
