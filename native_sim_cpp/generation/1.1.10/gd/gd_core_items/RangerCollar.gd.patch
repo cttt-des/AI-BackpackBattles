@@ -1,0 +1,16 @@
+--- a/gd_core_items/RangerCollar.gd
++++ b/gd_core_items/RangerCollar.gd
+@@ -4,8 +4,12 @@
+ var acornAceDescriptor
+ 
+ func prepare():
++	var numAces = countAllInInventoryOfType(acornAceDescriptor)
++	# Group 8 contains the original TileMap after Acorn Ace enables its extra stars.
++	if numAces > 0 and affectedTileCells.has(8):
++		affectedTileCells[CoreConst.Affected.Primary] = affectedTileCells[8]
++		cacheAffectedCells()
+ 	affectedItems = getAffectedItems()
+-	var numAces = countAllInInventoryOfType(acornAceDescriptor)
+ 	if numAces > 0:
+ 		var staminaReduction = numAces * - acornAceDescriptor.getP("stamina")
+ 		for item in affectedItems:

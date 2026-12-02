@@ -1,0 +1,42 @@
+--- a/gen/hdrs/Gd__gd_core__CoreEvent.hpp
++++ b/gen/hdrs/Gd__gd_core__CoreEvent.hpp
+@@ -14,6 +14,39 @@
+     gd::GdVal f_target;
+     gd::GdVal f_params;
+     gd::GdVal f_formatParams;
++    gd::GdVal native_amount_val_ = gd::GdVal::null();
++    gd::GdVal native_damage_val_ = gd::GdVal::null();
++    bool native_has_amount_ = false;
++    bool native_has_damage_ = false;
++    bool native_params_escaped_ = false;
++    uint8_t native_param_order_ = 0; // 0=none, 1=amt, 2=dmg, 3=amt_then_dmg, 4=dmg_then_amt
++    inline void native_materialize_params() {
++        if ((native_has_amount_ || native_has_damage_) && f_params.kind == gd::GdVal::Kind::Dict && f_params.dict) {
++            static constexpr gd::GdStr s_amt = {"amount", 6u, 4152741449u};
++            static constexpr gd::GdStr s_dmg = {"damage", 6u, 1508461632u};
++            auto ins_amt = [&]() {
++                if (native_has_amount_) {
++                    f_params.dict->set(this->rt_ctx_->arena, gd::GdVal::from_str(&s_amt), native_amount_val_);
++                    native_has_amount_ = false;
++                }
++            };
++            auto ins_dmg = [&]() {
++                if (native_has_damage_) {
++                    f_params.dict->set(this->rt_ctx_->arena, gd::GdVal::from_str(&s_dmg), native_damage_val_);
++                    native_has_damage_ = false;
++                }
++            };
++            if (native_param_order_ == 4) {
++                ins_dmg();
++                ins_amt();
++            } else {
++                ins_amt();
++                ins_dmg();
++            }
++            native_param_order_ = 0;
++        }
++        native_params_escaped_ = true;
++    }
+     gd::GdVal fn__init(const gd::GdVal* _args, int _argc);
+     gd::GdVal fn_getType(const gd::GdVal* _args, int _argc);
+     gd::GdVal fn_setTarget(const gd::GdVal* _args, int _argc);

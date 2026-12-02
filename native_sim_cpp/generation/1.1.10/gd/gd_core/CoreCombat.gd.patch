@@ -1,0 +1,233 @@
+--- a/gd_core/CoreCombat.gd
++++ b/gd_core/CoreCombat.gd
+@@ -81,11 +81,7 @@
+ # ── 开战延迟（对齐 Util.callDelayed(self, "activateItems", COMBAT_DELAY)） ──
+ var _activate_countdown := 0.0
+ var activated := false
+-
+-# ★ SPDT 探针（tick1diff 簇诊断，env 门控零耗）：全物品每 tick 递减后
+-#   (triggerTime, getSpeed) 流——速度变更边界两侧对拍（np26 §6m1，
+-#   oracle 侧同款桩=oracle_fight.gd _dbg_spdt/ORACLE_SPDT）。
+-var _dbg_spdt := OS.get_environment("GD_SPDT") != ""
++var _track_hidden_log := false
+ 
+ # ── 角色 TickTimer（Character.tscn 的 TickTimer：wait_time=1、循环） ──
+ var _tick_timer_left := 0.0
+@@ -172,6 +168,12 @@
+ 	
+ 	# 对齐 Game.gd:3023：`call_deferred("prepareItems", ...)`
+ 	# （deferred 在本帧末执行，仍在 2.5s 延迟之前，故此处同步调用等价）
++	ctx.restoreEngineRng(false)
++	ctx.resetCriticalShake()
++	_track_hidden_log = ctx.combat_log.prepareHiddenLog(ordered_items)
++	if ctx.training_start:
++		ctx.callDelayed(self, "clashTrainingSwords", 1.0)
++		ctx.callDelayed(self, "activateTraining", CoreContext.COMBAT_DELAY)
+ 	prepareItems(ordered_items)
+ 	
+ 	# 对齐 Game.gd:3024：COMBAT_DELAY 秒后 activateItems
+@@ -222,6 +224,15 @@
+ 
+ # 对齐 Game.gd:3264-3280
+ func activateItems(items: Array) -> void :
++	ctx.restoreEngineRng(true)
++	ctx.restoreReplayBuffs()
++	if ctx.activation_rng_state != null:
++		ctx.set_state(int(ctx.activation_rng_state))
++	if ctx.idle_timer_initial.size() == 2:
++		player._idle_animation_left = float(ctx.idle_timer_initial[0])
++		opponent._idle_animation_left = float(ctx.idle_timer_initial[1])
++	if ctx.flicker_initial != null:
++		ctx.restoreFlickers()
+ 	emit_signal("combat_start")
+ 	
+ 	# combatTimer.start()：combatTime 清零 + fatigueStartTimer.start(FATIGUE_TIME - 3)
+@@ -239,23 +250,13 @@
+ 	
+ 	for item in items:
+ 		item.preCombatStart()
+-	
+-	# ★ np51 逆向注入实验（env 驱动阈值，用后即还原）：combatStart 派发序
+-	#   第 _inj_at 个物品后注入 +1 裸抽，二分定位 ±1 隐形消耗注入面。
+-	# ★ np51㉟：int("")在 py 侧抛异常（gd 静默 0）——空串守卫保证双腿同构
+-	var _inj_at := 0
+-	var _inj_at_s := OS.get_environment("ORACLE_INJ_AT")
+-	if _inj_at_s != "":
+-		_inj_at = int(_inj_at_s)
+-	var _inj_idx := 0
+-	print("INJ_ARM at=%d items=%d" % [_inj_at, items.size()])
++
++	# np51 逆向注入实验（ORACLE_INJ_AT 阈值注入 + INJ_ARM/INJ_FIRED 打点）
++	# 已按其自述「用后即还原」清除（2026-11-09 S0-G1）：ORACLE_INJ_AT 未设时
++	# 注入分支恒不触发，删除对语料逐位零影响（REG 九场对拍原样）。
+ 	for item in items:
+ 		item.combatStart()
+-		if _inj_at > 0 and _inj_idx == _inj_at:
+-			print("INJ_FIRED idx=%d" % _inj_idx)
+-			ctx.rng.randf_range(0.0, 1.0)
+-		_inj_idx += 1
+-	
++
+ 	for item in items:
+ 		item.postCombatStart()
+ 	
+@@ -296,6 +297,14 @@
+ 
+ # ─────────────────────────── 主循环（每物理帧 60Hz） ───────────────────────────
+ 
++func clashTrainingSwords() -> void:
++	ctx.rng.randf_range(0.9, 1.0)
++
++
++func activateTraining() -> void:
++	activateItems(ordered_items)
++
++
+ func physicsTick(delta: float) -> void :
+ 	# Godot 的 call_deferred 在帧末统一 flush。判胜当帧由本函数末尾 flush；
+ 	# 此分支兜底处理「外部在帧外触发判胜」的情形。
+@@ -310,17 +319,41 @@
+ 	#    （对齐 Util.callDelayed 用 Timer 计时；该期间 combatTimer 尚未 start，
+ 	#      combatTime 不增长，故事件时间戳仍从 0 开始）
+ 	if not activated:
++		if _track_hidden_log:
++			ctx.defer(ctx.combat_log, "replayHiddenLogEvent")
+ 		ctx.flushDeferred()
+ 		ctx.flushIdleFrameCalls()
+ 		ctx.flushDeferred()
++		if ctx.training_start:
++			ctx.advancePhysicsFrame(delta)
++			ctx.beginCriticalShakeFrame()
++			stepCharacterIdle(delta)
++			ctx.flushDeferred()
++			ctx._flushTimed()
++			ctx.tickMotion(delta)
++			ctx.flushDeferred()
++			return
+ 		_activate_countdown -= delta
+ 		if _activate_countdown <= 0.0:
+ 			activateItems(ordered_items)
++			ctx.runOpeningSceneDelays()
++			ctx.tickMotion(delta)
+ 		ctx.flushDeferred()
+ 		return
+ 	
+ 	# ① Util 全局物理时钟（oracle tick_battle 步骤①最先：clockTime/time/frameCounter）
++	if ctx.native_frame_rng:
++		ctx.beginCriticalShakeFrame()
++	ctx.timer_pass_epoch += 1
++	ctx.in_physics_timer_pass = true
++	opponent.snapshotPhysicsTimers()
++	player.snapshotPhysicsTimers()
++	_tickCharacterTimers(opponent, delta)
++	_fatigueTick()
++	_tickCharacterTimers(player, delta)
++	ctx.in_physics_timer_pass = false
+ 	ctx.advancePhysicsFrame(delta)
++	ctx.in_item_physics_pass = true
+ 	
+ 	# ② 对手角色 _physics_process（Character.gd:1029-1034 眩晕倒计时+体力再生）——
+ 	#    场景树次序：Main/Combat/Opponent 先于 Main/Player（oracle_fight.gd tick_battle
+@@ -330,11 +363,10 @@
+ 	# ③ 对手物品 _physics_process（Items/Item.gd:4453-4458，遍历=INVENTORY 装配序）
+ 	for item in opponent.inventory.getItems():
+ 		item.physicsTick(delta)
+-		if _dbg_spdt and item._cooldown_active:
+-			print("[spdt] t=%.6f OPP %s tt=%.6f spd=%.6f" % [combat_time,
+-					String(item.descriptor.identifier), item.triggerTime,
+-					item.getSpeed()])
+-	
++		for gem in item.gems:
++			if gem != null:
++				gem.physicsTick(delta)
++
+ 	# ④ CombatTimer._physics_process: combatTime += delta（事件时间戳源，
+ 	#    oracle tick_battle 步骤④：夹在双方物品推进之间）
+ 	combat_time += delta
+@@ -346,28 +378,25 @@
+ 	# ⑥ 玩家物品 _physics_process（INVENTORY 装配序）
+ 	for item in player.inventory.getItems():
+ 		item.physicsTick(delta)
+-		if _dbg_spdt and item._cooldown_active:
+-			print("[spdt] t=%.6f PLR %s tt=%.6f spd=%.6f" % [combat_time,
+-					String(item.descriptor.identifier), item.triggerTime,
+-					item.getSpeed()])
+-	
++		for gem in item.gems:
++			if gem != null:
++				gem.physicsTick(delta)
++	ctx.in_item_physics_pass = false
++	if _track_hidden_log:
++		ctx.defer(ctx.combat_log, "replayHiddenLogEvent")
++
+ 	# ⑦ 物理型 Timer（oracle tick_battle 步骤⑥⑦ drive_timers(true)，registry=场景树
+ 	#    次序）：逐角色 [TickTimer(onTick) → BattleRageTimer → InvulnerabilityTimer →
+ 	#    AutoRageTimer → Buff 临时栈计时器 → 物品计时器]，对手整块先于玩家整块。
+ 	#    此前内核把 onTick/tickBuffs 拆成两个双侧循环且玩家在先、把物品计时器混在
+ 	#    物品冷却循环里——链位全错（run1122_r11 逐抽对位实证：同 tick 双方都触发时
+ 	#    神谕先抽对手的 adjustCooldown）。
+-	for character in [opponent, player]:
+-		character.tickPhysicsTimers(delta)
+-		character.tickBuffs(delta)
+-		for item in character.inventory.getItems():
+-			item.tickTimersPass(delta)
+-	
+ 	# ⑧ 空闲型 Timer（drive_timers(false)）：疲劳 FatigueStartTimer/FatigueTickTimer
+ 	#    （CombatTimer.gd，TIMER_PROCESS_IDLE=引擎默认）——在全部物理型 Timer 之后
+ 	ctx.flushDeferred()
+ 	ctx.flushIdleFrameCalls()
+-	_fatigueTick()
++	# Internal idle processing traverses Opponent before Player.
++	stepCharacterIdle(delta)
+ 	ctx.flushDeferred()
+ 	
+ 	# ⑨ SceneTreeTimer（ctx.callDelayed 系：FlickerAnimation.playAni、龙蛋孵化、
+@@ -378,6 +407,7 @@
+ 	if not ctx.fight_ended:
+ 		ctx.lib_fires_tick(ctx.PHYSICS_DELTA)
+ 		ctx._flushTimed()
++		ctx.tickMotion(delta)
+ 	
+ 	# 8. 无头保护：超时按原版 forceLoseCombat 语义（超时判负）
+ 	if not fight_ended and combat_time > max_time:
+@@ -401,7 +431,7 @@
+ 
+ func _fatigueTick() -> void :
+ 	fatigue_next_tick -= CoreContext.PHYSICS_DELTA
+-	if fatigue_next_tick > 0:
++	if fatigue_next_tick >= 0.0:
+ 		return
+ 	
+ 	if not fatigue_started:
+@@ -453,10 +483,10 @@
+ func advanceTime(_time: float) -> void :
+ 	time_advance += _time
+ 	
+-	var time_left = fatigue_next_tick
++	var time_left = 0.0 if fatigue_started else ctx._nativeF32(max(0.0, fatigue_next_tick))
+ 	var new_time = time_left - _time
+ 	if new_time > 0:
+-		fatigue_next_tick = new_time
++		fatigue_next_tick = ctx._nativeF32(new_time)
+ 	else:
+ 		# fatigueStartTimer.stop() → startFatigue()（其内部把 TickTimer 起为 3s）
+ 		startFatigue()
+@@ -573,3 +603,18 @@
+ class CoreItemSort extends Reference:
+ 	func sort_TriggerPriority(item1, item2) -> bool:
+ 		return item1.getTriggerPriority() > item2.getTriggerPriority()
++
++func _tickCharacterTimers(character, delta: float) -> void:
++	character.tickPhysicsTimers(delta)
++	character.tickBuffs(delta)
++	for item in character.inventory.getItems():
++		item.tickTimersPass(delta)
++
++
++func stepCharacterIdle(delta: float) -> void:
++	opponent.tickIdleAnimation(delta)
++	ctx.tickOpponentFlickers(delta)
++	player.tickIdleAnimation(delta)
++	ctx.tickFlickers(delta)
++	if ctx.native_frame_rng:
++		ctx.stepCriticalShake()

@@ -11,6 +11,12 @@ struct Gd__gd_core__CoreEventBus : public gd::GdObj {
     gd::GdVal f_connections;
     gd::GdVal f_signalIDs;
     gd::GdVal f__ctx;
+    struct NativeSigSlot { const gd::GdStr* str = nullptr; int64_t val = 0; uint32_t epoch = 0; };
+    mutable NativeSigSlot native_sig_cache_[64]{};
+    mutable gd::GdDict* native_sig_dict_ = nullptr;
+    mutable uint32_t native_sig_len_ = 0;
+    mutable uint32_t native_sig_epoch_ = 1;
+    mutable bool native_sig_escaped_ = false;
     gd::GdVal fn_setLoggingMode(const gd::GdVal* _args, int _argc);
     gd::GdVal fn_getLoggingMode(const gd::GdVal* _args, int _argc);
     gd::GdVal fn_queueSignal(const gd::GdVal* _args, int _argc);

@@ -166,14 +166,7 @@ gd::GdVal Gd__gd_core__BloodAmulet::get_static_const_or_enum(gd::BattleCtx& gd_c
     return Gd__gd_core__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__BloodAmulet::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__BloodAmulet::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core__Item::get_prop(prop, out);
@@ -202,9 +195,9 @@ bool Gd__gd_core__BloodAmulet::call_static_fn(gd::BattleCtx& gd_ctx, gd::SymId m
 }
 gd::GdVal Gd__gd_core__BloodAmulet::fn_onCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveVampirism_210, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveMaxHealth_317, nullptr, 0);
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return this->fn_giveVampirism(_ca, 1); })();
+    (void)this->fn_giveMaxHealth(nullptr, 0);
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__BloodAmulet::fn__readyInit(const gd::GdVal* _args, int _argc) {
@@ -226,14 +219,7 @@ gd::GdVal Gd__gd_core__CarrotGoobert::get_static_const_or_enum(gd::BattleCtx& gd
     return Gd__gd_core__Goobert::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__CarrotGoobert::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__CarrotGoobert::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -284,15 +270,15 @@ bool Gd__gd_core__CarrotGoobert::call_static_fn(gd::BattleCtx& gd_ctx, gd::SymId
 }
 gd::GdVal Gd__gd_core__CarrotGoobert::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_setState(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__CarrotGoobert::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(true), gd::GdVal::from_bool(true)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 2); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_cleanseRandomDebuffs_356, _ca, 1); })();
-    gd::GdVal lv_duration = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_int(106LL), this->f_empower, lv_duration}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveStacksTemporary_202, _ca, 4); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(true), gd::GdVal::from_bool(true)}; return this->fn_setState(_ca, 2); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP2(nullptr, 0)}; return this->fn_cleanseRandomDebuffs(_ca, 1); })();
+    gd::GdVal lv_duration = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return this->fn_getP_m(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_int(106LL), this->f_empower, lv_duration}; return this->fn_giveStacksTemporary(_ca, 4); })();
     (void)gd::native_inline_call(gd_ctx, this->f_particleTimer, SYM_GEN_stop_1780, nullptr, 0);
     (void)([&]() { gd::GdVal _ca[] = {lv_duration}; return gd::native_inline_call(gd_ctx, this->f_particleTimer, SYM_GEN_start_1779, _ca, 1); })();
     return gd::GdVal::null();
@@ -304,12 +290,12 @@ gd::GdVal Gd__gd_core__CarrotGoobert::fn_onCombatEnd(const gd::GdVal* _args, int
 }
 gd::GdVal Gd__gd_core__CarrotGoobert::fn_onParticleTimeout(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_setState(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__CarrotGoobert::fn_onShopEntered(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_onStateChanged_383, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_onStateChanged(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__CarrotGoobert::fn_onStateChanged(const gd::GdVal* _args, int _argc) {
@@ -324,8 +310,8 @@ gd::GdVal Gd__gd_core__CarrotGoobert::fn_onStateChanged(const gd::GdVal* _args, 
 gd::GdVal Gd__gd_core__CarrotGoobert::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core__Goobert::fn__readyInit(nullptr, 0); })();
-    this->f_empower = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0);
-    this->f_particleTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[1]), gd::GdVal::from_str(&battle_string_literals[2]), gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_newItemTimer_135, _ca, 3); })();
+    this->f_empower = this->fn_getP3(nullptr, 0);
+    this->f_particleTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[1]), gd::GdVal::from_str(&battle_string_literals[2]), gd::GdVal::from_bool(false)}; return this->fn_newItemTimer(_ca, 3); })();
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core__CarrotGoobert(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core__CarrotGoobert>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,20u); return object; }
@@ -338,14 +324,7 @@ gd::GdVal Gd__gd_core__CoreHooks::get_static_const_or_enum(gd::BattleCtx& gd_ctx
     return gd::GdVal::null();
 }
 bool Gd__gd_core__CoreHooks::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__CoreHooks::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return false;
@@ -814,14 +793,7 @@ gd::GdVal Gd__gd_core__CursedHairComb::get_static_const_or_enum(gd::BattleCtx& g
     return Gd__gd_core__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__CursedHairComb::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__CursedHairComb::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core__Item::get_prop(prop, out);
@@ -870,30 +842,30 @@ gd::GdVal Gd__gd_core__CursedHairComb::fn_canAffect_secondary(const gd::GdVal* _
 }
 gd::GdVal Gd__gd_core__CursedHairComb::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_div(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0), gd::GdVal::from_float(100.0))}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_addHealingEfficiency_1182, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_div(gd_ctx, this->fn_getP3(nullptr, 0), gd::GdVal::from_float(100.0))}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_addHealingEfficiency_1182, _ca, 1); })();
     {
-        gd::GdVal _t1824 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1824 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1825 = (_t1824.kind == gd::GdVal::Kind::Arr) ? _t1824.arr : nullptr;
         uint32_t _len__t1826 = _t1825 ? _t1825->len : 0u;
         for (uint32_t _t1826 = 0; _t1826 < _len__t1826; ++_t1826) {
             gd::GdVal lv_weapon = _t1825->data[_t1826];
-            (void)([&]() { gd::GdVal _ca[] = {lv_weapon, gd::GdVal::from_str(&battle_string_literals[3]), gd::GdVal::from_str(&battle_string_literals[4])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+            (void)([&]() { gd::GdVal _ca[] = {lv_weapon, gd::GdVal::from_str(&battle_string_literals[3]), gd::GdVal::from_str(&battle_string_literals[4])}; return this->fn_connectForCombat(_ca, 3); })();
         }
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__CursedHairComb::fn_onCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveVampirism_210, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return this->fn_giveVampirism(_ca, 1); })();
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__CursedHairComb::fn_onAffectedAttacked(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        gd::GdVal lv_bonusLifesteal = gd::gd_mul(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getNumAffectedItems_427, _ca, 1); })(), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[5])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })());
-        (void)([&]() { gd::GdVal _ca[] = {gd::gd_ceil(gd::gd_div(gd_ctx, gd::gd_mul(gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), gd::gd_add(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[6])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), lv_bonusLifesteal)), gd::GdVal::from_float(100.0))), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, _ca, 2); })();
+        gd::GdVal lv_bonusLifesteal = gd::gd_mul(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return this->fn_getNumAffectedItems(_ca, 1); })(), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[5])}; return this->fn_getP_m(_ca, 1); })());
+        (void)([&]() { gd::GdVal _ca[] = {gd::gd_ceil(gd::gd_div(gd_ctx, gd::gd_mul(gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), gd::gd_add(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[6])}; return this->fn_getP_m(_ca, 1); })(), lv_bonusLifesteal)), gd::GdVal::from_float(100.0))), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_heal(_ca, 2); })();
     }
     return gd::GdVal::null();
 }
@@ -916,14 +888,7 @@ gd::GdVal Gd__gd_core__FancyFencingRapier::get_static_const_or_enum(gd::BattleCt
     return Gd__gd_core__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__FancyFencingRapier::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__FancyFencingRapier::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -966,21 +931,21 @@ gd::GdVal Gd__gd_core__FancyFencingRapier::fn_onDealtDamage(const gd::GdVal* _ar
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {this->f_luckNeeded, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_tryUseLucky_347, _ca, 2); })())) {
-            (void)([&]() { gd::GdVal _ca[] = {this->f_bonusDam}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addBonusDamage_161, _ca, 1); })();
+        if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {this->f_luckNeeded, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_tryUseLucky(_ca, 2); })())) {
+            (void)([&]() { gd::GdVal _ca[] = {this->f_bonusDam}; return this->fn_addBonusDamage(_ca, 1); })();
         }
     }
     else {
-        (void)([&]() { gd::GdVal _ca[] = {this->f_luck, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveLucky_215, _ca, 2); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_luck, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_giveLucky(_ca, 2); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__FancyFencingRapier::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_luckNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[7])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_bonusDam = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })();
-    this->f_luck = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[9])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_luckNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[7])}; return this->fn_getP(_ca, 1); })());
+    this->f_bonusDam = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return this->fn_getP(_ca, 1); })();
+    this->f_luck = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[9])}; return this->fn_getP(_ca, 1); })());
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core__FancyFencingRapier(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core__FancyFencingRapier>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,67u); return object; }
@@ -994,14 +959,7 @@ gd::GdVal Gd__gd_core__HeroSword::get_static_const_or_enum(gd::BattleCtx& gd_ctx
     return Gd__gd_core__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__HeroSword::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__HeroSword::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core__Weapon::get_prop(prop, out);
@@ -1039,15 +997,15 @@ gd::GdVal Gd__gd_core__HeroSword::fn_canAffect(const gd::GdVal* _args, int _argc
 gd::GdVal Gd__gd_core__HeroSword::fn_onCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1827 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1827 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1828 = (_t1827.kind == gd::GdVal::Kind::Arr) ? _t1827.arr : nullptr;
         uint32_t _len__t1829 = _t1828 ? _t1828->len : 0u;
         for (uint32_t _t1829 = 0; _t1829 < _len__t1829; ++_t1829) {
             gd::GdVal lv_item = _t1828->data[_t1829];
-            (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addBonusDamage_161, _ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addBonusDamage_161, _ca, 1); })();
         }
     }
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::null(), gd::GdVal::from_bool(false), gd::GdVal::from_bool(false), gd::native_inline_get_prop(gd_ctx, Gd__gd_core__HeroSword::get_static_const_or_enum(gd_ctx, SYM_GEN_ActivationAni_869), SYM_GEN_Jump_2736)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, _ca, 4); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::null(), gd::GdVal::from_bool(false), gd::GdVal::from_bool(false), gd::native_inline_get_prop(gd_ctx, Gd__gd_core__HeroSword::get_static_const_or_enum(gd_ctx, SYM_GEN_ActivationAni_869), SYM_GEN_Jump_2736)}; return this->fn_activate(_ca, 4); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__HeroSword::fn__readyInit(const gd::GdVal* _args, int _argc) {
@@ -1069,14 +1027,7 @@ gd::GdVal Gd__gd_core__MagicStaff::get_static_const_or_enum(gd::BattleCtx& gd_ct
     return Gd__gd_core__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__MagicStaff::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__MagicStaff::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1118,19 +1069,19 @@ bool Gd__gd_core__MagicStaff::call_static_fn(gd::BattleCtx& gd_ctx, gd::SymId m,
 gd::GdVal Gd__gd_core__MagicStaff::fn_onPreDealDamage_early(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    gd::GdVal lv_event = ([&]() { gd::GdVal _ca[] = {this->f_manaCost}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_tryUseMana_333, _ca, 1); })();
+    gd::GdVal lv_event = ([&]() { gd::GdVal _ca[] = {this->f_manaCost}; return this->fn_tryUseMana(_ca, 1); })();
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_ne(lv_event, gd::GdVal::null())))) {
         gd::set_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518, gd::gd_add(gd_ctx, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), this->f_tempDamBonus));
-        (void)([&]() { gd::GdVal _ca[] = {this->f_permDamBonus}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addBonusDamage_161, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_permDamBonus}; return this->fn_addBonusDamage(_ca, 1); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__MagicStaff::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_manaCost = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0);
-    this->f_tempDamBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0);
-    this->f_permDamBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0);
+    this->f_manaCost = this->fn_getP1(nullptr, 0);
+    this->f_tempDamBonus = this->fn_getP2(nullptr, 0);
+    this->f_permDamBonus = this->fn_getP3(nullptr, 0);
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core__MagicStaff(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core__MagicStaff>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,101u); return object; }
@@ -1146,14 +1097,7 @@ gd::GdVal Gd__gd_core__PoisonBow::get_static_const_or_enum(gd::BattleCtx& gd_ctx
     return Gd__gd_core__Bow::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__PoisonBow::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__PoisonBow::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1209,7 +1153,7 @@ gd::GdVal Gd__gd_core__PoisonBow::fn_hasAttackEffect(const gd::GdVal* _args, int
 }
 gd::GdVal Gd__gd_core__PoisonBow::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[10]), gd::GdVal::from_str(&battle_string_literals[11])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_opponent(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[10]), gd::GdVal::from_str(&battle_string_literals[11])}; return this->fn_connectForCombat(_ca, 3); })();
     this->f_damageAcc = gd::gd_coerce_int(gd::GdVal::from_int(0LL));
     return gd::GdVal::null();
 }
@@ -1217,7 +1161,7 @@ gd::GdVal Gd__gd_core__PoisonBow::fn_onWeaponAttacked(const gd::GdVal* _args, in
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        gd::GdVal lv_attackEffectCount = gd::gd_add(gd_ctx, gd::GdVal::from_int(1LL), gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_rollDoubleAttackEffect_187, nullptr, 0));
+        gd::GdVal lv_attackEffectCount = gd::gd_add(gd_ctx, gd::GdVal::from_int(1LL), this->fn_rollDoubleAttackEffect(nullptr, 0));
         {
             gd::GdVal _t1830 = gd::gd_iter_seq(gd_ctx.arena, lv_attackEffectCount);
             gd::GdArr* _t1831 = (_t1830.kind == gd::GdVal::Kind::Arr) ? _t1830.arr : nullptr;
@@ -1227,19 +1171,19 @@ gd::GdVal Gd__gd_core__PoisonBow::fn_onWeaponAttacked(const gd::GdVal* _args, in
                 this->f_damageAcc = gd::gd_coerce_int(gd::gd_add(gd_ctx, this->f_damageAcc, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518)));
             }
         }
-        (void)([&]() { gd::GdVal _ca[] = {this->f_damageAcc, gd::GdVal::from_bool(false), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 3); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_damageAcc, gd::GdVal::from_bool(false), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_setState(_ca, 3); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__PoisonBow::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useStamina_116, nullptr, 0), gd::GdVal::from_int(0LL))))) {
+    if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(this->fn_useStamina(nullptr, 0), gd::GdVal::from_int(0LL))))) {
         gd::GdVal lv_poisonStacks = gd::gd_div(gd_ctx, this->f_damageAcc, this->f_damagePerPoison);
-        gd::GdVal lv_poisonEvent = ([&]() { gd::GdVal _ca[] = {lv_poisonStacks}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictPoison_211, _ca, 1); })();
+        gd::GdVal lv_poisonEvent = ([&]() { gd::GdVal _ca[] = {lv_poisonStacks}; return this->fn_inflictPoison(_ca, 1); })();
         this->f_damageAcc = gd::gd_coerce_int(gd::gd_mod(gd_ctx, this->f_damageAcc, this->f_damagePerPoison));
-        (void)([&]() { gd::GdVal _ca[] = {this->f_damageAcc, gd::GdVal::from_bool(false), lv_poisonEvent}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 3); })();
-        gd::GdVal lv_res = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_dealDamage_220, nullptr, 0);
-        (void)([&]() { gd::GdVal _ca[] = {lv_res}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_damageAcc, gd::GdVal::from_bool(false), lv_poisonEvent}; return this->fn_setState(_ca, 3); })();
+        gd::GdVal lv_res = this->fn_dealDamage(nullptr, 0);
+        (void)([&]() { gd::GdVal _ca[] = {lv_res}; return this->fn_activate(_ca, 1); })();
     }
     return gd::GdVal::null();
 }
@@ -1247,12 +1191,12 @@ gd::GdVal Gd__gd_core__PoisonBow::fn_onOpponentPoisonChanged(const gd::GdVal* _a
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv__event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_changeVaryingDamage_162, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, this->fn_getP2(nullptr, 0))}; return this->fn_changeVaryingDamage(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__PoisonBow::fn_onShopEntered(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(0LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_onStateChanged_383, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(0LL)}; return this->fn_onStateChanged(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__PoisonBow::fn_onStateChanged(const gd::GdVal* _args, int _argc) {
@@ -1268,7 +1212,7 @@ gd::GdVal Gd__gd_core__PoisonBow::fn_onStateChanged(const gd::GdVal* _args, int 
 gd::GdVal Gd__gd_core__PoisonBow::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core__Bow::fn__readyInit(nullptr, 0); })();
-    this->f_damagePerPoison = gd::gd_coerce_int(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0));
+    this->f_damagePerPoison = gd::gd_coerce_int(this->fn_getP1(nullptr, 0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core__PoisonBow(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core__PoisonBow>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,116u); return object; }
@@ -1285,14 +1229,7 @@ gd::GdVal Gd__gd_core__Shovel::get_static_const_or_enum(gd::BattleCtx& gd_ctx, g
     return Gd__gd_core__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__Shovel::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__Shovel::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1341,8 +1278,8 @@ gd::GdVal Gd__gd_core__Shovel::fn_onDealtDamage(const gd::GdVal* _args, int _arg
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_rollChance_173, nullptr, 0))) {
-            (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictBlind_213, _ca, 2); })();
+        if (gd::native_scalar_truth(this->fn_rollChance(nullptr, 0))) {
+            (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_inflictBlind(_ca, 2); })();
         }
     }
     return gd::GdVal::null();
@@ -1363,14 +1300,7 @@ gd::GdVal Gd__gd_core_items__PestilenceFlask::get_static_const_or_enum(gd::Battl
     return Gd__gd_core_items__Potion::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__PestilenceFlask::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__PestilenceFlask::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core_items__Potion::get_prop(prop, out);
@@ -1404,20 +1334,20 @@ bool Gd__gd_core_items__PestilenceFlask::call_static_fn(gd::BattleCtx& gd_ctx, g
 gd::GdVal Gd__gd_core_items__PestilenceFlask::fn_onTriggerPotion(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_triggerEvent = (_argc > 0) ? _args[0] : (gd::GdVal::null());
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0), lv_triggerEvent}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictPoison_211, _ca, 2); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0), lv_triggerEvent}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_selfInflictPoison_212, _ca, 2); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0), lv_triggerEvent}; return this->fn_inflictPoison(_ca, 2); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP2(nullptr, 0), lv_triggerEvent}; return this->fn_selfInflictPoison(_ca, 2); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__PestilenceFlask::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[37]), gd::GdVal::from_str(&battle_string_literals[38])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_opponent(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[37]), gd::GdVal::from_str(&battle_string_literals[38])}; return this->fn_connectForCombat(_ca, 3); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__PestilenceFlask::fn_onOpponentHeal(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv__amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv_event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_isEmpty_923, nullptr, 0))) {
+    if (gd::native_scalar_truth(this->fn_isEmpty(nullptr, 0))) {
         return gd::GdVal::null();
     }
     if (gd::native_trace_diag_enabled(this->f_ctx)) {
@@ -1434,14 +1364,14 @@ gd::GdVal Gd__gd_core_items__PestilenceFlask::fn_onOpponentHeal(const gd::GdVal*
         }
         (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[41]), gd::GdVal::from_str(gd::gd_to_str(gd_ctx.arena, gd::native_inline_get_prop(gd_ctx, this->f_descriptor, SYM_GEN_identifier_1673))), gd::gd_add(gd_ctx, gd::GdVal::from_str(&battle_string_literals[42]), ([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, lv__aff, gd::SYM_size, nullptr, 0)}; return gd::gd_str_fn(gd_ctx.arena, _ca, 1); })()), lv__aff_names}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_rng_1406), SYM_GEN_trace_diag_1741, _ca, 4); })();
     }
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_drink_1847, nullptr, 0);
-    (void)([&]() { gd::GdVal _ca[] = {lv_event}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_triggerPotion_1850, _ca, 1); })();
+    (void)this->fn_drink(nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {lv_event}; return this->fn_triggerPotion(_ca, 1); })();
     gd::GdVal lv_affected = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0);
     if (gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_affected, gd::SYM_empty, nullptr, 0))))) {
         (void)([&]() { gd::GdVal _ca[] = {lv_event}; return gd::native_inline_call(gd_ctx, gd::native_array_index(gd_ctx, lv_affected, gd::GdVal::from_int(0LL)), SYM_GEN_triggerPotion_1850, _ca, 1); })();
         (void)gd::native_inline_call(gd_ctx, gd::native_array_index(gd_ctx, lv_affected, gd::GdVal::from_int(0LL)), SYM_GEN_miniActivate_470, nullptr, 0);
     }
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__PestilenceFlask::fn__readyInit(const gd::GdVal* _args, int _argc) {
@@ -1462,14 +1392,7 @@ gd::GdVal Gd__gd_core__Wolpertinger::get_static_const_or_enum(gd::BattleCtx& gd_
     return Gd__gd_core__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core__Wolpertinger::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core__Wolpertinger::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1520,29 +1443,29 @@ gd::GdVal Gd__gd_core__Wolpertinger::fn_canAffect(const gd::GdVal* _args, int _a
 }
 gd::GdVal Gd__gd_core__Wolpertinger::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_div(gd_ctx, gd::gd_mul(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getNumAffectedItems_427, nullptr, 0), gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0)), gd::GdVal::from_float(100.0))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addSpeed_273, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[43])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectToCharacterBuffs_374, _ca, 1); })();
-    gd::GdVal lv_baseStaminaRegen = gd::native_inline_get_prop(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_baseStaminaRegen_1057);
-    this->f_staminaRegenPerBuff = gd::gd_div(gd_ctx, gd::gd_mul(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0), lv_baseStaminaRegen), gd::GdVal::from_float(100.0));
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_div(gd_ctx, gd::gd_mul(this->fn_getNumAffectedItems(nullptr, 0), this->fn_getP3(nullptr, 0)), gd::GdVal::from_float(100.0))}; return this->fn_addSpeed(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[43])}; return this->fn_connectToCharacterBuffs(_ca, 1); })();
+    gd::GdVal lv_baseStaminaRegen = gd::native_inline_get_prop(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_baseStaminaRegen_1057);
+    this->f_staminaRegenPerBuff = gd::gd_div(gd_ctx, gd::gd_mul(this->fn_getP1(nullptr, 0), lv_baseStaminaRegen), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__Wolpertinger::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {this->f_numBuffs}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveLeastBuffs_366, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->f_numBuffs}; return this->fn_giveLeastBuffs(_ca, 1); })();
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__Wolpertinger::fn_onBuffChanged(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv_event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, this->f_staminaRegenPerBuff)}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_giveStaminaRegeneration_1270, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, this->f_staminaRegenPerBuff)}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_giveStaminaRegeneration_1270, _ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core__Wolpertinger::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core__Item::fn__readyInit(nullptr, 0); })();
-    this->f_numBuffs = gd::gd_coerce_int(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0));
+    this->f_numBuffs = gd::gd_coerce_int(this->fn_getP2(nullptr, 0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core__Wolpertinger(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core__Wolpertinger>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,163u); return object; }
@@ -1558,14 +1481,7 @@ gd::GdVal Gd__gd_core_items__BloodGoobert::get_static_const_or_enum(gd::BattleCt
     return Gd__gd_core_items__Goobert::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__BloodGoobert::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__BloodGoobert::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1606,20 +1522,20 @@ bool Gd__gd_core_items__BloodGoobert::call_static_fn(gd::BattleCtx& gd_ctx, gd::
 }
 gd::GdVal Gd__gd_core_items__BloodGoobert::fn_onCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {this->f_vampirism}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveVampirism_210, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->f_vampirism}; return this->fn_giveVampirism(_ca, 1); })();
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__BloodGoobert::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, this->f_dam, gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getVampirism_1226, nullptr, 0)), gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[6])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::GdVal::from_float(100.0))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_stealLife_329, _ca, 2); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, this->f_dam, gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getVampirism_1226, nullptr, 0)), gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[6])}; return this->fn_getP_m(_ca, 1); })(), gd::GdVal::from_float(100.0))}; return this->fn_stealLife(_ca, 2); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__BloodGoobert::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Goobert::fn__readyInit(nullptr, 0); })();
-    this->f_dam = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })();
-    this->f_vampirism = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[44])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_dam = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return this->fn_getP(_ca, 1); })();
+    this->f_vampirism = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[44])}; return this->fn_getP(_ca, 1); })());
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__BloodGoobert(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__BloodGoobert>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,175u); return object; }
@@ -1638,14 +1554,7 @@ gd::GdVal Gd__gd_core_items__CritwoodStaff::get_static_const_or_enum(gd::BattleC
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__CritwoodStaff::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__CritwoodStaff::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1700,15 +1609,15 @@ bool Gd__gd_core_items__CritwoodStaff::call_static_fn(gd::BattleCtx& gd_ctx, gd:
 }
 gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_setState(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onPreDealDamage_early(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getMana_1244, nullptr, 0), this->f_manaCost)))) {
+    if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getMana_1244, nullptr, 0), this->f_manaCost)))) {
         if (gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_buffActive)))) {
-            (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(true), gd::GdVal::from_bool(true)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 2); })();
+            (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(true), gd::GdVal::from_bool(true)}; return this->fn_setState(_ca, 2); })();
             {
                 gd::GdVal _t1836 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, this->f_inventory, SYM_GEN_getItems_1603, nullptr, 0));
                 gd::GdArr* _t1837 = (_t1836.kind == gd::GdVal::Kind::Arr) ? _t1836.arr : nullptr;
@@ -1719,9 +1628,9 @@ gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onPreDealDamage_early(const gd::G
                 }
             }
         }
-        (void)([&]() { gd::GdVal _ca[] = {this->f_manaCost}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useMana_332, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_manaCost}; return this->fn_useMana(_ca, 1); })();
         gd::set_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518, gd::gd_add(gd_ctx, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), this->f_tempDamBonus));
-        gd::GdVal lv_critBuffDur = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })();
+        gd::GdVal lv_critBuffDur = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return this->fn_getP_m(_ca, 1); })();
         (void)([&]() { gd::GdVal _ca[] = {this->f_critTimer, lv_critBuffDur}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_util_1407), SYM_GEN_changeTimer_1796, _ca, 2); })();
     }
     return gd::GdVal::null();
@@ -1737,7 +1646,7 @@ gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_buffEnded(const gd::GdVal* _args,
             (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(100LL)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_reduceCritChancePercent_180, _ca, 1); })();
         }
     }
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_setState(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onCombatEnd(const gd::GdVal* _args, int _argc) {
@@ -1747,7 +1656,7 @@ gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onCombatEnd(const gd::GdVal* _arg
 }
 gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onShopEntered(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_onStateChanged_383, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_onStateChanged(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onStateChanged(const gd::GdVal* _args, int _argc) {
@@ -1763,9 +1672,9 @@ gd::GdVal Gd__gd_core_items__CritwoodStaff::fn_onStateChanged(const gd::GdVal* _
 gd::GdVal Gd__gd_core_items__CritwoodStaff::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_critTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[45]), gd::GdVal::from_str(&battle_string_literals[46]), gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_newItemTimer_135, _ca, 3); })();
-    this->f_manaCost = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0);
-    this->f_tempDamBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0);
+    this->f_critTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[45]), gd::GdVal::from_str(&battle_string_literals[46]), gd::GdVal::from_bool(false)}; return this->fn_newItemTimer(_ca, 3); })();
+    this->f_manaCost = this->fn_getP1(nullptr, 0);
+    this->f_tempDamBonus = this->fn_getP2(nullptr, 0);
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__CritwoodStaff(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__CritwoodStaff>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,191u); return object; }
@@ -1785,14 +1694,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__AcornAce::get_static_const_or_enum(gd::B
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__AcornAce::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__AcornAce::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -1912,7 +1814,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__AcornAce::fn_onRemoveFromInventory_defer
 gd::GdVal Gd__gd_core_items__Exclusive__AcornAce::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1842 = gd::gd_iter_seq(gd_ctx.arena, ([&]() { gd::GdVal _ca[] = {this->f_critwoodStaffDescriptor}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAllInInventoryOfType_803, _ca, 1); })());
+        gd::GdVal _t1842 = gd::gd_iter_seq(gd_ctx.arena, ([&]() { gd::GdVal _ca[] = {this->f_critwoodStaffDescriptor}; return this->fn_getAllInInventoryOfType(_ca, 1); })());
         gd::GdArr* _t1843 = (_t1842.kind == gd::GdVal::Kind::Arr) ? _t1842.arr : nullptr;
         uint32_t _len__t1844 = _t1843 ? _t1843->len : 0u;
         for (uint32_t _t1844 = 0; _t1844 < _len__t1844; ++_t1844) {
@@ -1941,7 +1843,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__AcornAce::fn__readyInit(const gd::GdVal*
     this->f_collarDescriptors = gd::GdVal::from_arr(gd::GdArr::from_init(gd_ctx.arena, {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[49])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })(), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[50])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })(), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[51])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })(), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[52])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })()}));
     this->f_acornCollarDescriptor = gd::native_array_index(gd_ctx, this->f_collarDescriptors, gd::GdVal::from_int(0LL));
     this->f_critwoodStaffDescriptor = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[53])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })();
-    this->f_staminaReduction = gd::gd_neg(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[54])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_staminaReduction = gd::gd_neg(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[54])}; return this->fn_getP(_ca, 1); })());
     this->f_affectedDescriptors = ([&]() { gd::GdVal _ca[] = {this->f_collarDescriptors}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_util_1407), SYM_GEN_arrayAsIndexDict_1799, _ca, 1); })();
     { gd::GdVal _t1845 = this->f_affectedDescriptors; gd::GdVal _t1846 = this->f_critwoodStaffDescriptor; gd::native_array_set_index(gd_ctx, _t1845, _t1846, gd::GdVal::from_int(4LL)); }
     return gd::GdVal::null();
@@ -1958,14 +1860,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ArcaneIntellect::get_static_const_or_enu
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__ArcaneIntellect::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__ArcaneIntellect::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2015,7 +1910,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ArcaneIntellect::fn_canAffect(const gd::
 gd::GdVal Gd__gd_core_items__Exclusive__ArcaneIntellect::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1847 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1847 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1848 = (_t1847.kind == gd::GdVal::Kind::Arr) ? _t1847.arr : nullptr;
         uint32_t _len__t1849 = _t1848 ? _t1848->len : 0u;
         for (uint32_t _t1849 = 0; _t1849 < _len__t1849; ++_t1849) {
@@ -2036,7 +1931,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ArcaneIntellect::fn_getRandomBook(const 
 gd::GdVal Gd__gd_core_items__Exclusive__ArcaneIntellect::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Item::fn__readyInit(nullptr, 0); })();
-    this->f_magicSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_magicSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__ArcaneIntellect(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__ArcaneIntellect>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,224u); return object; }
@@ -2056,14 +1951,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__Bazooka::get_static_const_or_enum(gd::Ba
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__Bazooka::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__Bazooka::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2116,22 +2004,22 @@ gd::GdVal Gd__gd_core_items__Exclusive__Bazooka::fn_onPrepare(const gd::GdVal* _
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_activationsLeft = gd::gd_coerce_int(this->f_uses);
     this->f_stunResistActive = gd::gd_coerce_bool(gd::GdVal::from_bool(false));
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[56]), gd::GdVal::from_str(&battle_string_literals[57])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[56]), gd::GdVal::from_str(&battle_string_literals[57])}; return this->fn_connectForCombat(_ca, 3); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__Bazooka::fn_onDealtDamage(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        if (gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(this->f_activationsLeft, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getHeat_1251, nullptr, 0), this->f_heatNeeded)))) : gd::GdVal::from_bool(false)))) {
+        if (gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(this->f_activationsLeft, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getHeat_1251, nullptr, 0), this->f_heatNeeded)))) : gd::GdVal::from_bool(false)))) {
             this->f_activationsLeft = gd::gd_coerce_int(gd::gd_sub(this->f_activationsLeft, gd::GdVal::from_int(1LL)));
             (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_get_prop(gd_ctx, gd::native_inline_get_prop(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_bus_1408), SYM_GEN_LoggingMode_1599), SYM_GEN_Delayed_2686)}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_bus_1408), SYM_GEN_setLoggingMode_1588, _ca, 1); })();
-            (void)([&]() { gd::GdVal _ca[] = {this->f_heatNeeded, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useHeat_354, _ca, 2); })();
-            (void)([&]() { gd::GdVal _ca[] = {this->f_luck, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveLucky_215, _ca, 2); })();
-            (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getBlock_204, nullptr, 0), gd::GdVal::from_bool(true), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveBlock_203, _ca, 3); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->f_heatNeeded, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_useHeat(_ca, 2); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->f_luck, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_giveLucky(_ca, 2); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->fn_getBlock(nullptr, 0), gd::GdVal::from_bool(true), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_giveBlock(_ca, 3); })();
             (void)gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_bus_1408), SYM_GEN_flushLoggingQueue_1591, nullptr, 0);
-            (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[58])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_stun_330, _ca, 2); })();
-            (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[59])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::GdVal::from_obj(this), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_stun_330, _ca, 3); })();
+            (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[58])}; return this->fn_getP_m(_ca, 1); })(), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_stun(_ca, 2); })();
+            (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[59])}; return this->fn_getP_m(_ca, 1); })(), gd::GdVal::from_obj(this), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_stun_330, _ca, 3); })();
         }
     }
     return gd::GdVal::null();
@@ -2140,12 +2028,12 @@ gd::GdVal Gd__gd_core_items__Exclusive__Bazooka::fn_onLuckChanged(const gd::GdVa
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv_event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_amount, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_stunResistActive)))) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0), this->f_luckNeeded)))) : gd::GdVal::from_bool(false)))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance_171, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_changeStunResistance_1176, _ca, 1); })();
+    if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_amount, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_stunResistActive)))) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0), this->f_luckNeeded)))) : gd::GdVal::from_bool(false)))) {
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_getChance(nullptr, 0)}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_changeStunResistance_1176, _ca, 1); })();
         this->f_stunResistActive = gd::gd_coerce_bool(gd::GdVal::from_bool(true));
     }
-    else if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(lv_amount, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(this->f_stunResistActive)) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0), this->f_luckNeeded)))) : gd::GdVal::from_bool(false)))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance_171, nullptr, 0))}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_changeStunResistance_1176, _ca, 1); })();
+    else if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(lv_amount, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(this->f_stunResistActive)) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0), this->f_luckNeeded)))) : gd::GdVal::from_bool(false)))) {
+        (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->fn_getChance(nullptr, 0))}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_changeStunResistance_1176, _ca, 1); })();
         this->f_stunResistActive = gd::gd_coerce_bool(gd::GdVal::from_bool(false));
     }
     return gd::GdVal::null();
@@ -2153,10 +2041,10 @@ gd::GdVal Gd__gd_core_items__Exclusive__Bazooka::fn_onLuckChanged(const gd::GdVa
 gd::GdVal Gd__gd_core_items__Exclusive__Bazooka::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_heatNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[60])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_luck = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[9])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_luckNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[7])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_uses = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_heatNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[60])}; return this->fn_getP(_ca, 1); })());
+    this->f_luck = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[9])}; return this->fn_getP(_ca, 1); })());
+    this->f_luckNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[7])}; return this->fn_getP(_ca, 1); })());
+    this->f_uses = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return this->fn_getP(_ca, 1); })());
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__Bazooka(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__Bazooka>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,236u); return object; }
@@ -2173,14 +2061,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::get_static_const_or_enum(g
     return Gd__gd_core_items__Food::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__BowlofTreats::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__BowlofTreats::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2240,8 +2121,8 @@ gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn_onPrepare(const gd::GdV
         uint32_t _len__t1852 = _t1851 ? _t1851->len : 0u;
         for (uint32_t _t1852 = 0; _t1852 < _len__t1852; ++_t1852) {
             gd::GdVal lv_item = _t1851->data[_t1852];
-            if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {lv_item}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_canAffect_global_2014, _ca, 1); })())) {
-                (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance_171, nullptr, 0)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_giveDoubleActivationChance_312, _ca, 1); })();
+            if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {lv_item}; return this->fn_canAffect_global(_ca, 1); })())) {
+                (void)([&]() { gd::GdVal _ca[] = {this->fn_getChance(nullptr, 0)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_giveDoubleActivationChance_312, _ca, 1); })();
             }
         }
     }
@@ -2249,10 +2130,10 @@ gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn_onPrepare(const gd::GdV
 }
 gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveRandomBuffs_369, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return this->fn_giveRandomBuffs(_ca, 1); })();
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(this->f_speedBonusGiven, this->f_maxSpeedBonus)))) {
         {
-            gd::GdVal _t1853 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+            gd::GdVal _t1853 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
             gd::GdArr* _t1854 = (_t1853.kind == gd::GdVal::Kind::Arr) ? _t1853.arr : nullptr;
             uint32_t _len__t1855 = _t1854 ? _t1854->len : 0u;
             for (uint32_t _t1855 = 0; _t1855 < _len__t1855; ++_t1855) {
@@ -2263,7 +2144,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn_doCooldownEffect(const 
         }
         this->f_speedBonusGiven = gd::gd_add(gd_ctx, this->f_speedBonusGiven, this->f_speedBonus);
     }
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn_getGatedDescriptor(const gd::GdVal* _args, int _argc) {
@@ -2291,8 +2172,8 @@ gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn_getGatedDescriptor(cons
 gd::GdVal Gd__gd_core_items__Exclusive__BowlofTreats::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Food::fn__readyInit(nullptr, 0); })();
-    this->f_speedBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0);
-    this->f_maxSpeedBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0);
+    this->f_speedBonus = this->fn_getP2(nullptr, 0);
+    this->f_maxSpeedBonus = this->fn_getP3(nullptr, 0);
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__BowlofTreats(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__BowlofTreats>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,250u); return object; }
@@ -2307,14 +2188,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ChainWhip::get_static_const_or_enum(gd::
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__ChainWhip::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__ChainWhip::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2356,7 +2230,7 @@ bool Gd__gd_core_items__Exclusive__ChainWhip::call_static_fn(gd::BattleCtx& gd_c
 gd::GdVal Gd__gd_core_items__Exclusive__ChainWhip::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_buffsPurged = gd::GdVal::from_int(0LL);
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[65])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectToOpponentBuffs_377, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[65])}; return this->fn_connectToOpponentBuffs(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ChainWhip::fn_onOpponentBuffsChanged(const gd::GdVal* _args, int _argc) {
@@ -2364,9 +2238,9 @@ gd::GdVal Gd__gd_core_items__Exclusive__ChainWhip::fn_onOpponentBuffsChanged(con
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv_event = (_argc > 1) ? _args[1] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(lv_amount, gd::GdVal::from_int(0LL))))) {
-        if (gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_inline_is_type(gd_ctx, gd::native_inline_call(gd_ctx, lv_event, SYM_GEN_getOrigin_1580, nullptr, 0), &META_Gd__gd_core_items__Item))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, lv_event, SYM_GEN_getOrigin_1580, nullptr, 0), SYM_GEN_character_74, nullptr, 0), gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0))))) : gd::GdVal::from_bool(false)))) {
+        if (gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_inline_is_type(gd_ctx, gd::native_inline_call(gd_ctx, lv_event, SYM_GEN_getOrigin_1580, nullptr, 0), &META_Gd__gd_core_items__Item))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, lv_event, SYM_GEN_getOrigin_1580, nullptr, 0), SYM_GEN_character_74, nullptr, 0), this->fn_character(nullptr, 0))))) : gd::GdVal::from_bool(false)))) {
             this->f_buffsPurged = gd::gd_add(gd_ctx, this->f_buffsPurged, gd::gd_neg(lv_amount));
-            (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(gd::gd_neg(lv_amount), gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addBonusDamage_161, _ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(gd::gd_neg(lv_amount), this->fn_getP3(nullptr, 0))}; return this->fn_addBonusDamage(_ca, 1); })();
         }
     }
     return gd::GdVal::null();
@@ -2375,9 +2249,9 @@ gd::GdVal Gd__gd_core_items__Exclusive__ChainWhip::fn_onPreDealDamage_early(cons
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_removeRandomBuffs_372, _ca, 1); })();
-        if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_isBattleRaging_1207, nullptr, 0))) {
-            (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, nullptr, 0);
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return this->fn_removeRandomBuffs(_ca, 1); })();
+        if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_isBattleRaging_1207, nullptr, 0))) {
+            (void)this->fn_heal(nullptr, 0);
         }
     }
     return gd::GdVal::null();
@@ -2400,14 +2274,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__Chess__WhiteRook::get_static_const_or_en
     return Gd__gd_core_items__Exclusive__Chess__ChessPiece::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__Chess__WhiteRook::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__Chess__WhiteRook::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2451,26 +2318,26 @@ bool Gd__gd_core_items__Exclusive__Chess__WhiteRook::call_static_fn(gd::BattleCt
 gd::GdVal Gd__gd_core_items__Exclusive__Chess__WhiteRook::fn_doCapturingEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv__eliminatedPiece = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveBlock_203, nullptr, 0);
+    return this->fn_giveBlock(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__Chess__WhiteRook::fn_doEliminatedEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv__capturingPiece = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    (void)([&]() { gd::GdVal _ca[] = {this->f_damReduction}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_changeDamageResistance_1279, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })()}; return gd::native_inline_call(gd_ctx, this->f_buffTimer, SYM_GEN_start_1779, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->f_damReduction}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_changeDamageResistance_1279, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return this->fn_getP_m(_ca, 1); })()}; return gd::native_inline_call(gd_ctx, this->f_buffTimer, SYM_GEN_start_1779, _ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__Chess__WhiteRook::fn_buffEnded(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->f_damReduction)}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_changeDamageResistance_1279, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->f_damReduction)}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_changeDamageResistance_1279, _ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__Chess__WhiteRook::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Exclusive__Chess__ChessPiece::fn__readyInit(nullptr, 0); })();
-    this->f_buffTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[66]), gd::GdVal::from_str(&battle_string_literals[46]), gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_newItemTimer_135, _ca, 3); })();
-    this->f_damReduction = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })();
+    this->f_buffTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[66]), gd::GdVal::from_str(&battle_string_literals[46]), gd::GdVal::from_bool(false)}; return this->fn_newItemTimer(_ca, 3); })();
+    this->f_damReduction = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return this->fn_getP(_ca, 1); })();
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__Chess__WhiteRook(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__Chess__WhiteRook>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,284u); return object; }
@@ -2485,14 +2352,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__CupcakeGoobert::get_static_const_or_enum
     return Gd__gd_core_items__Goobert::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__CupcakeGoobert::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__CupcakeGoobert::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2529,14 +2389,14 @@ bool Gd__gd_core_items__Exclusive__CupcakeGoobert::call_static_fn(gd::BattleCtx&
 }
 gd::GdVal Gd__gd_core_items__Exclusive__CupcakeGoobert::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, nullptr, 0);
-    (void)([&]() { gd::GdVal _ca[] = {this->f_numBuffs}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveMostBuffs_367, _ca, 1); })();
+    (void)this->fn_heal(nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->f_numBuffs}; return this->fn_giveMostBuffs(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__CupcakeGoobert::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Goobert::fn__readyInit(nullptr, 0); })();
-    this->f_numBuffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_numBuffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return this->fn_getP(_ca, 1); })());
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__CupcakeGoobert(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__CupcakeGoobert>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,300u); return object; }
@@ -2551,14 +2411,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__DragonKnight::get_static_const_or_enum(g
     return Gd__gd_core_items__RubyWhelp::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__DragonKnight::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__DragonKnight::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2608,12 +2461,12 @@ gd::GdVal Gd__gd_core_items__Exclusive__DragonKnight::fn_canAffect(const gd::GdV
 gd::GdVal Gd__gd_core_items__Exclusive__DragonKnight::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1857 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1857 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1858 = (_t1857.kind == gd::GdVal::Kind::Arr) ? _t1857.arr : nullptr;
         uint32_t _len__t1859 = _t1858 ? _t1858->len : 0u;
         for (uint32_t _t1859 = 0; _t1859 < _len__t1859; ++_t1859) {
             gd::GdVal lv_item = _t1858->data[_t1859];
-            (void)([&]() { gd::GdVal _ca[] = {lv_item, gd::GdVal::from_str(&battle_string_literals[68]), gd::GdVal::from_str(&battle_string_literals[69])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+            (void)([&]() { gd::GdVal _ca[] = {lv_item, gd::GdVal::from_str(&battle_string_literals[68]), gd::GdVal::from_str(&battle_string_literals[69])}; return this->fn_connectForCombat(_ca, 3); })();
         }
     }
     return gd::GdVal::null();
@@ -2622,20 +2475,20 @@ gd::GdVal Gd__gd_core_items__Exclusive__DragonKnight::fn_onDealtDamage(const gd:
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[70])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, _ca, 2); })();
+        (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[70])}; return this->fn_getP_m(_ca, 1); })(), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_heal(_ca, 2); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__DragonKnight::fn_onItemActivated(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_event = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    (void)([&]() { gd::GdVal _ca[] = {this->f_cdAdvance}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_advanceCooldownPercent_146, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->f_cdAdvance}; return this->fn_advanceCooldownPercent(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__DragonKnight::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__RubyWhelp::fn__readyInit(nullptr, 0); })();
-    this->f_cdAdvance = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[71])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })();
+    this->f_cdAdvance = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[71])}; return this->fn_getP(_ca, 1); })();
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__DragonKnight(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__DragonKnight>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,315u); return object; }
@@ -2650,14 +2503,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__EngineerBag2::get_static_const_or_enum(g
     return Gd__gd_core_items__Bag::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__EngineerBag2::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__EngineerBag2::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2727,14 +2573,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ForgingHammer::get_static_const_or_enum(
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__ForgingHammer::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__ForgingHammer::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core_items__Weapon::get_prop(prop, out);
@@ -2765,14 +2604,14 @@ bool Gd__gd_core_items__Exclusive__ForgingHammer::call_static_fn(gd::BattleCtx& 
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ForgingHammer::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[73]), gd::GdVal::from_str(&battle_string_literals[74])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[73]), gd::GdVal::from_str(&battle_string_literals[74])}; return this->fn_connectForCombat(_ca, 3); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ForgingHammer::fn_onEmpowerChanged(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv__event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_changeVaryingDamage_162, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, this->fn_getP1(nullptr, 0))}; return this->fn_changeVaryingDamage(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ForgingHammer::fn__readyInit(const gd::GdVal* _args, int _argc) {
@@ -2793,14 +2632,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__GoldCube::get_static_const_or_enum(gd::B
     return Gd__gd_core_items__Exclusive__Cube::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__GoldCube::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__GoldCube::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2850,8 +2682,8 @@ gd::GdVal Gd__gd_core_items__Exclusive__GoldCube::fn_canAffect(const gd::GdVal* 
 gd::GdVal Gd__gd_core_items__Exclusive__GoldCube::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_hasActivated = gd::gd_coerce_bool(gd::GdVal::from_bool(false));
-    this->f_affectedItem = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getFirstAffectedItem_428, nullptr, 0);
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[75]), gd::GdVal::from_str(&battle_string_literals[76])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    this->f_affectedItem = this->fn_getFirstAffectedItem(nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[75]), gd::GdVal::from_str(&battle_string_literals[76])}; return this->fn_connectForCombat(_ca, 3); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__GoldCube::fn_onDamaged(const gd::GdVal* _args, int _argc) {
@@ -2861,21 +2693,21 @@ gd::GdVal Gd__gd_core_items__Exclusive__GoldCube::fn_onDamaged(const gd::GdVal* 
     if (gd::native_scalar_truth(this->f_hasActivated)) {
         return gd::GdVal::null();
     }
-    gd::GdVal lv_relHealth = gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getRelativeHealth_302, nullptr, 0);
+    gd::GdVal lv_relHealth = gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getRelativeHealth_302, nullptr, 0);
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_lt(lv_relHealth, this->f_healthThreshold)))) {
         this->f_hasActivated = gd::gd_coerce_bool(gd::GdVal::from_bool(true));
         if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_ne(this->f_affectedItem, gd::GdVal::null())))) {
-            (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_advanceAffectedItem_2082, nullptr, 0);
+            (void)this->fn_advanceAffectedItem(nullptr, 0);
         }
-        (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[70])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::gd_mul(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[77])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getRegeneration_1233, nullptr, 0)))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, _ca, 1); })();
-        (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_consume_381, nullptr, 0);
+        (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[70])}; return this->fn_getP_m(_ca, 1); })(), gd::gd_mul(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[77])}; return this->fn_getP_m(_ca, 1); })(), gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getRegeneration_1233, nullptr, 0)))}; return this->fn_heal(_ca, 1); })();
+        (void)this->fn_consume(nullptr, 0);
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__GoldCube::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Exclusive__Cube::fn__readyInit(nullptr, 0); })();
-    this->f_healthThreshold = gd::gd_sub(gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[78])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0)), gd::GdVal::from_float(0.0001));
+    this->f_healthThreshold = gd::gd_sub(gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[78])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0)), gd::GdVal::from_float(0.0001));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__GoldCube(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__GoldCube>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,359u); return object; }
@@ -2893,14 +2725,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__IceDragon::get_static_const_or_enum(gd::
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__IceDragon::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__IceDragon::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -2948,17 +2773,17 @@ bool Gd__gd_core_items__Exclusive__IceDragon::call_static_fn(gd::BattleCtx& gd_c
 gd::GdVal Gd__gd_core_items__Exclusive__IceDragon::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_gaveBlock = gd::gd_coerce_bool(gd::GdVal::from_bool(false));
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[79]), gd::GdVal::from_str(&battle_string_literals[80])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_opponent(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[79]), gd::GdVal::from_str(&battle_string_literals[80])}; return this->fn_connectForCombat(_ca, 3); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__IceDragon::fn_onOpponentColdChanged(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv_event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    if (gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_gaveBlock))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), SYM_GEN_getCold_1254, nullptr, 0), this->f_coldThreshold)))) : gd::GdVal::from_bool(false)))) {
+    if (gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_gaveBlock))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_opponent(nullptr, 0), SYM_GEN_getCold_1254, nullptr, 0), this->f_coldThreshold)))) : gd::GdVal::from_bool(false)))) {
         this->f_gaveBlock = gd::gd_coerce_bool(gd::GdVal::from_bool(true));
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getBlock_204, nullptr, 0), gd::GdVal::from_bool(true), lv_event}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveBlock_203, _ca, 3); })();
-        (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->f_damReduction)}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), SYM_GEN_changeEffectDamageFactor_1281, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_getBlock(nullptr, 0), gd::GdVal::from_bool(true), lv_event}; return this->fn_giveBlock(_ca, 3); })();
+        (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->f_damReduction)}; return gd::native_inline_call(gd_ctx, this->fn_opponent(nullptr, 0), SYM_GEN_changeEffectDamageFactor_1281, _ca, 1); })();
     }
     return gd::GdVal::null();
 }
@@ -2966,16 +2791,16 @@ gd::GdVal Gd__gd_core_items__Exclusive__IceDragon::fn_onPreDealDamage_early(cons
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        (void)([&]() { gd::GdVal _ca[] = {this->f_coldOnHit}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictCold_351, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_coldOnHit}; return this->fn_inflictCold(_ca, 1); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__IceDragon::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_coldOnHit = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[81])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_coldThreshold = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[82])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_damReduction = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[83])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_coldOnHit = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[81])}; return this->fn_getP(_ca, 1); })());
+    this->f_coldThreshold = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[82])}; return this->fn_getP(_ca, 1); })());
+    this->f_damReduction = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[83])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__IceDragon(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__IceDragon>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,374u); return object; }
@@ -2993,14 +2818,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__LightFlower::get_static_const_or_enum(gd
     return Gd__gd_core_items__Food::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__LightFlower::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__LightFlower::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3053,29 +2871,29 @@ gd::GdVal Gd__gd_core_items__Exclusive__LightFlower::fn_canAffect_secondary(cons
 }
 gd::GdVal Gd__gd_core_items__Exclusive__LightFlower::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance_171, nullptr, 0), gd::gd_mul(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance2_172, nullptr, 0), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getNumAffectedItems_427, _ca, 1); })()))}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_changeBuffProtectionChance_1286, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, this->fn_getChance(nullptr, 0), gd::gd_mul(this->fn_getChance2(nullptr, 0), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return this->fn_getNumAffectedItems(_ca, 1); })()))}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_changeBuffProtectionChance_1286, _ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__LightFlower::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getMana_1244, nullptr, 0), this->f_manaNeeded)))) {
-        gd::GdVal lv_event = ([&]() { gd::GdVal _ca[] = {this->f_manaNeeded}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useMana_332, _ca, 1); })();
-        (void)([&]() { gd::GdVal _ca[] = {this->f_debuffs, lv_event}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_cleanseRandomDebuffs_356, _ca, 2); })();
-        if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getDebuffStacks_1216, nullptr, 0), gd::GdVal::from_int(0LL))))) {
-            (void)([&]() { gd::GdVal _ca[] = {this->f_regen}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveRegeneration_214, _ca, 1); })();
-            (void)([&]() { gd::GdVal _ca[] = {this->f_luck}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveLucky_215, _ca, 1); })();
+    if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getMana_1244, nullptr, 0), this->f_manaNeeded)))) {
+        gd::GdVal lv_event = ([&]() { gd::GdVal _ca[] = {this->f_manaNeeded}; return this->fn_useMana(_ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_debuffs, lv_event}; return this->fn_cleanseRandomDebuffs(_ca, 2); })();
+        if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getDebuffStacks_1216, nullptr, 0), gd::GdVal::from_int(0LL))))) {
+            (void)([&]() { gd::GdVal _ca[] = {this->f_regen}; return this->fn_giveRegeneration(_ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->f_luck}; return this->fn_giveLucky(_ca, 1); })();
         }
     }
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__LightFlower::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Food::fn__readyInit(nullptr, 0); })();
-    this->f_manaNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[84])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_debuffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[85])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_regen = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[86])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_luck = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[9])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_manaNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[84])}; return this->fn_getP(_ca, 1); })());
+    this->f_debuffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[85])}; return this->fn_getP(_ca, 1); })());
+    this->f_regen = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[86])}; return this->fn_getP(_ca, 1); })());
+    this->f_luck = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[9])}; return this->fn_getP(_ca, 1); })());
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__LightFlower(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__LightFlower>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,389u); return object; }
@@ -3094,14 +2912,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::get_static_const_or_enum(gd
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__ManaMastery::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__ManaMastery::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3194,16 +3005,16 @@ gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_canAffect_global(const g
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    gd::GdVal lv_numMagic = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getNumAffectedItems_427, nullptr, 0);
+    gd::GdVal lv_numMagic = this->fn_getNumAffectedItems(nullptr, 0);
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_numMagic, gd::GdVal::from_int(0LL))))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(this->f_magicSpeed, lv_numMagic)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addSpeed_273, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(this->f_magicSpeed, lv_numMagic)}; return this->fn_addSpeed(_ca, 1); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_onPreCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1860 = gd::gd_iter_seq(gd_ctx.arena, ([&]() { gd::GdVal _ca[] = {this->f_manaOrbDescriptor}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAllInInventoryOfType_803, _ca, 1); })());
+        gd::GdVal _t1860 = gd::gd_iter_seq(gd_ctx.arena, ([&]() { gd::GdVal _ca[] = {this->f_manaOrbDescriptor}; return this->fn_getAllInInventoryOfType(_ca, 1); })());
         gd::GdArr* _t1861 = (_t1860.kind == gd::GdVal::Kind::Arr) ? _t1860.arr : nullptr;
         uint32_t _len__t1862 = _t1861 ? _t1861->len : 0u;
         for (uint32_t _t1862 = 0; _t1862 < _len__t1862; ++_t1862) {
@@ -3215,8 +3026,8 @@ gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_onPreCombatStart(const g
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {this->f_mana}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveMana_216, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->f_mana}; return this->fn_giveMana(_ca, 1); })();
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_onItemRoll(const gd::GdVal* _args, int _argc) {
@@ -3235,9 +3046,9 @@ gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn_onItemRolled(const gd::G
 gd::GdVal Gd__gd_core_items__Exclusive__ManaMastery::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Item::fn__readyInit(nullptr, 0); })();
-    this->f_mana = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[87])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_magicSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
-    this->f_bonusBuffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_mana = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[87])}; return this->fn_getP(_ca, 1); })());
+    this->f_magicSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_bonusBuffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return this->fn_getP(_ca, 1); })());
     this->f_manaOrbDescriptor = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[88])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })();
     return gd::GdVal::null();
 }
@@ -3258,14 +3069,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__NullBlade::get_static_const_or_enum(gd::
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__NullBlade::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__NullBlade::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3318,16 +3122,16 @@ gd::GdVal Gd__gd_core_items__Exclusive__NullBlade::fn_onPreDealDamage_early(cons
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0))) {
-        if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0), this->f_luckNeeded)))) {
-            (void)([&]() { gd::GdVal _ca[] = {this->f_luckNeeded}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useLucky_350, _ca, 1); })();
+        if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0), this->f_luckNeeded)))) {
+            (void)([&]() { gd::GdVal _ca[] = {this->f_luckNeeded}; return this->fn_useLucky(_ca, 1); })();
             gd::set_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518, gd::gd_add(gd_ctx, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), this->f_dam));
-            (void)([&]() { gd::GdVal _ca[] = {this->f_dam}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addBonusDamage_161, _ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->f_dam}; return this->fn_addBonusDamage(_ca, 1); })();
         }
-        if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getRegeneration_1233, nullptr, 0), this->f_regenNeeded)))) {
-            (void)([&]() { gd::GdVal _ca[] = {this->f_regenNeeded}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useRegeneration_346, _ca, 1); })();
-            (void)([&]() { gd::GdVal _ca[] = {this->f_buffs}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_removeRandomBuffs_372, _ca, 1); })();
-            if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), SYM_GEN_getBuffStacks_1215, nullptr, 0), gd::GdVal::from_int(0LL))))) {
-                (void)([&]() { gd::GdVal _ca[] = {this->f_speedBonus}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addSpeed_273, _ca, 1); })();
+        if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getRegeneration_1233, nullptr, 0), this->f_regenNeeded)))) {
+            (void)([&]() { gd::GdVal _ca[] = {this->f_regenNeeded}; return this->fn_useRegeneration(_ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->f_buffs}; return this->fn_removeRandomBuffs(_ca, 1); })();
+            if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(gd::native_inline_call(gd_ctx, this->fn_opponent(nullptr, 0), SYM_GEN_getBuffStacks_1215, nullptr, 0), gd::GdVal::from_int(0LL))))) {
+                (void)([&]() { gd::GdVal _ca[] = {this->f_speedBonus}; return this->fn_addSpeed(_ca, 1); })();
             }
         }
     }
@@ -3348,11 +3152,11 @@ gd::GdVal Gd__gd_core_items__Exclusive__NullBlade::fn_drop(const gd::GdVal* _arg
 gd::GdVal Gd__gd_core_items__Exclusive__NullBlade::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_luckNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[7])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_regenNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[89])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_dam = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_buffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_speedBonus = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_luckNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[7])}; return this->fn_getP(_ca, 1); })());
+    this->f_regenNeeded = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[89])}; return this->fn_getP(_ca, 1); })());
+    this->f_dam = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return this->fn_getP(_ca, 1); })());
+    this->f_buffs = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return this->fn_getP(_ca, 1); })());
+    this->f_speedBonus = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__NullBlade(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__NullBlade>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,421u); return object; }
@@ -3367,14 +3171,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__PoisonShortbow::get_static_const_or_enum
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__PoisonShortbow::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__PoisonShortbow::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3412,14 +3209,14 @@ bool Gd__gd_core_items__Exclusive__PoisonShortbow::call_static_fn(gd::BattleCtx&
 gd::GdVal Gd__gd_core_items__Exclusive__PoisonShortbow::fn_onPreDealDamage_early(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    if (gd::native_scalar_truth((gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0)) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_rollChance_173, nullptr, 0))) : gd::GdVal::from_bool(false)))) {
+    if (gd::native_scalar_truth((gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0)) ? gd::GdVal::from_bool(gd::native_scalar_truth(this->fn_rollChance(nullptr, 0))) : gd::GdVal::from_bool(false)))) {
         gd::GdVal lv_randomDebuff = ([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_cls(&META_Gd__gd_core__CoreConst), SYM_GEN_getDebuffs_1391, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_util_1407), SYM_GEN_pickRandomElement_1746, _ca, 1); })();
         if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(lv_randomDebuff, gd::GdVal::from_int(108LL))))) {
-            (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, this->f_poison, gd::GdVal::from_int(1LL))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictPoison_211, _ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, this->f_poison, gd::GdVal::from_int(1LL))}; return this->fn_inflictPoison(_ca, 1); })();
         }
         else {
-            (void)([&]() { gd::GdVal _ca[] = {this->f_poison}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictPoison_211, _ca, 1); })();
-            (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), lv_randomDebuff, gd::GdVal::from_int(1LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveStacks_201, _ca, 3); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->f_poison}; return this->fn_inflictPoison(_ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {this->fn_opponent(nullptr, 0), lv_randomDebuff, gd::GdVal::from_int(1LL)}; return this->fn_giveStacks(_ca, 3); })();
         }
     }
     return gd::GdVal::null();
@@ -3427,7 +3224,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__PoisonShortbow::fn_onPreDealDamage_early
 gd::GdVal Gd__gd_core_items__Exclusive__PoisonShortbow::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_poison = gd::gd_coerce_int(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0));
+    this->f_poison = gd::gd_coerce_int(this->fn_getP1(nullptr, 0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__PoisonShortbow(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__PoisonShortbow>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,436u); return object; }
@@ -3441,14 +3238,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__RainbowGoobertAdventurer::get_static_con
     return Gd__gd_core_items__Goobert::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__RainbowGoobertAdventurer::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__RainbowGoobertAdventurer::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core_items__Goobert::get_prop(prop, out);
@@ -3477,19 +3267,19 @@ bool Gd__gd_core_items__Exclusive__RainbowGoobertAdventurer::call_static_fn(gd::
 }
 gd::GdVal Gd__gd_core_items__Exclusive__RainbowGoobertAdventurer::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveBlock_203, nullptr, 0);
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, nullptr, 0);
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveVampirism_210, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP4_266, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveRegeneration_214, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP5_267, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictBlind_213, _ca, 1); })();
+    (void)this->fn_giveBlock(nullptr, 0);
+    (void)this->fn_heal(nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP3(nullptr, 0)}; return this->fn_giveVampirism(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP4(nullptr, 0)}; return this->fn_giveRegeneration(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP5(nullptr, 0)}; return this->fn_inflictBlind(_ca, 1); })();
     {
-        gd::GdVal _t1863 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1863 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1864 = (_t1863.kind == gd::GdVal::Kind::Arr) ? _t1863.arr : nullptr;
         uint32_t _len__t1865 = _t1864 ? _t1864->len : 0u;
         for (uint32_t _t1865 = 0; _t1865 < _len__t1865; ++_t1865) {
             gd::GdVal lv_item = _t1864->data[_t1865];
             if (gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_canBeEmpowered_90, nullptr, 0))) {
-                (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP6_268, nullptr, 0)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addBonusDamage_161, _ca, 1); })();
+                (void)([&]() { gd::GdVal _ca[] = {this->fn_getP6(nullptr, 0)}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addBonusDamage_161, _ca, 1); })();
             }
         }
     }
@@ -3515,14 +3305,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__Rope::get_static_const_or_enum(gd::Battl
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__Rope::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__Rope::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3588,7 +3371,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn_canAffect_secondary(const gd::G
 gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1866 = gd::gd_iter_seq(gd_ctx.arena, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, _ca, 1); })());
+        gd::GdVal _t1866 = gd::gd_iter_seq(gd_ctx.arena, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return this->fn_getAffectedItems(_ca, 1); })());
         gd::GdArr* _t1867 = (_t1866.kind == gd::GdVal::Kind::Arr) ? _t1866.arr : nullptr;
         uint32_t _len__t1868 = _t1867 ? _t1867->len : 0u;
         for (uint32_t _t1868 = 0; _t1868 < _len__t1868; ++_t1868) {
@@ -3598,12 +3381,12 @@ gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn_onPrepare(const gd::GdVal* _arg
     }
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_ne(this->f_speedUpItem, gd::GdVal::null())))) {
         {
-            gd::GdVal _t1869 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+            gd::GdVal _t1869 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
             gd::GdArr* _t1870 = (_t1869.kind == gd::GdVal::Kind::Arr) ? _t1869.arr : nullptr;
             uint32_t _len__t1871 = _t1870 ? _t1870->len : 0u;
             for (uint32_t _t1871 = 0; _t1871 < _len__t1871; ++_t1871) {
                 gd::GdVal lv_triggerItem = _t1870->data[_t1871];
-                (void)([&]() { gd::GdVal _ca[] = {lv_triggerItem, gd::GdVal::from_str(&battle_string_literals[68]), gd::GdVal::from_str(&battle_string_literals[90])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+                (void)([&]() { gd::GdVal _ca[] = {lv_triggerItem, gd::GdVal::from_str(&battle_string_literals[68]), gd::GdVal::from_str(&battle_string_literals[90])}; return this->fn_connectForCombat(_ca, 3); })();
             }
         }
     }
@@ -3618,8 +3401,8 @@ gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn_onTriggerItemActivated(const gd
         (void)([&]() { gd::GdVal _ca[] = {gd::gd_min(lv_speedLeft, this->f_speedPerTrigger)}; return gd::native_inline_call(gd_ctx, this->f_speedUpItem, SYM_GEN_addSpeed_273, _ca, 1); })();
     }
     (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_rope_speedups_1425), this->f_speedUpItem, this->f_speedPerTrigger}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_util_1407), SYM_GEN_dictAdd_1789, _ca, 3); })();
-    (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })()}; return gd::native_inline_call(gd_ctx, this->f_speedTimer, SYM_GEN_start_1779, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_miniActivate_470, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[0])}; return this->fn_getP_m(_ca, 1); })()}; return gd::native_inline_call(gd_ctx, this->f_speedTimer, SYM_GEN_start_1779, _ca, 1); })();
+    (void)this->fn_miniActivate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn_onSpeedTimeout(const gd::GdVal* _args, int _argc) {
@@ -3641,9 +3424,9 @@ gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn_onCombatEnd(const gd::GdVal* _a
 gd::GdVal Gd__gd_core_items__Exclusive__Rope::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Item::fn__readyInit(nullptr, 0); })();
-    this->f_speedTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[91]), gd::GdVal::from_str(&battle_string_literals[92]), gd::GdVal::from_bool(true)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_newItemTimer_135, _ca, 3); })();
-    this->f_speedPerTrigger = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
-    this->f_maxSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_speedTimer = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[91]), gd::GdVal::from_str(&battle_string_literals[92]), gd::GdVal::from_bool(true)}; return this->fn_newItemTimer(_ca, 3); })();
+    this->f_speedPerTrigger = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_maxSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__Rope(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__Rope>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,469u); return object; }
@@ -3657,14 +3440,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ShinyShell::get_static_const_or_enum(gd:
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__ShinyShell::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__ShinyShell::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core_items__Item::get_prop(prop, out);
@@ -3701,9 +3477,9 @@ gd::GdVal Gd__gd_core_items__Exclusive__ShinyShell::fn_canAffect(const gd::GdVal
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ShinyShell::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    gd::GdVal lv_healAmount = gd::gd_add(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[70])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::gd_mul(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getNumAffectedItems_427, nullptr, 0), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[93])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })()));
-    (void)([&]() { gd::GdVal _ca[] = {lv_healAmount}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_onAfterEffectFinished_145, nullptr, 0);
+    gd::GdVal lv_healAmount = gd::gd_add(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[70])}; return this->fn_getP_m(_ca, 1); })(), gd::gd_mul(this->fn_getNumAffectedItems(nullptr, 0), ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[93])}; return this->fn_getP_m(_ca, 1); })()));
+    (void)([&]() { gd::GdVal _ca[] = {lv_healAmount}; return this->fn_heal(_ca, 1); })();
+    (void)this->fn_onAfterEffectFinished(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__ShinyShell::fn__readyInit(const gd::GdVal* _args, int _argc) {
@@ -3726,14 +3502,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__SpellScrollDark::get_static_const_or_enu
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__SpellScrollDark::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__SpellScrollDark::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3795,14 +3564,14 @@ gd::GdVal Gd__gd_core_items__Exclusive__SpellScrollDark::fn_canAffect_secondary(
 gd::GdVal Gd__gd_core_items__Exclusive__SpellScrollDark::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_numActivations = gd::gd_coerce_int(gd::GdVal::from_int(0LL));
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getNumAffectedItems_427, _ca, 1); })(), this->f_darkSpeed)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addSpeed_273, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL)}; return this->fn_getNumAffectedItems(_ca, 1); })(), this->f_darkSpeed)}; return this->fn_addSpeed(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__SpellScrollDark::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_numActivations = gd::gd_coerce_int(gd::gd_add(gd_ctx, this->f_numActivations, gd::GdVal::from_int(1LL)));
     {
-        gd::GdVal _t1872 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1872 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1873 = (_t1872.kind == gd::GdVal::Kind::Arr) ? _t1872.arr : nullptr;
         uint32_t _len__t1874 = _t1873 ? _t1873->len : 0u;
         for (uint32_t _t1874 = 0; _t1874 < _len__t1874; ++_t1874) {
@@ -3810,21 +3579,21 @@ gd::GdVal Gd__gd_core_items__Exclusive__SpellScrollDark::fn_doCooldownEffect(con
             (void)([&]() { gd::GdVal _ca[] = {this->f_speedBonus}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addSpeed_273, _ca, 1); })();
         }
     }
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_int(109LL), gd::GdVal::from_int(1LL)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveStacks_201, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_int(109LL), gd::GdVal::from_int(1LL)}; return this->fn_giveStacks(_ca, 3); })();
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(this->f_numActivations, this->f_maxActivations)))) {
-        (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_onAfterEffectFinished_145, nullptr, 0);
+        (void)this->fn_onAfterEffectFinished(nullptr, 0);
     }
     else {
-        (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+        (void)this->fn_activate(nullptr, 0);
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__SpellScrollDark::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Item::fn__readyInit(nullptr, 0); })();
-    this->f_speedBonus = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
-    this->f_darkSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[94])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
-    this->f_maxActivations = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
+    this->f_speedBonus = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_darkSpeed = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[94])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_maxActivations = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return this->fn_getP(_ca, 1); })());
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__SpellScrollDark(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__SpellScrollDark>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,501u); return object; }
@@ -3841,14 +3610,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::get_static_const_or_enum(gd
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__SteelDragon::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__SteelDragon::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -3902,7 +3664,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn_canAffect(const gd::GdVa
 gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1875 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1875 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1876 = (_t1875.kind == gd::GdVal::Kind::Arr) ? _t1875.arr : nullptr;
         uint32_t _len__t1877 = _t1876 ? _t1876->len : 0u;
         for (uint32_t _t1877 = 0; _t1877 < _len__t1877; ++_t1877) {
@@ -3914,13 +3676,13 @@ gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn_onPrepare(const gd::GdVa
 }
 gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn_onPreCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {this->f_reflectStacks}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveReflectStacks_200, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->f_reflectStacks}; return this->fn_giveReflectStacks(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn_onCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     {
-        gd::GdVal _t1878 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getAffectedItems_420, nullptr, 0));
+        gd::GdVal _t1878 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getAffectedItems(nullptr, 0));
         gd::GdArr* _t1879 = (_t1878.kind == gd::GdVal::Kind::Arr) ? _t1878.arr : nullptr;
         uint32_t _len__t1880 = _t1879 ? _t1879->len : 0u;
         for (uint32_t _t1880 = 0; _t1880 < _len__t1880; ++_t1880) {
@@ -3928,15 +3690,15 @@ gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn_onCombatStart(const gd::
             (void)([&]() { gd::GdVal _ca[] = {this->f_dam}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addBonusDamage_161, _ca, 1); })();
         }
     }
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::null(), gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, _ca, 2); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::null(), gd::GdVal::from_bool(false)}; return this->fn_activate(_ca, 2); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__Exclusive__SteelDragon::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_reflectStacks = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[95])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })());
-    this->f_blockFactor = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[96])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
-    this->f_dam = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })();
+    this->f_reflectStacks = gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[95])}; return this->fn_getP(_ca, 1); })());
+    this->f_blockFactor = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[96])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_dam = ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[8])}; return this->fn_getP(_ca, 1); })();
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__SteelDragon(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__SteelDragon>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,518u); return object; }
@@ -3950,14 +3712,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__ThornShortbow::get_static_const_or_enum(
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__ThornShortbow::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__ThornShortbow::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core_items__Weapon::get_prop(prop, out);
@@ -3987,8 +3742,8 @@ bool Gd__gd_core_items__Exclusive__ThornShortbow::call_static_fn(gd::BattleCtx& 
 gd::GdVal Gd__gd_core_items__Exclusive__ThornShortbow::fn_onDealtDamage(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    if (gd::native_scalar_truth((gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0)) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_rollChance_173, nullptr, 0))) : gd::GdVal::from_bool(false)))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveSpikes_209, _ca, 2); })();
+    if (gd::native_scalar_truth((gd::native_scalar_truth(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_hasHit_1523, nullptr, 0)) ? gd::GdVal::from_bool(gd::native_scalar_truth(this->fn_rollChance(nullptr, 0))) : gd::GdVal::from_bool(false)))) {
+        (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_int(1LL), gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_giveSpikes(_ca, 2); })();
     }
     return gd::GdVal::null();
 }
@@ -4010,14 +3765,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::get_static_const_or_enum
     return Gd__gd_core_items__RangerCollar::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__Exclusive__VampiricCollar::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__Exclusive__VampiricCollar::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -4069,8 +3817,8 @@ gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::fn_canAffect(const gd::G
 gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     if (gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(gd::native_inline_call(gd_ctx, this->f_affectedItems, gd::SYM_empty, nullptr, 0))))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[97]), gd::GdVal::from_str(&battle_string_literals[98])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[99]), gd::GdVal::from_str(&battle_string_literals[100])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[97]), gd::GdVal::from_str(&battle_string_literals[98])}; return this->fn_connectForCombat(_ca, 3); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_opponent(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[99]), gd::GdVal::from_str(&battle_string_literals[100])}; return this->fn_connectForCombat(_ca, 3); })();
     }
     this->f_affectedItems_dict = ([&]() { gd::GdVal _ca[] = {this->f_affectedItems}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_util_1407), SYM_GEN_arrayAsIndexDict_1799, _ca, 1); })();
     return gd::GdVal::null();
@@ -4085,7 +3833,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::fn_onVampirismChanged(co
         uint32_t _len__t1883 = _t1882 ? _t1882->len : 0u;
         for (uint32_t _t1883 = 0; _t1883 < _len__t1883; ++_t1883) {
             gd::GdVal lv_item = _t1882->data[_t1883];
-            (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance_171, nullptr, 0))}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_changeCritChancePercent_181, _ca, 1); })();
+            (void)([&]() { gd::GdVal _ca[] = {gd::gd_mul(lv_amount, this->fn_getChance(nullptr, 0))}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_changeCritChancePercent_181, _ca, 1); })();
         }
     }
     return gd::GdVal::null();
@@ -4094,11 +3842,11 @@ gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::fn_onOpponentAttacked(co
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
     if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(gd::native_inline_call(gd_ctx, lv_damageRes, SYM_GEN_getDamage_1522, nullptr, 0), gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damageSource_24), SYM_GEN_canApplyLifesteal_1563, nullptr, 0))) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::gd_in(gd::native_inline_get_prop(gd_ctx, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damageSource_24), SYM_GEN_origin_1546), this->f_affectedItems_dict))) : gd::GdVal::from_bool(false)))) {
-        gd::GdVal lv_lifestealFactor = gd::gd_mul(gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[6])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), gd::GdVal::from_float(100.0)), gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0));
+        gd::GdVal lv_lifestealFactor = gd::gd_mul(gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[6])}; return this->fn_getP_m(_ca, 1); })(), gd::GdVal::from_float(100.0)), gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getLucky_1237, nullptr, 0));
         if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_lifestealFactor, gd::GdVal::from_int(0LL))))) {
             lv_lifestealFactor = gd::gd_min(lv_lifestealFactor, this->f_maxLifesteal);
             gd::GdVal lv_lifesteal = gd::gd_max(gd::GdVal::from_int(1LL), gd::gd_mul(gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), lv_lifestealFactor));
-            (void)([&]() { gd::GdVal _ca[] = {lv_lifesteal, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_heal_327, _ca, 2); })();
+            (void)([&]() { gd::GdVal _ca[] = {lv_lifesteal, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_event_1517)}; return this->fn_heal(_ca, 2); })();
         }
     }
     return gd::GdVal::null();
@@ -4106,7 +3854,7 @@ gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::fn_onOpponentAttacked(co
 gd::GdVal Gd__gd_core_items__Exclusive__VampiricCollar::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__RangerCollar::fn__readyInit(nullptr, 0); })();
-    this->f_maxLifesteal = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_maxLifesteal = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[61])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__Exclusive__VampiricCollar(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__Exclusive__VampiricCollar>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,550u); return object; }
@@ -4121,14 +3869,7 @@ gd::GdVal Gd__gd_core_items__FannyPack::get_static_const_or_enum(gd::BattleCtx& 
     return Gd__gd_core_items__Bag::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__FannyPack::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__FannyPack::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -4169,23 +3910,23 @@ gd::GdVal Gd__gd_core_items__FannyPack::fn_onCombatStart(const gd::GdVal* _args,
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_active = gd::GdVal::from_bool(false);
     gd::GdVal lv_totalSpeed = this->f_speedBonus;
-    if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[101])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })()}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_isTypeInInventory_805, _ca, 1); })())) {
+    if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[101])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })()}; return this->fn_isTypeInInventory(_ca, 1); })())) {
         lv_totalSpeed = gd::gd_add(gd_ctx, lv_totalSpeed, gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[55])}; return gd::native_inline_call(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[101])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })(), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0)));
     }
     {
-        gd::GdVal _t1884 = gd::gd_iter_seq(gd_ctx.arena, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getItemsInside_924, nullptr, 0));
+        gd::GdVal _t1884 = gd::gd_iter_seq(gd_ctx.arena, this->fn_getItemsInside(nullptr, 0));
         gd::GdArr* _t1885 = (_t1884.kind == gd::GdVal::Kind::Arr) ? _t1884.arr : nullptr;
         uint32_t _len__t1886 = _t1885 ? _t1885->len : 0u;
         for (uint32_t _t1886 = 0; _t1886 < _len__t1886; ++_t1886) {
             gd::GdVal lv_item = _t1885->data[_t1886];
-            if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {lv_item}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_canApplyEffect_920, _ca, 1); })())) {
+            if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {lv_item}; return this->fn_canApplyEffect(_ca, 1); })())) {
                 (void)([&]() { gd::GdVal _ca[] = {lv_totalSpeed}; return gd::native_inline_call(gd_ctx, lv_item, SYM_GEN_addSpeed_273, _ca, 1); })();
                 lv_active = gd::GdVal::from_bool(true);
             }
         }
     }
     if (gd::native_scalar_truth(lv_active)) {
-        (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+        (void)this->fn_activate(nullptr, 0);
     }
     return gd::GdVal::null();
 }
@@ -4198,7 +3939,7 @@ gd::GdVal Gd__gd_core_items__FannyPack::fn_canApplyEffect(const gd::GdVal* _args
 gd::GdVal Gd__gd_core_items__FannyPack::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Bag::fn__readyInit(nullptr, 0); })();
-    this->f_speedBonus = gd::gd_div(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0), gd::GdVal::from_int(100LL));
+    this->f_speedBonus = gd::gd_div(gd_ctx, this->fn_getP1(nullptr, 0), gd::GdVal::from_int(100LL));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__FannyPack(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__FannyPack>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,567u); return object; }
@@ -4215,14 +3956,7 @@ gd::GdVal Gd__gd_core_items__HeartContainer::get_static_const_or_enum(gd::Battle
     return Gd__gd_core_items__Item::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__HeartContainer::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__HeartContainer::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -4271,32 +4005,32 @@ bool Gd__gd_core_items__HeartContainer::call_static_fn(gd::BattleCtx& gd_ctx, gd
 }
 gd::GdVal Gd__gd_core_items__HeartContainer::fn_onPrepare(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), gd::GdVal::from_str(&battle_string_literals[102]), gd::GdVal::from_str(&battle_string_literals[103])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_setState(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_character(nullptr, 0), gd::GdVal::from_str(&battle_string_literals[102]), gd::GdVal::from_str(&battle_string_literals[103])}; return this->fn_connectForCombat(_ca, 3); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__HeartContainer::fn_doCooldownEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveRegeneration_214, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return this->fn_giveRegeneration(_ca, 1); })();
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__HeartContainer::fn_onRegenChanged(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_amount = (_argc > 0) ? _args[0] : gd::GdVal::null();
     gd::GdVal lv_event = (_argc > 1) ? _args[1] : gd::GdVal::null();
-    if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_amount, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_activated)))) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_getRegeneration_1233, nullptr, 0), this->f_regenNeeded)))) : gd::GdVal::from_bool(false)))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(true), gd::GdVal::from_bool(true)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_setState_382, _ca, 2); })();
-        (void)([&]() { gd::GdVal _ca[] = {this->f_regenNeeded, lv_event}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_useRegeneration_346, _ca, 2); })();
-        (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[104])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_m_189, _ca, 1); })(), lv_event}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveMaxHealth_317, _ca, 2); })();
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP4_266, nullptr, 0), lv_event}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveEmpower_217, _ca, 2); })();
-        (void)([&]() { gd::GdVal _ca[] = {gd::gd_div(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP5_267, nullptr, 0), gd::GdVal::from_float(100.0))}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_character_74, nullptr, 0), SYM_GEN_addHealingEfficiency_1182, _ca, 1); })();
+    if (gd::native_scalar_truth((gd::native_scalar_truth((gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_amount, gd::GdVal::from_int(0LL)))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(!gd::native_scalar_truth(this->f_activated)))) : gd::GdVal::from_bool(false))) ? gd::GdVal::from_bool(gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_ge(gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_getRegeneration_1233, nullptr, 0), this->f_regenNeeded)))) : gd::GdVal::from_bool(false)))) {
+        (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(true), gd::GdVal::from_bool(true)}; return this->fn_setState(_ca, 2); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_regenNeeded, lv_event}; return this->fn_useRegeneration(_ca, 2); })();
+        (void)([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[104])}; return this->fn_getP_m(_ca, 1); })(), lv_event}; return this->fn_giveMaxHealth(_ca, 2); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_getP4(nullptr, 0), lv_event}; return this->fn_giveEmpower(_ca, 2); })();
+        (void)([&]() { gd::GdVal _ca[] = {gd::gd_div(gd_ctx, this->fn_getP5(nullptr, 0), gd::GdVal::from_float(100.0))}; return gd::native_inline_call(gd_ctx, this->fn_character(nullptr, 0), SYM_GEN_addHealingEfficiency_1182, _ca, 1); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__HeartContainer::fn_onShopEntered(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_onStateChanged_383, _ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::GdVal::from_bool(false)}; return this->fn_onStateChanged(_ca, 1); })();
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__HeartContainer::fn_onStateChanged(const gd::GdVal* _args, int _argc) {
@@ -4315,7 +4049,7 @@ gd::GdVal Gd__gd_core_items__HeartContainer::fn_onStateChanged(const gd::GdVal* 
 gd::GdVal Gd__gd_core_items__HeartContainer::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Item::fn__readyInit(nullptr, 0); })();
-    this->f_regenNeeded = gd::gd_coerce_int(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0));
+    this->f_regenNeeded = gd::gd_coerce_int(this->fn_getP2(nullptr, 0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__HeartContainer(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__HeartContainer>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,588u); return object; }
@@ -4332,14 +4066,7 @@ gd::GdVal Gd__gd_core_items__MagicStaff::get_static_const_or_enum(gd::BattleCtx&
     return Gd__gd_core_items__Weapon::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__MagicStaff::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__MagicStaff::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -4381,19 +4108,19 @@ bool Gd__gd_core_items__MagicStaff::call_static_fn(gd::BattleCtx& gd_ctx, gd::Sy
 gd::GdVal Gd__gd_core_items__MagicStaff::fn_onPreDealDamage_early(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     gd::GdVal lv_damageRes = (_argc > 0) ? _args[0] : gd::GdVal::null();
-    gd::GdVal lv_event = ([&]() { gd::GdVal _ca[] = {this->f_manaCost}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_tryUseMana_333, _ca, 1); })();
+    gd::GdVal lv_event = ([&]() { gd::GdVal _ca[] = {this->f_manaCost}; return this->fn_tryUseMana(_ca, 1); })();
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_ne(lv_event, gd::GdVal::null())))) {
         gd::set_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518, gd::gd_add(gd_ctx, gd::native_inline_get_prop(gd_ctx, lv_damageRes, SYM_GEN_damage_1518), this->f_tempDamBonus));
-        (void)([&]() { gd::GdVal _ca[] = {this->f_permDamBonus}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_addBonusDamage_161, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->f_permDamBonus}; return this->fn_addBonusDamage(_ca, 1); })();
     }
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__MagicStaff::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Weapon::fn__readyInit(nullptr, 0); })();
-    this->f_manaCost = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0);
-    this->f_tempDamBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0);
-    this->f_permDamBonus = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP3_265, nullptr, 0);
+    this->f_manaCost = this->fn_getP1(nullptr, 0);
+    this->f_tempDamBonus = this->fn_getP2(nullptr, 0);
+    this->f_permDamBonus = this->fn_getP3(nullptr, 0);
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__MagicStaff(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__MagicStaff>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,608u); return object; }
@@ -4409,14 +4136,7 @@ gd::GdVal Gd__gd_core_items__PotionBelt::get_static_const_or_enum(gd::BattleCtx&
     return Gd__gd_core_items__Bag::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__PotionBelt::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__PotionBelt::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -4461,16 +4181,16 @@ gd::GdVal Gd__gd_core_items__PotionBelt::fn_onPrepare(const gd::GdVal* _args, in
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     this->f_numConsumed = gd::gd_coerce_int(gd::GdVal::from_int(0LL));
     (void)gd::native_inline_call(gd_ctx, this->f_affectedPotions, gd::SYM_clear, nullptr, 0);
-    gd::GdVal lv_affectedItems = gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getItemsInside_924, nullptr, 0);
+    gd::GdVal lv_affectedItems = this->fn_getItemsInside(nullptr, 0);
     {
         gd::GdVal _t1887 = gd::gd_iter_seq(gd_ctx.arena, lv_affectedItems);
         gd::GdArr* _t1888 = (_t1887.kind == gd::GdVal::Kind::Arr) ? _t1887.arr : nullptr;
         uint32_t _len__t1889 = _t1888 ? _t1888->len : 0u;
         for (uint32_t _t1889 = 0; _t1889 < _len__t1889; ++_t1889) {
             gd::GdVal lv_item = _t1888->data[_t1889];
-            if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {lv_item}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_canApplyEffect_920, _ca, 1); })())) {
+            if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {lv_item}; return this->fn_canApplyEffect(_ca, 1); })())) {
                 (void)([&]() { gd::GdVal _ca[] = {lv_item}; return gd::native_inline_call(gd_ctx, this->f_affectedPotions, gd::SYM_push_back, _ca, 1); })();
-                (void)([&]() { gd::GdVal _ca[] = {lv_item, gd::GdVal::from_str(&battle_string_literals[105]), gd::GdVal::from_str(&battle_string_literals[106])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_connectForCombat_500, _ca, 3); })();
+                (void)([&]() { gd::GdVal _ca[] = {lv_item, gd::GdVal::from_str(&battle_string_literals[105]), gd::GdVal::from_str(&battle_string_literals[106])}; return this->fn_connectForCombat(_ca, 3); })();
             }
         }
     }
@@ -4487,18 +4207,18 @@ gd::GdVal Gd__gd_core_items__PotionBelt::fn_onPotionEmptied(const gd::GdVal* _ar
         lv_active = gd::GdVal::from_bool(true);
     }
     else if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::native_scalar_eq(this->f_numConsumed, gd::GdVal::from_int(4LL))))) {
-        (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_cleanseRandomDebuffs_356, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {this->fn_getP1(nullptr, 0)}; return this->fn_cleanseRandomDebuffs(_ca, 1); })();
         lv_active = gd::GdVal::from_bool(true);
     }
-    if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[101])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })()}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_isTypeInInventory_805, _ca, 1); })())) {
+    if (gd::native_scalar_truth(([&]() { gd::GdVal _ca[] = {([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[101])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })()}; return this->fn_isTypeInInventory(_ca, 1); })())) {
         lv_numBuffs = gd::gd_add(gd_ctx, lv_numBuffs, gd::gd_coerce_int(([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[67])}; return gd::native_inline_call(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[101])}; return gd::native_inline_call(gd_ctx, gd::native_inline_get_prop(gd_ctx, this->f_ctx, SYM_GEN_item_book_1421), SYM_GEN_getDescriptor_1660, _ca, 1); })(), SYM_GEN_getP_188, _ca, 1); })()));
         lv_active = gd::GdVal::from_bool(true);
     }
     if (gd::native_scalar_truth(gd::GdVal::from_bool(gd::gd_gt(lv_numBuffs, gd::GdVal::from_int(0LL))))) {
-        (void)([&]() { gd::GdVal _ca[] = {lv_numBuffs}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveRandomBuffs_369, _ca, 1); })();
+        (void)([&]() { gd::GdVal _ca[] = {lv_numBuffs}; return this->fn_giveRandomBuffs(_ca, 1); })();
     }
     if (gd::native_scalar_truth(lv_active)) {
-        (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+        (void)this->fn_activate(nullptr, 0);
     }
     return gd::GdVal::null();
 }
@@ -4524,14 +4244,7 @@ gd::GdVal Gd__gd_core_items__StoneHelm::get_static_const_or_enum(gd::BattleCtx& 
     return Gd__gd_core_items__LeatherHelm::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__StoneHelm::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__StoneHelm::get_prop(gd::SymId prop, gd::GdVal& out) const {
     return Gd__gd_core_items__LeatherHelm::get_prop(prop, out);
@@ -4562,12 +4275,12 @@ bool Gd__gd_core_items__StoneHelm::call_static_fn(gd::BattleCtx& gd_ctx, gd::Sym
 }
 gd::GdVal Gd__gd_core_items__StoneHelm::fn_getStunProtectChance(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getChance2_172, nullptr, 0);
+    return this->fn_getChance2(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__StoneHelm::fn_onCombatStart(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveBlock_203, nullptr, 0);
+    (void)this->fn_giveBlock(nullptr, 0);
     (void)([&]() {  return this->Gd__gd_core_items__LeatherHelm::fn_onCombatStart(nullptr, 0); })();
     return gd::GdVal::null();
 }
@@ -4589,14 +4302,7 @@ gd::GdVal Gd__gd_core_items__White_EyesBlueDragon::get_static_const_or_enum(gd::
     return Gd__gd_core_items__Card::get_static_const_or_enum(gd_ctx, prop);
 }
 bool Gd__gd_core_items__White_EyesBlueDragon::get_static_prop_fn(gd::SymId prop, gd::GdVal& out) {
-    static thread_local gd::BattleCtx s_const_ctx(1u << 16);
-    s_const_ctx.arena.reset();
-    gd::GdVal r = get_static_const_or_enum(s_const_ctx, prop);
-    if (r.kind == gd::GdVal::Kind::Enum || r.kind == gd::GdVal::Kind::Int || r.kind == gd::GdVal::Kind::Float || r.kind == gd::GdVal::Kind::Bool || r.kind == gd::GdVal::Kind::Vec2 || r.kind == gd::GdVal::Kind::ClassRef) { out = r; return true; }
-    if (r.kind == gd::GdVal::Kind::Str && r.str) { out = gd::GdVal::from_str(gd::make_static_str(std::string_view(r.str->data, r.str->len))); return true; }
-    if (r.kind == gd::GdVal::Kind::Arr && r.arr) { out = gd::GdVal::from_arr(r.arr->duplicate(gd::static_arena(), true)); return true; }
-    if (r.kind == gd::GdVal::Kind::Dict && r.dict) { out = gd::GdVal::from_dict(r.dict->duplicate(gd::static_arena(), true)); return true; }
-    return false;
+    return gd::eval_static_prop_fallback(prop, &get_static_const_or_enum, out);
 }
 bool Gd__gd_core_items__White_EyesBlueDragon::get_prop(gd::SymId prop, gd::GdVal& out) const {
     switch (prop) {
@@ -4635,16 +4341,16 @@ bool Gd__gd_core_items__White_EyesBlueDragon::call_static_fn(gd::BattleCtx& gd_c
 }
 gd::GdVal Gd__gd_core_items__White_EyesBlueDragon::fn_doRevealEffect(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getBlock_204, nullptr, 0), gd::gd_mul(gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP1_263, nullptr, 0), this->f_chainPosition))}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_giveBlock_203, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP2_264, nullptr, 0)}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_inflictCold_351, _ca, 1); })();
-    (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->f_damReduction)}; return gd::native_inline_call(gd_ctx, gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_opponent_75, nullptr, 0), SYM_GEN_changeEffectDamageFactor_1281, _ca, 1); })();
-    (void)gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_activate_150, nullptr, 0);
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_add(gd_ctx, this->fn_getBlock(nullptr, 0), gd::gd_mul(this->fn_getP1(nullptr, 0), this->f_chainPosition))}; return this->fn_giveBlock(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {this->fn_getP2(nullptr, 0)}; return this->fn_inflictCold(_ca, 1); })();
+    (void)([&]() { gd::GdVal _ca[] = {gd::gd_neg(this->f_damReduction)}; return gd::native_inline_call(gd_ctx, this->fn_opponent(nullptr, 0), SYM_GEN_changeEffectDamageFactor_1281, _ca, 1); })();
+    (void)this->fn_activate(nullptr, 0);
     return gd::GdVal::null();
 }
 gd::GdVal Gd__gd_core_items__White_EyesBlueDragon::fn__readyInit(const gd::GdVal* _args, int _argc) {
     gd::BattleCtx& gd_ctx = *this->rt_ctx_;
     (void)([&]() {  return this->Gd__gd_core_items__Card::fn__readyInit(nullptr, 0); })();
-    this->f_damReduction = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[83])}; return gd::native_inline_call(gd_ctx, gd::GdVal::from_obj(this), SYM_GEN_getP_188, _ca, 1); })(), gd::GdVal::from_float(100.0));
+    this->f_damReduction = gd::gd_div(gd_ctx, ([&]() { gd::GdVal _ca[] = {gd::GdVal::from_str(&battle_string_literals[83])}; return this->fn_getP(_ca, 1); })(), gd::GdVal::from_float(100.0));
     return gd::GdVal::null();
 }
 static gd::GdObj* _alloc_Gd__gd_core_items__White_EyesBlueDragon(gd::BattleCtx& ctx) { auto* object=ctx.arena.make<Gd__gd_core_items__White_EyesBlueDragon>(&ctx); if(ctx.native_resolved_dispatch)gd::native_resolved_seed(object,669u); return object; }

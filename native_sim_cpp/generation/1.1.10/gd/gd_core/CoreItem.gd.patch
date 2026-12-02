@@ -1,0 +1,179 @@
+--- a/gd_core/CoreItem.gd
++++ b/gd_core/CoreItem.gd
+@@ -106,6 +106,8 @@
+ var _grid = null
+ var _behavior = null
+ var _cooldown_active := false
++var _cooldown_changed_epoch := -1
++var _cooldown_blocked_epoch := -1
+ 
+ # 里程碑 1 新增字段（对齐 Item.gd:372/385/468）
+ var dynamicTypes: Dictionary = {}       # 动态类型记账（addDynamicType/removeDynamicType）
+@@ -368,7 +370,11 @@
+ 
+ 
+ func getStackSpeedMods() -> float:
+-	return (character().getHeat() - character().getCold()) * 0.02
++	# ★ A-1（§C-2，2026-11-11）：本地绑定 character()——两次调用之间无任何
++	#   状态改变语句，必返回同一实例（纯读属性链）；省 1 次虚派发+属性链
++	#   （§C-1: getStackSpeedMods 7.2 万次/3 场 × 每次 2 次 character()）。
++	var ch = character()
++	return (ch.getHeat() - ch.getCold()) * 0.02
+ 
+ 
+ func hasCooldown() -> bool:
+@@ -380,15 +386,22 @@
+ 
+ 
+ func setCooldownActive(active: bool) -> void :
++	if _cooldown_active != active and ctx.in_item_physics_pass:
++		var epoch: int = ctx.timer_pass_epoch
++		if _cooldown_changed_epoch != epoch:
++			# Only nodes enabled at the start of this pass are in its snapshot.
++			_cooldown_changed_epoch = epoch
++			if active:
++				_cooldown_blocked_epoch = epoch
+ 	_cooldown_active = active
+ 
+ 
+ func activateCooldown() -> void :
+-	_cooldown_active = true
++	setCooldownActive(true)
+ 
+ 
+ func deactivateCooldown() -> void :
+-	_cooldown_active = false
++	setCooldownActive(false)
+ 
+ 
+ func getBaseCooldown() -> float:
+@@ -693,9 +706,12 @@
+ 	#   逐抽对位实证：同 tick 内先抽完全部冷却触发，再依 registry 次序发计时器）。
+ 	if not _cooldown_active:
+ 		return
++	if _cooldown_blocked_epoch >= 0 and _cooldown_blocked_epoch == ctx.timer_pass_epoch:
++		return
+ 	if not character().isStunned():
+ 		triggerTime -= delta * getSpeed()
+-		ctx.hooks.showCooldown(self, 1.0 - (triggerTime / iterationCooldown))
++		if ctx.show_cooldown_progress:
++			ctx.hooks.showCooldown(self, 1.0 - (triggerTime / iterationCooldown))
+ 		if triggerTime <= 0:
+ 			trigger()
+ 
+@@ -787,7 +803,10 @@
+ 		#   **整段移除**——20 场 flk_delay 的真因 = Coins 类无根脚本覆盖场景
+ 		#   的装配多抽（见 setup() 的 sceneDepth 语义修复），链位对齐后装配期
+ 		#   抽出的 delay 与神谕逐位一致（run101354 Burning Coal=2.2284 复现）。
+-		ctx.callDelayed(self, "flickerPlayAni", float(flicker_delay))
++		if ctx.training_start and character() != null:
++			ctx.addTrainingFlicker(self, float(flicker_delay))
++		else:
++			ctx.callDelayed(self, "flickerPlayAni", float(flicker_delay))
+ 		# ★ np25 flicker 派发定谳探针（双门控零耗）：与 oracle FLKSTUB 桩对称——
+ 		#   delay 抽后的链状态快照，供 state→PCG 前向模拟数精确链位。
+ 		ctx.rng.trace_diag("FLKREG", String(descriptor.identifier) + "/ot" + str(int(ownerType)),
+@@ -856,19 +875,11 @@
+ # ─────────────────────── 触发（对齐 4416-4451） ───────────────────────
+ 
+ func checkTriggerCount(limit: int) -> bool:
+-	# ★ np33（run899_r18 MrStruggles 熔断定谳）：oracle 的比较基准 Util.time 是
+-	#   **进程钟**——战斗开跑时已累积装配耗时（fW3fin 实测 run733 起点 t=42.13s，
+-	#   远超任何 limit），故 `Util.time > triggersThisFrame(≤10)` 恒真 → 每次
+-	#   调用都走重置分支 → **受控神谕语义=limit 恒不熔断**。gd 的 ctx.time 是
+-	#   战斗钟（0 起）→ 战斗前 10s 内 `time > count` 恒 false → else 分支计数
+-	#   累积到 limit 后**永久熔断**（run899：MS onDebuffed 133 次进、rollChance
+-	#   仅 t=0 前 10 次、MSWIN 桩 6 次后全灭）。★ np47（2026-11-07）：np46 净化
+-	#   重录（逐案隔离 §6m82）后 oracle 的 Util.time 同样从 0 起（战斗钟）→ 真实
+-	#   语义回归：战斗前 limit 秒内计数累积、超限熔断（run899/977 反弹预算面）。
+-	#   修=去掉 +40 偏移，两侧同为战斗钟直比。
+-	if ctx.time > triggersThisFrame:
++	# The original compares the process physics clock with the trigger count.
++	var util_time: float = ctx.replay_util_time + ctx.time
++	if util_time > triggersThisFrame:
+ 		triggersThisFrame = 1
+-		lastTriggerTime = ctx.time
++		lastTriggerTime = util_time
+ 	else:
+ 		triggersThisFrame += 1
+ 		if triggersThisFrame > limit:
+@@ -2129,24 +2140,17 @@
+ 	opponent().takeFatigueDamage(self)
+ 
+ 
+-# 电荷体：ElectricalCharge 的战斗语义面（Items/ElectricalCharge.gd:32-34 的
+-# lastChargedItem/curChargedItem；受控神谕只发生同步入格，见 sendCharge 注释）
++# ElectricalCharge's path and occupancy state; no scene or particles.
+ class CoreElectricalCharge:
+ 	var lastChargedItem = null
+ 	var curChargedItem = null
+-
+-
+-# 对齐 Item.gd:5147-5156 + Items/ElectricalCharge.gd:97-215 的战斗语义面。
+-# 原版在此发射一枚**真实电荷体**：ElectricalCharge.start 的 i==0 分支
+-# （ElectricalCharge.gd:146-149）立即同步调用 onNewCellEntered(1)——受格物品
+-# chargeReceived/chargeLeft（Resistor 的 heat、Charge Splitter 的接力都在这）
+-# + 发射物自身 onChargeEnteredCell 的速度类 buff（Battery/ChargeSplitter）。
+-# 后续 cell（2..size-1）的入格由 SceneTreeTween 延时 callback 驱动；受控神谕
+-# 的阻塞 tick 循环不处理 tween（oracle_fight.gd 手动驱动面只有 Timer/
+-# SceneTreeTimer，见其 harness_notes [M1]/[M2]），多 cell 入格从不发生——
+-# run1160_r18 语料实证：全 stream 除 t=0 同步入格连锁外无任何电荷入格事件
+-# （19 个 heat 里 12 个 t=0，其余全部来自 Bazooka 等重发射，0 个落在
+-# durPerCell 的整数倍时刻）。内核与神谕同约定：只复刻同步段。
++	var inventoryCells: Array = []
++	var callbackDelays: Array = []
++	var elapsed := 0.0
++	var nextCell := 2
++	var active := true
++
++
+ func sendCharge(durPerTile: float, cells: Array, speedFactor: float, event):
+ 	var chargeDuration = durPerTile * (cells.size() - 1)
+ 	# ElectricalCharge.start（:141-142）：inventoryCells =
+@@ -2158,7 +2162,17 @@
+ 	#   送电荷的 7 件物品（Battery/ChargeSplitter/CogBadge/ConTrapTron/
+ 	#   Generator/LightningStaff/ManaCrystal）全部 1×1，无 fixture 归一化位移项。
+ 	var inv_cells := _chargeInventoryCells(cells)
+-	_chargeEnterCell(CoreElectricalCharge.new(), 1, inv_cells)
++	var charge = CoreElectricalCharge.new()
++	charge.inventoryCells = inv_cells
++	var half_cell_duration = 0.5 * (chargeDuration / speedFactor) / (cells.size() - 1)
++	var delay := 0.0
++	for i in cells.size() - 1:
++		delay += half_cell_duration
++		delay += half_cell_duration
++		charge.callbackDelays.append(_f32eng(delay))
++	# Registration precedes synchronous entry: a receiver may emit another charge.
++	ctx.registerMotion(1, self, charge)
++	_chargeEnterCell(charge, 1, inv_cells)
+ 	# charge.logEvent → CombatLog.logElectricalCharge（CombatLog.gd:1212-1223）：
+ 	# 表现记录 + 成就计数，不进 events、不消耗 rng
+ 	ctx.hooks.sendCharge(self, cells, chargeDuration / speedFactor, event)
+@@ -3881,9 +3895,27 @@
+ #   这类回调**基类并没有定义**，写死方法名会解析失败。原版同样是动态语义
+ #   （`me = self` 未标注类型 → Item.gd:3400 `me.onCombatStart()`）。
+ # ★ 回落名单与 `_hasBehaviorMethod` 共用，且只含基类未定义的名字，杜绝自我递归。
++
++
+ func _behavior_call(methodName: String, args: Array = []):
+ 	if _behavior != null:
+ 		return _behavior.callBehavior(self, methodName, args)
+ 	if methodName in SELF_BEHAVIOR_METHODS and has_method(methodName):
+ 		return callv(methodName, args)
+ 	return null
++
++static func _f32eng(value: float) -> float:
++	var packed := PoolRealArray()
++	packed.append(value)
++	return packed[0]
++
++func _tickChargePath(charge, delta: float) -> void:
++	charge.elapsed = _f32eng(charge.elapsed + delta)
++	while charge.nextCell <= charge.inventoryCells.size():
++		if charge.elapsed < charge.callbackDelays[charge.nextCell - 2]:
++			return
++		_chargeEnterCell(charge, charge.nextCell, charge.inventoryCells)
++		charge.nextCell += 1
++	charge.active = false
++	charge.lastChargedItem = null
++	charge.curChargedItem = null

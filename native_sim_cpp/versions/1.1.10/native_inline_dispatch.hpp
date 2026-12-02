@@ -25,8 +25,8 @@ inline bool native_trace_diag_enabled(const GdVal& ctx_val) {
 }
 using NativeResolvedFn = GdVal (*)(GdObj*, const GdVal*, int);
 using NativePropertyFn = GdVal GdObj::*;
-struct NativePropertyRow { std::array<NativePropertyFn,64> getters; };
-struct NativeSecondaryRow { std::array<NativeResolvedFn,160> methods; };
+struct NativePropertyRow { std::array<NativePropertyFn,82> getters; };
+struct NativeSecondaryRow { std::array<NativeResolvedFn,192> methods; };
 struct NativeMethodRow { const GdClassMeta* metadata; const NativePropertyRow* properties; const NativeSecondaryRow* secondary; uint64_t type_mask; std::array<NativeResolvedFn,128> methods; };
 inline constexpr auto native_resolved_slots=[] { std::array<int8_t,static_cast<size_t>(SYM_GEN_Dragon_2878)+1> value{}; value.fill(-1);
     value[SYM_GEN_trigger_143]=0;
@@ -321,6 +321,38 @@ inline constexpr auto native_secondary_slots=[] {
     value[SYM_GEN_logEvent_1357]=157;
     value[SYM_GEN_emitAndLog_1594]=158;
     value[SYM_GEN_defer_1482]=159;
+    value[SYM_GEN_setParam_1574]=160;
+    value[SYM_GEN_getParam_1575]=161;
+    value[SYM_GEN_createEvent_1354]=162;
+    value[SYM_GEN_getOrigin_1580]=163;
+    value[SYM_GEN_setTarget_1573]=164;
+    value[SYM_GEN_getP4_266]=165;
+    value[SYM_GEN_onAfterEffectFinished_145]=166;
+    value[SYM_GEN_stop_1780]=167;
+    value[SYM_GEN_start_1779]=168;
+    value[SYM_GEN_newItemTimer_135]=169;
+    value[SYM_GEN_getItems_1603]=170;
+    value[SYM_GEN_giveVampirism_210]=171;
+    value[SYM_GEN_getBuffs_1390]=172;
+    value[SYM_GEN_getDebuffs_1391]=173;
+    value[SYM_GEN_reduceSpeed_274]=174;
+    value[SYM_GEN_changeVaryingDamage_162]=175;
+    value[SYM_GEN_getP5_267]=176;
+    value[SYM_GEN_getGemPower_973]=177;
+    value[SYM_GEN_useRegeneration_346]=178;
+    value[SYM_GEN_dealEffectDamage_221]=179;
+    value[SYM_GEN_changeStaminaFactor_305]=180;
+    value[SYM_GEN_getAffectedItemsInside_927]=181;
+    value[SYM_GEN_truth_1389]=182;
+    value[SYM_GEN_insertCounter_452]=183;
+    value[SYM_GEN_addCritChancePercent_179]=184;
+    value[SYM_GEN_giveBuffPower_303]=185;
+    value[SYM_GEN_useLucky_350]=186;
+    value[SYM_GEN_getFirstAffectedItem_428]=187;
+    value[SYM_GEN_canBlock_291]=188;
+    value[SYM_GEN_useHeat_354]=189;
+    value[SYM_GEN_deactivateCooldown_99]=190;
+    value[SYM_GEN_insertParameter_644]=191;
     return value;
 }();
 bool native_resolved_row_matches(const GdObj*,const NativeMethodRow*);
@@ -422,6 +454,24 @@ inline constexpr auto native_property_slots=[] { std::array<int8_t,static_cast<s
     value[SYM_GEN_accuracy_1545]=61;
     value[SYM_GEN_params_1570]=62;
     value[SYM_GEN_ctx_3]=63;
+    value[SYM_GEN_elapsed_1651]=64;
+    value[SYM_GEN_callbackDelays_1650]=65;
+    value[SYM_GEN_inventoryCells_1649]=66;
+    value[SYM_GEN_active_1653]=67;
+    value[SYM_GEN__visual_kind_1123]=68;
+    value[SYM_GEN__visual_generation_1125]=69;
+    value[SYM_GEN_id_1566]=70;
+    value[SYM_GEN_chance_1681]=71;
+    value[SYM_GEN_paramBases_1712]=72;
+    value[SYM_GEN_minDamage_1542]=73;
+    value[SYM_GEN_maxDamage_1543]=74;
+    value[SYM_GEN_flags_1547]=75;
+    value[SYM_GEN_critChancePercent_15]=76;
+    value[SYM_GEN_chance2_1682]=77;
+    value[SYM_GEN_below_master_1414]=78;
+    value[SYM_GEN_target_1569]=79;
+    value[SYM_GEN_timestamp_1567]=80;
+    value[SYM_GEN_parentEvent_1568]=81;
     return value; }();
 bool try_native_resolved_property(BattleCtx&,GdObj*,SymId,GdVal&);
 void native_inline_property_hit(unsigned);
@@ -462,6 +512,9 @@ __attribute__((always_inline)) inline
 inline
 #endif
 GdVal native_inline_call(BattleCtx& ctx,const GdVal& recv,SymId method,const GdVal* args,int argc) {
+    if(recv.kind==GdVal::Kind::Obj && recv.obj==ctx.native_hooks_ptr && ctx.native_hooks_ptr && method!=SYM_GEN_logEvent_1357 && recv.obj->has_own_method(method)) {
+        return GdVal::null();
+    }
     const int slot=method<native_resolved_slots.size()?native_resolved_slots[method]:-1;
     const int sec_slot=slot<0 && method<native_secondary_slots.size()?native_secondary_slots[method]:-1;
     if((slot>=0 || sec_slot>=0) && ctx.native_resolved_dispatch && recv.kind==GdVal::Kind::Obj && recv.obj) {

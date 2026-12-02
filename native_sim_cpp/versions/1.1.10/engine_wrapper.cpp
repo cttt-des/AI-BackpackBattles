@@ -21,6 +21,7 @@
 #include "gen/hdrs/Gd__gd_core__CoreCombat.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreContext.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreHooks.hpp"
+#include "gen/hdrs/Gd__gd_core__CoreEvent.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreItem.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreItemBook.hpp"
 #include "gen/hdrs/Gd__gd_core__CoreItemData.hpp"
@@ -280,13 +281,13 @@ static std::string dbg_item_identifier(gd::GdObj* item) {
 static DbgGemOrigin dbg_gem_origin(const gd::GdVal& origin) {
     DbgGemOrigin result;
     if (origin.kind != gd::GdVal::Kind::Obj || !origin.obj) return result;
-    auto* gem = dynamic_cast<Gd__gd_core__CoreItem*>(origin.obj);
+    auto* gem = origin.obj->meta()->is_subclass_of(&META_Gd__gd_core__CoreItem) ? static_cast<Gd__gd_core__CoreItem*>(origin.obj) : nullptr;
     if (!gem || gem->f_ownerType.as_int() != 7) return result;
     result.is_gem = true;
     gd::GdVal socket;
     if (!gem->get_prop(g_syms.socket, socket) || socket.kind != gd::GdVal::Kind::Obj || !socket.obj)
         return result;
-    auto* host = dynamic_cast<Gd__gd_core__CoreItem*>(socket.obj);
+    auto* host = socket.obj->meta()->is_subclass_of(&META_Gd__gd_core__CoreItem) ? static_cast<Gd__gd_core__CoreItem*>(socket.obj) : nullptr;
     if (!host || host->f_gems.kind != gd::GdVal::Kind::Arr || !host->f_gems.arr) return result;
     for (uint32_t i = 0; i < host->f_gems.arr->len; ++i) {
         const auto& equipped = host->f_gems.arr->data[i];
@@ -353,7 +354,7 @@ static void dbg_record_event(gd::BattleCtx& battle, gd::GdObj* ev) {
         line += "d:{}";
     DbgItemOrigin item_origin;
     if (g_dbg_item_origins && ov.kind == gd::GdVal::Kind::Obj && ov.obj) {
-        auto* item = dynamic_cast<Gd__gd_core__CoreItem*>(ov.obj);
+        auto* item = ov.obj->meta()->is_subclass_of(&META_Gd__gd_core__CoreItem) ? static_cast<Gd__gd_core__CoreItem*>(ov.obj) : nullptr;
         if (item && item->f_ownerType.as_int() != 7) item_origin.pending = item;
     }
     g_dbg_events.push_back(DbgEv{ts, type, std::move(line), dbg_gem_origin(ov), std::move(item_origin)});
@@ -387,9 +388,18 @@ struct NativeBattleHooks final : public Gd__gd_core__CoreHooks {
                 }
             }
             double dmg = 0.0;
-            gd::GdVal pv;
-            if (ev->get_prop(g_syms.params, pv) && pv.kind == gd::GdVal::Kind::Dict && pv.dict) {
-                dmg = pv.dict->get(gd::GdVal::from_str(g_syms.s_damage)).as_float();
+            if (ev->meta() == &META_Gd__gd_core__CoreEvent) {
+                auto* cev = static_cast<Gd__gd_core__CoreEvent*>(ev);
+                if (cev->native_has_damage_) {
+                    dmg = cev->native_damage_val_.as_float();
+                } else if (cev->f_params.kind == gd::GdVal::Kind::Dict && cev->f_params.dict && cev->f_params.dict->len) {
+                    dmg = cev->f_params.dict->get(gd::GdVal::from_str(g_syms.s_damage)).as_float();
+                }
+            } else {
+                gd::GdVal pv;
+                if (ev->get_prop(g_syms.params, pv) && pv.kind == gd::GdVal::Kind::Dict && pv.dict) {
+                    dmg = pv.dict->get(gd::GdVal::from_str(g_syms.s_damage)).as_float();
+                }
             }
             if (pid == 0) {
                 gd_ctx.player_damage_dealt += dmg;
@@ -412,10 +422,19 @@ struct NativeBattleHooks final : public Gd__gd_core__CoreHooks {
             gd::GdVal targ;
             if (ev->get_prop(g_syms.target, targ) && !targ.is_null()) {
                 int pid = static_cast<int>(targ.as_int());
-                gd::GdVal pv;
                 double amt = 0.0;
-                if (ev->get_prop(g_syms.params, pv) && pv.kind == gd::GdVal::Kind::Dict && pv.dict) {
-                    amt = pv.dict->get(gd::GdVal::from_str(g_syms.s_amount)).as_float();
+                if (ev->meta() == &META_Gd__gd_core__CoreEvent) {
+                    auto* cev = static_cast<Gd__gd_core__CoreEvent*>(ev);
+                    if (cev->native_has_amount_) {
+                        amt = cev->native_amount_val_.as_float();
+                    } else if (cev->f_params.kind == gd::GdVal::Kind::Dict && cev->f_params.dict && cev->f_params.dict->len) {
+                        amt = cev->f_params.dict->get(gd::GdVal::from_str(g_syms.s_amount)).as_float();
+                    }
+                } else {
+                    gd::GdVal pv;
+                    if (ev->get_prop(g_syms.params, pv) && pv.kind == gd::GdVal::Kind::Dict && pv.dict) {
+                        amt = pv.dict->get(gd::GdVal::from_str(g_syms.s_amount)).as_float();
+                    }
                 }
                 if (pid == 0) gd_ctx.player_healing_done += amt;
                 else if (pid == 1) gd_ctx.opponent_healing_done += amt;
@@ -1111,6 +1130,7 @@ static void run_one_internal(
     if (g_dbg_enabled.load(std::memory_order_relaxed)) g_dbg_events.clear();  // 逐场清空（仅单线程语义）
 
     auto* hooks = battle.arena.make<NativeBattleHooks>(&battle);
+    battle.native_hooks_ptr = hooks;
     hooks->init_fields(battle);
     battle.native_timer_watch.trusted_hooks=hooks;
 
@@ -1711,17 +1731,20 @@ void gd_sim_run_batch_training(
 bool gd_native_character_snapshots_are_noop(const gd::GdVal& context) {
     if (g_syms.logEvent == SYM_GEN_snapshotCharacterStat_1387) return false;
     if (context.kind != gd::GdVal::Kind::Obj || !context.obj ||
-            &typeid(*context.obj) != &typeid(Gd__gd_core__CoreContext)) return false;
+            context.obj->meta() != &META_Gd__gd_core__CoreContext) return false;
+    const auto* ctx = context.obj->rt_ctx_;
     const auto& hooks = static_cast<Gd__gd_core__CoreContext*>(context.obj)->f_hooks;
-    return hooks.kind == gd::GdVal::Kind::Obj && hooks.obj &&
-        &typeid(*hooks.obj) == &typeid(NativeBattleHooks);
+    return ctx && ctx->native_hooks_ptr && hooks.kind == gd::GdVal::Kind::Obj && hooks.obj == ctx->native_hooks_ptr;
 }
 
 gd::GdVal gd_native_event_hooks_call(gd::BattleCtx& ctx,const gd::GdVal& hooks,gd::SymId method,const gd::GdVal* args,int argc) {
     if(hooks.kind!=gd::GdVal::Kind::Obj || !hooks.obj)return gd::call_method(ctx,hooks,method,args,argc);
-    if(ctx.native_event_audit && &typeid(*hooks.obj)!=&typeid(NativeBattleHooks)) {
-        ++ctx.native_event_counts[4];return gd::call_method(ctx,hooks,method,args,argc);
+    if(hooks.obj!=ctx.native_hooks_ptr) {
+        if(ctx.native_event_audit)++ctx.native_event_counts[4];
+        return gd::call_method(ctx,hooks,method,args,argc);
     }
+    if(method!=g_syms.logEvent && hooks.obj->has_own_method(method))return gd::GdVal::null();
+    if(method!=g_syms.logEvent)return gd::call_method(ctx,hooks,method,args,argc);
     gd::GdVal out=gd::GdVal::null();
     static_cast<NativeBattleHooks*>(hooks.obj)->NativeBattleHooks::call_method(ctx,method,args,argc,out);
     return out;

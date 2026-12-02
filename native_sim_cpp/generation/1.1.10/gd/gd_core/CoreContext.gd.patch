@@ -1,0 +1,406 @@
+--- a/gd_core/CoreContext.gd
++++ b/gd_core/CoreContext.gd
+@@ -28,7 +28,7 @@
+ 
+ # 帧率与固定步长（对齐 Godot 默认物理帧率 60Hz；原版 Item._physics_process 即此步长）
+ const PHYSICS_FPS := 60.0
+-const PHYSICS_DELTA := 1.0 / 60.0
++const PHYSICS_DELTA := 0.01666666753590107
+ 
+ # 对齐 Game.gd:201 `const COMBAT_DELAY = 2.5`
+ const COMBAT_DELAY := 2.5
+@@ -159,6 +159,7 @@
+ # 一次战斗的统计出口（供外部读取；不参与判定）
+ var out_of_stamina_count := 0  # 对齐 Game.numTimesOutOfStamina
+ var warn_unknown_api := true
++var show_cooldown_progress := false
+ 
+ # ── 延迟调用队列（替代原版的 call_deferred） ──
+ # 原版散落 6 处 call_deferred（Character.gd:968 重算体力上限、Item.gd:2035 旋转落位、
+@@ -174,6 +175,7 @@
+ 	util = CoreUtil.new(rng)
+ 	util._ctx = self
+ 	hooks = _hooks if _hooks != null else CoreHooks.new()
++	show_cooldown_progress = _hooks != null
+ 	bus = CoreEventBus.new()
+ 	bus._ctx = self
+ 	combat_log = CoreCombatLog.new()
+@@ -250,10 +252,41 @@
+ 	#   登记 SceneTreeTimer、由 drive_delayed 每 tick `e[1] -= dt` 递减驱动
+ 	#   （oracle_fight.gd:939-953），到期即派发。此前存绝对到期时刻 + time>=due
+ 	#   判定，使 tick 内注册的延迟比 oracle 晚 1 tick 到期（注册 tick 不递减）。
++	if replay_native_scene_delays:
++		delay = _nativeF32(delay)
+ 	_timed.push_back([obj, methodName, delay, binds])
+ 
+ 
++# Godot 3.6 SceneTreeTimer uses real_t for both the initial delay and each
++# subtraction. The initial tail fences off timers registered by callbacks.
++func _step_native_delays(delta: float) -> void:
++	var limit := _timed.size()
++	var read := 0
++	var write := 0
++	while read < limit:
++		var entry = _timed[read]
++		entry[2] = _nativeF32(entry[2] - delta)
++		if entry[2] < 0.0:
++			if not fight_ended and is_instance_valid(entry[0]):
++				entry[0].callv(entry[1], entry[3])
++		else:
++			if write != read:
++				_timed[write] = entry
++			write += 1
++		read += 1
++	if write != limit:
++		var end := _timed.size()
++		while read < end:
++			_timed[write] = _timed[read]
++			write += 1
++			read += 1
++		_timed.resize(write)
++
++
+ func _flushTimed() -> void :
++	if replay_native_scene_delays:
++		_step_native_delays(PHYSICS_DELTA)
++		return
+ 	# ★ kernel_r6：递减驱动语义（对齐 oracle_fight.gd drive_delayed：全部条目
+ 	#   -= dt，>0 保留，<=0 派发；派发处理基于快照，处理期间新登记不递减）。
+ 	#   帧末战斗已结束：到期条目按 oracle `if G.fightEnded: continue` 丢弃。
+@@ -326,10 +359,17 @@
+ 
+ 
+ func connectIdleFrameOnce(obj, methodName: String, args: Array = []) -> void :
+-	for call in _idle_frame_calls:
++	var position := _idle_frame_calls.size()
++	for i in range(_idle_frame_calls.size()):
++		var call = _idle_frame_calls[i]
+ 		if call[0] == obj and call[1] == methodName:
+ 			return
+-	_idle_frame_calls.push_back([obj, methodName, args])
++		# Godot idle_frame emits in receiver ObjectID order, then by method.
++		# Game creates the persistent Player before instancing the Opponent.
++		if position == _idle_frame_calls.size() and (obj == player or obj == opponent):
++			if (obj == player and call[0] == opponent) or (call[0] == obj and methodName < call[1]):
++				position = i
++	_idle_frame_calls.insert(position, [obj, methodName, args])
+ 
+ 
+ func flushIdleFrameCalls() -> void :
+@@ -358,3 +398,316 @@
+ 	if _emptyGrid == null:
+ 		_emptyGrid = CoreGrid.new(null)
+ 	return _emptyGrid
++
++
++# Shared initial replay state, observed before activation. Never read event truth.
++var activation_rng_state = null
++var idle_timer_initial: Array = []
++var timer_pass_epoch := 0
++var in_physics_timer_pass := false
++var in_item_physics_pass := false
++
++var replay_buff_state = null
++
++var replay_engine_rng = null
++var native_frame_rng := false
++var native_label_mode := 0
++var training_start := false
++var replay_native_scene_delays := false
++var _opening_delay_ready := []
++
++var replay_util_time := 0.0
++
++func setReplayInitial(activation_state, idle_left: Array, flickers = null, buff_state = null, engine_rng = null, scene_delays: bool = false, util_time: float = 0.0) -> void:
++	activation_rng_state = activation_state
++	idle_timer_initial = idle_left
++	flicker_initial = flickers
++	replay_buff_state = buff_state
++	replay_engine_rng = engine_rng
++	native_frame_rng = engine_rng != null
++	if native_frame_rng:
++		native_label_mode = int(engine_rng[4])
++	replay_native_scene_delays = scene_delays
++	replay_util_time = util_time
++
++func restoreEngineRng(activating: bool) -> void:
++	if replay_engine_rng == null:
++		return
++	var base := 2 if activating else 0
++	seed(int(replay_engine_rng[base]))
++	for i in range(int(replay_engine_rng[base + 1])):
++		randi()
++
++func collectCriticalLabels(has_item: bool) -> void:
++	if native_label_mode == 0 or native_label_mode == 1:
++		collectCriticalShake(false)
++	if has_item and (native_label_mode == 0 or native_label_mode == 2):
++		collectCriticalShake(true)
++
++# Fixed 60 Hz idle passes. Each visible rate-20 shake draws once every third
++# pass starting on pass three. A physics animation added during physics first
++# runs on the following pass. An item label therefore gets one extra shake
++# when born before the idle pass, compared with a callback born after idle.
++const CRITICAL_SHAKE_WINDOW := 72
++var _critical_shake_delta := []
++var _critical_shake_active := [0, 0, 0]
++var _critical_shake_frame := 0
++var _critical_shake_after_idle := true
++
++# Births observed at 60 Hz. The first ten draws can occur before the next physics pass.
++const MEGA_CLOVER_PARTICLE_DRAWS := [20, 10, 10, 10, 10, 10, 0, 10, 10]
++const LOVERS_PARTICLE_DRAWS := [20, 10, 10, 10, 10, 10, 10, 10, 10, 0, 10, 10, 10, 10]
++const LOVERS_PARTICLE_RESTART_DRAWS := [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 0, 10, 10, 10, 10]
++var _particle_draws := []
++var particle_draw_frame := 0
++var _particle_pending_draws := 0
++var _particle_before_physics := 0
++
++func scheduleParticleDraws(schedule: Array) -> void:
++	if not native_frame_rng:
++		return
++	var phase := 2 if _critical_shake_after_idle else 1
++	changeParticleDraws(schedule, particle_draw_frame, phase, 1)
++
++# phase 0: already visible; 1: redraw during idle; 2: redraw before physics.
++func changeParticleDraws(schedule: Array, start: int, phase: int, direction: int) -> void:
++	if _particle_draws.empty():
++		_particle_draws.resize(LOVERS_PARTICLE_RESTART_DRAWS.size())
++		for i in range(_particle_draws.size()):
++			_particle_draws[i] = 0
++	if phase == 2 and start == particle_draw_frame and _critical_shake_after_idle:
++		_particle_before_physics += direction * 10
++	for i in range(particle_draw_frame - start, schedule.size()):
++		var index: int = (start + i) % _particle_draws.size()
++		var count: int = schedule[i]
++		if i == 0 and phase == 2:
++			count -= 10
++		_particle_draws[index] += direction * count
++		_particle_pending_draws += direction * count
++
++func restartLoversParticleDraws(previous_frame: int, previous_phase: int, visible: bool) -> int:
++	# Joker can call the same card repeatedly. The original restarts its emitter.
++	var redraw_phase := 2 if _critical_shake_after_idle else 1
++	var pending_redraw := previous_frame == particle_draw_frame and previous_phase == redraw_phase
++	if previous_frame >= 0:
++		var previous := LOVERS_PARTICLE_RESTART_DRAWS if previous_phase == 0 else LOVERS_PARTICLE_DRAWS
++		changeParticleDraws(previous, previous_frame, previous_phase, -1)
++	if visible and not pending_redraw:
++		changeParticleDraws(LOVERS_PARTICLE_RESTART_DRAWS, particle_draw_frame, 0, 1)
++		return 0
++	changeParticleDraws(LOVERS_PARTICLE_DRAWS, particle_draw_frame, redraw_phase, 1)
++	return redraw_phase
++
++func stepParticleDraws() -> void:
++	var index: int = particle_draw_frame % _particle_draws.size()
++	var count: int = _particle_draws[index]
++	_particle_draws[index] = 0
++	particle_draw_frame += 1
++	_particle_pending_draws -= count
++	for _i in range(count):
++		randi()
++
++func resetCriticalShake() -> void:
++	_particle_draws.clear()
++	particle_draw_frame = 0
++	_particle_pending_draws = 0
++	_particle_before_physics = 0
++	_critical_shake_delta.clear()
++	_critical_shake_active = [0, 0, 0]
++	_critical_shake_frame = 0
++	_critical_shake_after_idle = true
++
++func beginCriticalShakeFrame() -> void:
++	if _particle_before_physics > 0:
++		for _i in range(_particle_before_physics):
++			randi()
++		_particle_before_physics = 0
++	_critical_shake_after_idle = false
++
++func collectCriticalShake(on_item: bool) -> void:
++	if _critical_shake_delta.empty():
++		_critical_shake_delta.resize(CRITICAL_SHAKE_WINDOW)
++		for i in range(CRITICAL_SHAKE_WINDOW):
++			_critical_shake_delta[i] = 0
++	var first := _critical_shake_frame + 2
++	var end_offset := 66
++	if on_item:
++		end_offset = 39 if _critical_shake_after_idle else 42
++	_critical_shake_delta[first % CRITICAL_SHAKE_WINDOW] += 1
++	_critical_shake_delta[(first + end_offset) % CRITICAL_SHAKE_WINDOW] -= 1
++
++func stepCriticalShake() -> void:
++	if _particle_pending_draws > 0:
++		stepParticleDraws()
++	_critical_shake_after_idle = true
++	if _critical_shake_delta.empty():
++		return
++	var phase := _critical_shake_frame % 3
++	_critical_shake_active[phase] += _critical_shake_delta[_critical_shake_frame]
++	_critical_shake_delta[_critical_shake_frame] = 0
++	var remaining := int(_critical_shake_active[phase])
++	while remaining > 0:
++		randi()
++		remaining -= 1
++	_critical_shake_frame = (_critical_shake_frame + 1) % CRITICAL_SHAKE_WINDOW
++
++func restoreReplayBuffs() -> void:
++	if replay_buff_state == null:
++		return
++	assert(replay_buff_state.size() == 2)
++	var characters = [player, opponent]
++	for side in range(2):
++		for row in replay_buff_state[side]:
++			var buff = characters[side].buffs[int(row[0])]
++			assert(buff.current == int(row[1]))
++			assert(int(row[3]) == 0 and buff.temporaryStacks.empty())
++			buff.permanentStacks = int(row[2])
++
++# Creation order of battle-relevant Tween effects, with no visual objects.
++# An entry is [kind, subject, generation-or-charge]. New entries wait until the
++# next pass, just as SceneTree::process_tweens snapshots its last list element.
++var _motion_queue: Array = []
++
++func registerMotion(kind: int, subject, token) -> void:
++	_motion_queue.push_back([kind, subject, token])
++
++func tickMotion(delta: float) -> void:
++	# Snapshot length keeps motions appended by callbacks for the next pass.
++	var limit := _motion_queue.size()
++	var read := 0
++	var write := 0
++	while read < limit:
++		var entry = _motion_queue[read]
++		var keep := false
++		if entry[0] == 0:
++			var character = entry[1]
++			if character._visual_generation == entry[2] and character._visual_kind != 0:
++				character.tickVisualMotion(delta)
++				keep = character._visual_kind != 0
++		else:
++			var charge = entry[2]
++			entry[1]._tickChargePath(charge, delta)
++			keep = charge.active
++		if keep:
++			if write != read:
++				_motion_queue[write] = entry
++			write += 1
++		read += 1
++	if write != limit:
++		# Append the new entries after the surviving snapshot entries.
++		var end := _motion_queue.size()
++		while read < end:
++			_motion_queue[write] = _motion_queue[read]
++			write += 1
++			read += 1
++		_motion_queue.resize(write)
++
++
++# FlickerAnimation's only combat-relevant effect is its shared RNG consumption.
++# Each source has a position/speed and optional delayed play; no animation tracks.
++var flicker_initial = null
++var _flickers: Array = []
++var _opponent_flickers: Array = []
++
++static func _nativeF32(value: float) -> float:
++	var packed := PoolRealArray()
++	packed.append(value)
++	return packed[0]
++
++class NativeFlicker:
++	var ctx
++	var limits: Array
++	var position := 0.0
++	var speed := 1.0
++	var length := 0.3
++	var playing := false
++	var inside_tree := true
++	var loop := false
++
++	func playAni() -> void:
++		speed = ctx._nativeF32(ctx.rng.bare_randf_range(limits[2], limits[3]))
++		# AnimationPlayer.play of the same clip resumes until it reaches the end.
++		if position == length:
++			position = 0.0
++		playing = true
++
++	func tick(delta: float) -> void:
++		if not inside_tree or not playing:
++			return
++		position = ctx._nativeF32(position + ctx._nativeF32(delta * speed))
++		if position >= length:
++			if loop:
++				position = fmod(position, length)
++			else:
++				position = length
++				playing = false
++				ctx.callDelayed(self, "playAni", ctx.rng.bare_randf_range(limits[0], limits[1]))
++
++func addTrainingFlicker(item, delay: float) -> void:
++	var flicker = NativeFlicker.new()
++	flicker.ctx = self
++	var descr = item.descriptor
++	flicker.limits = [descr.flickerMinDist, descr.flickerMaxDist, descr.flickerMinSpeed, descr.flickerMaxSpeed]
++	# Each 1.1.10 FlickerAnimation uses a 0.3-second one-shot. Only Magic Torch autoplays it.
++	flicker.length = _nativeF32(0.3)
++	flicker.playing = descr.identifier == "Magic Torch"
++	if item.character().playerId == CoreConst.CharID.OPPONENT:
++		_opponent_flickers.append(flicker)
++	else:
++		_flickers.append(flicker)
++	callDelayed(flicker, "playAni", delay)
++
++
++func restoreFlickers() -> void:
++	var keep := []
++	for pending in _timed:
++		if pending[1] != "flickerPlayAni":
++			keep.append(pending)
++	_timed = keep
++	lib_fires = []
++	_flickers = []
++	_opponent_flickers = []
++	_opening_delay_ready.clear()
++	var restored_delays := []
++	for snapshot in flicker_initial:
++		var flicker = NativeFlicker.new()
++		flicker.ctx = self
++		flicker.limits = snapshot["limits"]
++		flicker.position = _nativeF32(float(snapshot.get("position_precise", snapshot["position"])))
++		flicker.speed = _nativeF32(float(snapshot.get("speed_precise", snapshot["speed"])))
++		flicker.length = _nativeF32(float(snapshot["length"]))
++		flicker.playing = bool(snapshot["playing"])
++		flicker.inside_tree = bool(snapshot["inside_tree"])
++		flicker.loop = bool(snapshot["loop"])
++		if snapshot.get("native_opponent", false):
++			_opponent_flickers.append(flicker)
++		else:
++			_flickers.append(flicker)
++		for pending in snapshot["pending"]:
++			assert(pending["method"] == "playAni")
++			if replay_native_scene_delays:
++				restored_delays.append([pending["order"], flicker, float(pending["left_at_first_physics"])])
++			else:
++				callDelayed(flicker, "playAni", float(pending["left"]))
++	restored_delays.sort_custom(self, "_scene_delay_created_before")
++	for entry in restored_delays:
++		if entry[2] < 0:
++			_opening_delay_ready.append(entry[1])
++		else:
++			callDelayed(entry[1], "playAni", entry[2])
++
++func _scene_delay_created_before(left, right) -> bool:
++	return left[0] < right[0]
++
++func runOpeningSceneDelays() -> void:
++	for flicker in _opening_delay_ready:
++		flicker.playAni()
++	_opening_delay_ready.clear()
++
++func tickOpponentFlickers(delta: float) -> void:
++	for flicker in _opponent_flickers:
++		flicker.tick(delta)
++
++func tickFlickers(delta: float) -> void:
++	for flicker in _flickers:
++		flicker.tick(delta)

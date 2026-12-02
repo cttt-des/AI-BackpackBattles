@@ -1,0 +1,20 @@
+--- a/gd_core/CoreEventBus.gd
++++ b/gd_core/CoreEventBus.gd
+@@ -13,7 +13,7 @@
+ #
+ # 剥离内容：
+ #   · LoggingMode 延迟队列（Delayed 模式仅用于回放建档，战斗路径恒为 Instant）
+-#   · `Game.combatLog.logEvent(event)` → ctx.hooks.logEvent(event)（可注入，默认空）
++#   · `Game.combatLog.logEvent(event)` → _ctx.combat_log.logEvent(event)（可注入，默认空）
+ #   · Node 类型标注 → Object（无头下发射者/接收者均为 Reference）
+ # =============================================================================
+ extends Reference
+@@ -88,7 +88,7 @@
+ 			#   rng_trace，与神谕 rng_log 的 EVENT 行同构，不消耗链。
+ 			if _ctx.rng.oracle_trace:
+ 				_ctx.rng.trace_event(event.type)
+-			_ctx.hooks.logEvent(event)
++			_ctx.combat_log.logEvent(event)
+ 	
+ 	if emitter == null or not signalName in signalIDs:
+ 		return

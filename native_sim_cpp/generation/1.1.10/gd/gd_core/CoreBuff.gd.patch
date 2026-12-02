@@ -1,0 +1,190 @@
+--- a/gd_core/CoreBuff.gd
++++ b/gd_core/CoreBuff.gd
+@@ -49,35 +49,12 @@
+ var nextTemporaryTimeout: int
+ var MAX_STACKS: int
+ 
+-# 内核计时器（替代 Godot Timer，语义等价）
+-# ★ np25 timeout1t：严格三变量模型，逐位映射 oracle_fight.gd drive_timers 注册表
+-#   （:880-924）——引擎读数被独立建模，_startTimer 只改写它，绝不能直赋
+-#   _timer_left：
+-#     _timer_eng   ≡ Godot Timer.time_left / drive_timers 的 eng
+-#                    （start(t) 时=t、stop() 时=0，其余每帧不变——阻塞循环下冻结）
+-#     _timer_left  ≡ 注册表 e[0]（自记剩余；每 pass 递减或被 eng 重同步；fire 后
+-#                    保留 ≤0 发火值、停止期冻结——同值重启时它继续减出 ≤0 →
+-#                    立即 fire，正是 oracle e[0]=-1 遗留 + :901 的原版怪癖，
+-#                    run599_r10 实证：Light Goobert 每 3.25s 重 gain dur=3 Blind，
+-#                    oracle 393 gain+TO 同 tick、对手侧 409 gain→410 TO）
+-#     _timer_seen  ≡ 注册表 e[1]（上一 pass 的 eng 采样）
+-#   ★ np36（run986_r12 FD@206）：初值=oracle「未注册」哨兵 −1.0（Util.oracleTimeLeft
+-#     未命中即返 −1.0，Util.gd:810-813；rebuild_timer_registry 在 activateItems
+-#     **之后**才入册，战前激活窗的 gain 读到的注册表态=未命中/停走 −1）——激活窗
+-#     多笔 gain 的重启分支（np35）基准由此走对：oracle 读 −1 → 回落引擎读数（首笔
+-#     start 的 dur，如 Lightsaber 8@6 先于 Banner 1@5 → 5<6 重启 nTT=size−1）；
+-#     gd 旧初值 0.0 被当成「注册表 ≥0」→ 永不重启 → nTT=0 → 首火指向 6s 残留池
+-#     → 首火 +60tick=FD。中途首 gain 形（eng 初值 0.0）回落后比较面恒等零影响；
+-#     运行中（left≥0 优先）/发火遗留（<0 回落 eng=0）/停走（np26W1 每拍 −1）三
+-#     路径全部不变；rebuild 后 stopped=0.0 面与 oracle 入册 [0,0] 逐位同。
+-var _timer_left: float = - 1.0
+-var _timer_active: bool = false
+-var _timer_eng: float = 0.0
+-# 「外部 start/重挂/延长改写引擎读数的当 tick：eng != _timer_seen → 重同步
+-#   **不递减**（首递减推迟到下一 tick）」，修「中途 (re)start 计时器恒早 1 tick」
+-#   （evt8=InvulnerableEnd 全族 + evt109=Blind StackTimeout 族 ≈84 场）。
+-#   停止期**不动** _timer_seen（对齐 :890-892 continue 不更新 e[1]）。
+-var _timer_seen: float = 0.0
++# Native Timer countdown, allocated only as scalar state.
++var _timer_left := -1.0
++var _timer_active := false
++var _timer_wait := 1.0
++var _timer_first_pass := 0
++var _timer_member_epoch := -1
+ 
+ var ctx
+ 
+@@ -237,10 +214,7 @@
+ 					_startTimer(duration)
+ 					nextTemporaryTimeout = 0
+ 				else:
+-					var timerLeft = _timer_left
+-					# Before the next timer pass, read the value just written by start().
+-					if timerLeft < 0.0 or _timer_seen < 0.0:
+-						timerLeft = _timer_eng
++					var timerLeft = _f32eng(max(0.0, _timer_left))
+ 					if duration < timerLeft:
+ 						_stopTimer()
+ 						_startTimer(duration)
+@@ -410,24 +384,20 @@
+ 		# ★ np25 timeout1t：payload 追加 fr=<frame_counter>（六点全加、双门控
+ 		#   不变）——rng_trace 行首数字是行号非时间，没有帧号无法读「gain→fire
+ 		#   间隔 = K 或 K-1 次递减」这一决定性读数（验收门，见守门方案3）。
+-		ctx.rng.trace_diag("BLND", "p" + str(character.playerId) + " ty" + str(type) + " " + op + " " + pre, "len=" + str(temporaryStacks.size()) + " ntp=" + str(nextTemporaryTimeout) + " tm=" + str(_timer_active) + "/" + str(_timer_left) + "/e" + str(_timer_eng) + "/s" + str(_timer_seen) + " fr=" + str(ctx.frame_counter), _b)
++		ctx.rng.trace_diag("BLND", "p" + str(character.playerId) + " ty" + str(type) + " " + op + " " + pre, "len=" + str(temporaryStacks.size()) + " ntp=" + str(nextTemporaryTimeout) + " tm=" + str(_timer_active) + "/" + str(_timer_left) + " fr=" + str(ctx.frame_counter), _b)
+ 
+ func onTimeout():
+ 	_blnd_snap("fire", str(nextTemporaryTimeout))
+-	# ★ np25（run1132_r18 定谳，gd1132v 无守卫跑实证）：Godot **release** 构建的
+-	#   数组越界读是**软错误并中止整个函数**——fire 行之后无 CLS/remove/重扫/
+-	#   重挂任何痕迹：栈原样保留、定时器已被 _tick 置死（该临时栈随后由普通
+-	#   loseStacks 路径清掉，Automanaton -5 铁证）。此处显式同语义**早退**；
+-	#   转写侧若不早退，Python 硬索引越界即进程崩溃（IndexError，py-only 族
+-	#   最后一场残因）。越界源=loseStacks 删 farthest 后 ntp 未回拨（原版同构
+-	#   隐患，仅 release 软错误语义下无症状）。
+-	if nextTemporaryTimeout < 0 or nextTemporaryTimeout >= temporaryStacks.size():
++	# Removing other stacks can invalidate the cached index. The shipping
++	# engine still searches the remaining slots for the next valid expiry.
++	if nextTemporaryTimeout >= 0 and nextTemporaryTimeout < temporaryStacks.size():
++		var timedOutStacks = temporaryStacks[nextTemporaryTimeout]
++		changeCurrentLogShowLabel(true, timedOutStacks.amount, timedOutStacks.item)
++		temporaryStacks.remove(nextTemporaryTimeout)
++		_blnd_snap("timeout", str(nextTemporaryTimeout))
++	elif not ctx.native_frame_rng:
+ 		return
+-	var timedOutStacks = temporaryStacks[nextTemporaryTimeout]
+-	changeCurrentLogShowLabel(true, timedOutStacks.amount, timedOutStacks.item)
+-	temporaryStacks.remove(nextTemporaryTimeout)
+-	_blnd_snap("timeout", str(nextTemporaryTimeout))
+-	
++
+ 	if not temporaryStacks.empty():
+ 		var earliestTimeout = INF
+ 		var earliestIndex = - 1
+@@ -453,12 +423,15 @@
+ 
+ # ── 内核计时器（语义等价于 Godot Timer(one_shot, TIMER_PROCESS_PHYSICS)） ──
+ 
+-func _startTimer(duration: float) -> void :
+-	_timer_eng = _f32eng(duration)
+-	# A negative seen value marks a pending restart, including identical durations.
+-	_timer_seen = -1.0
++func _startTimer(duration: float) -> void:
++	if duration > 0.0:
++		_timer_wait = _f32eng(duration)
++	_timer_left = _timer_wait
++	if not _timer_active:
++		_timer_first_pass = ctx.timer_pass_epoch + 1
++		if ctx.in_physics_timer_pass and _timer_member_epoch == ctx.timer_pass_epoch:
++			_timer_first_pass = ctx.timer_pass_epoch
+ 	_timer_active = true
+-
+ 
+ # ★ np25w_f04：引擎 real_t(float32) 存储镜像（三行模板走 gd_to_py op11 →
+ #   return f32(x)，_rt.f32=struct round-trip；与 CoreCharacter._f32eng 同构）。
+@@ -468,63 +441,33 @@
+ 	return pa[0]
+ 
+ 
+-func _stopTimer() -> void :
+-	# 对齐 Timer.stop()：引擎读数归零；e[0]（_timer_left）从不在 stop 里被动
+-	# （oracle :891 的 e[0]=-1 是 drive_timers 停止分支每帧重置，gd 停止期
+-	# _tick 早退等价该 continue；_timer_left 冻结在遗留值，语义同 ≤0）。
++func _stopTimer() -> void:
++	_timer_member_epoch = -1
++	if ctx.in_physics_timer_pass and _timer_active and _timer_first_pass <= ctx.timer_pass_epoch:
++		_timer_member_epoch = ctx.timer_pass_epoch
+ 	_timer_active = false
+-	_timer_eng = 0.0
+-	# ★ np43（键控，ctx.keyed_stop_clears_seen 机理见 CoreContext.gd 同名注）：
+-	#   语料 run986_r12 6.4833 清空 stop 后，6.5167 同 dur gain 须重同步（满
+-	#   时长）——清 _timer_seen 使下次 start 的 eng!=seen 恒走重同步支。非键控
+-	#   场零变化（np26W1 碰撞支语义保留，run633 族铁证）。
+-	if ctx.keyed_stop_clears_seen:
+-		_timer_seen = 0.0
+-
++	_timer_left = -1.0
+ 
+ func isTimerActive() -> bool:
+ 	return _timer_active
+ 
+ 
+-func _tick(delta: float) -> void :
+-	if not _timer_active:
+-		# ★ np26W1（run633_r18 BLND 全生命周期哨兵定谳）：对齐 oracle drive_timers
+-		#   停止分支**每帧** e[0]=-1（oracle_fight.gd:889-891）——此前停止期早退
+-		#   不动 _timer_left，批A dispel→stop 后遗留运行中值（如 1.98）；下一批
+-		#   同 dur start（LightGoobert/Banner 恒 dur_blind=3）走 eng==seen 碰撞
+-		#   分支减的是遗留值而非 -1 → 不立即 fire，比 oracle 晚 ~dur 一整段
+-		#   （oracle: stop 期间 e[0] 已被 -1 → 同值 start 后 -1-dt≤0 当拍 fire，
+-		#   语料 TO=gain+1tick 全序列铁证；CoreTimer.gd 类同款语义 np25w 已修，
+-		#   此处补齐 CoreBuff 内嵌计时器）。
+-		_timer_left = - 1.0
++func _tick(delta: float) -> void:
++	if not _timer_active or ctx.timer_pass_epoch < _timer_first_pass:
+ 		return
+-	# ★ np25 timeout1t：逐行对齐 drive_timers :895-904。
+-	if _timer_eng == _timer_seen:
+-		_timer_left -= delta
+-	else:
+-		_timer_left = _timer_eng
+-	_timer_seen = _timer_eng
+-	if _timer_left > 0.0:          # :903-904
+-		return
+-	_timer_active = false          # :910 one_shot 自停先于派发
+-	_timer_eng = 0.0               # :910 stop() → 引擎读数归零；_timer_left
+-	onTimeout()                    #   保留 ≤0 发火值（下一次同值重启靠它立即 fire）
+-	if _timer_active:              # :915-917 handler 内重挂（rearm start(delay)）
+-		_timer_left = _timer_eng   #   → e[0]=e[1]=新引擎读数，下一 tick 照常递减
+-		_timer_seen = _timer_eng
+-
++	_timer_left -= delta
++	if _timer_left < 0.0:
++		_timer_active = false
++		_timer_left = -1.0
++		onTimeout()
+ 
+ # ★ np25 timeout1t：rebuild_timer_registry 等价（oracle_fight.gd:690 调用、
+ #   :972-987 实现——activateItems 之后、手动 tick 循环之前把全部 Timer 以
+ #   [left,left]=[eng,eng] 重入册；停止态 get_time_left()=0）。由
+ #   CoreCombat.activateItems 末尾逐角色委托。激活期 start 的计时器 → 战斗首帧
+ #   即递减；战斗中首 gain 的新 Buff [0,0] → start 后首帧重同步——两分支由此锚定。
+-func rebuildTimerSeen() -> void :
+-	if not _timer_active:
+-		_timer_eng = 0.0
+-	_timer_left = _timer_eng
+-	_timer_seen = _timer_eng
+-
++func rebuildTimerSeen() -> void:
++	pass
+ 
+ class TemporaryStacks extends Reference:
+ 	var amount: int

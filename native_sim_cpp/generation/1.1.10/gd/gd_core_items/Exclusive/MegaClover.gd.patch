@@ -1,0 +1,10 @@
+--- a/gd_core_items/Exclusive/MegaClover.gd
++++ b/gd_core_items/Exclusive/MegaClover.gd
+@@ -19,6 +19,7 @@
+ 		
+ 		giveRandomBuffs(numBuffs, event, stackTypes)
+ 		activate()
++		ctx.scheduleParticleDraws(ctx.MEGA_CLOVER_PARTICLE_DRAWS)
+ 
+ 
+ func onSaleRoll(_item):

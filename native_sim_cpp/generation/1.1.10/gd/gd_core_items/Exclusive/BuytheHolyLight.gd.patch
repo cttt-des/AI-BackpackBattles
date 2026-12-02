@@ -1,0 +1,37 @@
+--- a/gd_core_items/Exclusive/BuytheHolyLight.gd
++++ b/gd_core_items/Exclusive/BuytheHolyLight.gd
+@@ -32,18 +32,28 @@
+ 	pass
+ 
+ func onAddToInventory():
+-	ctx.defer(self, "onAddToInventory_deferred", [])
++	for item in inventory.getItems():
++		_tagLamp(item)
+ 
++func onItemAdded(item):
++	.onItemAdded(item)
++	_tagLamp(item)
+ 
+-func onAddToInventory_deferred():
+-	pass
++func onItemRemoved(item):
++	.onItemRemoved(item)
++	if isLamp(item):
++		item.removeDynamicType(CoreConst.Type.Holy, self)
+ 
+ func onRemoveFromInventory():
+-	ctx.defer(self, "onRemoveFromInventory_deferred", [])
++	if inventory != null:
++		for item in inventory.getItems():
++			if isLamp(item):
++				item.removeDynamicType(CoreConst.Type.Holy, self)
+ 
++func _tagLamp(item):
++	if isLamp(item) and not item.hasDynamicType(CoreConst.Type.Holy, self):
++		item.addDynamicType(CoreConst.Type.Holy, self)
+ 
+-func onRemoveFromInventory_deferred():
+-	pass
+ 
+ func onItemRoll(descr):
+ 	pass

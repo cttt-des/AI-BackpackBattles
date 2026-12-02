@@ -1,12 +1,11 @@
 # 工具入口
 
-Codex 与 Antigravity 的可见会话协作使用 `native_collab.py`，启动和换会话恢复见[协作协议](../docs/native_collaboration.md)。任务、证据哈希与交接持久化在本地队列中。
-
 当前维护命令按用途选择；参数用各入口`--help`核对。不要从逐轮脚本名称推断哪个是当前版本。
 
 | 用途 | 维护入口 |
 |---|---|
 | 稳定原生源码普通构建 | `build_native_runtime.py` |
+| 1.1.10 零类型化源码重放与拒绝门禁 | `native_sim_cpp/tools/rebuild_native_1110.py`；经 `output/_v1110/run_native_managed.py` 执行，范围与限制见配方 README |
 | 发布打包与校验 | `build_native_release.py`、`verify_native_release.py` |
 | 解包快照校验 | `verify_decompiled_sources.py` |
 | 采集/记录语料 | `corpus_fold.py`、`corpus_check.py`、`corpus_stats.py`、`corpus_recover.py` |

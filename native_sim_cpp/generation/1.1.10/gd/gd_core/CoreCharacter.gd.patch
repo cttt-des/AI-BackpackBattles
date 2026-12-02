@@ -1,0 +1,437 @@
+--- a/gd_core/CoreCharacter.gd
++++ b/gd_core/CoreCharacter.gd
+@@ -170,22 +170,8 @@
+ var _rage_active := false
+ var _autoRage_left: float = 0.0
+ var _autoRage_active := false
+-# ★ np25 timeout1t：严格三变量模型（与 CoreBuff._timer_* 同案，逐位映射
+-#   oracle_fight.gd drive_timers 注册表 :880-924）：
+-#     _rage_left/_invul_left   ≡ 注册表 e[0]（自记剩余；fire 后保留 ≤0 发火值）
+-#     _rage_eng/_invul_eng     ≡ Godot Timer.time_left（start(t)/changeTimer 只
+-#                                改写它——**绝不能直赋 _*_left**，同值重启的
+-#                                「遗留值继续减 → 立即 fire」原版怪癖靠它保真）
+-#     _rage_seen/_invul_seen   ≡ 注册表 e[1]（上一 tick 的 eng 采样）
+-#   中途 (re)start/延长当 tick：eng != seen → 重同步不递减（修「gd 早 1 tick」，
+-#   evt8=InvulnerableEnd 全族）；赋值点 _setRageTimer/makeInvulnerable 的延长
+-#   基准用 _*_left（e[0]）——对齐 Util.changeTimer=start(t+oracleLeft)
+-#   （Util.gd:1677-1683 oracleLeft 优先语义）。autoRage 不在红族且激活帧启动
+-#   首递减天然在下一帧，不加。
+-var _rage_seen: float = 0.0
+-var _invul_seen: float = 0.0
+-var _rage_eng: float = 0.0
+-var _invul_eng: float = 0.0
++var _rage_wait := 1.0
++var _invul_wait := 1.0
+ 
+ 
+ func _init(_ctx, _playerId: int) -> void :
+@@ -333,7 +319,7 @@
+ 	tickCounter = 0
+ 	
+ 	if autoRageItem != null:
+-		_autoRage_left = AUTO_RAGE_DELAY
++		_autoRage_left = _f32eng(AUTO_RAGE_DELAY)
+ 		_autoRage_active = true
+ 	
+ 	# ★ TickTimer 归角色（Character.tscn:1632，wait 1.0 循环，TIMER_PROCESS_PHYSICS）：
+@@ -346,25 +332,25 @@
+ # 对齐 Character.gd:339-349（三个一次性计时器全部 stop）
+ func combatEnd() -> void :
+ 	attackMovingForward_reset()
++	_tick_timer_active = false
+ 	
+ 	for buffType in buffs:
+ 		buffs[buffType].combatEnd()
+ 	
+ 	_rage_left = 0.0
+ 	_rage_active = false
+-	_rage_eng = 0.0
+-	_rage_seen = 0.0
+ 	_autoRage_left = 0.0
+ 	_autoRage_active = false
+ 	_invul_left = 0.0
+ 	_invul_active = false
+-	_invul_eng = 0.0
+-	_invul_seen = 0.0
+ 
+ 
+ # 原版是动画 tween 复位；无头下只需清标志
+-func attackMovingForward_reset() -> void :
+-	pass
++func attackMovingForward_reset() -> void:
++	attack_moving_forward = false
++	_visual_kind = 0
++	_visual_x = 0.0
++	_visual_y = 0.0
+ 
+ 
+ func cleanse() -> void :
+@@ -431,54 +417,92 @@
+ 
+ # ─────────────────────────── 伤害主链（对齐 482-653） ───────────────────────────
+ 
+-# ── 表现层链状态（战斗判定链中途的真实 Util.rng 消耗面，Character.gd:445-481）──
+-# ★ 受控神谕在阻塞 tick 循环里 tween 从不推进 → attackMovingBack 的 tween 回调
+-#   永不触发 → attackMovingForward 一旦置真便**闩死**（原版真机 ~0.3s 后复位；
+-#   run1160_r18 rng_log 实证：(100,160)×90 恒出现而挥击音 pickRandomElement
+-#   的 randi_range(0,2) 只在链首出现过一次，此后消失——闩死语义）。两侧模拟器同约定。
++# State needed by the RNG gates in Character.playAttack/ActivateAnimation.
++# The renderer's Tween is reduced to a linear two-stage motion and one latch.
+ var attack_moving_forward := false
+-# 对齐 Character.gd:108 attackSoundReadyTime（0.1s 职业攻击音时闸；-1.0 = 神谕
+-# 约定下角色首战必过闸的等价初始化，见 playAttackAnimation 注释③）
+-var attack_sound_ready_time := - 1.0
+-# TickTimer（Character.tscn:1632，wait 1.0 循环、物理步进）——每角色独立
++var attack_sound_ready_time := -1.0
+ var _tick_timer_left := 0.0
+ var _tick_timer_active := false
+-# damageAnimation.current_animation 的「Poison」闸（Character.gd:616-627）：冻结
+-# 循环里动画不前进，play("Poison") 后 current 恒为 "Poison" 直到下一次非毒分支
+-# 的 stop+play；闸只判 "!= Poison"，用布尔等价建模。
+-# ★ np24：受击动画状态镜像——oracle 的闸=damageAnimation.current_animation
+-#   （Character.gd:617 `!= "Poison"`，运行时动画名、播完仍保持），布尔闩非等价
+-#   （oracle 的 Block/Fatigue/Hit 播放会清除 Poison 态、后续毒 tick 照常抽取；
+-#   布尔闩则把后续毒 tick 全部闸死 ⇒ gd 多抽/少抽。镜像=字符串状态，写入点
+-#   与 oracle 播放点一一对应：takeDamage 门=Block/Fatigue/Hit、gainPoison=Poison；
+-#   Win/Lose/LevelUp（:1010/:1014/:1030）在单场战斗内不发生，不镜像）。
+ var damage_anim_current := ""
+-
+-
+-# 对齐 Character.gd:445-462 playAttackAnimation。每次 dealDamage 调用：
+-#   ① 默认实参 distance = randf_range(100,160)（GDScript 默认实参**先于**早退
+-#     判定求值，Character.gd:445）——2 抽，恒消耗；
+-#   ② 未闩死时：两段动画时长 randf_range(0.9,1.1)×2（:451-452）+ 攻击挥击音
+-#     pickRandomElement(attackSounds)=randi_range(0,2)（:459，attackSounds 恒
+-#     3 元素，Character.gd:437-441）+ 音高 randf_range(0.8,1.2)（:459）；
+-#   ③ 职业攻击音（:460-462）：0.1s 时闸（Util.clockTime > attackSoundReadyTime），
+-#     通过时 getAttackSound()=Util.pickRandomElement(职业 attackSounds)——1 抽
+-#     （run1029_r2 语料逐抽对位实证：Pyromancer 攻击多一行 pickRandomElement(0,4)）。
+-#     职业音效数按 1.1.8 Assets/Sound/<Class>/Attack* 实数（去 .import）。
+-#     神谕约定下角色首战必过闸（clockTime 跨场累计 > 0.1 ≥ fresh readyTime），
+-#     内核 ready_time 初始化 -1.0 等价复刻（ctx.time 从 0 起跑）。
+-func playAttackAnimation() -> void :
+-	ctx.rng.randf_range(100.0, 160.0)
++var _visual_x := 0.0
++var _visual_y := 0.0
++var _visual_from_x := 0.0
++var _visual_from_y := 0.0
++var _visual_to_x := 0.0
++var _visual_to_y := 0.0
++var _visual_forward := 0.0
++var _visual_back := 0.0
++var _visual_elapsed := 0.0
++var _visual_kind := 0
++var _visual_stage := 0
++var _visual_generation := 0
++var _idle_animation_left := 1.0
++
++func _beginVisualMotion(kind: int, to_x: float, to_y: float, forward: float, back: float) -> void:
++	_visual_generation += 1
++	ctx.registerMotion(0, self, _visual_generation)
++	_visual_from_x = _visual_x
++	_visual_from_y = _visual_y
++	_visual_to_x = to_x
++	_visual_to_y = to_y
++	_visual_forward = _f32eng(forward)
++	_visual_back = _f32eng(back)
++	_visual_elapsed = 0.0
++	_visual_kind = kind
++	_visual_stage = 0
++	attack_moving_forward = true
++
++static func _visualLerp(a: float, b: float, elapsed: float, duration: float) -> float:
++	return _f32eng(a + _f32eng(_f32eng(_f32eng(b - a) * elapsed) / duration))
++
++func tickVisualMotion(delta: float) -> void:
++	if _visual_kind == 0:
++		return
++	var remaining = delta
++	if _visual_stage == 0:
++		_visual_elapsed = _f32eng(_visual_elapsed + remaining)
++		if _visual_elapsed < _visual_forward:
++			_visual_x = _visualLerp(_visual_from_x, _visual_to_x, _visual_elapsed, _visual_forward)
++			_visual_y = _visualLerp(_visual_from_y, _visual_to_y, _visual_elapsed, _visual_forward)
++			return
++		_visual_x = _visual_to_x
++		_visual_y = _visual_to_y
++		remaining = min(delta, _f32eng(_visual_elapsed - _visual_forward))
++		_visual_elapsed = 0.0
++		_visual_stage = 1
++	if _visual_stage == 1:
++		if remaining <= 0.0:
++			return
++		attack_moving_forward = false
++		_visual_stage = 2
++	_visual_elapsed = _f32eng(_visual_elapsed + remaining)
++	var back_x = 0.0 if _visual_kind == 1 else _visual_from_x
++	if _visual_elapsed < _visual_back:
++		_visual_x = _visualLerp(_visual_to_x, back_x, _visual_elapsed, _visual_back)
++		_visual_y = _visualLerp(_visual_to_y, 0.0, _visual_elapsed, _visual_back)
++	else:
++		_visual_x = back_x
++		_visual_y = 0.0
++		_visual_kind = 0
++
++func tickIdleAnimation(delta: float) -> void:
++	_idle_animation_left -= delta
++	if _idle_animation_left < 0.0:
++		ctx.rng.randf_range(0.8, 1.2)
++		_idle_animation_left = _f32eng(ctx.rng.randf_range(2.0, 5.0))
++
++func playAttackAnimation() -> void:
++	var distance = ctx.rng.randf_range(100.0, 160.0)
+ 	if attack_moving_forward:
+ 		return
+-	ctx.rng.randf_range(0.9, 1.1)
+-	ctx.rng.randf_range(0.9, 1.1)
++	var forward = _f32eng(distance - _visual_x) / 2600.0 * ctx.rng.randf_range(0.9, 1.1)
++	var back = distance / 1000.0 * ctx.rng.randf_range(0.9, 1.1)
++	_beginVisualMotion(1, distance, 0.0, forward, back)
+ 	ctx.rng.randi_range(0, 2)
+ 	ctx.rng.randf_range(0.8, 1.2)
+ 	if ctx.time > attack_sound_ready_time:
+ 		ctx.rng.randi_range(0, classAttackSoundCount() - 1)
+ 		attack_sound_ready_time = ctx.time + 0.1
+-	attack_moving_forward = true
+ 
+ 
+ # 职业音效文件数（1.1.8 Assets/Sound/<Class>/ 实测，去 .import）：
+@@ -508,15 +532,14 @@
+ 
+ 
+ # 对齐 Character.gd:464-481 playActivateAnimation（无默认实参抽取）
+-func playActivateAnimation() -> void :
++func playActivateAnimation() -> void:
+ 	if attack_moving_forward:
+ 		return
+-	ctx.rng.randf_range(0.9, 1.1)
+-	ctx.rng.randf_range(0.9, 1.1)
+-	attack_moving_forward = true
+-
+-
+-# 对齐 Character.gd:688-691 randBuffLabelPos（标签位置抖动：2 抽）
++	var forward = _f32eng(-40.0 - _visual_y) / 300.0 * ctx.rng.randf_range(0.9, 1.1)
++	var back = 40.0 / 300.0 * ctx.rng.randf_range(0.9, 1.1)
++	_beginVisualMotion(2, _visual_x, -40.0, forward, back)
++
++
+ func randBuffLabelPos() -> void :
+ 	ctx.rng.randf_range(-60.0, 60.0)
+ 	ctx.rng.randf_range(-40.0, 40.0)
+@@ -617,11 +640,11 @@
+ 			if critChancePercent > 0 and critRng.rollPercent(critChancePercent):
+ 				critical = true
+ 			
+-			if not damageRes.critical and item != null and item.getCritTokens() > 0:
++			elif item != null and item.getCritTokens() > 0:
+ 				item.useCritToken()
+ 				critical = true
+ 			
+-			if not damageRes.critical and opponent.getCritTokens() > 0:
++			elif opponent.getCritTokens() > 0 and damageSource.isAttackOrEffect():
+ 				opponent.useCritToken()
+ 				critical = true
+ 
+@@ -734,6 +757,8 @@
+ 	if item != null:
+ 		ctx.rng.randf_range(-10.0, 10.0)
+ 		ctx.rng.randf_range(-10.0, 10.0)
++	if ctx.native_frame_rng and type == CoreConst.EventType.CriticalDamage:
++		ctx.collectCriticalLabels(item is CoreItem)
+ 	ctx.hooks.spawnLabel_character(self, type, damage, item)
+ 
+ 
+@@ -1319,7 +1344,7 @@
+ 
+ # 对齐 Character.gd:1552-1553（battleRageTimer 一次性计时器是否在跑）
+ func isBattleRaging() -> bool:
+-	return _rage_active
++	return _rage_active and _rage_left > 0.0
+ 
+ 
+ # 对齐 Character.gd:1588-1589（AutoRageTimer.timeout → startAutoRage）
+@@ -1345,17 +1370,12 @@
+ #   ty7@318→ty8@504=186 ✓）；1.2：f32 73 v f64 72（run942/948/676 dt=-1 ✓）；
+ #   2.0/2.5/3.0 等 f32 精确值恒等式零影响（timeout1t「2.0 边界 121 间隔全
+ #   PASS」即此类）。
+-func _setRageTimer(t: float) -> void :
+-	# Original Character.startBattleRage calls Timer.start(fullDur), not
+-	# Util.changeTimer. See tools/check_backpack_timer_contract.py: source-extracted
+-	# start + recorder driver, executed with a real Godot Timer.
+-	_rage_eng = _f32eng(t)
++func _setRageTimer(duration: float) -> void:
++	if duration > 0.0:
++		_rage_wait = _f32eng(duration)
++	_rage_left = _rage_wait
+ 	_rage_active = true
+ 
+-
+-# ★ np25w_f04：引擎 real_t(float32) 存储镜像。gd 侧无 f32 cast，用
+-#   PoolRealArray 单元素写读实现（round-to-nearest）；三行模板走 gd_to_py
+-#   op11（→ return f32(x)，_rt.f32=struct round-trip）。
+ static func _f32eng(x: float) -> float :
+ 	var pa = PoolRealArray()
+ 	pa.append(x)
+@@ -1364,50 +1384,19 @@
+ 
+ # ── 无敌（对齐 Character.gd:1037-1062，Timer 改为物理帧步进） ──
+ 
+-func makeInvulnerable(invuDur, item, triggerEvent = null):
++func makeInvulnerable(duration, item, triggerEvent = null):
+ 	invulnerabilityItem = item
+-	
+-	# 对齐 Character.gd:1038-1044：首次 start(invuDur)；已无敌时 Util.changeTimer
+-	# （= start(t + timeLeft)，在**剩余时间**上加）→ 所以是延长而非覆盖。
+-	# ★ np25 timeout1t：只改写引擎读数 _invul_eng（=Timer.start(t)），_invul_left
+-	#   （e[0]）不动。
+-	# ★ np34（run921_r18 定谳）：oracle 的 Util.changeTimer 是 **harness 补丁版**
+-	#   （oracle/Utility/Util.gd:1680-1686；decompiled 版 ：1591-1593 无补丁）——
+-	#   base=oracleTimeLeft(timer)（注册表 e[0]）**仅当 ≥0**；<0（停走遗留/同拍
+-	#   start 尚未经 drive pass 登记）回落 timer.get_time_left()（引擎冻结读数=
+-	#   最后一次 start 写入值）。语料铁证：run921_r18 King Goobert start(1.5)
+-	#   同拍 Frog Prince extend(2.5)——oracle 复跑 [bt-resync] eng=4.0000
+-	#   old_e0=-1.0000 old_e1=1.5000（fallback=eng 1.5）→ 语料 END@598；旧码恒
+-	#   用 _invul_left=-0.033333（发火遗留）→ eng=2.4667 → fire@506 ⇒ FD@452
+-	#   （gd 多弹两条 invulnerable_end）。oLeft≥0 的延长（run1116/1264 全部 8 例，
+-	#   e[0]=逐拍递减活余量）基准不变，逐位已对齐勿动。
+ 	if not invulnerable:
+-		_invul_eng = _f32eng(invuDur)
+-		_invul_active = true
++		_startInvulnerability(duration)
+ 		invulnerable = true
+ 		ctx.hooks.playInvulnerableAnimation(self, true)
+-		# ★ np24：无敌音高抽补还原（oracle Character.gd:1050 `Sound.playSound(
+-		#   invuSound, 4, Util.randPitch(0.1))`——randPitch(0.1)=rng_trace_range(
+-		#   0.9,1.1,"randPitch")，**记帐**抽；tag 同构保证逐抽对位）。此前 gd 漏抽
+-		#   ⇒ 每次 makeInvulnerable 首分支链位 -1（run576_r14 King Goobert 无敌
+-		#   首分支实证：oracle 探针 O536 randPitch(0.9,1.1)=>1.073782 缺失）。
+ 		ctx.rng.randf_range(0.9, 1.1, "randPitch")
+ 	else:
+-		var _invul_base = _invul_left
+-		if _invul_base < 0.0:
+-			_invul_base = _invul_eng
+-		_invul_eng = _f32eng(invuDur + _invul_base)
+-	# ★ np25 timeout1t 诊断（双门控零耗）：INVU 行读 make 时序（fr vs rebuild 的
+-	#   activateItems 末尾）+ 三变量值，定位「激活期 start 是否被 rebuild 锚定」。
+-	#   lt/gt=dur 对字面量 3.1 的 ULP 方位（run1069_r15 定谳用：D 在 186dt 浮点
+-	#   边界上时 1 ULP 决定 fire@186/187）。
+-	ctx.rng.trace_diag("INVU", "make p" + str(playerId) + (" first" if not invulnerable else " ext") + " dur=" + str(invuDur) + " lt3.1=" + str(invuDur < 3.1) + " gt3.1=" + str(invuDur > 3.1) + " eng=" + str(_invul_eng) + " left=" + str(_invul_left), "act=" + str(_invul_active) + " fr=" + str(ctx.frame_counter))
+-	
+-	var event = ctx.combat_log.createEvent_InvulnerableStart(item, invuDur, playerId, triggerEvent)
++		_startInvulnerability(duration + _f32eng(max(0.0, _invul_left)))
++	var event = ctx.combat_log.createEvent_InvulnerableStart(item, duration, playerId, triggerEvent)
+ 	ctx.bus.emitEvent(self, "character_invulnerable_start", event, [event])
+ 	ctx.combat_log.snapshotCharacterStat(self, Stat.Invulnerable)
+ 	return event
+-
+ 
+ func makeVulnerable(item, triggerEvent = null) -> void :
+ 	pass
+@@ -1984,65 +1973,29 @@
+ #   = Character.tscn 节点序：TickTimer(:1632) → BattleRageTimer(:1635) →
+ #   InvulnerabilityTimer(:1639) → AutoRageTimer(:1643)），由 CoreCombat 在双方
+ #   物品冷却推进之后逐角色驱动（对手整块先于玩家整块）。
+-func tickPhysicsTimers(delta: float) -> void :
+-	if _tick_timer_active:
++func tickPhysicsTimers(delta: float) -> void:
++	if _tick_timer_active and (_physics_timer_mask & 1) != 0:
+ 		_tick_timer_left -= delta
+-		if _tick_timer_left <= 0.0:
++		if _tick_timer_left < 0.0:
++			_tick_timer_left += 1.0
+ 			onTick()
+-			_tick_timer_left += 1.0
+-	
+-	# registry 次序：BattleRageTimer 先于 InvulnerabilityTimer（tscn :1635/:1639）
+-	# ★ np25 timeout1t：两链均严格三变量驱动（对齐 drive_timers :895-910）。
+-	# ★ np25w_f04：fire 后补 :915-917「处理器重启了」当拍重同步——timeout 处理器
+-	#   里重挂（如 run725_r18 fr=300 King Goobert 无敌结束→character_invulnerable_end
+-	#   →另一 Crown onInvuEnded→checkTrigger→makeInvulnerable 同拍 start）时，
+-	#   oracle 在同一 drive pass 内 e[0]=e[1]=新 eng（resync@300→fire@421）；
+-	#   gd 原版漏此块→下一拍才 resync（→fire@422 恰晚 1）。CoreBuff._tick 的
+-	#   `if _timer_active:` 重挂块（timeout1t 已入）同构。
+-	if _rage_active:
+-		if _rage_eng == _rage_seen:
+-			_rage_left -= delta       # :901（遗留值继续减=同值重启立即 fire 怪癖）
+-		else:
+-			_rage_left = _rage_eng    # :899 重同步（不递减）
+-		_rage_seen = _rage_eng        # :902 e[1]=eng
+-		if _rage_left <= 0.0:
++	if _rage_active and (_physics_timer_mask & 2) != 0:
++		_rage_left -= delta
++		if _rage_left < 0.0:
+ 			_rage_active = false
+-			_rage_eng = 0.0           # :910 stop() 引擎读数归零；_rage_left 保留发火值
+ 			endBattleRage()
+-			if _rage_active:          # :915-917 处理器重启了（start(x)→time_left=x）
+-				_rage_left = _rage_eng
+-				_rage_seen = _rage_eng
+-
+-	if _invul_active:
+-		if _invul_eng == _invul_seen:
+-			_invul_left -= delta
+-		else:
+-			_invul_left = _invul_eng
+-		_invul_seen = _invul_eng
+-		if _invul_left <= 0.0:
++	if _invul_active and (_physics_timer_mask & 4) != 0:
++		_invul_left -= delta
++		if _invul_left < 0.0:
+ 			_invul_active = false
+-			_invul_eng = 0.0          # :910 stop()；_invul_left 保留发火值
+-			# ★ np25 timeout1t 诊断（双门控零耗）：INVU fire 行读三变量终值。
+-			ctx.rng.trace_diag("INVU", "fire p" + str(playerId) + " left=" + str(_invul_left) + " eng=" + str(_invul_eng) + " seen=" + str(_invul_seen), "fr=" + str(ctx.frame_counter))
++			_invul_left = -1.0
+ 			invulnerabilityEnded()
+-			if _invul_active:         # :915-917 处理器重启了（start(x)→time_left=x）
+-				_invul_left = _invul_eng
+-				_invul_seen = _invul_eng
+-	else:
+-		# ★ np34：oracle_fight.gd:898-900 停走分支——is_stopped() 时注册表
+-		#   e[0] **每拍刷新为 -1.0**（发火遗留值不驻留）。旧码漏此 else →
+-		#   停走期 _invul_left 停在发火遗留（或 rebuild 初值 0.0），同拍
+-		#   start+extend 形（run921_r18 King Goobert+Frog Prince）的延长
+-		#   fallback 判别（left<0 → 用 eng）会误读 0.0 走 e[0] 基准。
+-		_invul_left = -1.0
+-
+-	if _autoRage_active:
++	if _autoRage_active and (_physics_timer_mask & 8) != 0:
+ 		_autoRage_left -= delta
+-		if _autoRage_left <= 0.0:
+-			_autoRage_left = 0.0
++		if _autoRage_left < 0.0:
++			_autoRage_left = -1.0
+ 			_autoRage_active = false
+ 			startAutoRage()
+-
+ 
+ # Buff 临时栈超时（对齐 Godot Timer 的物理步进）
+ func tickBuffs(delta: float) -> void :
+@@ -2057,14 +2010,16 @@
+ #   rage/invul 激活期 start 的 → e[0]=e[1]=eng → 战斗首帧即递减；buffs 全量
+ #   委托 CoreBuff.rebuildTimerSeen。autoRage/_tick_timer 无影子（激活帧启动、
+ #   激活帧无 step⑦，首递减天然在下一帧 = oracle rebuild [dur,dur] 首帧递减，一致）。
+-func rebuildTimerSeen() -> void :
+-	if not _rage_active:
+-		_rage_eng = 0.0
+-	_rage_left = _rage_eng
+-	_rage_seen = _rage_eng
+-	if not _invul_active:
+-		_invul_eng = 0.0
+-	_invul_left = _invul_eng
+-	_invul_seen = _invul_eng
+-	for buffType in buffs:
+-		buffs[buffType].rebuildTimerSeen()
++func rebuildTimerSeen() -> void:
++	pass
++
++var _physics_timer_mask := 0
++
++func snapshotPhysicsTimers() -> void:
++	_physics_timer_mask = (1 if _tick_timer_active else 0) + (2 if _rage_active else 0) + (4 if _invul_active else 0) + (8 if _autoRage_active else 0)
++
++func _startInvulnerability(duration: float) -> void:
++	if duration > 0.0:
++		_invul_wait = _f32eng(duration)
++	_invul_left = _invul_wait
++	_invul_active = true

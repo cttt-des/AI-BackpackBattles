@@ -1,0 +1,83 @@
+--- a/gen/hdrs/Gd__gd_core__CoreItem.hpp
++++ b/gen/hdrs/Gd__gd_core__CoreItem.hpp
+@@ -38,6 +38,10 @@
+     gd::GdVal f_chanceRng;
+     gd::GdVal f_damageRangeRng;
+     gd::GdVal f_statDisplayOverrides;
++    // This first array shares its arena-owned object's lifetime. The original
++    // GdArr remains mutable and every read still follows f_statDisplayOverrides.
++    gd::GdArr native_display_header_;
++    gd::GdVal native_display_values_[10];
+     gd::GdVal f_lastActivationTime;
+     gd::GdVal f_activationsThisFrame;
+     gd::GdVal f_lastTriggerTime;
+@@ -45,10 +49,8 @@
+     gd::GdVal f_triggerTime;
+     gd::GdVal f_iterationCooldown;
+     gd::GdVal f_itemMetrics;
+-    gd::GdVal f_gems;
+     gd::GdVal f__grid;
+     gd::GdVal f__behavior;
+-    gd::GdVal f__cooldown_active;
+     gd::GdVal f__cooldown_changed_epoch;
+     gd::GdVal f__cooldown_blocked_epoch;
+     gd::GdVal f_dynamicTypes;
+@@ -70,7 +72,57 @@
+     gd::GdVal f_hasDealtDamageEffect;
+     gd::GdVal f_hasOnChargeReceivedEffect;
+     gd::GdVal f_hasOnChargeLeftEffect;
+-    gd::GdVal f_timers;
++    alignas(64) gd::GdVal f_timers;
++    gd::GdVal f_gems;
++    gd::GdArr native_timer_header_;
++    gd::GdArr native_bridge_gems_header_;
++    gd::GdVal f__cooldown_active;
++    bool native_timer_header_used_ = false;
++    bool native_bridge_gems_header_used_ = false;
++    bool native_display_header_used_ = false;
++    bool native_display_values_used_ = false;
++    mutable bool native_speed_override_maybe_ = false;
++    gd::GdArr* native_make_display_array(gd::BattleCtx& battle) {
++        if(battle.native_inline_timer_headers && !native_display_header_used_ &&
++           battle.arena.owns_storage(this,sizeof(*this))) {
++            native_display_header_used_=true;
++            return &native_display_header_;
++        }
++        return gd::GdArr::from_init(battle.arena,{});
++    }
++    void native_prepare_display_resize(gd::BattleCtx& battle,const gd::GdVal& size) {
++        // Run only after the original size expression, immediately before the
++        // original resize. No user code runs between installing storage and
++        // resize/fill. Escaped old headers/buffers are never recycled.
++        if(!battle.native_inline_timer_headers || native_display_values_used_ ||
++           !native_display_header_used_ || size.kind!=gd::GdVal::Kind::Int ||
++           size.i<=0 || size.i>10 ||
++           f_statDisplayOverrides.kind!=gd::GdVal::Kind::Arr ||
++           f_statDisplayOverrides.arr!=&native_display_header_ ||
++           native_display_header_.data || native_display_header_.len ||
++           native_display_header_.cap || native_display_header_.is_pool_real ||
++           native_display_header_.timer_watch ||
++           !battle.arena.owns_storage(this,sizeof(*this)))return;
++        native_display_values_used_=true;
++        native_display_header_.data=native_display_values_;
++        // Empty-array resize allocates max(n,0*2), exactly n, not ten.
++        native_display_header_.cap=static_cast<uint32_t>(size.i);
++    }
++    gd::GdArr* native_make_bridge_gems(gd::BattleCtx& battle,uint32_t count) {
++        // Only the bridge's post-setup replacement uses this distinct header.
++        // init_fields keeps its original independent gems array, and no used
++        // header is reset or reused while an alias can still observe it.
++        if(battle.native_inline_timer_headers && !native_bridge_gems_header_used_ &&
++           battle.arena.owns_storage(this,sizeof(*this))) {
++            native_bridge_gems_header_used_=true;
++            if(count>0) {
++                native_bridge_gems_header_.data=battle.arena.alloc_array<gd::GdVal>(count);
++                native_bridge_gems_header_.cap=count;
++            }
++            return &native_bridge_gems_header_;
++        }
++        return gd::GdArr::create(battle.arena,count);
++    }
+     gd::GdVal f_buffLabelPositionTimestamps;
+     gd::GdVal f_replacementPending;
+     gd::GdVal f_faceDirection;

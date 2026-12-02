@@ -1,0 +1,56 @@
+--- a/gd_core/CoreCombatLog.gd
++++ b/gd_core/CoreCombatLog.gd
+@@ -46,7 +46,42 @@
+ 	return event
+ 
+ 
++# The hidden source log formats one pending row on physics frames with no new events.
++# Only Mananana's English display name reads the battle RNG. Store its row numbers.
++var _mananana_log_rows = null
++var _written_log_rows := 0
++var _previous_written_log_rows := 0
++var _rendered_log_rows := 0
++var _next_mananana_log_row := 0
++
++func prepareHiddenLog(items: Array) -> bool:
++	_mananana_log_rows = null
++	_written_log_rows = 0
++	_previous_written_log_rows = 0
++	_rendered_log_rows = 0
++	_next_mananana_log_row = 0
++	for item in items:
++		if item.descriptor.identifier == "Mananana":
++			_mananana_log_rows = []
++			return true
++	return false
++
++func replayHiddenLogEvent() -> void:
++	if _previous_written_log_rows == _written_log_rows and _rendered_log_rows < _written_log_rows:
++		_rendered_log_rows += 1
++		if (_next_mananana_log_row < _mananana_log_rows.size()
++				and _mananana_log_rows[_next_mananana_log_row] == _rendered_log_rows):
++			_next_mananana_log_row += 1
++			if _ctx.rng.flip(0.001):
++				_ctx.rng.randi_range(0, 3)
++	_previous_written_log_rows = _written_log_rows
++
+ func logEvent(event) -> void :
++	if _mananana_log_rows != null:
++		_written_log_rows += 1
++		var origin = event.getOrigin()
++		if origin is CoreItem and origin.descriptor.identifier == "Mananana":
++			_mananana_log_rows.push_back(_written_log_rows)
+ 	_ctx.hooks.logEvent(event)
+ 
+ 
+@@ -228,9 +263,7 @@
+ func createEvent_DamageBuff(item, buffedItem, damage, playerId, triggerEvent = null):
+ 	var event = createEvent(triggerEvent, item, CoreConst.EventType.DamageBuff)
+ 	event.setTarget(playerId)
+-	# ★ np24：oracle 录制环境无翻译表（Unreleased.*.translation 缺失）⇒
+-	#   getTranslatedName() 实录恒空串（语料 26/26 type16 item=""）——镜像。
+-	event.setParam("item", "")
++	event.setParam("item", buffedItem.descriptor.getTranslatedName())
+ 	event.setParam("damage", damage)
+ 	return event
+ 

@@ -52,7 +52,7 @@ inline Gd__gd_core__CoreItem* active_cooldown_owned_item(BattleCtx& ctx,const Gd
     if(value.kind!=GdVal::Kind::Obj || !value.obj || value.obj->rt_ctx_!=&ctx ||
        !ctx.arena.owns_storage(value.obj,sizeof(Gd__gd_core__CoreItem)) ||
        !native_timer_known_object(value.obj))return nullptr;
-    return dynamic_cast<Gd__gd_core__CoreItem*>(value.obj);
+    return value.obj->meta()->is_subclass_of(&META_Gd__gd_core__CoreItem) ? static_cast<Gd__gd_core__CoreItem*>(value.obj) : nullptr;
 }
 // No user methods, truth conversions, object allocations or RNG calls here.
 // Every candidate flag must be Bool before any future flag is consumed early.
@@ -131,7 +131,7 @@ inline bool active_cooldown_visit(BattleCtx& ctx,Gd__gd_core__CoreCharacter* cha
            inventory.kind!=GdVal::Kind::Obj || !inventory.obj || inventory.obj->rt_ctx_!=&ctx ||
            !ctx.arena.owns_storage(inventory.obj,sizeof(Gd__gd_core__CoreGrid)) ||
            !native_timer_known_object(inventory.obj))return false;
-        auto* grid=dynamic_cast<Gd__gd_core__CoreGrid*>(inventory.obj);
+        auto* grid=(inventory.obj->meta()==&META_Gd__gd_core__CoreGrid)?static_cast<Gd__gd_core__CoreGrid*>(inventory.obj):nullptr;
         if(!grid || grid->f_items.kind!=GdVal::Kind::Arr || !grid->f_items.arr)return false;
         items=grid->f_items.arr;count=items->len;
         if(!cache){cache=ctx.arena.make<ActiveCooldownCache>();pointer=cache;}

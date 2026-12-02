@@ -1,0 +1,34 @@
+--- a/gd_core_items/TheLovers.gd
++++ b/gd_core_items/TheLovers.gd
+@@ -1,5 +1,7 @@
+ extends Card
+-var heartParticles
++var particle_draw_frame := -1
++var particle_start_phase := 0
++var particle_hidden_at := 0
+ var healAmp
+ var dam
+ var regen
+@@ -16,8 +18,21 @@
+ 	
+ 	if cardSecondaryEffectActive():
+ 		giveRegeneration(regen)
+-	
++		if ctx.native_frame_rng:
++			var next_idle: int = ctx.frame_counter + (1 if ctx._critical_shake_after_idle else 0)
++			particle_start_phase = ctx.restartLoversParticleDraws(particle_draw_frame, particle_start_phase,
++					next_idle < particle_hidden_at)
++			particle_draw_frame = ctx.particle_draw_frame
++			# 76 idle passes until the original emitter's AutoHide timer expires at 60 Hz.
++			particle_hidden_at = next_idle + 76
++
+ 	activate()
++
++func prepare():
++	.prepare()
++	particle_draw_frame = -1
++	particle_hidden_at = 0
++
+ 
+ func _readyInit():
+ 	._readyInit()

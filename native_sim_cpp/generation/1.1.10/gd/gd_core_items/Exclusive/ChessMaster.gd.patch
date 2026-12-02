@@ -1,0 +1,12 @@
+--- a/gd_core_items/Exclusive/ChessMaster.gd
++++ b/gd_core_items/Exclusive/ChessMaster.gd
+@@ -1,7 +1,7 @@
+ extends Item
+ const firstKnightRound = 1
+-const firstRookRound = 6
+-const firstQueenRound = 14
++const firstRookRound = 5
++const firstQueenRound = 13
+ var speed_v
+ 
+ func onPrepare():

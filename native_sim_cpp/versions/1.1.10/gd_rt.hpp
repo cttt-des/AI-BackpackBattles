@@ -52,6 +52,7 @@ struct ArenaBlock {
     uint8_t* ptr = nullptr;
     size_t cap = 0;
     size_t used = 0;
+    bool owned = true;
 };
 
 class BattleArena {
@@ -60,9 +61,15 @@ public:
         : block_bytes_(default_block_bytes),
           mtx_(thread_safe ? new std::mutex() : nullptr) {}
 
+    BattleArena(uint8_t* stack_buf, size_t stack_bytes)
+        : block_bytes_(stack_bytes > (1u << 12) ? stack_bytes : (1u << 12)),
+          mtx_(nullptr) {
+        blocks_.push_back(ArenaBlock{stack_buf, stack_bytes, 0, false});
+    }
+
     ~BattleArena() {
         for (auto& b : blocks_) {
-            delete[] b.ptr;
+            if (b.owned) delete[] b.ptr;
         }
         delete mtx_;
     }
@@ -732,13 +739,18 @@ struct BattleCtx {
     uint64_t native_resolved_counts[6]{};
 
     NativeTimerWatch native_timer_watch;
+    struct EnumCacheSlot { const GdEnum* en = nullptr; SymId prop = 0; int64_t val = 0; bool ok = false; };
+    EnumCacheSlot enum_cache[1024]{};
+    const GdObj* native_hooks_ptr = nullptr;
 
     explicit BattleCtx(size_t arena_bytes = (1u << 20)) : arena(arena_bytes) {}
+    BattleCtx(uint8_t* stack_buf, size_t stack_bytes) : arena(stack_buf, stack_bytes) {}
 
     void reset_for_battle(uint64_t seed) {
         native_inline_timer_headers = false;
         native_event_kernel = false;
         native_resolved_dispatch = false;
+        native_hooks_ptr = nullptr;
         native_timer_watch=NativeTimerWatch{};
         arena.reset();
         bind_battle(seed);
@@ -767,6 +779,7 @@ inline void native_timer_fields_changed(BattleCtx* context) {
 
 // ─────────────────────────── Class Registry & Dispatch Helpers ───────────────────────────
 void register_class(const GdClassMeta* meta);
+bool eval_static_prop_fallback(SymId prop, GdVal (*fn)(BattleCtx&, SymId), GdVal& out);
 const GdClassMeta* find_class(std::string_view name_or_path);
 const GdClassMeta* find_class_by_id(ClsId id);
 GdObj* try_native_allocate_initialized(BattleCtx&,const GdClassMeta*);

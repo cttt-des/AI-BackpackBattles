@@ -1,0 +1,13 @@
+--- a/tools/gd_to_cpp.py
++++ b/tools/gd_to_cpp.py
+@@ -1396,6 +1396,10 @@
+                 return "gd::GdVal::null()"
+             if fn == "push_error" or fn == "push_warning":
+                 return "gd::GdVal::null()"
++            if fn == "seed":
++                return f"(gd_ctx.math_rng.set_seed(static_cast<uint64_t>({args_cpp[0]}.as_int())), gd::GdVal::null())"
++            if fn == "randi":
++                return "gd::GdVal::from_int(gd_ctx.math_rng.randi())"
+             if fn == "randomize":
+                 return "gd::GdVal::null()"
+             if fn == "get_stack":

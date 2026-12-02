@@ -12,7 +12,7 @@ collab = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(collab)
 
 
-class BrokerTests(unittest.TestCase):
+class BrokerFixture(unittest.TestCase):
     def setUp(self):
         temporary = Path("D:/CodexNativeBuilds/work")
         temporary.mkdir(parents=True, exist_ok=True)
@@ -45,6 +45,8 @@ class BrokerTests(unittest.TestCase):
     def send(self, **kwargs):
         return self.broker.send("codex", "gemini", "discovery", "Investigate any C++ hotspot", **kwargs)
 
+
+class BrokerTests(BrokerFixture):
     def test_cross_session_handoff(self):
         task = self.send()
         claim = self.broker.next("gemini")
@@ -129,6 +131,72 @@ class BrokerTests(unittest.TestCase):
         (self.root / "native_sim_cpp/versions/1.1.10/engine.cpp").write_text("changed")
         self.assertEqual(self.broker.next("gemini")["status"], "stale")
         self.assertEqual(self.broker.next("gemini")["status"], "attention")
+
+    def test_dependency_wait_does_not_block_independent_work(self):
+        parent = self.send()
+        self.broker.send("gemini", "codex", "implementation", "dependent", depends_on=[parent])
+        independent = self.broker.send("codex", "codex", "discovery", "Independent source audit")
+        self.assertEqual(self.broker.next("codex")["id"], independent)
+
+    def test_failed_dependency_blocks_implementation(self):
+        parent = self.send()
+        self.broker.send("gemini", "codex", "implementation", "dependent", depends_on=[parent])
+        claim = self.broker.next("gemini")
+        self.broker.finish(parent, claim["token"], {"summary": "rejected", "decision": "stop"})
+        self.assertEqual(self.broker.next("codex")["status"], "attention")
+
+    def test_self_review_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.broker.send("codex", "codex", "review", "self review")
+
+    def test_ready_review_has_priority(self):
+        self.broker.send("codex", "codex", "discovery", "Independent audit")
+        review = self.broker.send("gemini", "codex", "review", "Review ready evidence")
+        self.assertEqual(self.broker.next("codex")["id"], review)
+
+    def test_self_assigned_work_hands_off_to_peer(self):
+        task = self.broker.send("codex", "codex", "discovery", "Independent audit")
+        claim = self.broker.next("codex")
+        completed = self.broker.finish(task, claim["token"], {
+            "summary": "completed", "decision": "done", "handoff": {"kind": "review", "text": "Review audit"}})
+        self.assertEqual(completed["recipient"], "gemini")
+
+    def test_background_listener_does_not_claim(self):
+        self.assertEqual(self.broker.listen("codex", 0)["status"], "timeout")
+        task = self.broker.send("gemini", "codex", "review", "Ready review")
+        self.assertEqual(self.broker.listen("codex", 0), {"status": "ready", "role": "codex", "id": task})
+        self.assertEqual(self.broker.show(task)["state"], "pending")
+
+    def test_explicit_priority_and_claimed_work(self):
+        self.broker.send("gemini", "codex", "review", "Ordinary review")
+        urgent = self.broker.send("gemini", "codex", "plan", "Integration blocker")
+        self.broker.prioritize(urgent, 9, "Unblock visible-session wake")
+        self.assertEqual(self.broker.next("codex")["id"], urgent)
+        with self.assertRaises(ValueError):
+            self.broker.prioritize(urgent, 1, "already claimed")
+
+    def test_correlated_listener_ignores_other_ready_work(self):
+        self.send(key="ordinary")
+        self.assertEqual(self.broker.listen("gemini", 0, key="wake-event")["status"], "timeout")
+        task = self.broker.send("codex", "gemini", "verification", "Correlated wake event", key="wake-event")
+        self.assertEqual(self.broker.listen("gemini", 0, key="wake-event")["id"], task)
+
+    def test_alternate_evidence_field_is_hash_bound(self):
+        task = self.send()
+        claim = self.broker.next("gemini")
+        self.broker.finish(task, claim["token"], {
+            "summary": "receipt", "decision": "done", "evidence_paths": ["evidence.txt"]})
+        result = self.broker.show(task)["result"]
+        self.assertEqual(result["evidence_sha256"]["evidence.txt"], collab.digest(self.root / "evidence.txt"))
+        self.assertEqual(result["response"]["evidence"], ["evidence.txt"])
+
+    def test_conflicting_evidence_fields_are_rejected(self):
+        task = self.send()
+        claim = self.broker.next("gemini")
+        with self.assertRaises(ValueError):
+            self.broker.finish(task, claim["token"], {"summary": "receipt", "decision": "done",
+                               "evidence": [], "evidence_paths": ["evidence.txt"]})
+        self.assertEqual(self.broker.show(task)["state"], "running")
 
 
 if __name__ == "__main__":

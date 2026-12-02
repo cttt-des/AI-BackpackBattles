@@ -116,9 +116,14 @@ class Broker:
         return {"baseline": first["sha256"], "files": len(first["files"]),
                 "dll": manifest["dll_sha256"], "transport": "shared-files", "visible_sessions_only": True}
 
-    def send(self, sender, recipient, kind, text, paths=(), key=None, parent=None, baseline=None):
-        if sender not in ROLES or recipient not in ROLES or sender == recipient or kind not in KINDS:
-            raise ValueError("必须交给另一个角色，任务类型须有效")
+    def send(self, sender, recipient, kind, text, paths=(), key=None, parent=None, baseline=None, depends_on=(), priority=0):
+        if sender not in ROLES or recipient not in ROLES or kind not in KINDS:
+            raise ValueError("角色或任务类型无效")
+        if sender == recipient and kind in ("review", "decision"):
+            raise ValueError("审查与采纳决策需要交给另一方")
+        for dependency in depends_on:
+            if self.db.execute("SELECT 1 FROM tasks WHERE id=?", (dependency,)).fetchone() is None:
+                raise ValueError("依赖任务不存在 " + dependency)
         if not isinstance(text, str) or not text.strip():
             raise ValueError("任务说明不能为空")
         if baseline is None:
@@ -126,6 +131,10 @@ class Broker:
             baseline = self.baseline()
         packet = {"sender": sender, "recipient": recipient, "kind": kind, "text": text,
                   "parent": parent, "baseline": baseline, "evidence": self.evidence(paths)}
+        if depends_on:
+            packet["depends_on"] = list(dict.fromkeys(depends_on))
+        if priority:
+            packet["priority"] = priority
         task = uuid.uuid4().hex[:16]
         with self.transaction():
             if key:
@@ -150,11 +159,63 @@ class Broker:
         if self.evidence(packet["evidence"]) != packet["evidence"]:
             raise ValueError("任务引用的证据已变化，需要重新发送")
 
+    def dependency_status(self, packet):
+        waiting = False
+        for dependency in packet.get("depends_on", []):
+            row = self.db.execute("SELECT state,result FROM tasks WHERE id=?", (dependency,)).fetchone()
+            if row is None or row["state"] in ("cancelled", "stale"):
+                return "blocked"
+            if row["state"] != "done":
+                waiting = True
+            elif json.loads(row["result"])["response"]["decision"] not in ("go", "done"):
+                return "blocked"
+        return "waiting" if waiting else "ready"
+
+    def runnable(self, role):
+        rows = self.db.execute("SELECT * FROM tasks WHERE recipient=? AND state='pending' "
+                               "ORDER BY CASE kind WHEN 'review' THEN 0 WHEN 'verification' THEN 1 ELSE 2 END,created",
+                               (role,)).fetchall()
+        ready = [row for row in rows if self.dependency_status(json.loads(row["packet"])) == "ready"]
+        return sorted(ready, key=lambda row: -json.loads(row["packet"]).get("priority", 0))
+
+    def prioritize(self, task, priority, reason):
+        with self.transaction():
+            row = self.db.execute("SELECT packet FROM tasks WHERE id=? AND state='pending'", (task,)).fetchone()
+            if row is None:
+                raise ValueError("只能调整尚未领取任务的优先级")
+            packet = json.loads(row["packet"])
+            packet["priority"] = priority
+            self.db.execute("UPDATE tasks SET packet=? WHERE id=?", (encode(packet), task))
+            self.event(task, "prioritized", {"priority": priority, "reason": reason})
+        return {"id": task, "priority": priority}
+
+    def listen(self, role, wait_seconds, poll_interval=2, key=None):
+        """Non-claiming queue listener suitable for a host's background command."""
+        deadline = time.monotonic() + wait_seconds
+        while True:
+            ready = self.runnable(role)
+            if key is not None:
+                ready = [row for row in ready if row["dedup"] == key]
+            if ready:
+                return {"status": "ready", "role": role, "id": ready[0]["id"]}
+            if time.monotonic() >= deadline:
+                return {"status": "timeout", "role": role}
+            time.sleep(min(poll_interval, max(0, deadline - time.monotonic())))
+
     def next(self, role):
         with self.transaction():
-            row = self.db.execute("SELECT * FROM tasks WHERE recipient=? AND state IN ('running','pending') "
-                                  "ORDER BY CASE state WHEN 'running' THEN 0 ELSE 1 END, created LIMIT 1", (role,)).fetchone()
+            row = self.db.execute("SELECT * FROM tasks WHERE recipient=? AND state='running' ORDER BY created LIMIT 1",
+                                  (role,)).fetchone()
+            ready = self.runnable(role) if row is None else []
+            if ready:
+                row = ready[0]
             if row is None:
+                dependencies = self.db.execute("SELECT id,packet FROM tasks WHERE recipient=? AND state='pending'",
+                                               (role,)).fetchall()
+                blocked = [item["id"] for item in dependencies
+                           if self.dependency_status(json.loads(item["packet"])) == "blocked"]
+                if blocked:
+                    return {"status": "attention", "role": role, "blocked_dependencies": blocked}
                 stale = self.db.execute("SELECT id FROM tasks WHERE recipient=? AND state='stale'", (role,)).fetchall()
                 if stale:
                     return {"status": "attention", "role": role, "stale_tasks": [item["id"] for item in stale]}
@@ -162,6 +223,9 @@ class Broker:
                                        "AND state IN ('pending','running') ORDER BY created", (role,)).fetchall()
                 if peer:
                     return {"status": "awaiting_peer", "role": role, "tasks": [dict(item) for item in peer]}
+                if dependencies:
+                    return {"status": "attention", "role": role,
+                            "message": "依赖尚未完成，请检查依赖任务的负责人和回执"}
                 return {"status": "idle", "role": role}
             packet = json.loads(row["packet"])
             try:
@@ -194,6 +258,14 @@ class Broker:
         return row
 
     def finish(self, task, token, response):
+        response = dict(response)
+        if "evidence_paths" in response:
+            alternate = response.pop("evidence_paths")
+            if "evidence" in response and response["evidence"] != alternate:
+                raise ValueError("evidence 与 evidence_paths 不一致")
+            response["evidence"] = alternate
+        if not isinstance(response.get("evidence", []), list):
+            raise ValueError("evidence 必须为项目内路径列表")
         if response.get("decision") not in ("go", "revise", "stop", "done", "blocked"):
             raise ValueError("decision 必须为 go/revise/stop/done/blocked")
         if not isinstance(response.get("summary"), str) or not response["summary"].strip():
@@ -215,16 +287,17 @@ class Broker:
                 if handoff.get("kind") not in KINDS or not isinstance(handoff.get("text"), str) or not handoff["text"].strip():
                     raise ValueError("handoff 需要有效 kind 和非空 text")
                 followup = uuid.uuid4().hex[:16]
-                new_packet = {"sender": row["recipient"], "recipient": row["sender"],
+                target = row["sender"] if row["sender"] != row["recipient"] else next(role for role in ROLES if role != row["recipient"])
+                new_packet = {"sender": row["recipient"], "recipient": target,
                               "kind": handoff["kind"], "text": handoff["text"], "parent": task,
                               "previous_result": result, "baseline": packet["baseline"], "evidence": evidence}
                 self.db.execute("INSERT INTO tasks VALUES(?,?,?,?,?,?,?,?,?,?)",
-                                (followup, None, "pending", row["recipient"], row["sender"], handoff["kind"],
+                                (followup, None, "pending", row["recipient"], target, handoff["kind"],
                                  encode(new_packet), None, None, time.time()))
                 self.event(followup, "sent", {"parent": task})
         if followup:
             (self.directory / followup).mkdir(exist_ok=True)
-        return {"completed": task, "handoff": followup, "recipient": row["sender"] if followup else None}
+        return {"completed": task, "handoff": followup, "recipient": target if followup else None}
 
     def status(self):
         rows = self.db.execute("SELECT id,state,sender,recipient,kind,created FROM tasks ORDER BY created").fetchall()
@@ -293,10 +366,16 @@ def main():
     send.add_argument("--text", required=True)
     send.add_argument("--attach", action="append", default=[])
     send.add_argument("--key")
+    send.add_argument("--depends-on", action="append", default=[])
+    send.add_argument("--priority", type=int, choices=range(10), default=0)
     receive = sub.add_parser("next")
     receive.add_argument("--role", choices=ROLES, required=True)
     receive.add_argument("--wait", type=int, choices=range(61), default=0, metavar="0..60")
-    for name in ("show", "cancel", "finish", "compute", "recover-compute"):
+    listen = sub.add_parser("listen")
+    listen.add_argument("--role", choices=ROLES, required=True)
+    listen.add_argument("--wait", type=int, choices=range(3601), default=1800, metavar="0..3600")
+    listen.add_argument("--key", help="Only notify for this deduplication key, useful for correlated wake tests")
+    for name in ("show", "cancel", "finish", "compute", "recover-compute", "prioritize"):
         command = sub.add_parser(name)
         command.add_argument("id")
         if name == "show":
@@ -305,8 +384,10 @@ def main():
             command.add_argument("--token", required=True)
         if name == "finish":
             command.add_argument("--file", required=True)
-        if name in ("cancel", "recover-compute"):
+        if name in ("cancel", "recover-compute", "prioritize"):
             command.add_argument("--reason", required=True)
+        if name == "prioritize":
+            command.add_argument("--priority", type=int, choices=range(10), required=True)
         if name == "compute":
             command.add_argument("script")
             command.add_argument("args", nargs=argparse.REMAINDER)
@@ -318,7 +399,8 @@ def main():
         elif args.command == "status":
             result = broker.status()
         elif args.command == "send":
-            result = {"id": broker.send(args.sender, args.recipient, args.kind, args.text, args.attach, args.key)}
+            result = {"id": broker.send(args.sender, args.recipient, args.kind, args.text, args.attach, args.key,
+                                         depends_on=args.depends_on, priority=args.priority)}
         elif args.command == "next":
             deadline = time.monotonic() + args.wait
             while True:
@@ -326,10 +408,14 @@ def main():
                 if result["status"] not in ("idle", "awaiting_peer") or time.monotonic() >= deadline:
                     break
                 time.sleep(min(2, max(0, deadline - time.monotonic())))
+        elif args.command == "listen":
+            result = broker.listen(args.role, args.wait, key=args.key)
         elif args.command == "show":
             result = broker.show(args.id, args.full)
         elif args.command == "cancel":
             result = broker.cancel(args.id, args.reason)
+        elif args.command == "prioritize":
+            result = broker.prioritize(args.id, args.priority, args.reason)
         elif args.command == "recover-compute":
             result = broker.recover_compute(args.id, args.token, args.reason)
         elif args.command == "finish":

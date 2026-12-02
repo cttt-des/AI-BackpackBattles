@@ -1300,6 +1300,30 @@ static void reg_one_key(std::string_view key, const GdClassMeta* meta) {
     m[key] = meta;
 }
 
+bool eval_static_prop_fallback(SymId prop, GdVal (*fn)(BattleCtx&, SymId), GdVal& out) {
+    alignas(16) uint8_t buf[4096];
+    BattleCtx s_const_ctx(buf, sizeof(buf));
+    GdVal r = fn(s_const_ctx, prop);
+    if (r.kind == GdVal::Kind::Enum || r.kind == GdVal::Kind::Int || r.kind == GdVal::Kind::Float ||
+        r.kind == GdVal::Kind::Bool || r.kind == GdVal::Kind::Vec2 || r.kind == GdVal::Kind::ClassRef) {
+        out = r;
+        return true;
+    }
+    if (r.kind == GdVal::Kind::Str && r.str) {
+        out = GdVal::from_str(make_static_str(std::string_view(r.str->data, r.str->len)));
+        return true;
+    }
+    if (r.kind == GdVal::Kind::Arr && r.arr) {
+        out = GdVal::from_arr(r.arr->duplicate(static_arena(), true));
+        return true;
+    }
+    if (r.kind == GdVal::Kind::Dict && r.dict) {
+        out = GdVal::from_dict(r.dict->duplicate(static_arena(), true));
+        return true;
+    }
+    return false;
+}
+
 void register_class(const GdClassMeta* meta) {
     native_timer_registered_class(meta);
     if (!meta) return;
@@ -1513,8 +1537,15 @@ GdVal get_prop(BattleCtx& ctx, const GdVal& recv, SymId prop) {
             return GdVal::null();
         case GdVal::Kind::Enum:
             if (recv.en) {
+                const uint32_t slot_idx = static_cast<uint32_t>((reinterpret_cast<uintptr_t>(recv.en) >> 4) ^ prop) & 1023u;
+                auto& s = ctx.enum_cache[slot_idx];
+                if (s.en == recv.en && s.prop == prop) [[likely]] {
+                    return s.ok ? GdVal::from_int(s.val) : GdVal::null();
+                }
                 int64_t val = 0;
-                if (recv.en->get(sym_name(prop), val)) return GdVal::from_int(val);
+                const bool ok = recv.en->get(sym_name(prop), val);
+                s = {recv.en, prop, val, ok};
+                if (ok) return GdVal::from_int(val);
             }
             return GdVal::null();
         case GdVal::Kind::ClassRef: {

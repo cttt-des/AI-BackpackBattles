@@ -2,10 +2,10 @@
   "game_version": "1.1.10",
   "library": "libgdcore.dll",
   "verified_fights": 2604,
-  "gate_sha256": "a899ea88d068138cd8c47244ead64615ec1d0b3ce84fa5a207bb0e3069b05d3a",
+  "gate_sha256": "9c18052e945d2347219f7ee57554d5323a102aac6a764f2cd5c8577f38da82e4",
   "sha256": {
     "sim.py": "6fa822d05c75aa04da7269c349e0d257857fb786f7c6f3e82aa9fa58f407e5ca",
     "gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
-    "libgdcore.dll": "d9dad837c0c9731a41b19368c4e7a269bb0c8cccb7488603cd91b408b8b11906"
+    "libgdcore.dll": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
   }
 }

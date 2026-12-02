@@ -1,0 +1,5 @@
+# The replay recipe authenticates bytes, including mixed newline contracts.
+/gd_core/** -text
+/gd_core_items/** -text
+/tools/gd_to_cpp.py -text
+/generation/1.1.10/** -text whitespace=cr-at-eol
