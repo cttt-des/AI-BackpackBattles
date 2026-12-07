@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-03",
+  "status": "source_audit_completed_with_explicit_limits",
+  "audit_kind": "read_only_targeted_source_and_identity_review",
+  "reviewer": "Codex child agent review_track2",
+  "reviewer_authored_some_reviewed_modules": true,
+  "review_independence": "Integration/source-identity review; not an independent-author or independent-model correctness certificate.",
+  "native_execution_by_this_review": false,
+  "compilation_by_this_review": false,
+  "timing_samples_by_this_review": 0,
+  "production_deployed": false,
+  "candidate": {
+    "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/kernel_api_ab_v2/candidate.dll",
+    "sha256": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac",
+    "binary_hash_read_without_loading": true,
+    "build_plan": "output/_v1110/native_perf50/stage0_impl_finite_20261203/kernel_api_ab_v2/plan.json",
+    "build_plan_sha256": "56856baeddb4870727fcb54cc81ebda803443c4d3034aed2a20bef7e1e28ca5f",
+    "audited_source_files": 21,
+    "all_audited_source_hashes_match_build_plan": true,
+    "metadata_identity_from_build_plan": {
+      "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+      "generated_header_sha256": "fe8085aa38ae4fd80c3099cc8b21372259a7f8f274a819bd37b2f2d434bd977f",
+      "item_count": 19,
+      "metadata_was_not_regenerated_by_this_review": true
+    }
+  },
+  "source_sha256": {
+    "native_sim_cpp/stage0/core_runtime.hpp": "a6856568ab89f9fd22fc6dd61576134fa8faeb86347a88f2ff1a2caeeb1caf35",
+    "native_sim_cpp/stage0/core_frame.inc": "66a8e796d5394d70019808d0f212316868f3be915cd67f916c9789db46d68966",
+    "native_sim_cpp/stage0/core_des.inc": "5d8a1f3a77a7c82a91525490062e932d9947fa03cef252726fd703b067b03755",
+    "native_sim_cpp/stage0/kernel_api.cpp": "7a17f0d56cfef4753f41f677183a0748746fc2c8ec6eea3943be7f6495890763",
+    "native_sim_cpp/stage0/kernel_observation.hpp": "8b0e64a0d2d68577a64f54e11c3cdc2d5c164200a390d1bdc485e18f11036c26",
+    "native_sim_cpp/stage0/finite_contract.hpp": "2907ee5e569e0664ce611fa4fba44dfbb3537d3c0c2af01d5f0bc1d8d3768b36",
+    "native_sim_cpp/stage0/construction.hpp": "3e1ccddf06820ab46b40580a1904d4f774c7b7fdebb140cf8fa02db0ebbfd25d",
+    "native_sim_cpp/stage0/lifecycle.hpp": "bf66831c4c91e347bf3bb55dc22658a68e509e8dae3a0883d78d85a39646c702",
+    "native_sim_cpp/stage0/item_rules.hpp": "8e74649ea240c6197dfdf6a7d5d464d752242dc3984c5eba044f0e23c29da3c7",
+    "native_sim_cpp/stage0/battle_state.hpp": "508953da105aa84917425781887164cbbd62b556fca335ba9e1e85e4d8d6c032",
+    "native_sim_cpp/stage0/packed_input.hpp": "8808bc7b0b8b45f18f5eae0aca6bd13e95e0ec5036c7ad7543d38b18fe69821d",
+    "native_sim_cpp/stage0/event_runtime.hpp": "d333c996679c8e5e0408c4a549b13f2cc917ea7fd365d05291b0587eef2b1670",
+    "native_sim_cpp/stage0/buff_runtime.hpp": "c765232d9e8d38496613b7ecffe5782a35367eb23c6db495d445da7a723a83ec",
+    "native_sim_cpp/stage0/damage_runtime.hpp": "166779e45c7aa1b1f3aa83a7448781f5082cc937b2d66c5821e10da2750ec9cf",
+    "native_sim_cpp/stage0/frame_runtime.hpp": "fa97c3ec04a3be220f987002ffe89314532c53c6e6146ce3828819ee7a948f13",
+    "native_sim_cpp/stage0/des_runtime.hpp": "e6e92dea5e3f7ac0e717e8dcd9a29003e184a6de47b84afb4eb0a91d8364896e",
+    "native_sim_cpp/stage0/startup_runtime.hpp": "35d048153d865783ed073e0abfeebe998dc095f5d4454d395d68baeadd66205c",
+    "native_sim_cpp/stage0/visual_runtime.hpp": "034b39a598b0d74f1a5b45dc26465341dc8aeb9d5954d03fe3aed0177e0bdadc",
+    "native_sim_cpp/stage0/kernel_result.hpp": "eca70c2f4ccff2196d33b2ae69690157283b09dc85eb92e9728beeb45b4b319c",
+    "native_sim_cpp/stage0/compact_events.hpp": "a0446784b90f0e7e27886316dc723d2c417167e32c8b0ac01091b23f19dc290a",
+    "native_sim_cpp/stage0/rng.hpp": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+  },
+  "facts": [
+    {
+      "id": "shared_rules",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:66",
+        "native_sim_cpp/stage0/core_runtime.hpp:169",
+        "native_sim_cpp/stage0/core_des.inc:263",
+        "native_sim_cpp/stage0/item_rules.hpp:26"
+      ],
+      "fact": "All modes assemble the same generated nineteen-class metadata into the same Runtime. A uses frame::run; B1/B2 use run_des. Both reach the same trigger/item_rules::cooldown, item_rules::notify, damage and stacks implementations. Mode selection does not select a separate item-rule implementation."
+    },
+    {
+      "id": "fresh_battle",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:57",
+        "native_sim_cpp/stage0/packed_input.hpp:278",
+        "native_sim_cpp/stage0/lifecycle.hpp:395",
+        "native_sim_cpp/stage0/item_rules.hpp:198"
+      ],
+      "fact": "Every battle calls copy_scene, destroys/reconstructs Runtime in preallocated workspace, and calls assemble. assemble clears the complete output before validating/constructing both sides; rule ready resets RuleState. Thread-local workspace capacity and immutable compiled metadata are reused; initialized battles and results are not read from a cache."
+    },
+    {
+      "id": "static_closure",
+      "sources": [
+        "native_sim_cpp/stage0/core_runtime.hpp:2",
+        "native_sim_cpp/stage0/core_runtime.hpp:461",
+        "native_sim_cpp/stage0/construction.hpp:2",
+        "native_sim_cpp/stage0/item_rules.hpp:1"
+      ],
+      "fact": "The examined transitive mechanisms use typed structs, IDs, fixed arrays and template dispatch. No GdObj/GdDict/GdVal/Variant runtime representation, dynamic-simulator call, DLL loader or legacy fallback was found in the examined execution chain. The reused Godot sorter is a pure sorting template, not a dynamic-runtime fallback."
+    },
+    {
+      "id": "explicit_rejection",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:49",
+        "native_sim_cpp/stage0/lifecycle.hpp:313",
+        "native_sim_cpp/stage0/lifecycle.hpp:405",
+        "native_sim_cpp/stage0/core_runtime.hpp:58",
+        "native_sim_cpp/stage0/des_runtime.hpp:323"
+      ],
+      "fact": "Invalid API mode/input status, unknown IDs, unsupported metadata paths, fixed storage overflows, Host failures and non-natural scheduler stops propagate negative status or sticky failure. DES has explicit source/history/coverage/zero-time-cycle/dispatch guards, not a frame-loop fallback. This fact concerns inspected checks, not an exhaustive arithmetic-domain proof."
+    },
+    {
+      "id": "visual_policy",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:62",
+        "native_sim_cpp/stage0/construction.hpp:38",
+        "native_sim_cpp/stage0/core_frame.inc:30",
+        "native_sim_cpp/stage0/core_des.inc:43"
+      ],
+      "fact": "A/B visual RNG policy is selected before assembly. B1 and B2 remove the same visual-only draws and share the same business rules. Training startup callbacks are routed into des_schedule for B; B startup/activation executes shared frame::start/activate. The compact-log emit flag does not choose either scheduling or RNG policy."
+    },
+    {
+      "id": "log_switch",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:65",
+        "native_sim_cpp/stage0/kernel_api.cpp:80",
+        "native_sim_cpp/stage0/compact_events.hpp:126",
+        "native_sim_cpp/stage0/event_runtime.hpp:81"
+      ],
+      "fact": "Logical events and logged IDs continue to be generated regardless of compact emit. emit controls only Writer reset/encoding and the CRC/output sink. Writer(false).write_logged returns before scanning/encoding events. Result metrics and unconditional logical event counts do not depend on retaining compact bytes."
+    },
+    {
+      "id": "whole_batch_sink",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:80",
+        "native_sim_cpp/stage0/kernel_api.cpp:87",
+        "native_sim_cpp/stage0/kernel_api.cpp:99"
+      ],
+      "fact": "With emit=1, every battle encodes its entire logged stream and iterates every encoded byte through CRC32C (eight-byte chunks plus tail), updating thread-local volatile batch_log_digest and batch byte/event totals before extracting its result and returning to the batch loop. No batch member is substituted by only the last member's sink. These costs therefore reside inside a timed stage0_run_batch call when the caller actually requests emit=1."
+    },
+    {
+      "id": "observation_separation",
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:109",
+        "native_sim_cpp/stage0/kernel_api.cpp:126",
+        "native_sim_cpp/stage0/kernel_observation.hpp:25"
+      ],
+      "fact": "stage0_run_observed explicitly fixes entry MXCSR and records metrics/RNG/logical digest. The full typed decode/reencode validator is a separate diagnostic export. Neither the observer's MXCSR reset nor the later roundtrip validator is silently described as part of the normal stage0_run_batch timing path."
+    }
+  ],
+  "findings": [
+    {
+      "id": "stale_last_error_on_outer_validation",
+      "severity": "low",
+      "blocking_for_frozen_full19_cases": false,
+      "sources": [
+        "native_sim_cpp/stage0/kernel_api.cpp:101",
+        "native_sim_cpp/stage0/kernel_api.cpp:109"
+      ],
+      "fact": "stage0_run_batch and stage0_run_observed return -1 directly for their top-level pointer/count argument rejection without assigning thread_local last_error. stage0_last_error can consequently retain a previous call's value. The direct status still reports failure; existing inspected valid-input drivers use the returned status.",
+      "reported_to_root_before_writing_report": true
+    }
+  ],
+  "limits": [
+    "Static review does not prove strict A equivalence, B distributional acceptance or net performance. All three require their own actual frozen-input receipts.",
+    "full_modes_v1 checks log-on/off equality WITHIN each mode; it is not evidence that A, B1 and B2 agree bit-for-bit with one another.",
+    "B1 analytically integrates passive state between quantized deadlines and exposes native phase clocks. B2 uses threshold expiry and superdense same-time ordering. Neither B model preserves strict A's repeated additions or removed visual RNG draws.",
+    "finite_business_state enumerates selected BattleState fields/adapters, not every double in RuleState, buff auxiliary storage, damage pools or every intermediate operation. finite_metadata likewise is an enumerated check rather than a formal complete-field proof. Finite immutable generated metadata and admitted input/rule closure remain part of the contract; arbitrary finite magnitudes are not proved safe by this review.",
+    "The raw PackedSide C API assumes callers own live arrays spanning declared ranges. infer cannot authenticate actual allocation lengths. Sized transport validation remains the copy_scene InputView contract.",
+    "CRC32C is a bounded noncryptographic output-consumption sink, not an event equality proof. Full roundtrip equality is a separate diagnostic.",
+    "The read stage0_benchmark.py worker currently invokes candidate mode=0, emit=0. API source places log-on encoding/CRC inside the call, but future B/log-on timed arms still require driver integration and their own receipts. No timing was run here.",
+    "Thread-local workspaces isolate ordinary concurrent calls on different threads; the API has no user callback for recursive same-thread reentry. Arbitrary reentry or concurrent mutation of one packed buffer is not established by this source audit.",
+    "The frozen support domain is the selected nineteen item/gem kinds and Reaper-only character defaults. This is not all 519 game scripts or the formal 2604 corpus gate."
+  ],
+  "external_evidence_read_only": {
+    "receipt": "output/_v1110/native_perf50/stage0_impl_finite_20261203/full_modes_v1/receipt.json",
+    "receipt_sha256": "13778c93f32a3b92a8becd1c68d6d4f581ba345dd6a2cb21324fa7b35c79360b",
+    "receipt_status_as_written": "passed",
+    "receipt_rows": 66,
+    "receipt_claims": {
+      "full_result_and_business_bytes_and_RNG_FP_equal_on_off": true,
+      "all_logged_events_roundtrip_bit_exact": true,
+      "compact_bytes": 767724,
+      "logical_events": 41809,
+      "actual_bytes_per_event_including_headers": 18.362649190365712,
+      "timing_samples": 0,
+      "statistical_acceptance": false
+    },
+    "not_reexecuted_or_recertified_by_this_review": true
+  }
+}

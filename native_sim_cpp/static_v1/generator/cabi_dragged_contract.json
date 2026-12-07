@@ -1,0 +1,127 @@
+{
+  "fields": {
+    "gd_core/CoreItem.gd::dragged": {
+      "type": "bool",
+      "cpp": "false",
+      "readonly": true,
+      "phase": "after_setup"
+    }
+  },
+  "cabi_dragged_source": {
+    "domain": "fresh_constructed_items_under_sealed_packed_and_replay_CABI_only",
+    "source": "gd_core/CoreItem.gd",
+    "field": "dragged",
+    "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+    "field_ast_sha256": "092e135bab8ce907769c33bd917c5bc98e72ef7ac825d55f30cec888def0a75a",
+    "field_ast": {
+      "node": "VarDecl",
+      "name": "dragged",
+      "type_ann": null,
+      "init": {
+        "node": "LitExpr",
+        "kind": "bool",
+        "val": false
+      },
+      "is_const": false
+    },
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "source_assignments": [],
+    "source_literal_reflection_keys": [],
+    "frozen_files": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/abi.hpp",
+        "sha256": "17fb9186e849add3f00b8ac17c7dc93d4c96bdbf5522a130d498dca98df2505e"
+      },
+      {
+        "path": "native_sim_cpp/stage0/packed_input.hpp",
+        "sha256": "8808bc7b0b8b45f18f5eae0aca6bd13e95e0ec5036c7ad7543d38b18fe69821d"
+      },
+      {
+        "path": "backpack_native/sim.py",
+        "sha256": "6fa822d05c75aa04da7269c349e0d257857fb786f7c6f3e82aa9fa58f407e5ca"
+      }
+    ],
+    "frozen_cpp_writes": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 298,
+        "text": "    this->f_dragged = gd::GdVal::from_bool(false);"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 479,
+        "text": "        case SYM_GEN_dragged_51: this->f_dragged = val; return true;"
+      }
+    ],
+    "entry_proof": "PackedItem/PackedSide/ReplayInitial/ReplayBuffState/ReplayEngineRng carry no dragged field. build_single_item_obj constructs then sets only crafted through generic set_prop; setup/ready/placement/gem/saved paths never assign dragged. Source has one inherited false declaration and no assignments or literal reflection key. Generic external GdObj mutation is excluded.",
+    "scope": "Readonly self field only; preserve caller Source branch structure. No arbitrary false projection, state slot/reset, or mutable external-object guarantee."
+  },
+  "late_prepare_initialization": {
+    "leaves": {
+      "gd_core_items/Exclusive/ShinyMantle.gd": {
+        "schema_version": 1,
+        "leaf": "gd_core_items/Exclusive/ShinyMantle.gd",
+        "deferred_fields": [
+          "gd_core_items/Exclusive/ShinyMantle.gd::manaNeeded"
+        ],
+        "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+        "input_identity": {
+          "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+          "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+          "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+        },
+        "lineage": [
+          "gd_core_items/Exclusive/ShinyMantle.gd",
+          "gd_core_items/Item.gd",
+          "gd_core/CoreItem.gd"
+        ],
+        "effective_source_sha256": "c8050e79692b6f29e807ca3c57231df6eb1428ebbe6cd0c06e3a754b0c06f072",
+        "field_ast_sha256": "6188762e8f971d0ae0c1e383d772cb01a8660f20faca3b0b8528b1e62ec04137",
+        "complete_leaf_methods_sha256": "6e438b89e2a2092f9bf23b639567f6bac5a7a359c21deebbb56bd232bc3fc000",
+        "source_methods": {
+          "gd_core_items/Exclusive/ShinyMantle.gd::canAffect": "303bfbd8ce9c7aa751d42b6d314c950b1682c13a3fbe33dbcc7fec98587f9ee1",
+          "gd_core_items/Exclusive/ShinyMantle.gd::readyToFuse": "2e6fc5ad340d905fa49ce17fd1169f8a3237c8c33797782b5e6bc2bdc9977750",
+          "gd_core_items/Exclusive/ShinyMantle.gd::onFusingFinished": "8bfe5287e3430c96075ccbaca1f0feb1c7faba7055db6549fcc356b5e43f5f5a",
+          "gd_core_items/Exclusive/ShinyMantle.gd::getCounterValue": "a91d4ba8f63bed07206ecedea8d168fc8b9ff603333e1a6e87dbe942d43f4a05",
+          "gd_core_items/Exclusive/ShinyMantle.gd::onPrepare": "fe7d10c5414e78990ebc2a4db1f5d064e4f3ce8c86f9f53d0a1dc594a02f6dde",
+          "gd_core_items/Exclusive/ShinyMantle.gd::doCooldownEffect": "78616744aedbc7b633bbe14a515e5f32ae6296af328531e227bf01af23b44392",
+          "gd_core_items/Exclusive/ShinyMantle.gd::onInvuStarted": "923ccc245440f29bbe2647f05ba1542e623d491fd5f48564774200e5e9d70944",
+          "gd_core_items/Exclusive/ShinyMantle.gd::onStateChanged": "526914b18220a8cacd30eb0f98533615f47f580a3330b36735292dec7a56304f",
+          "gd_core_items/Exclusive/ShinyMantle.gd::buffEnded": "33a118890d08969c804882e1f552e4664f441e7f92a75aca5fef5ed75a0e2bb8",
+          "gd_core_items/Exclusive/ShinyMantle.gd::onCombatEnd": "76fb5b23ca3ccc1539375ab7f492a0a1daf581f7335da52c3a8eee5c28053a99",
+          "gd_core_items/Exclusive/ShinyMantle.gd::onShopEntered": "bc5539010b1bc0d76b347c741af5e0e6d1e5ab29765cc188a5e2bb9f15b8019c",
+          "gd_core_items/Exclusive/ShinyMantle.gd::_readyInit": "5d6e84e050c53f34722892f6458446eeaea8f4f12e9c5584eebf61a40438bdac",
+          "gd_core/CoreItem.gd::character": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+        },
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+            "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+            "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+          }
+        ],
+        "proof": "manaNeeded remains Source Null through ready. Actual onPrepare first registers onInvuStarted, whose only business read is ready-initialized blind, then assigns manaNeeded_base before later consumers. Only the exact qualified CoreItem.character binding gets proof-only emits_signals=[] metadata, authenticated against its actual direct-field implementation. No dispatch is removed. Existing ready/prepare/repeated prepare proof follows real live listeners and synchronous emissions.",
+        "character_binding_sha256": "6c2acf0fcc8f7696cf3e02119c7ff935a61a90fa7e0a6015cc5ffc7f114b92de",
+        "implementation_fragments": [
+          {
+            "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+            "begin": "EntityId rule_base_character(EntityId self)",
+            "end": "\n",
+            "sha256": "9c156b293277388bf962b8ce897e481b6885409efaf447e9bc09d827410f094b"
+          }
+        ]
+      }
+    }
+  }
+}

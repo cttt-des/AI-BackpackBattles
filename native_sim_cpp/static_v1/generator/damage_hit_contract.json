@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "scope": "CoreDamageResult.hit live mutable Bool for actual MoltenSpear290/291 early callbacks;existing nonnull ResultPool domain",
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/damage_hit_atoms.inc"
+  ],
+  "attributes": {
+    "damage_result::hit": {
+      "cpp": "h.rule_damage_result_hit({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "readonly": false,
+      "ready_effect": "readonly_no_dispatch",
+      "type": "bool",
+      "write": {
+        "coerce": "bool",
+        "cpp": "h.rule_set_damage_hit({recv}, {value})",
+        "emits_signals": [],
+        "null_receiver": "explicit unsupported nonnull ResultPool domain"
+      }
+    }
+  },
+  "attribute_source_bindings": {
+    "damage_result::hit": {
+      "annotation": "bool",
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "field": "hit",
+      "field_ast_sha256": "0a3b53dc69c01190cde30f6ef73013aa6b031d8aaac320f150b106c2d31db243",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ],
+      "phase": "live constructed ResultPool entry;mutable Bool setter;Source coercion after caller RHS;invalid/Null handles are unsupported",
+      "source": "gd_core/CoreDamageResult.gd"
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreDamageResult.gd::reset": {
+      "source": "gd_core/CoreDamageResult.gd",
+      "method": "reset",
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "method_ast_sha256": "ebc2be50329c05a30218dbdea5952f8f53f7639ff71183165ce06aa1dc4110d1"
+    },
+    "gd_core/CoreDamageResult.gd::hasHit": {
+      "source": "gd_core/CoreDamageResult.gd",
+      "method": "hasHit",
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "method_ast_sha256": "6f197003ab35e15479c2bb1eb95b770dbe0c513739d50c6e1a80b3070da24ed0"
+    }
+  },
+  "caller_evidence": {
+    "gd_core_items/Exclusive/MoltenSpear.gd::onPreDealDamage_early": {
+      "effective_source_sha256": "971ed8dcb1abb91d5699d424871415906b32beb79abd149b092a24f428b59889",
+      "method_ast_sha256": "a931641df662f048b25f73ede8639ade0e3448298d4607099a8318b59c47958f",
+      "hit_writes": [
+        "c65ec9a59d9b5044c7d4eca87b2851b19db12b2a980e8c67354ec9709911d973"
+      ]
+    },
+    "gd_core_items/Exclusive/MoltenSpear2.gd::onPreDealDamage_early": {
+      "effective_source_sha256": "cc0ac5d320c91bf83f8d6a92a2945f2c8bf4a4f86778d03e3e450f0763119ab1",
+      "method_ast_sha256": "b6625a1f4af6f5429e1513e0f98d1576b34f0a7af2684284651e94e10df757d0",
+      "hit_writes": [
+        "c65ec9a59d9b5044c7d4eca87b2851b19db12b2a980e8c67354ec9709911d973"
+      ]
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/damage_hit_atoms.inc",
+    "sha256": "fde5b9be00aa78ba3f342b592fdb55fca8a87ac454251874331ae6c2b3d20a55"
+  },
+  "take_damage_binding": {
+    "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+    "marker": "template<class Host> DamageId take_damage(Host& h,std::uint8_t defender,const Source& incoming,EventId parent)",
+    "function_sha256": "cc464e2ac3ff227258dafe3100950fe87c2de8838d2144d01ae113fabc61bcf1"
+  },
+  "support_implementation_sha256": {
+    "native_sim_cpp/static_v1/runtime/damage_runtime.hpp": "941edb8f0710a2bfe59eeaaa52baea20d72cae7df30203da2cc68b27f1abeba4",
+    "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+  },
+  "source_semantics": {
+    "annotation": "Actual hit:bool setter uses gd_coerce_bool at field write;numeric caller tags convert through existing numeric::truth only at the setter. No Bool/Int/Float tag is stored in Result.hit besides Bool.",
+    "alias": "Same stable ResultPool DamageId is read and written by every callback;no recycling during battle. Update row.hit directly,not copied Source flags,not a cached snapshot and not item state.",
+    "lifecycle": "take_damage allocates the copied source/result,rolls hit/dodge,emits early item signal and early behavior(s),THEN reads live r.hit to enter normal damage/crit/resistance/take/late logic. Setting hit true must be visible immediately after the early callback,including after nested damage allocation.",
+    "leaf_business": "290 first adds missDamage to damageRes.damage then sets hit then useHeat. 291 first addBonusDamage(missDamage) on actual attacking item then sets hit then useHeat,then its second live hasHit guard may inflictBlind/selfBlind. Preserve actual generated Source leaves and all sync callbacks/RNG/FP.",
+    "null": "Matches the existing mutable damage property contract:explicit supported nonnull internal ResultPool handles only. Null/no_damage and invalid handles stop InvalidHandle;no general Null setter no-op is opened or claimed.",
+    "cost": "One live Bool field store plus the existing-domain handle validation and Bool coercion;no allocation,source copy,new state/reset,extra guard on the normal damage branch,or leaf-specific runtime body."
+  },
+  "merge_obligations": [
+    "Merge only attributes.damage_result::hit and its authenticated source-field binding;include helper after existing ResultPool bridges.",
+    "Keep all original Source entry bodies;do not modify take_damage,Source handle representation or callback schedules.",
+    "Root-managed component and whole-battle forced-miss/Heat fixtures remain necessary before runtime admission."
+  ]
+}

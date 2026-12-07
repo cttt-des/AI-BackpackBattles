@@ -1,0 +1,137 @@
+{
+  "source_context_bool": {
+    "enabled": true,
+    "field": "gd_core/CoreContext.gd::sandbag_active",
+    "field_ast_sha256": "a45ff67155a48692296be4f4f68ec66b2fa6e1cf4189050a4767290ae18c168f",
+    "sources": {
+      "gd_core/CoreCombat.gd": "7bd9a59d20abfb3c39bc56895c601920508ffa685e418f67caf984059b274f70",
+      "gd_core/CoreContext.gd": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "gd_core_items/Exclusive/Sandbag.gd": "6fc4185d15affcbc2777b87a0912c79cf4d43e547f82ff065abb288d9a1e419a"
+    },
+    "writers": {
+      "gd_core/CoreCombat.gd::combatEndDeferred": {
+        "method_ast_sha256": "291aa0e6d6ebcf836357233a373f932a0dd0ee0df2fa7c733ef2d374c531b4a2",
+        "assignments": [
+          {
+            "path": "$.body[15]",
+            "ast_sha256": "023cd9f6f0d5c7efa5ef81c11fb9dc1e064151c81073640c0778060a0fc7a964",
+            "value": false
+          }
+        ]
+      },
+      "gd_core_items/Exclusive/Sandbag.gd::buffEnded": {
+        "method_ast_sha256": "69eb9ecec11ab785caa0aaf0f04f62e18dcf569d6f59f6b54e3ca2fdce689851",
+        "assignments": [
+          {
+            "path": "$.body[0].branches[0][1][2]",
+            "ast_sha256": "023cd9f6f0d5c7efa5ef81c11fb9dc1e064151c81073640c0778060a0fc7a964",
+            "value": false
+          }
+        ]
+      },
+      "gd_core_items/Exclusive/Sandbag.gd::onPreCombatStart": {
+        "method_ast_sha256": "d239263b2c6714cef6aaf3625e61b47ee4eb0328a3a2aa383d5951a982fa4094",
+        "assignments": [
+          {
+            "path": "$.body[0].branches[0][1][0]",
+            "ast_sha256": "a335ccda651dac7712761ef6bd197f860afb8e9512c24ff92bb7f8c39d0d1cce",
+            "value": true
+          }
+        ]
+      }
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+        "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+      }
+    ],
+    "runtime_cpp": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/context_bool_atoms.inc",
+        "sha256": "dd96312113a743104769308b86d22397cb1452c2ae4c877de5d94f942597f84e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      }
+    ]
+  },
+  "attributes": {
+    "context::sandbag_active": {
+      "type": "bool",
+      "cpp": "h.rule_context_sandbag_active({recv})",
+      "phase": "after_setup",
+      "readonly": false,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": [],
+      "write": {
+        "coerce": "bool",
+        "cpp": "h.rule_set_context_sandbag_active({recv}, {value})",
+        "emits_signals": [],
+        "same_source_bool_literal": true
+      }
+    }
+  },
+  "attribute_source_bindings": {
+    "context::sandbag_active": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "sandbag_active",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "a45ff67155a48692296be4f4f68ec66b2fa6e1cf4189050a4767290ae18c168f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ]
+    }
+  },
+  "calls": {
+    "core_util::changeTimer": {
+      "args": [
+        "timer",
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_context_change_timer({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "requires_nonnull_timer": true
+    }
+  },
+  "source_bindings": {
+    "core_util::changeTimer": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "changeTimer",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "4e0fc04dfbd1903471a69480c17492e00a9deef6704e31dbd817e2cc480af7b3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    }
+  }
+}

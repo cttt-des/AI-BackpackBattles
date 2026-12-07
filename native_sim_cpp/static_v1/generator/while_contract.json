@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "scope": "One exact BismuthCube Source scalar while loop only;default off,no general loop phi,break/continue or UI/Core common-loop replacement.",
+  "source_while_loops": {
+    "enabled": true,
+    "domain": "source_bound_scalar_while",
+    "loops": {
+      "gd_core_items/Exclusive/BismuthCube.gd::onBuffsChanged": {
+        "effective_source_sha256": "b89f92363c5547e2e8b1d618a98eed00c0b03089813d91ac5c43476b54e63a84",
+        "method_ast_sha256": "ef0ccd5dc5cccba85f405f7463e8b4161304e41535b798e343e07628ad580736",
+        "loop_ast_sha256": "a5b523b0270141113128d8e2e4bc79030f361fdd91813c8e189dcdf648cbe764"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "source_while::Bismuth.onBuffsChanged": {
+      "source": "gd_core_items/Exclusive/BismuthCube.gd",
+      "method": "onBuffsChanged",
+      "effective_source_sha256": "b89f92363c5547e2e8b1d618a98eed00c0b03089813d91ac5c43476b54e63a84",
+      "method_ast_sha256": "ef0ccd5dc5cccba85f405f7463e8b4161304e41535b798e343e07628ad580736",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ]
+    }
+  },
+  "semantics": {
+    "condition": "Recompute ALL ANF and live field reads inside every iteration,including the final false check;strict > remains unchanged.",
+    "body": "Source I64 numProccs+=1,then Num buffCounter-=F64 buffsNeeded,one iteration at a time with original promotion and FP rounding.",
+    "after": "Keep Source min(remainingUses,numProccs),claim-before-advance,one batched advance,giveRandomBuffs,live numActivations read for setState,miniActivate in original AST order.",
+    "no_extra_runtime_branches": [
+      "iteration cap",
+      "fight-ended or Runtime.good shortcut",
+      "division/floor folding",
+      "automatic clipping"
+    ],
+    "scope": "Loop may execute zero times;new locals,SSA mappings and Origin facts never escape;unproved local tag changes remain rejected.",
+    "ready": "Condition/body listener fixed point;body assignments are not definite after a zero-iteration loop."
+  },
+  "not_opened": [
+    "DeckofCards",
+    "SpellScrollNature",
+    "TeslaCoil",
+    "Ukulele",
+    "Core common loops already implemented by Host",
+    "break",
+    "continue",
+    "general local type phi"
+  ]
+}

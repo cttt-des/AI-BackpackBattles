@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "status": "independent_Source_review_passed_at_frozen519_interfacefix;ordinary_Native_and_PGO_acceptance_pending",
+  "source_review_passed": true,
+  "pgo_plan_source_prerequisite_satisfied": true,
+  "pgo_execution_ready": false,
+  "review_scope": "Independent Source/typed-generation closure review and targeted final deltas. Reuses exact applicable earlier Source reviews and immutable component receipts;no Program,Compiler,Ctor,Native,whole-generation or matrix reruns by this reviewer.",
+  "identity": {
+    "generation_Main_sha256": "109ac905b8f632a3eabb7d7474c1adf0f3db78ca0310e3176bbefa5918dd6f8e",
+    "final_Main_sha256": "6cea6ffdef14024f20aefe14205d16a04ea818f9fe56a48d8bd9f48714ee10d5",
+    "generation_report": {
+      "path": "output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.json",
+      "sha256": "231b2be392be6ba0e6037a614c23e7ad70a459a00cadc121e1163949ca1212cc"
+    },
+    "generated": {
+      "hpp": {
+        "path": "output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.hpp",
+        "sha256": "392b455e4a7043e54d4a4afd71653ba85d75141c1a339a18c03ca26eb3801992",
+        "bytes": 10552004,
+        "byte_identical_to_prior519": true
+      },
+      "inc": {
+        "path": "output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.inc",
+        "sha256": "4d37c1492e35e0ba838ed8ee145142cefb1061b2dfbbd2fe0ba7f10bee40fa89",
+        "bytes": 1159,
+        "byte_identical_to_prior519": true
+      }
+    },
+    "final_source": {
+      "path": "output\\_v1110\\static_v1\\wave2\\artifacts\\source_chess519_interfacefix.json",
+      "sha256": "d903229e023e801dfb8e42ac521a6074db53a35dc4688a04c5578da3c1de4bff"
+    },
+    "generator_archive": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\generator_chess519_interfacefix.sources.zip",
+      "sha256": "244c9701a93c806750e1ac9016f647aecb2afc8674fdfdd91c0be1a7fc3f0cd8"
+    },
+    "current_Main_matches_final": true
+  },
+  "closure": {
+    "body_methods_closed": true,
+    "body_closed_count": 519,
+    "body_closed_ids_exact": "0..518 inclusive",
+    "old_body_count": 506,
+    "added_kind_ids": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      87,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507
+    ],
+    "lost_old_ids": [],
+    "host_effects_closed_report_flag": false,
+    "closed_item_ids_report": [],
+    "meaning": "All519 actual registered classes generate typed rule bodies and linked entries. The report explicitly is not a Native semantics certificate;host_effects_closed=false and empty strict closed_item_ids are preserved,not relabeled as whole-runtime acceptance."
+  },
+  "generation_bridge": {
+    "original_receipt": "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_game_generation_receipt.json",
+    "whole_invocations_after_withdrawal": 1,
+    "interface_fix_whole_invocations": 0,
+    "Main_delta_independently_checked": "Metadata beforezip Main109ac905 to final6cea differs only /chess_protocol/files/native_sim_cpp/static_v1/generator/chess_cells_types.hpp oldb469->5512. Q all function/class AST unchanged;wrapper is additive inline compatibility,generated hpp/inc untouched. Report retains original109 identity and is explicitly reused,not rewritten.",
+    "source_archive_checks": "Frozen generator archive244c9701 actual rules.hpp exactly equals reviewed519hpp;Main and types exactly equal final files. Generator zip is not claimed to include Runtime;current common Runtime hashes below and later ordinary DLL full include archive remain separate binding obligations."
+  },
+  "prior506_preservation": {
+    "prior_function_count": 29146,
+    "current_function_count": 30090,
+    "new_functions": 944,
+    "missing_prior_functions": 0,
+    "unexplained_function_changes": 0,
+    "normalization_scope": "Prior comparison retains exact Source function identities;generated temporary names mapped bijectively. Remaining callback integers resolved only through actual dispatcher function+payload layout;all signals/otherintegers remain literal. Root final checker was read;its20 anchors cover four final functions,not unrestricted integer/text normalization. Comparison/checker/archive/hpp hashes match their receipts. No full comparison repeated.",
+    "scalar_rows": {
+      "old_fields": 1079,
+      "new_fields": 1114,
+      "old_leaf_rows": 479,
+      "new_leaf_rows": 492,
+      "missing_or_changed_old_fields": [],
+      "missing_or_changed_old_leaf_rows": []
+    },
+    "limitation": "Text/layout retention does not prove unchanged machinecode or exclude shared-runtime regressions;ordinary519 whole semantic validation remains necessary."
+  },
+  "new13_Source_and_runtime_closure": [
+    {
+      "area": "actualSource authority",
+      "summary": "Board plus12Piece leaves retain actual Source/MRO,complete AST/method/field inventories,exact original node/owner/leaf/path identity and both enabled policies. S9 scalar projections and Q95 protocol nodes are fixed inventories. No handwritten leaf effects/general Dictionary/Vector/Variant/reflection fallback. Earlier BinExpr/receiver-path/fresh-initializer defects are resolved and all13 now appear in actual whole519 body closure."
+    },
+    {
+      "area": "cells/capture/alias",
+      "summary": "Source trueNull remains distinct from zeroVec2. Fresh Cells headers and shared header aliases retain order,duplicates,stableheader capture/old captured length/live future slots/retained physical tail. CellChoice extension and Store+reset remain. Actual T foreach emitted missing captured_at_assume_in_range was a real compilation defect and is now repaired by exact(Capture,uint32)->CellChoice noexcept inline forwarding to unchanged captured_at/arrays primitive;no new index/count/FP/RNG work. Two new direct-symbol assertions and new actual cells58587/16CSR receipt discharge this specific compile/transport gap."
+    },
+    {
+      "area": "spatial/range",
+      "summary": "Original clear->map add->occupied publication order and last-writer identity retained;no moving live span kept across reallocation. Only canonical occupied storage quotients +/-0;temporary vector/division/round queries retain actual F64. Public coordinate Int16 producer plus difference proves finite range endpoint<=65535;no new arbitrary endpoint cap. Source/observer zero-sign closure and exact aliases remain required,not generic Vector equivalence."
+    },
+    {
+      "area": "Board/Piece protocol and events",
+      "summary": "Normal Source find/shuffle/select/capture/move and every subclass effect remain generated. Nullable fresh captured pair differs from null. onPieceCaptured completes before victim onEliminatedBy and ordered Bus117 pair emission. Discarded result carriers only at exact dead Source edges;real effect events/parents remain. State snapshot character getter and generated onStateChanged dispatch remain;typeof specialization never conflates scalarNull and zeroVector. Tables require real closed method entries and same canonical ScalarStorage bindings;no mirror/source emitter or success stub."
+    },
+    {
+      "area": "sound/FP/RNG",
+      "summary": "Actual capture sound null[3] pick consumes real Math API;pitch0.9..1.1 uses real Core range helper through precise result-retaining consumer. No conversion of API count into PCG step count. Previous standalone sound-pitch coverage gap was closed by actual protocol component whose CPP62ed6fb8 matches reviewed ordinary Source-return reference,real dual streams and16CSR/sticky;still component glue with exterior Source tables,not whole13."
+    },
+    {
+      "area": "CoreCrit45",
+      "summary": "Exact BlackRook/Core.changeAllItemsCritRate/F64 gate compiles original Source loop. Sequence once/capturedlength/live item reads,live virtual canBeEmpowered and existing F64 crit add/snapshot stay ordered. Inventory nonNull derives only actual Board grid/elimination/timer chain;generic null inventory API remains stop750. Base qualifier dispatch and Source/function/dependency schemas are locked. No new public call/runtime loop."
+    },
+    {
+      "area": "closed/cold observations",
+      "summary": "Only exact dead originCells,dead ready descriptors carrier and pass-only mode condition are projected;descriptor producers still evaluate in Source order. Both enabled exact8entry namespace/signatures and foreignleaf scope preserve original validators;no blanket guard bypass. Pure configuration witnesses and C/T/S integration/freshfield reviews are reused in scope."
+    }
+  ],
+  "game_domain_correction": {
+    "authority": "User explicitly corrected:real game Chess pieces cannot carry gems.",
+    "withdrawn": "Moving ChessGem directed/sidecar is outside real-game acceptance. Runtime debug include,flag,vector,reset/log capture and kernel ordinal materialization reverted;D/K complete old byte images,ordinary item_origin final/live semantics restored. Nonmoving legal Gem host log/terminal position identical. No new input rejection or ABI changed.",
+    "retained": "Cells element trait/store/reset,protocol include and actual Chess spatial mechanics. Withdrawn experiment receipts retained;not counted as game passes."
+  },
+  "proof_freshness": {
+    "path": "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_interfacefix_source_preflight.json",
+    "sha256": "fb1d1a22d056c5a01e7b783f63cf987b9e98388a63e19775bef764b798b0ac79",
+    "status": "passed",
+    "contract_sha256": "6cea6ffdef14024f20aefe14205d16a04ea818f9fe56a48d8bd9f48714ee10d5",
+    "counts": {
+      "whole_file": 9552,
+      "fragment": 7,
+      "function": 760
+    },
+    "mismatches": [],
+    "scope": "Freshness from one immutable Main snapshot;not itself Source authority or Native semantics."
+  },
+  "reused_components": {
+    "chess_cells": {
+      "record": "01013d2444141d35a1fbdbbd1b6cd7ea72a16a689a64269f5bad3a27cae85485/attempt1",
+      "checks": 58587,
+      "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_cells-01013d2444141d35-attempt1.sources.zip",
+      "source_archive_sha256": "4c1eff63510d38e01ead4b00e656cefdfb0d26338c77d351f25f5d811d0c3e37"
+    },
+    "chess_spatial": {
+      "record": "966593a7cd1d0fc19b1fb981442509007c3a654bc18b61e05eb82a955fbbca17/attempt1",
+      "checks": 1040,
+      "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_spatial-966593a7cd1d0fc1-attempt1.sources.zip",
+      "source_archive_sha256": "3cb36abf5eb480d389f73f8c49518ebb2132ecfdeeeefe24be2db3c4af60d1ef"
+    },
+    "chess_protocol": {
+      "record": "37542448a0f47848370ba6f325ec66e684d50ee6c4161e42c6ddcb8c213b4c2f/attempt1",
+      "checks": 1939,
+      "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_protocol-37542448a0f47848-attempt1.sources.zip",
+      "source_archive_sha256": "edafe68645b8cb1247ef6faf2434ae6fa0d1ef5c2de26db66225c12dc85d5aab"
+    }
+  },
+  "component_reuse_scope": "Cells uses new5512types+2d4aCPP and58587checks/16CSR. Spatial1040/protocol1939 retain original archive/CPP identities:added alias is unused there and preserves every prior reachable function. They are not represented as entire new-source identity or whole scene verification.",
+  "remaining_acceptance": {
+    "ordinary519_compile_and_whole_game_semantics": "pending;do not wait to use this Source-review artifact as plan input,do require ordinary semantics before actual PGO plan execution.",
+    "strict_canonical": "2604 eligible jobs are selection/preflight fact,not a completed519 certificate. 400B/raw strictorigins/sixphase RNGFP/assembly and actual Chess mechanics still require the frozen ordinary candidate.",
+    "PGO_LTO": "Separate generate/training/use+LTO driver prerequisites and fixed training inputs/profile/source/flags/compiler/full archive bindings remain;training is not timing. Then final519 candidate requires strict validation and frozen performance gates.",
+    "performance": "No speedup,layout-derived benefit or generation-walltime-as-runtime claim.",
+    "phase1_complete": false,
+    "timing_samples": 0
+  },
+  "references": {
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_game_generation_receipt.json": "f714175bd718f90d23c2d3cc1ca9d8ded48b4e68a2617394837ae46b753a6fce",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\source_chess519_interfacefix.json": "d903229e023e801dfb8e42ac521a6074db53a35dc4688a04c5578da3c1de4bff",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_prior_body_comparison.json": "09527d07e3abb7698290a44524f6edd2044bbc94660d2325d9feb474d34a3e16",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_prior_body_root_review.json": "846ffdba69c098407a79f70b8b6cb5bd9dd0ad1a03b054c824129e89f8cdeedf",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_prior_layout_comparison.json": "b5dcbf7fc703c9ce754717e89f6c7ad84671b8980efe0e3c2f7a739a131ccd32",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_interfacefix_source_preflight.json": "fb1d1a22d056c5a01e7b783f63cf987b9e98388a63e19775bef764b798b0ac79",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_cells_spatial_authority.json": "e7c83cfdc74a74b7155b630bbbc2cfe6490eebd9e77b8f6b93235d9caa5847fb",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_protocol_preintegration.json": "d52546b6b285a8ed6178ededb1e20c70618400b058489162c2c542051693f1e2",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_protocol_pitch_delta.json": "82bd7236ae6e9b47b982bbae023cd048c5368ae3f8d4e11c90ec1d1fadaab5db",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_compiler_integration.json": "480cafc8d81b7012d5cd1a422431b237b701779c4787efd1ef8bf7540cc9e822",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_entry_fresh_delta.json": "26e3d9b9a44c7f5d30633a207453ed21e1da0f33a58c39720bc8259bc236a61f",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_diagnostic_guard_delta.json": "57157f136822d6ab08cfefdea198a6de9f87cd83cf03a7420dd313eaf0439640",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_validator_entry_delta.json": "e33ab0f4a65dfa7c5aa0852d6919eb5f9e8a67106c926c6b0500a63846e04967",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_black_rook_core_crit_source.json": "8c1935691e6eec1d1abc1b79df0946f8df78b0630e47b32f643c26caf410c77e",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\review_chess_gem_runtime_withdrawal.json": "70ab68f04143271092370c19859d3642a7afb8efb6bb498fc93270408c3f7e56",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess_cells_capture_alias_delta.json": "f258eed1d674cadb4fc02b0d0034e22df2996a107c3fa67065560329a20d8a32",
+    "output\\_v1110\\static_v1\\wave2\\artifacts\\chess_capture_alias_integration.json": "eeed9902bee965ba95565b53699855905a1d0d5526229e4b728d55667a799c97"
+  },
+  "frozen_common_files": {
+    "native_sim_cpp/static_v1/runtime/core_runtime.hpp": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab",
+    "native_sim_cpp/static_v1/runtime/debug_events.hpp": "5ab056355e0a835c9779988fe6da30a68eb1fce1a9504b2a0eca23c75fae5561",
+    "native_sim_cpp/static_v1/kernel_api.cpp": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5",
+    "native_sim_cpp/static_v1/generator/typed_pass.py": "e6f794d79c3a1e72052a92671f9686cea83fddcfbf0fe2c8fd43b566dd736ffb",
+    "native_sim_cpp/static_v1/generator/state_layout.py": "77a90d52bbc93b91fbeb6cebd26c236486bb3ec991d9f7f9c32b5202e1539c1c",
+    "native_sim_cpp/static_v1/generator/compile_rules.py": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf",
+    "native_sim_cpp/static_v1/generator/chess_source_policy.py": "29b8907084de060d1c7987076af611da63f6bbdab9405690e6607ad946e0e625",
+    "native_sim_cpp/static_v1/generator/chess_protocol_policy.py": "8fd2f504c1d86ad67cb013ec3b4b5125bd1a76e75f1962a3e38187fa12c1fc67",
+    "native_sim_cpp/static_v1/generator/chess_cells_types.hpp": "5512c6ec7d4483ceeca10422236f7a28cb9d83a5d5ce60b5ebafc4b2f0a926d6",
+    "native_sim_cpp/static_v1/generator/chess_cells_atoms.inc": "610edf1dd0f51a9c4e5ae8f3da925554b4712d9af2c3c58129d2cf2373774803",
+    "native_sim_cpp/static_v1/generator/chess_spatial_atoms.inc": "5aa4ed2ece382a347e691bcecd35efb7d585469182870343ee5056beadb08e8b",
+    "native_sim_cpp/static_v1/generator/chess_protocol_types.hpp": "f5a816cfbedba6d89a99481bcaf1cf34cd596a2f5381ff0b788332560f8710c5",
+    "native_sim_cpp/static_v1/generator/chess_protocol_atoms.inc": "391e5739e2c828e99525e38e17ef005aa85b43510471a9e654e5c82fe387944f",
+    "native_sim_cpp/static_v1/generator/chess_tables.py": "f484ed378a18b9614d8850582e54de635b4fc65412b232ffcac1293ce70cca91"
+  },
+  "operations": {
+    "Program": 0,
+    "Compiler_ctor": 0,
+    "Native": 0,
+    "whole_or_target_generation": 0,
+    "prior_test_matrix_repeated": 0,
+    "writes": "Only this dedicated review_final519_source.json;no Source/Main/gate/old evidence edits."
+  }
+}

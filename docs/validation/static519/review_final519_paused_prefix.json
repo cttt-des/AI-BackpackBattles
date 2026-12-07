@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "11completed_final_DLL_original_receipts_reusable;remaining2593_not_certified",
+  "scope": "Actual frozen_inputs/pgo_candidate/check_record helpers executed readonly;JSON/hash/archive only;no main/launch/subprocess/DLLload/Program/Native/timing.",
+  "candidate": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\run_final519_validation.py",
+    "sha256": "9df670fe55edf9924944d6ac1e2ccd877c98e661ed01bd2d0c418356467d980e"
+  },
+  "driver_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_driver_plan.json",
+    "sha256": "163087e5fb122605613898e08e5733789f129bcbc962f86333210c51530ced10"
+  },
+  "PGO": {
+    "receipt": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\build_receipt.json",
+      "sha256": "7f3373a27ca016897b3bab45066d9b515fe44ea9982fd5f5dcf22b5804b12d27"
+    },
+    "frozen_plan": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\frozen_plan.json",
+      "sha256": "24e5a466031cf5f071f7d6d13b5ecede8f3dcd4c71209e453a00d787921a9dd2"
+    },
+    "source_archive": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\sources.zip",
+      "sha256": "9ca1969c2323362c9b95a877cdbde73de6a253b2988a4935378b2c3e637fdf3c"
+    },
+    "candidate": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+      "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+    }
+  },
+  "full_jobs": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_usable_jobs.json",
+    "sha256": "49fd3e2eb468a7a2affc568bcfb13e72f88de857c8b5b99f43bcc5170ff6970a"
+  },
+  "pause": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\phase1_user_pause_20261207_after_pgo.json",
+    "sha256": "3bc99b89e67aec10400e8b3bd814b41cfeb8e87b5c3849011b76ea297df004d5"
+  },
+  "admission": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\admission.json",
+    "sha256": "960438973563845a21b002abd7a3cb393debac646df88f37a598432e2bac57e2"
+  },
+  "failed_result": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\result.json",
+    "sha256": "411dd70c781177eab876f5a9aa4ca7fee5465a3c0d56922aa2769ae1c57efd0b"
+  },
+  "inventory": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\attempt_case_inventory.json",
+    "sha256": "4036d8edd19b8989c621348689b3f8d2431d29314db25ccb40d5fbc85af5584c"
+  },
+  "canonical_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\plan.json",
+    "sha256": "01476cc564622488b322221df0db64b26807b1139ceecc8ce5e0c059ba681d1b"
+  },
+  "command": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical_command\\command.json",
+    "sha256": "4c23bed68943cb9ca70c9a14d4328e3522dd18b7426e1f6282834ed397d6895c"
+  },
+  "stdout": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical_command\\stdout.log",
+    "sha256": "efd297f47ff624f418798d5bddd23ca447ea2670823a6bcbeeb98c11efd35e7d"
+  },
+  "full_membership": 2604,
+  "reusable_count": 11,
+  "remaining_count": 2593,
+  "reusable_records": [
+    {
+      "case_id": "run985_r12",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run985_r12.json",
+      "sha256": "013ed8ca1bcecc472d549e3dc75b0ab80b14830e5b19973a924fac751e01db30",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run986_r12",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run986_r12.json",
+      "sha256": "7e6a5f52fdea5548f7f89150c85b0a16dd6b57bd9277ff58109ec785001bad3f",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run988_r15",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run988_r15.json",
+      "sha256": "629dd8ac33a2c6b32a1ed290eba36a512e811437b95da67bdb1dd485ea2eb26f",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run989_r18",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run989_r18.json",
+      "sha256": "55d0c2b8e2bbf75a34a4fed08695364d974d538a90b668a57f90420b617f5d66",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run991_r18",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run991_r18.json",
+      "sha256": "ddd1a39fb02481e0ef596a9fc72145b2c39c7b3fed1281ec815ede29e3b833c8",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run995_r18",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run995_r18.json",
+      "sha256": "25b7d67cb422dee602ec3080edd3dd97b3553701c64fc2f5dffbbea4c39cf473",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run996_r18",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run996_r18.json",
+      "sha256": "5be0220ed1a1551c74252008950bdc11a7babf29dab01a61fd3cf5730883ad6c",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run997_r11",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run997_r11.json",
+      "sha256": "9b7beae44e73bfe646d1b65ef3046d57583895bc5c65ba0758d4babcbffb4fdb",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run100786_r10_o604537_r10",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run100786_r10_o604537_r10.json",
+      "sha256": "407895e9008a51439d9a390a154a60500da91d179afb78854c82858e077e3a4d",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run100786_r15_o101593_r15",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run100786_r15_o101593_r15.json",
+      "sha256": "961e978f62b594faa9fa45307abdaa71126899ab78cdc0cb5951bb537886d4b9",
+      "check_record_passed": true
+    },
+    {
+      "case_id": "run100793_r14_o604554_r14",
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run100793_r14_o604554_r14.json",
+      "sha256": "439d62be3dbbc9f839967ccf3ee6f82fa5ca486d6f971fd1dd0853a8bb9efbf1",
+      "check_record_passed": true
+    }
+  ],
+  "confirmed": [
+    "All11 SHA equal pause,inventory and actual files;all11 actual check_record pass.",
+    "Exact finalDLL and actual PGO/admission/runner/plan/jobs identities match.",
+    "Actual canonical case-record set equals inventory equals pause,first11 frozen order;plan.json is metadata;no partial files.",
+    "Each actual strict record:400B/referenceRaw/item+gem origins/natural ending/winner/no missingfields/error0/6phase mask63/certifiedassembly sameDLL.",
+    "Saved command exit15 and stdout11pass agree with pause.",
+    "Actual canonical plan candidateSHA/jobsSHA/total2604 and both strict-origin flags match admission;recursive output scan has no partial files."
+  ],
+  "interruption": "Root reports user-requested terminate;pause says paused_at_user_request. Batch ValueError is subprocess interruption,not a saved semantic-fail case. groups[]/certificatefalse remain;no unwritten case inferred passed.",
+  "limits": [
+    "Reuse exactly these11 with unchanged candidate/input/reference/observer/strict channels.",
+    "New explicit admission must cover remaining2593 including interrupted or unwritten case;do not replay old11 passes.",
+    "Prefix does not certify full2604,directed stamina or timing."
+  ],
+  "pure_harness_notes": "Initial check used relative ref paths then counted metadata plan.json as a case;both assertions stopped before write and were corrected. No evidence or verifier changes."
+}

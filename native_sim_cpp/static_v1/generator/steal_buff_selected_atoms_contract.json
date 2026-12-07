@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "scope": "CoreItem.stealRandomBuff(I64,Event,IntArray),Null priority only;actual Fedora cooldown keeps its own Source AST",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "steal_buff_selected_atoms.inc"
+  ],
+  "requires_existing_fragments": [
+    "random_stack_atoms.inc",
+    "typed_arrays.hpp"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::stealRandomBuff": [
+      {
+        "args": [
+          "i64",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_steal_random_buff_selected({self}, {arg0}, {arg1}, {arg2})",
+        "phase": "after_setup",
+        "dispatches": [
+          "opponent",
+          "character"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::stealRandomBuff": {
+      "cpp_method_range": {
+        "first_line": 4691,
+        "last_line": 4714,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "stealRandomBuff",
+      "method_ast_sha256": "550d30527a1153c1486a66718b036b0664dfe9c7f8ad76f125a79dfcdb843a7c",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::gainStacks": {
+      "cpp_method_range": {
+        "first_line": 3798,
+        "last_line": 3809,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "gainStacks",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::getStacks": {
+      "cpp_method_range": {
+        "first_line": 3714,
+        "last_line": 3730,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::loseStacks": {
+      "cpp_method_range": {
+        "first_line": 3823,
+        "last_line": 3832,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "loseStacks",
+      "method_ast_sha256": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreConst.gd::getBuffs": {
+      "cpp_method_range": {
+        "first_line": 3061,
+        "last_line": 3064,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "method": "getBuffs",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreItem.gd::giveStacks": {
+      "cpp_method_range": {
+        "first_line": 2818,
+        "last_line": 2830,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "giveStacks",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::pickRandomStacks": {
+      "cpp_method_range": {
+        "first_line": 4245,
+        "last_line": 4288,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "pickRandomStacks",
+      "method_ast_sha256": "fe6a89b19e86c878a4d9e7563d8042853a9dff3b1f6d52b24f4b8dc9a85012b5",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreRng.gd::pickRandomElement": {
+      "cpp_method_range": {
+        "first_line": 1360,
+        "last_line": 1365,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp"
+      },
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "method": "pickRandomElement",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "source": "gd_core/CoreRng.gd"
+    },
+    "gd_core/CoreUtil.gd::dictAdd": {
+      "cpp_method_range": {
+        "first_line": 1936,
+        "last_line": 1945,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "dictAdd",
+      "method_ast_sha256": "064b28c4c83858dc430ca16d77a934880377f478c1cd05f2c1533f4d1c41329c",
+      "source": "gd_core/CoreUtil.gd"
+    },
+    "gd_core/CoreUtil.gd::dictSub": {
+      "cpp_method_range": {
+        "first_line": 1946,
+        "last_line": 1959,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "dictSub",
+      "method_ast_sha256": "494b650fc3f930095334393677302d36d07a04aecb586795f46612c2a80e240c",
+      "source": "gd_core/CoreUtil.gd"
+    },
+    "gd_core_items/Exclusive/Fedora.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/Fedora.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "278f24cd1ea254a47da789df746484462bc3625a6ac3f51e7f2e04440fe5598c",
+      "method_ast_sha256": "0053474c9fd74a40a9897e874ffe215d769b3d8a2ad740dc718fa6e821527cde",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 3729,
+        "last_line": 3738,
+        "body_sha256": "bdfa64b481abe496a229dd5393f9c3d7d051a3e65f62a332df2f9ad83c5bcc62"
+      }
+    },
+    "gd_core_items/Exclusive/Fedora.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/Fedora.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "278f24cd1ea254a47da789df746484462bc3625a6ac3f51e7f2e04440fe5598c",
+      "method_ast_sha256": "debe0e359a6de18c50f3db21b282592f88b4985bec46ca4fc0d10027a7486226",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 3745,
+        "last_line": 3761,
+        "body_sha256": "4145cd0d8d30a50071f87c787977a1e80bf5e1d28b94fbe147500cf62575fe8f"
+      }
+    }
+  },
+  "existing_fragment_sha256": {
+    "random_stack_atoms.inc": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0",
+    "steal_buff_atoms.inc": "86fd1ffda1a6c68ec32e7f6bdfec1c41c4e0c0247b123cca3b2822020bca4c79"
+  },
+  "runtime_cpp": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/steal_buff_selected_atoms.inc",
+      "sha256": "f79a530c351c8deb988d39c6eefeadd903d4ad1e30016b91a13bc99a2747f1fa"
+    }
+  ],
+  "primitive_refs": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+      "sha256": "e9936ec508cd832cd408738e6c4f0b967fa8b3e3f2caedaf56939565260b19da"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+      "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+    }
+  ],
+  "actual_caller": {
+    "item_id": 169,
+    "name": "Fedora",
+    "script": "gd_core_items/Exclusive/Fedora.gd",
+    "report": "output/_v1110/static_v1/wave2/artifacts/scan_type_count_scalar.json",
+    "name_record_line": 15246,
+    "record_excerpt_sha256": "2e65f452593803d76ebf36f19ede98a11a2ee841775963cd8b35cc75d8d94679",
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "amount": "numBuffs=int(getP(buffs)) -> I64",
+    "parent": "actual useLucky(luckNeeded) return;may beNoEvent identity and is preserved",
+    "available": "fresh CoreConst.getBuffs orderedI64101..107 -> eraseI64Lucky101 -> [102,103,104,105,106,107];do not substitute all7",
+    "other_gap": "isTreasure descriptor.random_unique_pool bridge belongs to Root;this fragment does not certify it"
+  },
+  "override_audit": {
+    "stealRandomBuff": [
+      "gd_core/CoreItem.gd"
+    ],
+    "pickRandomStacks": [
+      "gd_core/CoreItem.gd"
+    ],
+    "giveStacks": [
+      "gd_core/CoreItem.gd"
+    ]
+  },
+  "semantics": {
+    "list": "Nullable IntArray reference;Null gets Source default101..107,realempty remains empty;capture length once then each live slot. All I64 entries and duplicates are processed,not just the Fedora six",
+    "keys": "Only actual positive character.getStacks entries100..110 enter snapshot. FullwidthunknownInt keys andNull target yield SourceNull then Null>0false,notInt0;unknown keys never become picks. IntArray does not transport Null elements,which remainunsupported rather than sentinel0",
+    "duplicates": "Each duplicate still reads and compares count. Positive assignment overwrites count but keeps first key position;no duplicate summation",
+    "amount": "External amount I64 only. Source rangeIntcoercion is identity,after whole snapshot. No earlyreturn forzero/negative;logging flush remains",
+    "selection": "Reuse exact rule_random_pick_snapshot with orderedremaining keys. Each nonempty iteration draws inclusive integer index,including singleton;empty/exhausted skipsdraw. All selection complete before any application;firstpicked order preserved",
+    "application": "SetDelayed2,each row re-resolveopponent then shared stacks.lose(usedfalse,self,originalparent). Ignore removal/protection result amount,then resolvecharacter AFTER synchronousloss callbacks and give FULL selectedcount via shared buffPower/mul/round/gain chain,again ORIGINAL parent,not removalEvent",
+    "null_application": "Null live loser skipscallee but still resolves character/gives. Shared give helper retains multiply/round before Null receiver skip",
+    "logging": "Flush after all rows evenempty ornegative;no blanketemits_signals:[] because flush may publish old pending rows",
+    "memory": "Fixed Picked11 matches eleven real character stackkeys100..110;no new genericDict/buffengine/statepool. Selected map is private so caller list mutations during transitions do not alter chosen rows",
+    "unsupported": [
+      "nonI64amount in this new list overload",
+      "literalNull parent selector new overload (EventNoEvent already supported)",
+      "nonNullpriority",
+      "mixed/Null-element arrays",
+      "arbitraryDict/Num/tagconversion",
+      "handwrittenFedora leaf",
+      "wholekind/Nativeadmission claim"
+    ]
+  },
+  "merge_actions": [
+    "append this one overload to existing CoreItem.stealRandomBuff list;do not replace default28 forms",
+    "include insideRuntime after random_stack_atoms.inc and normal typedArrays declarations",
+    "retain existing CoreItem Source binding,require independent sourcehashmatch ifmerging sharedkey",
+    "do not alter caller list construction/erase,parent/useLucky,activate or descriptorpredicates",
+    "strict whole-kind/runtime table/ready and real battle gates remain Root-owned"
+  ],
+  "pure_validation": {
+    "status": "passed",
+    "checks": 13,
+    "native_calls": 0,
+    "compiled": false,
+    "full_item_codegen_scans": 0,
+    "actual_cooldown": {
+      "owner": "gd_core_items/Exclusive/Fedora.gd",
+      "cpp_name": "rule_Fedora_e42f7c53f4__doCooldownEffect",
+      "one_new_call": true,
+      "typed_args": [
+        "i64",
+        "event",
+        "i64_array"
+      ],
+      "erase_before_steal": true,
+      "cpp_bytes": 1320
+    },
+    "ready_initializers_and_runtime_dependencies": "actual selected method chain finalize passed,not whole-kind or Native admission",
+    "component_status": "prepared only;Root managed run required"
+  }
+}

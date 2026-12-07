@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "external_bonus_i64": {
+    "enabled": false,
+    "Program": 0,
+    "factory": 0,
+    "caller_FP_proven": false,
+    "status": "Text draft;Root wrapper installation,source identity merge,pure/finite/managed component and strict275 pending",
+    "native_runs": 0
+  },
+  "proposed_merge": {
+    "calls": {
+      "item::addBonusDamage": [
+        {
+          "args": [
+            "i64"
+          ],
+          "cpp": "h.rule_external_add_bonus_damage({recv}, {arg0}, true)",
+          "result": "void"
+        }
+      ]
+    }
+  },
+  "merge_rule": "Append only I64 one-arg row;do not replace existing F64 one/twoarg rows,Core self generic shapes or add Bool/Null/default shapes. No new private policy requested.",
+  "proposed_wrapper": "void rule_external_add_bonus_damage(EntityId receiver,I64 amount,bool removable) {\n    if(receiver==no_entity)return;\n    rule_add_bonus_damage(receiver,amount,removable);\n}",
+  "functions": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+      "marker": "template<class N> void rule_add_bonus_damage(",
+      "sha256": "6e0515ba25f5f95372e30e96586d72dfbafd97724fcef3d982fc1cab0ee92660"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+      "marker": "void rule_external_add_bonus_damage(EntityId receiver,F64 amount,bool removable)",
+      "sha256": "42b936256b73765c032efc7d5cbad1cbab98b817846d2b2c4d1d43e967966bec"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+      "marker": "EntityId rule_base_character(EntityId self)",
+      "sha256": "ff2e67b3d97609f1e47da8ea47ca6bd89febd4a2ac34b0421d166048b187e459"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+      "marker": "EntityId rule_character(EntityId self)",
+      "sha256": "5f07470b14510797e8120c2cf8af5358e705faaad8ace1ba0440d35d660e6c5c"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+      "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_addBonusDamage(",
+      "sha256": "4f57343d78829c172f0b7416b19fd4c39251bbc87b3fdbeb09fec70391079814"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+      "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_getNextFreeLabelPosition(",
+      "sha256": "c212404f6eaad90a98e606eb5380ac34977cb80ecf1b6e0dd841e4ad1bfc95e0"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+      "marker": "gd::GdVal Gd__gd_core__CoreRng::fn_randf_range(",
+      "sha256": "dac6f63211c50ecd0339f5ec7632636a523cb8929819b9afbd2a1825b9c52175"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+      "marker": "gd::GdVal Gd__gd_core__CoreCombatLog::fn_snapshotItemTooltipStat(",
+      "sha256": "8ec536507ecb4908e613884571cae8fd50ee84ba6eb7e9db709fe1b7c259da65"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+      "marker": "gd::GdVal Gd__gd_core__CoreHooks::fn_snapshotItemTooltipStat(",
+      "sha256": "f9663b3d37bb1cce67353cea1a5b52d84ed21d741bd03ddc276a2c8e1bbdd2bb"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/gem_base.inc",
+      "marker": "EntityId rule_gem_item_character(",
+      "sha256": "217d64c2922cc442548d8452567cf06c36a06a5db1b6256d6956d7984bac739c"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/gem_base.inc",
+      "marker": "EntityId rule_gem_item_get_item(",
+      "sha256": "27ac0a60e613df2150ea3ff93febd94327a35383d1afc7b3b7e0511d70089a6b"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/gem_base.inc",
+      "marker": "EntityId rule_gem_get_item(",
+      "sha256": "704eb798c5df3232034bd9242360ce2e9c2f4ace60870ce38b57df5ed470ab22"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/gem_base.inc",
+      "marker": "I64 rule_gem_get_mode(",
+      "sha256": "2b39ab0bb8b1223f2fb9dfd8718a00b44dbf545f860374bf79405e84d2ca13dd"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/gem_base.inc",
+      "marker": "EntityId rule_gem_core_get_item(",
+      "sha256": "a02498378f1231e8d374c94a5db49dcc339b3deb394ad38187aa9587bff660c3"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+      "marker": "bool rule_base_is_weapon(",
+      "sha256": "679bd9911c2d7a990feb3bc1a7ba1d8620a4b6fb926dd459c82e37fa5dea2f2f"
+    }
+  ],
+  "frozen_cpp": [
+    {
+      "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+      "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+      "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+      "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+    },
+    {
+      "path": "native_sim_cpp/stage0/rng.hpp",
+      "sha256": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "native_sim_cpp/gd_core_items/MagicTorch.gd",
+      "sha256": "92f6d6984a24b093aa8a2f998fd56416c5b212d17044ab6d0fc907dd8eb569d4"
+    },
+    {
+      "path": "native_sim_cpp/gd_core/CoreItem.gd",
+      "sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d"
+    },
+    {
+      "path": "native_sim_cpp/gd_core_items/Gems/Gem.gd",
+      "sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d"
+    },
+    {
+      "path": "native_sim_cpp/gd_core/CoreCombatLog.gd",
+      "sha256": "dcd7b3bfecc64d6bb4b65bf3a35bb3fb11a1babdabc9f7de12552ecad000a8be"
+    },
+    {
+      "path": "native_sim_cpp/gd_core/CoreHooks.gd",
+      "sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a"
+    },
+    {
+      "path": "native_sim_cpp/gd_core/CoreItemData.gd",
+      "sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6"
+    }
+  ],
+  "complete_declaration_inventory": {
+    "character": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Gems/Gem.gd"
+    ],
+    "addBonusDamage": [
+      "gd_core/CoreItem.gd"
+    ],
+    "getItem": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Gems/Gem.gd"
+    ],
+    "getGemMode": [
+      "gd_core_items/Gems/Gem.gd"
+    ],
+    "isWeapon": [
+      "gd_core/CoreItem.gd",
+      "gd_core/CoreItemData.gd"
+    ]
+  },
+  "canonical_existing_bindings": [
+    [
+      "calls",
+      "item::addBonusDamage",
+      [
+        {
+          "args": [
+            "f64"
+          ],
+          "cpp": "h.add_bonus_damage({recv}, {arg0})",
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64",
+            "bool"
+          ],
+          "cpp": "h.rule_external_add_bonus_damage({recv}, {arg0}, {arg1})",
+          "emits_signals": [],
+          "phase": "after_setup",
+          "result": "void"
+        }
+      ]
+    ],
+    [
+      "calls",
+      "gd_core/CoreItem.gd::addBonusDamage",
+      [
+        {
+          "args": [
+            "i64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0})",
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0})",
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0})",
+          "result": "void"
+        },
+        {
+          "args": [
+            "i64",
+            "i64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "i64",
+            "f64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "i64",
+            "bool"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64",
+            "i64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64",
+            "f64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64",
+            "bool"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool",
+            "i64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool",
+            "f64"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool",
+            "bool"
+          ],
+          "cpp": "h.rule_add_bonus_damage({self}, {arg0}, numeric::truth({arg1}))",
+          "result": "void"
+        }
+      ]
+    ],
+    [
+      "calls",
+      "gd_core/CoreItem.gd::character",
+      {
+        "args": [],
+        "cpp": "h.rule_base_character({self})",
+        "result": "character"
+      }
+    ],
+    [
+      "calls",
+      "item::character",
+      {
+        "args": [],
+        "cpp": "h.rule_gem_item_character({recv})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "ready_effect": "readonly_no_dispatch",
+        "replace_existing_binding_if_present": true,
+        "result": "character"
+      }
+    ],
+    [
+      "entry_points",
+      "character",
+      {
+        "args": [],
+        "result": "character"
+      }
+    ],
+    [
+      "entry_points",
+      "getGemMode",
+      {
+        "args": [],
+        "result": "i64"
+      }
+    ],
+    [
+      "fields",
+      "gd_core_items/Gems/Gem.gd::socket",
+      {
+        "common_lifecycle_owned": true,
+        "cpp": "h.state().item(self).host",
+        "do_not_reinitialize_in_ready": true,
+        "field_id": "gem_socket",
+        "readonly": true,
+        "source_attach": "after complete gem ready;CoreItem.setGem assigns the host object,not a slot object",
+        "source_init": "Null -> no_entity;before own init_fields",
+        "storage": "base",
+        "type": "item"
+      }
+    ],
+    [
+      "calls",
+      "gd_core/CoreItem.gd::getItem",
+      {
+        "args": [],
+        "cpp": "h.rule_gem_core_get_item({self})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "item"
+      }
+    ],
+    [
+      "calls",
+      "gd_core/CoreItem.gd::isWeapon",
+      {
+        "args": [],
+        "cpp": "h.rule_base_is_weapon({self})",
+        "result": "bool"
+      }
+    ],
+    [
+      "calls",
+      "gd_core_items/Gems/Gem.gd::getGemMode",
+      {
+        "args": [],
+        "cpp": "h.rule_gem_get_mode({self})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "getItem",
+          "isWeapon"
+        ],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    [
+      "calls",
+      "gd_core_items/Gems/Gem.gd::getItem",
+      {
+        "args": [],
+        "cpp": "h.rule_gem_get_item({self})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "getItem"
+        ],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "item"
+      }
+    ],
+    [
+      "calls",
+      "item::getItem",
+      {
+        "args": [],
+        "cpp": "h.rule_gem_item_get_item({recv})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "getItem"
+        ],
+        "ready_effect": "readonly_no_dispatch",
+        "replace_existing_binding_if_present": true,
+        "result": "item"
+      }
+    ],
+    [
+      "calls",
+      "item::isWeapon",
+      {
+        "args": [],
+        "cpp": "h.rule_is_weapon({recv})",
+        "dispatch_entry": "isWeapon",
+        "result": "bool"
+      }
+    ],
+    [
+      "entry_points",
+      "getItem",
+      {
+        "args": [],
+        "result": "item"
+      }
+    ],
+    [
+      "entry_points",
+      "isWeapon",
+      {
+        "args": [],
+        "result": "bool"
+      }
+    ],
+    [
+      "fields",
+      "gd_core/CoreItem.gd::ctx",
+      {
+        "common_lifecycle_owned": true,
+        "cpp": "h.rule_item_context(self)",
+        "do_not_reinitialize_in_ready": true,
+        "emits_signals": [],
+        "field_id": "core_ctx",
+        "phase": "after_setup",
+        "readonly": true,
+        "source_annotation": "",
+        "source_initializer_ast": null,
+        "storage": "base",
+        "type": "context"
+      }
+    ],
+    [
+      "fields",
+      "gd_core/CoreItem.gd::descriptor",
+      {
+        "common_lifecycle_owned": true,
+        "cpp": "h.rule_item_descriptor(self)",
+        "do_not_reinitialize_in_ready": true,
+        "field_id": "core_descriptor",
+        "phase": "after_setup",
+        "readonly": true,
+        "storage": "base",
+        "type": "descriptor"
+      }
+    ]
+  ],
+  "Source_contract": {
+    "default": "Core.addBonusDamage damage unannotated;removable:bool=true. New Main shape actual MagicTorch damBonus:Int only;caller retains original tags/ANF.",
+    "null": "Caller expressions complete before Null receiver method no-op;no prepaid Int->Float conversion. Wrapper delegates existing N=I64 helper only AFTER receiver guard.",
+    "writes": "damage!=Int0 ->bonusMin Float add,bonusMax Float add,if removable removable Float add ->two snapshots ->if removable label. No result damage rewrite or leaf effect.",
+    "snapshot_closure": "Two snapshotItemTooltipStat calls,not direct snapshotCharacterStat. Default playerId Null calls actual virtual character then readonly playerId. connectedEventNum is local;event=null and withNextEvent=false. Core.character returns character_;Gem.character checks readonly mode and parent/socket orctx.player;full declaration inventory above plus existing combat_tail dependencies seal no new override. Installed CoreHooks tooltip hook is pass/empty. No RNG/FP/signals/business write;both reads can be eliminated ONLY under that sealed domain. getItem/getGemMode/isWeapon complete declaration inventory and actual Gem adapters are also pinned,including source tree duplicates;dispatch entries and existing Host aliases above must remain exact.",
+    "observer_scope": "New override,mutable Host remap of character/getGemMode/socket/parent,nonempty hook or added public/reflection entrance requires rejection/review;old proof must not be mechanically recast as fresh-caller Native proof. Root Source/Main global guards own enforcement."
+  },
+  "label_FP": {
+    "known_risk": "Current bonus helper uses visuals.item_label with ignored Point. Prior retained combat_tail matrix proved same-shape inlining can remove Float label work while preserving RNG. This is not a measured new275 counterexample.",
+    "actual": "Real old helper remains unchanged;component instantiates proposedwrapper with real visualRuntime and RNG. No volatile added to actual.",
+    "reference": "Ordinary Source-return boundary source_range_return noinline/noipa returns existing rng.randf_range Float result;no synthetic flags,extra arithmetic or forced volatile reference. Source CoreRng ordinary separateTU producer returns Float even if outerPoint ignored;unknown originalPGO caller not claimed.",
+    "matrix": "16 independent modes x two initial sticky sets;Int0/positive/negative/large;removable true/false;free/busy slots;compare fullMXCSR plus every field/slot and complete Core/Math RNG state. Null caller ANF test ensures largeInt cast not executed afterNull guard.",
+    "failure_policy": "Retain any actual CSR failure. Root central decides narrow real Point\u4fdd\u6d3b fix and costs/regression scope;no weakening reference,masking precision or setting flags to match.",
+    "not_proven": "No whole275,actual generatedinline caller,wholeCABI or performance proof from text/component alone."
+  },
+  "evidence_reuse": [
+    {
+      "path": "output/_v1110/static_v1/wave2/artifacts/next_magic_torch275_source_plan.json",
+      "sha256": "c025a535aa7b5f3d291819d3e8c00ace60d6a46682a8cc754dd1311f08d0560f"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/artifacts/combat_label_fp_source_review.json",
+      "sha256": "5277f35a17d5541c8a0f7465ba5d7ca1fac371f28750b2686c03a9f2c5c46b17"
+    }
+  ],
+  "component_mock_boundary": "Only fixture state setup/status sink and readonly snapshot count. Actual helper is verbatim. Independent scalar reference specifies Source three stores and label primitive return interface;does not simulate whole scene or perform private state injection into a CABI fight.",
+  "validation": "Text checks:initial5pass + corrected metadata-method1pass =6pass;installed-wrapper test remains1skip until Root installation. Original KeyError preserved in authoring_failure/tool transcript. No Program/factory/target/Native. Component has not compiled/run and deliberately retains fullCSR failure capability.",
+  "component_hash_at_delivery": "0ef0c4f2b343f3d3eb44721183fdca61ae0b08d7fa663beffc49d7db11416b57",
+  "authoring_failure": {
+    "before_contract_sha256": "fd920ae063763a63aaf3f0d60874bb6a5dcde038c3f5f422a9c9cf099e095beb",
+    "method": "test_disabled_pending_and_exact_proposed_shape",
+    "error": "KeyError native_runs;draft metadata incorrectly used Native_runs;not a runtime/FP failure"
+  }
+}

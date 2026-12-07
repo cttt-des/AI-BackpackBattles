@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "rainbow_source": {
+    "enabled": true,
+    "owner": "gd_core_items/Exclusive/RainbowPotion.gd",
+    "allowed_leaves": [
+      "gd_core_items/Exclusive/RainbowPotion.gd"
+    ],
+    "registered_kinds": [
+      360
+    ],
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "classes": {
+      "gd_core_items/Exclusive/RainbowPotion.gd": "9c783c5413f1cdca0dc825eb9d0ede7b1d88bd613746dae99308296747cbad43",
+      "gd_core_items/Potion.gd": "bb2e90b66b4b217fcbfd4a6e29086c37d3378ce8c8c69fa3cd7f3d8dae8954d9",
+      "gd_core_items/Item.gd": "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972",
+      "gd_core_items/Item.gd::SignalConnection": "2b10b50cf6c933c750c4c534bf3fe1f8c5c069681e040a1c2b966d97df7ea33e",
+      "gd_core/CoreItem.gd": "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23",
+      "gd_core/CoreItem.gd::CoreElectricalCharge": "75dab8b931f345f95056d9d66c298cedc1da36ee679301cee6cc9788f7e23243",
+      "gd_core/CoreItem.gd::CoreSignalConnection": "503c16c9154151310e5f1ee21d35335ab6dc564f7da821fb1b054c21e7dca2fa",
+      "gd_core/CoreGrid.gd": "acd2ce25c7d748bb5b42816a69dcdceca7772812aa18e195c800e7df414177da",
+      "gd_core/CoreConst.gd": "dfd5ae7bfcccdd77cdc4de8013902d3aab81bc40608ca8d641ddd9a21cf77bc2",
+      "gd_core/CoreCharacter.gd": "3812f22d04ed8f95cfdd85cb9c1357c63dde523a459f1737533394ed30845d91",
+      "gd_core/CoreBuff.gd": "99e17dfa3a7debcabf03a0d609d265187e967d8c5d81e3c0ac03181680467acf",
+      "gd_core/CoreBuff.gd::TemporaryStacks": "c81106491473f32ef83a5ba78a30a118a46dfccd3061bde505ee4d31ddd72eef",
+      "gd_core/CoreEvent.gd": "88999cd3e7b166b59ab223fb7017597e52e185a70344cd476d537c5739993ee7",
+      "gd_core/CoreEventBus.gd": "1470cd4ecca67ffed200667b1146d5368a267010b9d52fa2a07574805ccb6bcc",
+      "gd_core/CoreCombatLog.gd": "668a2ce97900d2d85eb92a831b2ea45ca17098ca2e4e55e7626cb7466996ccbb",
+      "gd_core/CoreRng.gd": "c27133e9c8a31f4de9ab9c17d2712edba57c92596f531b8414573e4f3df518ba",
+      "gd_core/CoreRng.gd::BalancedRng": "48e8c2c6b1acc6bb1131ee6a5ef4108f186fcd5fe6ee6f0499041df9d3486b18",
+      "gd_core/CoreRng.gd::BalancedRange": "32d0af0e13b6af328dd2a8d2740af9eed6bf7ff24f68b61dc483bb7d267a53f0",
+      "gd_core/CoreContext.gd": "b75fb73dd2b515eaa781d2d5f32465d8918cf79dfa9a69fd6ac6a0d13fdeb142",
+      "gd_core/CoreContext.gd::NativeFlicker": "7595d17754e46abfe732ae45e54c752fefdb414e9d467fa7cd94c9a3f8db0586",
+      "gd_core/CoreHooks.gd": "18eef3727852f59b2cc362d411bf41c5504e067fd31b73a035950e6a370d0b1f",
+      "gd_core/CoreUtil.gd": "1462006985876b8dbdec3aec7a0557ad27e99ff31c90cd1572f53203ca55f522",
+      "gd_core/CoreUtil.gd::DictSorter": "55e000272afb6c32859a142bb7a7ce3eb6b68ad75b89b0dc2a01385be5f01cf4",
+      "gd_core/CoreDamageSource.gd": "a0e155afc9d9b8a7b09152de050f0d64467ec726c802652a084ba04985bbafe3",
+      "gd_core/CoreItemData.gd": "6e766210e580b3543e1f7d5e9d7cd38256d729d4609ff20e5e745e5d753f9899",
+      "gd_core_items/Exclusive/MagicRing.gd": "157791cece2464363bb4aab8ff29e106b50048813615fbaced4661e25d3c1b16",
+      "gd_core_items/Exclusive/MagicRing.gd::RingEffect": "c6347160aa1df364b919ef29d07f1dd7ef79539e14205af82ed28b2dd0cf9208"
+    },
+    "nodes": {
+      "inventory_for": {
+        "path": "$.body[1]",
+        "walk_path": "$[1]",
+        "ast_sha256": "379b796a4e49447edb96eb60dd854366c6973156b211c794822fe7029e4e49dc"
+      },
+      "inventory_seq": {
+        "path": "$.body[1].seq",
+        "walk_path": "$[1].seq",
+        "ast_sha256": "86470f64d958979c625bee6d587b7948738449cf9a0fce06a0232b20000ffa33"
+      },
+      "outer_for": {
+        "path": "$.body[4]",
+        "walk_path": "$[4]",
+        "ast_sha256": "58fb740a043c353d6b6f39da5e06fb274c30dd89bbbec68b240086e0561753cd"
+      },
+      "inner_for": {
+        "path": "$.body[4].body[1]",
+        "walk_path": "$[4].body[1]",
+        "ast_sha256": "91758c1adb14dabc35abbf36377bf17ad258a7586318f6916c25a86b103e5ffc"
+      },
+      "inner_break": {
+        "path": "$.body[4].body[1].body[0].branches[0].body[1]",
+        "walk_path": "$[4].body[1].body[0].branches[0][1][1]",
+        "ast_sha256": "460d648ea4e7bcfb78bb7b34a7284d02a39900e99c2e79b6a00f4696df5d5c3b"
+      },
+      "outer_continue": {
+        "path": "$.body[4].body[2].branches[0].body[0]",
+        "walk_path": "$[4].body[2].branches[0][1][0]",
+        "ast_sha256": "868a7fc717588b97d70db580965399f9ca440f19477b9f799c42128c7b0f44d6"
+      },
+      "outer_break": {
+        "path": "$.body[4].body[4].branches[0].body[0]",
+        "walk_path": "$[4].body[4].branches[0][1][0]",
+        "ast_sha256": "460d648ea4e7bcfb78bb7b34a7284d02a39900e99c2e79b6a00f4696df5d5c3b"
+      },
+      "trigger_for": {
+        "path": "$.body[5]",
+        "walk_path": "$[5]",
+        "ast_sha256": "962e02d13d583506f3854070a76ff5108c5850559b45f1dd9de8c21ee94f7f33"
+      }
+    },
+    "writers": [
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "onPrepare",
+        "$[1]",
+        "usedBuffs",
+        "d27ca0a5ed800a0f95af6fa643b4ad90a30f28b27a1fc091b1cae2d60170222d"
+      ],
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "onBuffsChanged",
+        "$[1].branches[0][1][0]",
+        "usedBuffs",
+        "840d4abd91137fc7751e05b733c5215e178ee1243fe48c971f65f26502114d39"
+      ],
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "_readyInit",
+        "$[1]",
+        "buffsNeeded",
+        "1538c4aefbe853070a66b104d8481fac27ce19fa29003e7a34f8dd3a75b2fd26"
+      ],
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "_readyInit",
+        "$[2]",
+        "numPotions",
+        "f28478e83874a2c9957ca197f2a43ad333629c33de53ae1af25663c5a133c2ff"
+      ],
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "_readyInit",
+        "$[3]",
+        "buffsPerStaff",
+        "b31c1c3efd79ae2d609add8a97708b736c2fc5eef90eb5c56862fe7a49863340"
+      ],
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "_readyInit",
+        "$[4]",
+        "manaPerBook",
+        "1977c245863d5cbc7cd3d2d297f3e7563d6275c8a6e79ad688210fee2eb59aff"
+      ],
+      [
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "_readyInit",
+        "$[5]",
+        "staminaPerBook",
+        "6a74f9ee5374902c69704d97ee4ff61d0070f6ad50fa8bf586ded3e5ae350de8"
+      ]
+    ],
+    "binding": {
+      "args": [],
+      "result": "item_view",
+      "cpp": "h.rule_inventory_iteration_items({recv})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "producer_inventory_sha256": "76e73f347e939ccb92942828be4c7b138a35debe41751e822d8d5a5bdd62d230",
+    "functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc",
+        "marker": "RuleItemView rule_inventory_iteration_items(",
+        "sha256": "ccf2d033f24c330f2669c3d6775e9ee5d7b534ef1a80353156887f9d029a27a7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+        "marker": "InventoryRef rule_item_inventory(",
+        "sha256": "71eb6b9a3ebb6a40f65ec400375b1ec2ed460996a6b1758ef302fe394ff9d8aa"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+        "marker": "RuleItemView rule_inventory_items(",
+        "sha256": "821082d742fc9c946f8ef683e994ce54fdf92a55d94fb9bb63be704527a99a46"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc",
+        "marker": "void rule_core_shuffle_engine_item_more(",
+        "sha256": "df44d7fa0db3c5d08a5aaf8f06b8330629584dc61f8665cc25ca4c113c615889"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc",
+        "marker": "void rule_item_array_math_shuffle_more(",
+        "sha256": "700d0b91fbc48238d68c97502bec2135a1c474a343d1689fc271a22df9c66d38"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_query_atoms.inc",
+        "marker": "bool rule_query_is_a(",
+        "sha256": "5d5dd21bc66b4f022a3c37ccf931e192d32ab578fe6530dc9612da807a47834f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+        "marker": "bool rule_event_used_param(",
+        "sha256": "902982d5f8e21f3804f68c59123e14d82b5406742669380da71a1ccca694d456"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_external_trigger_potion(",
+        "sha256": "626ce81395832dd293cf46f848d243e70defa608dac813259dd7e744c2e60775"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "marker": "EventId create(",
+        "sha256": "e35d8af02d31b119c3b91f9bb40a40e4ebd2da2015ccdbcd7a326daf0a9133b7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "EventId create_event(",
+        "sha256": "9e0ac711d463acf345c579e99920719cbcaa02903dcb49eddbf37c359f22ceca"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "marker": "GdVal gd_iter_seq_slow(",
+        "sha256": "b196434504d5ced3e4cf6572d6c90c961bdc51bc500a5a41d45d921a91addb87"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__RainbowPotion::fn_onTriggerPotion(",
+        "sha256": "21aee62f7c8fe560f8ea1b9b834a28d472ff2cbfcfd5050f0504e358ce5250c8"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__RainbowPotion::fn_onBuffsChanged(",
+        "sha256": "26d19a8c4de88c2f06d9b1e5e04280684cb6ae3f3f3e8374064fcd417bf592f7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc",
+        "marker": "void rule_give_max_stamina_temporary(EntityId self,I64 amount",
+        "sha256": "10cc906b0b51ddd968ffaef9a476f2a5801a7b455118315aaa6265e2255472e2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "bool rule_has_type(",
+        "sha256": "6cffb8e505a4937888f2c229c22d1224f46bc30d5b57fb6741d129c1d301d1a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "marker": "arrays::IntArray rule_dynamic_get_types(",
+        "sha256": "ff0e354379e7e39740171f848f91bd10507fe87c257ee358f0b73634ead9eef8"
+      }
+    ],
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+        "sha256": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a"
+      }
+    ],
+    "emitter_sha256": {
+      "expr": "34d6df46780de6af2461fa7ecb019b806d5b9f0ad7fca53d4f4897485938006b",
+      "statements": "d13bf02c36a8d2cc1ba30163898435806353cef91131d352d20eecd84f271dc1"
+    },
+    "old21_targets_sha256": "99719ac0953d09350e0570f3cc60f5c62bd198c143a5cbdb9d13a07a7ff0f2e4",
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+        "sha256": "e6f794d79c3a1e72052a92671f9686cea83fddcfbf0fe2c8fd43b566dd736ffb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc",
+        "sha256": "daa4bae463829e741d4bd1a9a8c26dee802e48524c40f83ea7b126caea7abbba"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_iteration_policy.py",
+        "sha256": "5f84fa13629ed4ca72872aa20afb282ddcd6d122e446e7470fc163bc55c39464"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/array_atoms.inc",
+        "sha256": "27f8ed9f925f8897091fe6e731a898a81dea7818cab6053068de212bb7e4a0ce"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc",
+        "sha256": "d7bde8a7aa6bd6b1ba700af89995e369dce8c74d3ae58c91bf388d546150509b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_query_atoms.inc",
+        "sha256": "60c256f05380b722e1fdc17ae5b4f8fd2f9c6a0968243695998fff7b3e8f313b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+        "sha256": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/perpetuum_policy.py",
+        "sha256": "6cb07f4da43f03c721a38b5af0a6813006d985ffc06e8df04b231da8d984db52"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc",
+        "sha256": "758af7214aba2bb058529c0d8ee460cb6bd9ca46e7cdefb91c2639e3fdfcda91"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      }
+    ],
+    "Source": "Original two fresh arrays/gather/Math shuffle/nested exact descriptor first-match/append then size==numPotions/full selection then trigger untouched;numPotions<=0 selects all distinct,not zero.",
+    "Null": "Only original inventory For.seq maps canonical InventoryRef{-1,0,1} through existing private borrowed view;zero header/copy/scan,no ordinary API change.",
+    "span": "Original nonNull inventory span/emitter unchanged;complete pure canAffect_global hasType/isA Source+readonly bindings;no structural mutation during gather. Local array headers do not escape;later synchronous trigger/reentry gets fresh independent headers.",
+    "used_param": "Actual sevenBuff I64/Event producer inventory;negative branch valid nonNull Event with Bool used field/defaultfalse;amount>=0 retains lazy shortcircuit;no arbitrary negative+NullEvent equivalence.",
+    "stamina": "Only existing canonical default I64 helper consumer;no new bridge/amount coercion;5arg Potion.activate,callbacks,parent tail all ordinary Source.",
+    "pending": "Root C prelower+two preanalysis path seams+T nested For/control hooks and normal factory/finite/Native remain pending;no whole360 claim"
+  },
+  "source_bindings": {
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::canAffect_global": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "canAffect_global",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "ad712988949c9bbe1338bd24c8b7eb3c0b35174d33c90cc3a10327e41e231d5c"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::getAffectedCellsAfterRotate_primary": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "getAffectedCellsAfterRotate_primary",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "1232a817c616c209286566d8169b610e8805b5d2ad0a2afa8d6145399798b6e7"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::isAffectingDistinct": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "isAffectingDistinct",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "4172832e8e0ce6c2be711fea820c7b2df621033514a5cfd38139acde423561ae"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::canAffect_secondary": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "canAffect_secondary",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "6585502356023759c9277ed696a960cd5d6927d6c42553fb6022f989668a1afa"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::canAffect_tertiary": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "canAffect_tertiary",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "46d018a785f64f7f3f528c542b56fc2e3bfddd8c1c54823064b056a55009f6be"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::onTriggerPotion": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "onTriggerPotion",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "ef7fbf4361d3096b27e8229ab36cbe3f92d17456bb5bd6fd0e011e5ebedac498"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "e0b8e0c5f30da3a7d12c0d92baeca3265cc12334f52837f61aa6ad8cd71e8e4f"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::onCombatStart": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "onCombatStart",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "399db544029b37f6254306de65d675cef5d359ddad23ed58709b8fd21806451c"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::onBuffsChanged": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "onBuffsChanged",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "34f97d9523191f7a1119ed62d8b3b73e494d1bbc08cae13e8c4155725e807c11"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::getGatedDescriptor": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "getGatedDescriptor",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "7cea4536283582e265977fa9fe6c9108148fd1ffd32f580d4a016c39120205c3"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::getStarPosition": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "getStarPosition",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "2e31e6c78bb33c1aea2141edf240ea05f9b12468ae980bee1c946b84942cea23"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::getRelatedItems": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "getRelatedItems",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "dadc5c5558f28b8e78a097882f04da56a15b10a70b552c1eb770b978f3fa63e1"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::getRelatedItemColumns": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "getRelatedItemColumns",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "b85e1401f979e3689a611dcd3f494e2e62ae7c956fe35e95623253e9724772b1"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::getRelatedItemHeight": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "getRelatedItemHeight",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "4cc8e8db679493ae881f94ead7c578b2b1933ed4811a60f96be6b727c6cb468f"
+    },
+    "rainbow_source::gd_core_items/Exclusive/RainbowPotion.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "method_ast_sha256": "b1531b2381d978a2df2f00de1530b30ff0309270de246c01b4b5d3cdba0a656d"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::prepare": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "prepare",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "859b61a368d0394e103de9ce29908dd5fbadf6e4ad6b1261f5a455bf3d81d5c5"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::canAffect": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "c5d362a6c04d3f3d990c4bed356b5877928775e0c43cb06ab551a1f3a7c20d6b"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::isEmpty": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "isEmpty",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "e918f03019bc3cac07d57ed75384297839ef55afa1c0f6c9b64fa25b85fc9856"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::fill": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "fill",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "7f7a473b6c5776b561a5a4fb30b93ff173ded1bdde47618b91229d485577f1a0"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::empty": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "empty",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "a96646b0031af09b7cf3c17355e1a32a0743cbece9cb0fd0a57c76e5381a96e0"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::drink": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "drink",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "df8602c60a1e83e4b5b090cc1cb2621175d78fc4fb27437b35a797a11d5a6104"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::consumePotion": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "consumePotion",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "8c14c69096d68b3ccd7fed48762ebdb9236026a8185a6832c8ea4c607eb1b716"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::onTriggerPotion": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "onTriggerPotion",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "cd5d6756e24ee0e475caa710a5e9972c8b386ffd916fc88073db5cec749647c8"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::triggerPotion": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "triggerPotion",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "e35ac1f7b62097cfd680d1d9c85aaebf9ee6545d90b74d1499faf79266f52c18"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::onStateChanged": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "onStateChanged",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "f0f194156473a2764b165efc51bc22fed5edbef3327e5e984bdfd4a7d70cc953"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::activate": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "activate",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "d478f55e53656fd826864740800a3ef9f6e048f7a09cbcb1b296754a7a4b7e3f"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::shopEntered": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "shopEntered",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "8c303426b4c670b398b74bf9b6cf46dd01a83b3d75c22eece53b0237ce0ccf56"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::getAffectedCellsAfterRotate_primary": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "getAffectedCellsAfterRotate_primary",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "b2d7ac232feb364f51d4e52852a4655a53758261ca0ce1a8cd8247e6349f954e"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::addToInventory": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "addToInventory",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "17e59d44f26479ab6c7f60de9d6429ba0f3fb27ac299025db8989da7e50fa876"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::onRemoveFromInventory": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "onRemoveFromInventory",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "66bbcfb1842d7be16c7949d08a0abe6f0167f8982e6e5481bdb7f552d0d129d2"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::onFusingAsIngredient": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "onFusingAsIngredient",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "4086fceae5846d574e722055b23303d3d58cf8547ff1173a872d5c1f742cfc65"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::onAffectedItemAdded": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "onAffectedItemAdded",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "8c83376078bfe9c5447ec2d77d4734efb2fcedb33f92f20ddc0e8457fef273cd"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::onAffectedItemRemoved": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "onAffectedItemRemoved",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "e742d7911bd08d64c2f0bc111f8bd641d0b2c1d9acc6e47bc712595f209cec70"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::updateConnector": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "updateConnector",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "be0e18463d4cb0a8399a77f2f6519d76d6e0ec5a597457177a32571ab06c99c2"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::resetGradient": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "resetGradient",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "21b4fb67f845f59618b02fe706883e212f6329c860c8b57cceea61a150fe5748"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::discard": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "discard",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "15d2d93a40fe20cc1778edaaafa7f83994b067bdc696bf60eaf2355c3e8ff5cd"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::getStarPosition": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "getStarPosition",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "2e31e6c78bb33c1aea2141edf240ea05f9b12468ae980bee1c946b84942cea23"
+    },
+    "rainbow_source::gd_core_items/Potion.gd::_readyInit": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::_readyInit": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::prepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "prepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::getP": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::hasTag": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasTag",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "346cec7f04f90d2bd4bd63208c103c6b95f14b37e910803088e547090e6eb797"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::isA": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isA",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "db9c216a45967b9373e964f5857f4a7bb43e58e5d055deb9739e4e1f992ebf11"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::getNumDistinctAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getNumDistinctAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "78fc5224caf69ede557debadf03cf0de137fc96cf67b3a2e32d13d2bbc1bf896"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::canAffect_color": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_color",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7ff50836f1825aa99f90e96ccb1dee0bf0a769eaa3ae732ef9f1062f463ccf28"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::giveMaxStaminaTemporary": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveMaxStaminaTemporary",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6be56cb00e9db85bad6f9defd4908716d83f854c57b94db88ee4d1690dbd6393"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::giveMana": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveMana",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5c26ee6b805930c6e08ba73c39af02b1e69e17976b65392a4f0984c36f4b48d9"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::giveRandomBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveRandomBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e76371ee6bf33b8c7ece9d55ad5897438fd7c0de715fc50267b84da3112b44ce"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::connectToCharacterBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToCharacterBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2d9786883b99d204044c72802282c6d328c25dabb0af4a1da45a7a4603a990a0"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+    },
+    "rainbow_source::gd_core/CoreItem.gd::activate": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activate",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f6d824bac3275fdb4f6f29a0aa33a6210de0e85746892f7ad9a7fc04d99e6cbe"
+    },
+    "rainbow_source::gd_core/CoreGrid.gd::getItems": {
+      "source": "gd_core/CoreGrid.gd",
+      "method": "getItems",
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "method_ast_sha256": "f6db0e9085a56b0534f2ae1711c2b683b622c8a3e4841e499a7e938268df749f"
+    },
+    "rainbow_source::gd_core/CoreConst.gd::getBuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getBuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09"
+    },
+    "rainbow_source::gd_core/CoreEvent.gd::getParam": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getParam",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13"
+    },
+    "rainbow_source::gd_core/CoreRng.gd::shuffleEngine": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "shuffleEngine",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "362b2d3d9bec4e0d12f378ae2f89af29ef13510f7c50c7f24742ba869aa0948b"
+    }
+  },
+  "root_seams": [
+    "C unconditional guard/enabled validate/report and exact lower before ordinary inventory getter",
+    "C BOTH infer_nullable_locals AND infer_array_locals ForStmt:private preanalysis_sequence_path or old path;no diagnostic path authorization",
+    "T ordinary For body with nested P.loop_scope;control P.authorize_control true skips old rejection only for3original controls;false retains all old UK/depth guards",
+    "No Runtime/Host/ordinary inventory/old21 changes;existing I64 stamina and Potion5arg activate remain ordinary Source"
+  ],
+  "work": {
+    "Program_created": 0,
+    "Native": 0,
+    "factory_during_authoring": 0,
+    "target": 0,
+    "whole": 0
+  }
+}

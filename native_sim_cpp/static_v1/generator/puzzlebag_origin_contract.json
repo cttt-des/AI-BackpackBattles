@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "automatic_admission": false,
+  "native_passed": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "Only PuzzlebagT.onBuffChanged actual Event-origin membership into its saved canonical ItemArray;original leaf/Bag/FP/parent/gain code remains generated.",
+  "puzzlebag_event_origin": {
+    "enabled": true,
+    "domain": "exact_puzzlebag_t_event_origin_saved_item_array",
+    "owner": "gd_core_items/Exclusive/PuzzlebagT.gd",
+    "method": "onBuffChanged",
+    "expression_ast_sha256": "ece4391fdc05e61027a27d1f4262ab26d0289df0c7421435df08aacc4d594d87",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "registered_kinds": [
+      348
+    ],
+    "methods": {
+      "gd_core_items/Exclusive/PuzzlebagT.gd::onPrepare": {
+        "source_sha256": "62b231b4e9fa0fb48c418ada8b51de35c4e21b49afb779fabdbf125c1ef320c0",
+        "method_ast_sha256": "b9175887bc4612ba97f08ff25ba22679e503847f4ff3ed6a67f688540bcac744"
+      },
+      "gd_core_items/Exclusive/PuzzlebagT.gd::onBuffChanged": {
+        "source_sha256": "62b231b4e9fa0fb48c418ada8b51de35c4e21b49afb779fabdbf125c1ef320c0",
+        "method_ast_sha256": "31158f423d1fdfcb39805a9a46a2c0f0312e568fafc87c93f4d4dd7120f71dfe"
+      },
+      "gd_core_items/Exclusive/PuzzlebagT.gd::canApplyEffect": {
+        "source_sha256": "62b231b4e9fa0fb48c418ada8b51de35c4e21b49afb779fabdbf125c1ef320c0",
+        "method_ast_sha256": "76c58a12a0aac3a256b5da762b502cf280dd2338c25e316c4f454fed611c19a0"
+      },
+      "gd_core_items/Exclusive/PuzzlebagT.gd::getBagEffect": {
+        "source_sha256": "62b231b4e9fa0fb48c418ada8b51de35c4e21b49afb779fabdbf125c1ef320c0",
+        "method_ast_sha256": "11e1da671cdfc9dbd43fa46eab88e4440746055585f4693629af0e2bc7e8ecff"
+      },
+      "gd_core_items/Exclusive/PuzzlebagT.gd::_readyInit": {
+        "source_sha256": "62b231b4e9fa0fb48c418ada8b51de35c4e21b49afb779fabdbf125c1ef320c0",
+        "method_ast_sha256": "7d0bcaaf5d476644737711341b372315aeefbcc3535d6e3fe409ce5e3510e5b3"
+      },
+      "gd_core_items/Bag.gd::getAffectedItemsInside": {
+        "source_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "method_ast_sha256": "f9c7b2f11f9510c34a45ee607e9d9ec01df3ca8ca067ba3f81c46213f2576031"
+      },
+      "gd_core_items/Bag.gd::getItemsInside": {
+        "source_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "method_ast_sha256": "1c8fdc36a5bc8150e4bf5a1dca74e026804e3eea26e8f628899129e0f90d5ab8"
+      },
+      "gd_core_items/Bag.gd::prepare": {
+        "source_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "method_ast_sha256": "dbbb680866ab828998093fb197f0b766d037cc782b69935600156af6b1138f95"
+      },
+      "gd_core/CoreEvent.gd::_init": {
+        "source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "ff7b95504c1b22e2e4c60ef8477de1019d18225a6435bb590ea5b4a2ae3ea74e"
+      },
+      "gd_core/CoreEvent.gd::getParam": {
+        "source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13"
+      },
+      "gd_core/CoreEvent.gd::getType": {
+        "source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "2a6ffda66d9711dd521b139cb72fc1b22ad40ca164d0f5d9573357dd79a3b86a"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent": {
+        "source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "method_ast_sha256": "401c1f6a744438ac90fd80c2a993492f7ae470a7fb1dcc1767a099d0a6c68101"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent_Stack": {
+        "source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "method_ast_sha256": "e094e9ce781ce8b1140cf8f626b2b8bdd6fd05bc3080a5be057d308b925a7d00"
+      },
+      "gd_core/CoreBuff.gd::changeCurrentLogShowLabel": {
+        "source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "method_ast_sha256": "54ce63553b4796111e5e36559dbfc96f48ad85fcf951b5e4c1e09d087f32c09a"
+      },
+      "gd_core/CoreBuff.gd::loseStacks": {
+        "source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "method_ast_sha256": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132"
+      },
+      "gd_core/CoreItem.gd::connectToCharacterBuffs": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "2d9786883b99d204044c72802282c6d328c25dabb0af4a1da45a7a4603a990a0"
+      }
+    },
+    "fields": {
+      "gd_core_items/Exclusive/PuzzlebagT.gd::affectedInside": "693ec3752570c6c6cd57141eb52b7db80e59ff93197b2f5c6f56b2662f7664d1",
+      "gd_core_items/Exclusive/PuzzlebagT.gd::usedStacks": "a7e3432c0e275033c3cdc08c741f221fa618f66f57f7b8f5e3dd66a0f63ca551",
+      "gd_core_items/Exclusive/PuzzlebagT.gd::refund": "fc1f3510721243af54a9a5074436fb6b64d3cca9944b965cfae2fedaa202ee0d",
+      "gd_core_items/Bag.gd::cachedInsideItems": "3c6b043fbef5ec18fff41918417f68525d8f307ad836a352aa1b33e57a60f96e",
+      "gd_core_items/Bag.gd::cachedAffectedInsideItems": "3fa4b3a25067e0faed7982d5753bfcd2404713b489d046ef7815ddad2c6f3815",
+      "gd_core/CoreEvent.gd::origin": "556e260afd0e50a876851d0611321157fffba507c8788f859fa0123ef604c1d4"
+    },
+    "saved_array_writers": [
+      [
+        "gd_core_items/Exclusive/PuzzlebagT.gd",
+        "onPrepare",
+        "$[0]",
+        "d63cd6afcb67582bfb4ff151dddc7aaae0b617b9b95f736746b65c1e50c2a4b8"
+      ]
+    ],
+    "origin_writers": [
+      [
+        "gd_core/CoreDamageSource.gd",
+        "fromDamageSource",
+        "$[6]",
+        "origin",
+        "3ec0fe1fa8debcae0a787e13142f03cae8e1ead23dd2346238686a0aea0244ba"
+      ],
+      [
+        "gd_core/CoreDamageSource.gd",
+        "init",
+        "$[0]",
+        "origin",
+        "db51799689e9173c31d871f44930e460e78a4ac55006017ee5b432f49b3f6ae2"
+      ],
+      [
+        "gd_core/CoreDamageSource.gd",
+        "updateEffect",
+        "$[0]",
+        "origin",
+        "33acdc2161d6d0c16f942f729cd6fce491a90973810922cda08c156499168590"
+      ],
+      [
+        "gd_core/CoreEvent.gd",
+        "_init",
+        "$[3]",
+        "origin",
+        "db51799689e9173c31d871f44930e460e78a4ac55006017ee5b432f49b3f6ae2"
+      ]
+    ],
+    "contract_bindings": {
+      "typed_dicts_carry": {
+        "domain": "source_item_item_and_i64_f64",
+        "field": "0d6526ccd4c02bb71c847d609f5a67aed9b9102cac03c8b249fce6a540399462",
+        "float_key_coherence": "6df46af679e1c9daa08d99afba32b4bb739b2c6096bf4e6ad34aa640e99adf43"
+      },
+      "views": {
+        "origin": "9d10bb121283bbeb5c5115b60560bcf0124c72240f0236a1dfab1bca9fc8ca27"
+      },
+      "attributes": {
+        "event::origin": "eabd2acbee934d0c4961d9191da9f8c032b90f6191cd201bf0eb579353cc5c91"
+      },
+      "attribute_source_bindings": {
+        "event::origin": "547fce1fabd24ce38ce50967f9a8e56417017f976d5c92fbe4d9806772ba95d4"
+      },
+      "calls": {
+        "gd_core_items/Bag.gd::getAffectedItemsInside": "25035c783a6837f381a7d111aa74cab08dc14ab5871fbe370a0ea4170d4b64b0",
+        "gd_core_items/Bag.gd::prepare": "fd453a388f0d33ee9d6eeb177c013d0322cea9c3162f223c49270035ff9db4be",
+        "item::usesBuffs": "8516b550e52bbc7e20f789e8207f0dbe8b250db81112e1637f066f6a27fbc290"
+      },
+      "literal_callback_fanouts": {
+        "gd_core/CoreItem.gd::connectToCharacterBuffs": "1ca62cc39e2c777802697415e2094d2da23fdce67f05beb1f0f685a9acedacf8"
+      },
+      "event_used_param": "8fe9c7d5944d903d057e4d8bd5a7c3690afac2e71d3728ff0ab992f06301e7a5"
+    },
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    EventId create_event(int type, events::Origin origin, EventId parent = no_event, int target = -999) {",
+        "sha256": "41f63e301540b207625e42ff478a422da40798f9a1dace47a9364819c07618fe"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    EventId create_stack_event(const buffs::StackEvent& value) {",
+        "sha256": "23eb46e66dfafdc18b1db52d00d3b1b275be13180084be20a0b4bfdc200a5dd6"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    void emit_stack_changed(std::uint8_t side, int type, std::int64_t delta, EventId id) {",
+        "sha256": "9d0a7252b71bf5f57bac61e4f7fd2cb2d7b5d86d5fdec0f6658197e57d6181ad"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_bag_prepare(EntityId self) {",
+        "sha256": "682ce06b1951a39721f19a9127ed5298492dd149e1a34ae68c28ae48856acdb3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "arrays::ItemArray rule_affected_inside(EntityId self) {",
+        "sha256": "7acf6bc0324166651429bce22b654f03e7e742f7fc6c3acc3cfd6a6bd729c86c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "arrays::Result<arrays::ItemArray> rule_bag_fresh_affected_inside(EntityId self,bool placed) {",
+        "sha256": "70e2c08542084106264ce12c6bfdeb7ea44984e357695654242b87fd89eb7630"
+      }
+    ],
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/source_origin_policy.py",
+        "sha256": "1307cc33172f2eb52473cf54e21eedd7af667434ad05a855b0a52bcd93d87f2b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/source_origin_atoms.inc",
+        "sha256": "547116a252b158781ae4afa8151f1d9e7b1146bc3f6f613122de7e6b9c0f9ac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_atoms.inc",
+        "sha256": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_ref.hpp",
+        "sha256": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_dicts.hpp",
+        "sha256": "bc9052f7dd049ce8d18abafe0ca5fd4fd9dec62f12671bf6419e022c33a0997f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dict_atoms.inc",
+        "sha256": "d2526e505453edc6e78cb64ebf53fc859935b549f0d8234d0ded3eb8a8836e27"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+        "sha256": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+        "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+        "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/item_array_cache.hpp",
+        "sha256": "c6221eba8b6b94f135989d6bea5bd831b190ed7ce69bb59124be41718a0201d9"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+        "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      }
+    ],
+    "origin_domains": [
+      "Item identity (including Gem object)",
+      "Character0",
+      "Character1",
+      "Null",
+      "enum/stack tag"
+    ],
+    "producer_scope": "Only the unchanged seven actual Buff-change Event producers and their Int/Event callback payload are admitted;comparison tag cases do not open arbitrary Event factories,external callback injection,Origin casts or methods.",
+    "actor_lifecycle_boundary": "Membership reads the actual saved field and opens no new actor/producer API. Whole-actor acceptance still needs the shared Bag initialEmpty versus publishedNull/unplaced path and nullable assembly-observer fixes. Body closure or absence of corpus gem instances does not certify that shape. Gem-origin events retain their own identity,not their host.",
+    "proof": "Event factory stores a by-value Origin,not a link to mutable DamageSource.origin. Event IDs/store survive nested creation;Origin getter copies the current value. Saved Bag Array and FloatDict carry use the actual generated declaring-state fields;explicit carry overrides cannot be certified by remaking this policy. The Array is the saved header,not a fresh query. Equality is identity/tag equality with no callbacks;no item cast or new producer is opened."
+  },
+  "basis": {
+    "investigation": {
+      "path": "output/_v1110/static_v1/wave2/artifacts/next_small_core_consumers_investigation.json",
+      "sha256": "fe16bd548ae532c2db258819acc38dc669826acfe45cc3a35b03aa336a5fb888"
+    },
+    "main439_sha256": "84f4efed53799004f20031c06bd511cb38743a2ed2fca6e9f43ae06b682c9dcf",
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e"
+  },
+  "root_merge": {
+    "new_section": "puzzlebag_event_origin",
+    "source_change": "Use the updated source_origin_policy.py;membership dispatches only the exact PuzzlebagT branch to the independent validator. No typed_pass/Compiler/Host/Runtime or old source_origin_consumers change is required.",
+    "leave_existing_sections_intact": [
+      "source_origin_consumers",
+      "attributes",
+      "attribute_source_bindings",
+      "calls",
+      "literal_callback_fanouts",
+      "typed_dicts existing fields/domain/context/coherence;add the one new field only"
+    ],
+    "refresh": "If authenticated producer/Bag/Origin functions or bound existing tables change during integration, regenerate this section with make_puzzlebag_policy(program,merged_main);do not weaken proof inventory.",
+    "additional_field": "Merge only typed_dicts.fields[PuzzlebagT::usedStacks] into the existing enabled typed_dicts policy;preserve all other fields/domain/context/coherence rows."
+  },
+  "preserved_source": {
+    "methods": [
+      "canApplyEffect",
+      "getBagEffect",
+      "onPrepare",
+      "onBuffChanged",
+      "_readyInit"
+    ],
+    "membership_only": true,
+    "order": "amount<0 then used/Boolfalse then Event.origin membership;carry Float multiply/add,round and Int cast;subtract refund carry;giveStacks(character,buffType,toRefund,event);miniActivate,all original AST.",
+    "cache": "affectedInside aliases the original Bag getter header;no fresh spatial query or cache rebuild during membership,including old header aliases/repeated prepare.",
+    "origin": "Copy existing Event Origin at read;never read current DamageSource origin or normalize Gem to host. Item/Character/enum/Null tags retain existing equality semantics.",
+    "float_carry": "Use existing float_dict:fresh empty Dictionary,seven Int101..107 Float0.0 entries onPrepare,then original Float addition and I64 subtraction in onBuffChanged. No new container or early zero default. Storage is the canonical generated PuzzlebagT declaring-state float_dict;explicit fields overrides are rejected even if the proof is regenerated."
+  },
+  "mandatory_runtime_integration": [
+    {
+      "boundary": "shared_Bag_unplaced_and_nullable_observation",
+      "status": "PENDING;not certified by this Source membership seam",
+      "reason": "Packed CABI permits non-Gem kinds in attached socket slots. Source first unplaced Bag.prepare publishesNull cachedInsideItems;later getItemsInside distinguishes that publishedNull from the initial freshEmpty cache. Current Host !placed stops226 and current cache Null sentinel only represents initialEmpty. Existing assembly oracle array observer also rejectsNull as invalid_shape.",
+      "required": "Root must separately preserve initialEmpty versus publishedNull cache states and support the matching nullable assembly projection;authenticate/test shared Bag and observer before claiming all actor domains. Do not substitute a corpus-based cold rejection.",
+      "not_excluded": "Gem-origin events from other actors retain Gem object identity and existing Item/Character/enum/Null comparisons. Zero348 gem instances in current gain cases is coverage information only."
+    }
+  ],
+  "cpp_component_reuse": "No C++ primitive changed. Root may reuse matching-identity Origin/Array/EventBus component evidence and centrally run new actual generated348/strict cases;pure checks do not replace Native caller/FP/event acceptance.",
+  "resource_budget": "One existing linear ItemArray identity scan at the original guarded point;no new fields,pools,allocations,FP/RNG operations or runtime guards in this seam. Authentication scans/hashes run only in Python generation.",
+  "unsupported": "Foreign caller/leaf/node,shadowed fields/locals,host-injected field binding,writable Event-origin/reflective setters,new Source origin writers,changed producers/cache/ABI/payloads,arbitrary EventId injection,cross-battle refs or concurrency.",
+  "typed_dicts": {
+    "fields": {
+      "gd_core_items/Exclusive/PuzzlebagT.gd::usedStacks": {
+        "family": "float_dict",
+        "effective_source_sha256": "62b231b4e9fa0fb48c418ada8b51de35c4e21b49afb779fabdbf125c1ef320c0",
+        "field_ast_sha256": "a7e3432c0e275033c3cdc08c741f221fa618f66f57f7b8f5e3dd66a0f63ca551",
+        "writers": {
+          "gd_core_items/Exclusive/PuzzlebagT.gd::onPrepare": {
+            "method_ast_sha256": "b9175887bc4612ba97f08ff25ba22679e503847f4ff3ed6a67f688540bcac744",
+            "writes": [
+              "9ed9424e1556fcad72aac35b7084b118c216c0d5705bfe0af8579646ab2879f5"
+            ]
+          },
+          "gd_core_items/Exclusive/PuzzlebagT.gd::onBuffChanged": {
+            "method_ast_sha256": "31158f423d1fdfcb39805a9a46a2c0f0312e568fafc87c93f4d4dd7120f71dfe",
+            "writes": [
+              "aff15d90474befc8956c3d6ddee061e1115700b176fe28c7752465a8bf2b6931",
+              "b02e2a579d8c688c6d6d0036547381607e909d8f5de2c000739d7eb095d30dfb"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "first_target_attempt": {
+    "source_only": true,
+    "target_ids": [
+      348
+    ],
+    "body_closed_item_ids": [],
+    "remaining": "usedStacks:Dictionary needed an existing FloatDict Source field/writer policy after the membership blocker was removed",
+    "native_passed": false,
+    "receipt": "Original tool output retained;not rewritten as success."
+  },
+  "pure_validation": {
+    "initial_run": {
+      "tests": 9,
+      "passed": 7,
+      "errors": 1,
+      "failures": 1,
+      "reason": "First membership success exposed missing usedStacks FloatDict Source field policy;firsttargetblocked fact retained."
+    },
+    "after_field_policy": {
+      "tests_current": 9,
+      "batches": [
+        {
+          "tests": 3,
+          "seconds": 9.809,
+          "status": "passed",
+          "scope": "Previously failed callback/fulltarget348 plus field/producer drift negatives"
+        },
+        {
+          "tests": 6,
+          "seconds": 34.012,
+          "status": "passed",
+          "scope": "Old Mecha/Piercing regression and remaining caller/source/field/identity negatives"
+        }
+      ],
+      "target348_source_body_closed": true,
+      "native_passed": false,
+      "new_runtime_primitives": 0
+    },
+    "test_file": {
+      "path": "native_sim_cpp/static_v1/generator/test_puzzlebag_origin.py",
+      "sha256": "02bdf0372d1b742d82cad2e2a141916a37f78e77c4d79dff470156e671ea21eb"
+    },
+    "carry_storage_repair": {
+      "status": "passed targeted pure validation",
+      "cause": "A fields override could replace usedStacks with a Host FloatDict while only affectedInside had canonical storage validation.",
+      "change": "Reject explicit carry overrides during make/validate and compare the actual callback carry binding with session.scalar_binding canonical float_dict declaring-state storage.",
+      "native_passed": false,
+      "tests": 5,
+      "elapsed_seconds": 16.248,
+      "checks": [
+        "real callback rejects Host carry and foreign declaring-state slot",
+        "make_policy cannot certify either explicit override",
+        "actual Puzzle callback compiles and preserves FP/parent/order",
+        "old Mecha and Piercing consumers plus mandatory inventory negative",
+        "JSON proof inventory and primitive hashes",
+        "target348 body_closed=[348];Source generation only"
+      ]
+    }
+  }
+}

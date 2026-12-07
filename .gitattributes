@@ -10,3 +10,10 @@ backpack_native/manifest.json -text whitespace=cr-at-eol
 # Frozen stable native source and validation manifests.
 /native_sim_cpp/versions/1.1.10/** -text whitespace=cr-at-eol
 /docs/validation/** -text whitespace=cr-at-eol
+
+# Hash-pinned static kernel, generator contracts and retained support sources.
+/native_sim_cpp/static_v1/** -text whitespace=cr-at-eol
+/native_sim_cpp/stage0/** -text whitespace=cr-at-eol
+/output/_v1110/** -text whitespace=cr-at-eol
+/tools/*.py -text whitespace=cr-at-eol
+/tools/tests/*.py -text whitespace=cr-at-eol

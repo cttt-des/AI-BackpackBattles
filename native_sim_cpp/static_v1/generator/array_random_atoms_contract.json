@@ -1,0 +1,2878 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "Three CoreItem wrappers over actual shared mutable flat I64 arrays;only local algorithm-specific ordered records+explicit missing numeric key",
+  "cpp_includes": [
+    "../runtime/numeric_value.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/array_random_atoms.inc"
+  ],
+  "requires_existing_fragments": [
+    "array_atoms.inc",
+    "random_stack_atoms.inc"
+  ],
+  "existing_fragment_sha256": {
+    "array_atoms.inc": "97b55069c93c2f04e50a870a2ead41ce5118426de20893cf64f44737e4e39b08",
+    "random_stack_atoms.inc": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0",
+    "typed_arrays.hpp": "8a79dae638792668cb536990ea3f49435dfbb8d3a14a732dbba7f172be277735"
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::giveRandomBuffs": [
+      {
+        "args": [
+          "i64",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, {arg1}, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "i64_array",
+          "character"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "i64_array",
+          "null"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_random_buffs_array({self}, {arg0}, no_event, {arg2}, no_entity)",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::giveLeastBuffs": [
+      {
+        "args": [
+          "i64",
+          "character",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "character",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "character",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "character",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "character",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "character",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "character",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "character",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "character",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "character",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, {arg1}, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "event",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "null",
+          "i64_array"
+        ],
+        "result": "void",
+        "cpp": "h.rule_give_least_buffs_array({self}, {arg0}, no_entity, no_event, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::removeMostBuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "event",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "num",
+          "null",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, {arg1}, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, false, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "bool"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "bool",
+          "i64_array"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "bool",
+          "null"
+        ],
+        "result": "event",
+        "cpp": "h.rule_remove_most_buffs_array({self}, {arg0}, no_event, {arg2}, arrays::IntArray{{}})",
+        "phase": "after_setup",
+        "dispatches": [
+          "character",
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::giveRandomBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveRandomBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e76371ee6bf33b8c7ece9d55ad5897438fd7c0de715fc50267b84da3112b44ce",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::giveLeastBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveLeastBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "eefcafccb40544a50b2b582958352022402f5f150ceb7c93c59d74d849ba0616",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::removeMostBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeMostBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6b6fdb99f1a5ecfc9866c26dd2c777b1ef6b83ffa4a6667cf4cf468c8bc3ce0e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::pickRandomStacksToGive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "pickRandomStacksToGive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bfd3f897b98a1e24b19eb0e603aa81f9e2a12b3a29058c9701dedd11ac1ad92f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getLeastStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getLeastStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "19522e7ceea4acd6eaa6bf0f1d7c8a7a3946a18c923b3c83dbf7cafa3891a0be",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getMostStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getMostStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "888bf62738b09823a10773b15ee154372bd228699fc514f3c0968535e630ce7b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::giveStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "CoreRng.pickRandomElement": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    },
+    "CoreCharacter.getStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "CoreCharacter.gainStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "CoreCharacter.useStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "useStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "9dcd564f930cc3b36ba320154312d89c9c1628c06717a2625f0aed41aa200a36",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "CoreCharacter.loseStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "CoreUtil.dictAdd": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "dictAdd",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "064b28c4c83858dc430ca16d77a934880377f478c1cd05f2c1533f4d1c41329c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    }
+  },
+  "actual_priority_consumers": [
+    {
+      "source": "gd_core_items/ManaOrb.gd",
+      "methods": {
+        "_readyInit": {
+          "source": "gd_core_items/ManaOrb.gd",
+          "method": "_readyInit",
+          "effective_source_sha256": "30a1646bd3ae27f096578c6bee66f46f5ea2083eb2be3877896edd2bf3e81441",
+          "method_ast_sha256": "bed778261406e9f3025c1b2d2263741bede1b6e166ae439ed772b26c41567543",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        },
+        "onManaChanged": {
+          "source": "gd_core_items/ManaOrb.gd",
+          "method": "onManaChanged",
+          "effective_source_sha256": "30a1646bd3ae27f096578c6bee66f46f5ea2083eb2be3877896edd2bf3e81441",
+          "method_ast_sha256": "37a9a79fb23f3edb271d4bcdb753229720500552c9a90bfab78e89ff2359218a",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "gd_core_items/Exclusive/Wand.gd",
+      "methods": {
+        "_readyInit": {
+          "source": "gd_core_items/Exclusive/Wand.gd",
+          "method": "_readyInit",
+          "effective_source_sha256": "dc1c1fecbba06c8ce90cc7e1606968600719d292881ecc9e41edac61354e477f",
+          "method_ast_sha256": "1098917cc1d9eeecfb6d5b3cea9d8922e6452b9017e91347aa0f8af30cfcf77d",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        },
+        "doCooldownEffect": {
+          "source": "gd_core_items/Exclusive/Wand.gd",
+          "method": "doCooldownEffect",
+          "effective_source_sha256": "dc1c1fecbba06c8ce90cc7e1606968600719d292881ecc9e41edac61354e477f",
+          "method_ast_sha256": "1c1d38712d59cfce050e021eb2b38229fd4454d7d2e149027476982fc3b50f7f",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "source": "gd_core_items/Exclusive/PrismaticWand.gd",
+      "methods": {
+        "_readyInit": {
+          "source": "gd_core_items/Exclusive/PrismaticWand.gd",
+          "method": "_readyInit",
+          "effective_source_sha256": "da8bd8e5820e1baea1c27746c96bcf340fea55ba2997aaa94b30495a083ae161",
+          "method_ast_sha256": "1098917cc1d9eeecfb6d5b3cea9d8922e6452b9017e91347aa0f8af30cfcf77d",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+              "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+            }
+          ]
+        },
+        "doCooldownEffect": {
+          "source": "gd_core_items/Exclusive/PrismaticWand.gd",
+          "method": "doCooldownEffect",
+          "effective_source_sha256": "da8bd8e5820e1baea1c27746c96bcf340fea55ba2997aaa94b30495a083ae161",
+          "method_ast_sha256": "09dc30cff65900921d828394757cc51f9b9020c7f15e133e344a04e6937ff411",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+              "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "source_boundary": {
+    "array_alias": "IntArray parameter copies the existing handle;it does not deep-copy,replace,clear or mutate availableArray. Snapshot loops capture Source len and read live physical values;custom random picks read current length/slot each draw. There are no source callbacks during Core getStacks/RNG selection in fixed trace-off domain.",
+    "Null_array": "A real Null availableBuffs parameter defaults to freshCoreConst.getBuffs101..107;an empty nonNullArray remains empty. The fresh default cannot escape and has no FP/RNG work. No NullArray iteration/indexing general API is opened.",
+    "keys": "Local key={I64,missing bool};empty random element is actualNull,distinct from Int0/-1. Source missingBuff keys/Null target produce a nullable count,notInt0. AllI64 values preserve full signed bits and duplicate equality. No general nullable number/object/Variant representation.",
+    "dictionary": "Snapshot overwrites duplicate keys without moving first insertion order. Random choices preserve duplicate list weights;picked counts aggregate by first selected key order. All selections finish before gain/loss callbacks. Reentrant callbacks never hold Array/vector element references.",
+    "give_random": "Only numBuffs is Int-annotated;convertScalar/Num/Null before target resolution. Select every choice before beginDelayed;then apply in first-hit order to the single captured target,parent forwarded. flush runs even no choices/nonpositive amount and inherits Source nested logging semantics.",
+    "give_least": "Snapshot before numeric condition;least sentinel literal10000. Null counts never compare equal/below Int sentinel. Each tie pick draws even singleton/empty;update private prior and picked,append a realNull key if none. Bool first decrement isFloat;Num visits active branch;Null starts no iterations but still snapshots. Logging mode is neither changed nor flushed by wrapper.",
+    "remove_most": "Use flag is Bool-annotated;this fragment opens actual Bool/defaultfalse only. First character/opponent snapshot;maximum startsInt0;ties preserve first key order;alwayspick once includingempty. Re-read target.getStacks(chosen) and gd_min with original amount tag;Null count promotes viaFloat0,never pretendsInt0. If min==0 returnNull;otherwise re-resolve receiver then callee Int coercion,including negative/zero aftertruncation. No >0 guard or forced parent. Return actualUse/LoseEvent.",
+    "missing_power": "CoreItem.setup fills only100..110 buffPower. Closed giveBuffPower mutators do not create foreign nonNull powers;unknownInt/Null key product isNull and roundNull isFloat+0 before NullBuff no-op. No arbitrary buffPower Dict write admitted.",
+    "RNG": "CoreRng.pickRandomElement is randi_range(0,size-1,tag),unconditional includingempty/singleton. Selection uses Core stream. FixedCABI trace/tag/stacktrace side effects disabled as existing random fragment. No math/shuffle RNG introduced.",
+    "numeric": "Finite representable no signed-overflow Source domain inherited. No finite/range defence scans. UnknownBuff membership branches implement Source missing-key semantics;real resource failure uses existing CAPI/stack machinery.",
+    "not_opened": "Object/Float/Bool array elements,general Dict keys/iteration,mutable getStacks receiver subclass/reflection,arbitrary use truth tags,event-array return,useRandomBuffs,getStackFraction remain separate."
+  },
+  "validation": {
+    "native_calls": 0,
+    "compilations": 0,
+    "full_item_codegen_scans": 0,
+    "selected_sources_parsed": 7,
+    "scope": "source/metadata only;not item/battle acceptance",
+    "frozen_CPP_identity_checks": 13,
+    "native_CPP_checked": false,
+    "motion_independent_review": {
+      "source": "visual_runtime.hpp:398-418 vsfrozen sh07:1460-1540",
+      "result": "No new semantic blocker in the new mixed queue;13 checks are ROOT managed evidence,not run by this reviewer",
+      "conditions": [
+        "Root callback must returnlive charge.active",
+        "all three CoreCombat tick_motion sites must use templated overload",
+        "2048entries remains explicit resource limit,not Source unbounded equivalence"
+      ]
+    }
+  },
+  "minimum_native_checks": [
+    "ManaOrb actual[101,102,103,104,106,107]noMana andreturnedparent chain",
+    "Wand/PrismaticWand order[105,101,102],giveLeastbeforethresholdReads thenremoveMost(use=true)",
+    "duplicate-keyArray weighting forRandom vsdedupedLeast/Most tieorder",
+    "empty customArray andsingleton stilldraw,allzeroMost stilldraw thenNullEvent",
+    "least sentinel at10000/allabove10000 producesdistinctNull key",
+    "unknownI64keys incl0/-1/INT64bounds remain distinct fromNull;Nulltarget andNullmin conversion",
+    "snapshotArray alias mutation by synchronousgain callbackdoesnotchangealreadyselected rows",
+    "Delayed flush onzeroRandom;Least preserves outer loggingmode;use/lose parent andnegative amount semantics"
+  ],
+  "generated_runtime_sha256": "1e8cee5aaf29417e956fd438944aa6a8eea9a3385845cfbc20bafb1121ad33d6"
+}

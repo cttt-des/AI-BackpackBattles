@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "source_while_loops": {
+    "enabled": true,
+    "domain": "source_bound_scalar_while",
+    "loops": {
+      "gd_core_items/Exclusive/Ukulele.gd::onItemActivated": {
+        "effective_source_sha256": "f25e54228d52fe793f0cbf21f8385d683006291f4fa63cb86084d2007cab1b4a",
+        "method_ast_sha256": "eeab9caddaddcaf88f2ed8efd3278f4786ea87729a27dd9e7fff8b42956bc821",
+        "loop_ast_sha256": "99579460e729c385dfc0c1423e6e0f950eb92d51a568c11f82f479b6b4543e64"
+      }
+    }
+  },
+  "ukulele_terminal_loop": {
+    "enabled": true,
+    "domain": "actual482_original_terminal_while_and_single_break",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "Source": {
+      "path": "gd_core_items/Exclusive/Ukulele.gd",
+      "sha256": "f25e54228d52fe793f0cbf21f8385d683006291f4fa63cb86084d2007cab1b4a"
+    },
+    "class_ast_sha256": "572ffe9df43367f837121730d685bd2124f50b92585c5c795c732d881865a78f",
+    "owned_methods": {
+      "canAffect": "1e0f312b17d9cda2c19db7e63a8bc2a318a385a1991f581976a8b9b2cbc7d428",
+      "canAffect_secondary": "5f559d3dc2a0ca044836155e15d66bcc21f5042544b910be812748b952d9c506",
+      "onPrepare": "27add9ec235e1a794420c46e73ed0520ad3c7c2b643a9d4fdfad942c86aab9d5",
+      "onItemActivated": "eeab9caddaddcaf88f2ed8efd3278f4786ea87729a27dd9e7fff8b42956bc821",
+      "doCooldownEffect": "1216f90d8e38ea4feccfcdf691829ba00e5b2946a50de38beb64ef44ab4c1ab6",
+      "playPickupSound": "6d91426f2e89b17081ee410c6396fe49ea177543ee1bc5cf26a40df1ab455e36",
+      "playDropSound": "b4e7da22870c373b00cdf7cd268853e270250346a05053e912c2a5a3d66e8ab4",
+      "_readyInit": "3a6d465ea333b9f6021c2f06ea8651432538fe889035789a3a036b70436ae436"
+    },
+    "owned_fields": {
+      "nonMusicalItems": "18823462cbdca9c0a85862e800c4e07283ff107ce85fd27057adb90ca09836cd",
+      "activateIndex": "2c119b20c4e551881c9b6e0a7de9ec6190898475d65d08be7d9bdc1e17e843b8",
+      "options": "5dd27ef19feb6787f12d646bd63d1f0e34feff24e24e015e70e76b1126dcc7ea",
+      "speedPerItem": "5f0f929fa29514596af510f21d4630a0f2372d28e6be8b92c84996f96960f86e",
+      "cdAdvance": "378d11dcdbfe1476d1316952bdbb763cd544d1b71b6681ab8aa5cd057210a17a",
+      "healAmp": "fae26108a8bb13f4d6469c9598681f969c9736af88fd558266764721728282c9",
+      "buffs": "fbe9e6ddf4f5ea8943f009f7019b52b145aa49e4e843faa86f08170ce62a74f0",
+      "cold": "e8d24d6524bc9bd9c312d1c3b26f63ea69a7fbc6d6c6afc6e6fb79b5e8ecfc66"
+    },
+    "loop": {
+      "effective_source_sha256": "f25e54228d52fe793f0cbf21f8385d683006291f4fa63cb86084d2007cab1b4a",
+      "method_ast_sha256": "eeab9caddaddcaf88f2ed8efd3278f4786ea87729a27dd9e7fff8b42956bc821",
+      "loop_ast_sha256": "99579460e729c385dfc0c1423e6e0f950eb92d51a568c11f82f479b6b4543e64"
+    },
+    "break_ast_sha256": "460d648ea4e7bcfb78bb7b34a7284d02a39900e99c2e79b6a00f4696df5d5c3b",
+    "old_loops": {
+      "gd_core_items/Exclusive/BismuthCube.gd::onBuffsChanged": {
+        "effective_source_sha256": "b89f92363c5547e2e8b1d618a98eed00c0b03089813d91ac5c43476b54e63a84",
+        "method_ast_sha256": "ef0ccd5dc5cccba85f405f7463e8b4161304e41535b798e343e07628ad580736",
+        "loop_ast_sha256": "a5b523b0270141113128d8e2e4bc79030f361fdd91813c8e189dcdf648cbe764"
+      },
+      "gd_core_items/Exclusive/SpellScrollNature.gd::onItemUsedStamina": {
+        "effective_source_sha256": "e7f33b332c5e1ace53eb8316603d5d301d3c01149241f49ec96c42a1ae9985ad",
+        "method_ast_sha256": "4d0b34d2abaf68800535ce97ae6087c817e1bf1ad9d0674fd33add64a93ab4ea",
+        "loop_ast_sha256": "c6d0d31b5e35235577bc9caf65c75d8f61b4b83070cb64102ee3876e97622c9b"
+      }
+    },
+    "core_advance": {
+      "method_ast_sha256": "54681a9a861f67c4c3ccad6d2bf8148d1e51e177fefb8fb17ca0ba5f1c492346",
+      "while_ast_sha256": "8f34c26870d5b917b9cdd9687581126f7ef3c0a8547afddc6bc1425f9f9c0244",
+      "scope": "existing percent advance may trigger/reenter;not a second Ukulele opt-in"
+    },
+    "field_writer_reader_inventory": {
+      "gd_core_items/Exclusive/Ukulele.gd::onPrepare": {
+        "method_ast_sha256": "27add9ec235e1a794420c46e73ed0520ad3c7c2b643a9d4fdfad942c86aab9d5",
+        "references": [
+          [
+            "$.body[0].target",
+            "cd8ae032bc0e413109db70f1ac39a83b6d9be195310850cc94cd7ffe69f8374f"
+          ],
+          [
+            "$.body[1].expr.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[2].body[0].branches[0][1][0].expr.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[3].branches[0][0].expr.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[3].branches[0][1][0].expr.args[0]",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[4].expr.args[0].left",
+            "10e6658ef30a37ce905b7b617755507bb43aa06afc5284d30bf4466192e6f6cb"
+          ],
+          [
+            "$.body[5].expr.args[0]",
+            "d3a5cd6be18637fa77c210f598c05a517b71cf8bb1f276bb1a27938a32e49141"
+          ],
+          [
+            "$.body[7].target",
+            "71cfe429c5979cd70ebf3bb16b8329ead968cf8710280aa570bf4b841d244564"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/Ukulele.gd::onItemActivated": {
+        "method_ast_sha256": "eeab9caddaddcaf88f2ed8efd3278f4786ea87729a27dd9e7fff8b42956bc821",
+        "references": [
+          [
+            "$.body[0].body[0].branches[0][0].callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[0].body[1].init.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[0].body[1].init.key",
+            "cd8ae032bc0e413109db70f1ac39a83b6d9be195310850cc94cd7ffe69f8374f"
+          ],
+          [
+            "$.body[0].body[2].branches[0][1][0].expr.args[0]",
+            "5949a64a0a172748ad2f15c56f691f398aaf5476c8d3375b3e7970eb0a289a6a"
+          ],
+          [
+            "$.body[0].body[2].branches[0][1][1].target",
+            "cd8ae032bc0e413109db70f1ac39a83b6d9be195310850cc94cd7ffe69f8374f"
+          ],
+          [
+            "$.body[0].body[2].branches[0][1][1].val.left.left",
+            "cd8ae032bc0e413109db70f1ac39a83b6d9be195310850cc94cd7ffe69f8374f"
+          ],
+          [
+            "$.body[0].body[2].branches[0][1][1].val.right.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[0].body[2].else_body[0].expr.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[0].body[2].else_body[1].branches[0][0].expr.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ],
+          [
+            "$.body[0].body[2].else_body[1].branches[0][1][0].target",
+            "cd8ae032bc0e413109db70f1ac39a83b6d9be195310850cc94cd7ffe69f8374f"
+          ],
+          [
+            "$.body[0].body[2].else_body[1].branches[0][1][0].val.callee.recv",
+            "acf8b81a30e9754f507d32bb3956789e1d22d5b0b3df8a915c9a851773809b3f"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/Ukulele.gd::doCooldownEffect": {
+        "method_ast_sha256": "1216f90d8e38ea4feccfcdf691829ba00e5b2946a50de38beb64ef44ab4c1ab6",
+        "references": [
+          [
+            "$.body[0].init.args[0]",
+            "71cfe429c5979cd70ebf3bb16b8329ead968cf8710280aa570bf4b841d244564"
+          ],
+          [
+            "$.body[1].branches[1][1][0].expr.args[0]",
+            "56623b3f1b583f8022ba72cfc42d9fccce8433855d8a6ac2df4cdc2e895615a7"
+          ],
+          [
+            "$.body[1].else_body[0].expr.args[0]",
+            "12f34cbc7c1b921613989881072c9a2b5f37716593d2660961fbfe44a64c8a4a"
+          ],
+          [
+            "$.body[3].target",
+            "71cfe429c5979cd70ebf3bb16b8329ead968cf8710280aa570bf4b841d244564"
+          ],
+          [
+            "$.body[4].expr.callee.recv",
+            "71cfe429c5979cd70ebf3bb16b8329ead968cf8710280aa570bf4b841d244564"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/Ukulele.gd::_readyInit": {
+        "method_ast_sha256": "3a6d465ea333b9f6021c2f06ea8651432538fe889035789a3a036b70436ae436",
+        "references": [
+          [
+            "$.body[1].target",
+            "10e6658ef30a37ce905b7b617755507bb43aa06afc5284d30bf4466192e6f6cb"
+          ],
+          [
+            "$.body[2].target",
+            "5949a64a0a172748ad2f15c56f691f398aaf5476c8d3375b3e7970eb0a289a6a"
+          ],
+          [
+            "$.body[3].target",
+            "d3a5cd6be18637fa77c210f598c05a517b71cf8bb1f276bb1a27938a32e49141"
+          ],
+          [
+            "$.body[4].target",
+            "56623b3f1b583f8022ba72cfc42d9fccce8433855d8a6ac2df4cdc2e895615a7"
+          ],
+          [
+            "$.body[5].target",
+            "12f34cbc7c1b921613989881072c9a2b5f37716593d2660961fbfe44a64c8a4a"
+          ]
+        ]
+      }
+    },
+    "bindings": {
+      "item::isCooldownActive": {
+        "args": [],
+        "result": "bool",
+        "cpp": "h.rule_external_is_cooldown_active({recv})",
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      "item::advanceCooldownPercent": [
+        {
+          "args": [
+            "i64"
+          ],
+          "cpp": "h.template rule_external_cooldown_more_advance<true>({recv}, {arg0})",
+          "result": "void",
+          "phase": "after_setup",
+          "dispatches": [
+            "trigger",
+            "character"
+          ]
+        },
+        {
+          "args": [
+            "f64"
+          ],
+          "cpp": "h.template rule_external_cooldown_more_advance<true>({recv}, {arg0})",
+          "result": "void",
+          "phase": "after_setup",
+          "dispatches": [
+            "trigger",
+            "character"
+          ]
+        }
+      ],
+      "item_array::empty": {
+        "args": [],
+        "cpp": "h.rule_array_empty({recv})",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "bool"
+      },
+      "item_array::size": {
+        "args": [],
+        "cpp": "h.rule_array_size({recv})",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      "item_array::erase": {
+        "args": [
+          "item"
+        ],
+        "cpp": "h.rule_array_erase({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      "item_array::clear": {
+        "args": [],
+        "cpp": "h.rule_array_clear({recv})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      "item_array::push_back": {
+        "args": [
+          "item"
+        ],
+        "cpp": "h.rule_array_append({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      "core_rng::shuffleEngine": {
+        "args": [
+          "item_array"
+        ],
+        "cpp": "h.rule_core_shuffle_engine_item_more({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    },
+    "existing_virtuals": {
+      "cooldown": {
+        "args": [],
+        "cpp": "h.rule_item_cooldown_effect({recv})",
+        "external_entry_required": [
+          "doCooldownEffect"
+        ],
+        "result": "void"
+      },
+      "activated": [
+        {
+          "args": [
+            "event"
+          ],
+          "cpp": "h.rule_external_on_item_activated({recv}, {arg0})",
+          "result": "void",
+          "phase": "after_setup",
+          "external_entry_required": [
+            "onItemActivated_external"
+          ]
+        },
+        {
+          "args": [
+            "null"
+          ],
+          "cpp": "h.rule_external_on_item_activated({recv}, no_event)",
+          "result": "void",
+          "phase": "after_setup",
+          "external_entry_required": [
+            "onItemActivated_external"
+          ]
+        }
+      ],
+      "activated_entry": {
+        "method": "onItemActivated",
+        "args": [
+          "event"
+        ],
+        "result": "void",
+        "optional": true
+      }
+    },
+    "functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+        "marker": "void rule_cooldown_more_advance(",
+        "sha256": "48007ccef93028d6be15f14c59ceb7c662df2586311bf7c307ae60c2f6d11621"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void trigger(",
+        "sha256": "5482c322df89c0bdf4db7e1e5555547177d5eeb95a4b9ca2f1ac436a62f16e0f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/array_atoms.inc",
+        "marker": "void rule_array_erase(",
+        "sha256": "f08b101f43cd55f31fe2e5caf0ae943fc4fdd2be81cb37c821cdb9a56dec3c01"
+      }
+    ],
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/array_atoms.inc",
+        "sha256": "27f8ed9f925f8897091fe6e731a898a81dea7818cab6053068de212bb7e4a0ce"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+        "sha256": "1ece097c3d82498114564d21165d4117070dd04e214c8354260df2ff1d5cafd7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+        "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      }
+    ],
+    "scope": "Only original literal-true while and unique break. No Continue,AST rewrite,iteration cap,new helper/state/family. Live post-advance index/size,all registration/EngineRNG/Float math remain Source."
+  },
+  "integration": {
+    "require_source_while": "First authorize_while(self,stmt,path);return nonNone proof;otherwise existing old scalar while checks unchanged.",
+    "while_body": "Only inner=self.statements(stmt.body,...) inside with loop_control_scope(self,stmt,at,proof). Old loops no-op;finally restores existing permission.",
+    "loop_control": "Call authorize_control(self,stmt,at) BEFORE existing Break/Continue depth guard. Exact original break/node/path only;foreign controls inside active scope raise even with nonzero depth.",
+    "Compiler": "Import/global validate+guard/report;merge only one source_while_loops row. No CppEmitter/Runtime/Host changes.",
+    "scope": "No Source AST edit,handwritten callback,new loop algorithm or generic break/continue. Actual finite482/Native pending Root."
+  }
+}

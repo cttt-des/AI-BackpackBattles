@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Only RainbowOrb onCombatStart local fixed-enum countTypes projection; not item/native acceptance.",
+  "excluded": [
+    "other four consumers stored Dictionary fields",
+    "raw Dictionary/helper returns",
+    "dynamic/nonenum keys",
+    "writes/truth/iteration/size",
+    "unknown countTypes keys are not observed through this projection"
+  ],
+  "views": {
+    "type_counts_snapshot": {
+      "cpp": "static_v1::type_counts::Snapshot"
+    }
+  },
+  "type_count_snapshot": {
+    "enabled": true,
+    "domain": "source_locked_local_type_count_enum_reads",
+    "enum": {
+      "source": "gd_core/CoreConst.gd",
+      "name": "Type",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "enum_ast_sha256": "1429869fa2ac19aac87304341b7a7c66a9843967b0a245b6034a374e3041a42f"
+    },
+    "methods": {
+      "gd_core_items/Exclusive/RainbowOrb.gd::onCombatStart": {
+        "effective_source_sha256": "43997dc5ebac6319ee8e2ff94d18b2762c1e4d90faa31a4bb5a9c40ab15c5cc9",
+        "method_ast_sha256": "9b7d19522b973889d6a60a5ff700c2b86de35eb55857538a752f0099c0875e82",
+        "index_ast_sha256": [
+          "d845ad4a2bf8b4423d98e3d1e8a5c2d6d5625e660254f3503d7d908d9c53a3eb",
+          "d845ad4a2bf8b4423d98e3d1e8a5c2d6d5625e660254f3503d7d908d9c53a3eb",
+          "ab66b581c975090db86229ca1a3c596c1803534154971e81e6b4338337bd1fd6",
+          "ab66b581c975090db86229ca1a3c596c1803534154971e81e6b4338337bd1fd6",
+          "86f2ba69c3dad4cd4ae2bf20c41bbb4b84ef537d50dbacc4f7a786b8dda10fe1",
+          "86f2ba69c3dad4cd4ae2bf20c41bbb4b84ef537d50dbacc4f7a786b8dda10fe1",
+          "48a982024cca7cb94d589e14f5fb64f21f1fb5bd5004c1890aa8b209c79626bf",
+          "48a982024cca7cb94d589e14f5fb64f21f1fb5bd5004c1890aa8b209c79626bf"
+        ]
+      }
+    }
+  }
+}

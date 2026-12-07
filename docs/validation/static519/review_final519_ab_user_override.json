@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "accepted_for_explicit_user_authorized_AB;AA_calibration_failed_retained",
+  "scope": "Light readonly wrapper/plan/source review and pure byte/hash/AST extraction only;no wrapper import/execute/worker/DLLload/Native/new timing.",
+  "wrapper": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\final_timing_user_override.py",
+    "sha256": "d483abace4e379ed28721ae94a8bd7d8cb924b54c7630cabce53a14f3ec82dea"
+  },
+  "override_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\explicit_user_AB_override_plan.json",
+    "sha256": "bbd288784ec943597fdfb307f487000ad26a0702da2f9f6cdb5e5f6327a2037d"
+  },
+  "base": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\final_timing.py",
+    "sha256": "56604864a041722503e4ea48f95143b309c0ec2c341b1dbc740e74c841029ad5"
+  },
+  "prior_AA_stop_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_aa_stop.json",
+    "sha256": "7d3de87cb7b3083b4366b3c64684b32f4dead75ccd5fa978ddce4c2f99490b01"
+  },
+  "checks": {
+    "original_base566048_unchanged": true,
+    "only_original_session_guard_replaced": true,
+    "inverse_session_source_exact": true,
+    "session_original_and_modified_hashes_match_plan": true,
+    "all8_frozen_override_inputs_SHA_pass": true,
+    "original_failed_AA_gate_and_two_sessions_exact_previous_review": true,
+    "user_instruction_and_boolean_authorization_exact": true
+  },
+  "source_findings": [
+    "Session wrapper executes extracted originalsession function with only passedAA assert replaced by explicit_user_override(work). Warmups,pairs,schedules,worker400B checking,CPU6,outputretention and boundary calls remain original text.",
+    "explicit_user_override checks exact instruction,driver/baseSHA,all8frozeninputs,AAstillfalse and originalboundary. It does not relabel AA or mutate seals.",
+    "AA2sessions remain untouched;ABuses previously frozen plan. Root authorization permits bypassing only AA-pass prerequisite.",
+    "analyze requires per-session authorization receipts then reuses originalAB analysis;separate user_authorized_AB_assessment explicitly marks AA_calibration_passedfalse and calibrated_performance_acceptancefalse. Numerical net_assessment is not a calibration certificate."
+  ],
+  "reporting_boundary": "Report AB median/min/max and raw intervals as measurements under explicit user override after failedAA;do not claim AAcalibrated acceptance. Preserve originalAAfailed result,seals and all old/new samples.",
+  "decision": "No blocking discrepancy in authorized scope;no request for reconfirmation or AA rerun."
+}

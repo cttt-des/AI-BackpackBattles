@@ -1,0 +1,56 @@
+{
+  "literal_methods": {
+    "item::getParamModified": {
+      "source_method": "gd_core/CoreItem.gd::getParamModified",
+      "keys": {
+        "damblock": "damblock"
+      },
+      "phase": "after_setup",
+      "requires_mutable_param_layout": true,
+      "tail_evaluation": "source_arguments_before_receiver",
+      "tail_overloads": [
+        {
+          "args": [
+            "f64"
+          ],
+          "result": "f64",
+          "cpp": "h.template rule_get_param_modified_base<catalog::ParamKey::{key}>({recv}, {arg0})",
+          "phase": "after_setup",
+          "emits_signals": [],
+          "ready_effect": "readonly_no_dispatch"
+        }
+      ]
+    }
+  },
+  "source_bindings": {
+    "item::getParamModified": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getParamModified",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d7926db8b40d83a598e991bcdda0b00363ea13229f20cc42706f4e0678dbb9ef",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "runtime_cpp": [
+    {
+      "path": "native_sim_cpp/static_v1/runtime/param_runtime.hpp",
+      "sha256": "c7f4b01b1370266538c5b9c1d62e4ad3bec3d7a608229098e15a80edd2adb7be"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/param_base_atoms.inc",
+      "sha256": "d697b1a85753635b26bf6d539a2eb0fd52a0e738224ea3a3795f1e7c19ff835d"
+    }
+  ],
+  "semantics": {
+    "source_order": "Original base expression (with its Int/Float operations) evaluates first;the getter then reads the actual live add/mult slots and returns (base+add)*mult",
+    "scope": "Literal damblock and exactly F64 base only;not raw catalog base replacement or arbitrary String/dictionary access",
+    "null": "Successful Float domain requires nonNull actual item;caller still evaluates base before Null rejection",
+    "missing": "Missing full key selects Source null base-key defaultsInt0/Float1;the actual Float base makes addition Float"
+  },
+  "native_passed": false
+}

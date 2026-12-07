@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-03",
+  "status": "phase0_in_progress_first_implementation_batch_recorded",
+  "planning": "docs/C++模拟器Track3路径规划_2026-12-02.md",
+  "baseline_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+  "scope": "Static input and diagnostic oracle implemented; typed RNG candidate failed; full battle kernel remains unimplemented",
+  "entrypoint": "tools/run_native_stage0.py",
+  "implementation": "native_sim_cpp/stage0/",
+  "driver_evidence_boundary_unit_checks": 3,
+  "local_evidence": "output/_v1110/native_perf50/stage0_20261203",
+  "input_checks": {
+    "directed": 160,
+    "complete_fixture": 90,
+    "passed": true,
+    "scene_bytes": 25320,
+    "lifecycle_implemented": false
+  },
+  "oracle_checks": {
+    "passed": true,
+    "diagnostic_dll_sha256": "1208d1069874574f796ce900fe6751d2ed79cc828bc64db36ca01c646330e480",
+    "phases": 6,
+    "cases": [
+      {
+        "mode": "replay",
+        "seed": 12028974,
+        "events": 594,
+        "ticks": 1710,
+        "result_sha256": "b8306cb7ff036ee6acd4bd5b6d2699c4ad9f4d57d777805f601c38a26c342493",
+        "all_six_phases": true,
+        "repeat_state_and_fp_equal": true,
+        "disabled_equal": true
+      },
+      {
+        "mode": "no_log",
+        "seed": 42,
+        "events": 0,
+        "ticks": 1667,
+        "result_sha256": "7fb331cb60521e7ba5a4e5d39b17d0a7b60f2fdd3d7a27ab4815e09b53d4a565",
+        "all_six_phases": true,
+        "repeat_state_and_fp_equal": true,
+        "disabled_equal": true
+      },
+      {
+        "mode": "no_log",
+        "seed": 20261202,
+        "events": 0,
+        "ticks": 1664,
+        "result_sha256": "70890ec6610cfe46936ab5eaf832214ba1218e8c554d9bb5cefc2a08f8c9f6dd",
+        "all_six_phases": true,
+        "repeat_state_and_fp_equal": true,
+        "disabled_equal": true
+      }
+    ],
+    "all_rng_adapter_or_object_states_proved": false
+  },
+  "rng_candidate": {
+    "accepted": false,
+    "first_successful_prefix_checks": 95400,
+    "reason": "Two NaN payload/sign propagation differs in BalancedRng expectedWins addition",
+    "same_arithmetic_counterexample": {
+      "counterexample": "balanced",
+      "operation": 4,
+      "operation_number": 73,
+      "case": "balanced seed=0",
+      "repeat_index": 0,
+      "target_index": 17,
+      "bias_bits": 13819745816549104026,
+      "argument_bits": 18444492273895883553,
+      "oracle_result": 0,
+      "scalar_result": 0,
+      "oracle_mxcsr": 8097,
+      "scalar_mxcsr": 8097,
+      "oracle_expectedWins_before_kind": 3,
+      "oracle_expectedWins_before_bits": 9221120237041095220,
+      "rng_state_before": 3450531359520246241,
+      "rng_oracle_state_before": 3450531359520246241,
+      "rng_oracle_state_after_original": 16205001874368767067,
+      "rng_oracle_state_after": 16205001874368767067,
+      "rng_scalar_state_after": 16205001874368767067,
+      "scalar_before": {
+        "expectedWins_bits": 9221120237041095220,
+        "wins": 4,
+        "balancedness_bits": 4613937818241073152,
+        "lastResult": 0,
+        "extraLuck_bits": 9221120237041095220,
+        "lastTarget_bits": 9221120237041095220,
+        "accChance_bits": 9221120237041095220
+      },
+      "oracle_after": {
+        "expectedWins": {
+          "kind": 3,
+          "payload_bits": 9221120237041095220
+        },
+        "wins": {
+          "kind": 2,
+          "payload_bits": 4
+        },
+        "balancedness": {
+          "kind": 3,
+          "payload_bits": 4613937818241073152
+        },
+        "lastResult": {
+          "kind": 1,
+          "payload_bits": 0
+        },
+        "extraLuck": {
+          "kind": 3,
+          "payload_bits": 9221120237041095220
+        },
+        "lastTarget": {
+          "kind": 3,
+          "payload_bits": 9221120237041095220
+        },
+        "accChance": {
+          "kind": 3,
+          "payload_bits": 9221120237041095220
+        }
+      },
+      "scalar_after": {
+        "expectedWins_bits": 18444492273895883553,
+        "wins": 4,
+        "balancedness_bits": 4613937818241073152,
+        "lastResult": 0,
+        "extraLuck_bits": 9221120237041095220,
+        "lastTarget_bits": 9221120237041095220,
+        "accChance_bits": 9221120237041095220
+      }
+    },
+    "auxiliary_access_violation": {
+      "code": "0xC0000005",
+      "root_cause_resolved": false,
+      "same_preserved_exe_expanded_under_gdb": true
+    },
+    "diagnostic_safety_check_preserved_failure": true
+  },
+  "stage0_decision_gate": "not_evaluated",
+  "strict_A_complete": false,
+  "B1_B2_started": false,
+  "timing_samples": 0,
+  "speedup_claim": null,
+  "deployed": false,
+  "open_work": [
+    "Stable strict scalar FP and RNG adapter contract",
+    "Complete PackedSide to BattleState lifecycle/geometry/subscription construction",
+    "All 19 item rules, common damage/buff/timer/visual state, exact frame order",
+    "Insufficient-stamina, Djinn threshold, asymmetric order and timer directed fixtures",
+    "Full strict-A event/state/RNG/FP equivalence and natural terminal",
+    "Only then freeze small-workload A/A/timing and B statistical specifications"
+  ],
+  "review": "Primary Codex plus three host agents and cross-review; no Gemini application review",
+  "evidence_sha256": {
+    "input_test/receipt.json": "90b875da2104dc9bb05e8d4055f469860bf94877888589db3c667d6c27fe1cc2",
+    "oracle_verify/receipt.json": "19528e6d41c837e1c5713f0f13d8e0087c898b6eaac434888909932ac658ace2",
+    "rng_test/execution.json": "e04996bf9b185e43ee705418b1b53fc61962aeb78604894c4c8aeb3c7b396016",
+    "rng_test_attempt_2/execution.json": "95b48859c77547393c65e40b9e9c977f14bb8786b16709d3b964982954a77379",
+    "rng_debug/gdb.log": "cb235882425531f8cfb4f4355ce137aa8165e1ee15906bd544e06f58f21a3f59",
+    "rng_test_safety_repair/failure_boundary_verified.json": "9ebd226448fb256eca8946c8458921a55c02bf123a1fe3c2d54675a8c3aa5d4f"
+  }
+}

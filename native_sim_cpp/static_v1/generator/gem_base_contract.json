@@ -1,0 +1,617 @@
+{
+  "automatic_admission": false,
+  "automatic_scalar_fields": {
+    "gd_core_items/Gems/Gem.gd::gemPower": "source Float1;getGemPower/changeGemPower remain AST and share actual-count scalar layout;do not add a separate per-kind/per-entity pool"
+  },
+  "calls": {
+    "builtin::max": {
+      "args": [
+        "f64",
+        "f64"
+      ],
+      "cpp": "numeric::max({arg0}, {arg1})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "f64"
+    },
+    "character::changeCritResistance": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_gem_character_change_crit_resistance({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_gem_character_change_crit_resistance({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_gem_character_change_crit_resistance({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeStunResistance": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_gem_character_change_stun_resistance({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_gem_character_change_stun_resistance({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_gem_character_change_stun_resistance({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::getItem": {
+      "args": [],
+      "cpp": "h.rule_gem_core_get_item({self})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "item"
+    },
+    "gd_core/CoreItem.gd::isGem": {
+      "args": [],
+      "cpp": "h.rule_gem_core_is_gem({self})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core/CoreItem.gd::isPlaced": {
+      "args": [],
+      "cpp": "h.rule_gem_core_is_placed({self})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core_items/Gems/Gem.gd::_readyInit": {
+      "args": [],
+      "cpp": "h.rule_gem_base_ready({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "result": "void",
+      "source_reduction": "gateItem Str/Null versus Descriptor object is false;preserve parent and Book lookup;no membership consumer in admitted scope"
+    },
+    "gd_core_items/Gems/Gem.gd::getGemMode": {
+      "args": [],
+      "cpp": "h.rule_gem_get_mode({self})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "getItem",
+        "isWeapon"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "i64"
+    },
+    "gd_core_items/Gems/Gem.gd::getItem": {
+      "args": [],
+      "cpp": "h.rule_gem_get_item({self})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "getItem"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "item"
+    },
+    "item::addSpeed": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_gem_item_add_speed({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_gem_item_add_speed({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_gem_item_add_speed({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "item::changeGemPower": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_gem_item_change_power({recv}, {arg0})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "changeGemPower"
+        ],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_gem_item_change_power({recv}, {arg0})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "changeGemPower"
+        ],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_gem_item_change_power({recv}, {arg0})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "changeGemPower"
+        ],
+        "result": "void"
+      }
+    ],
+    "item::character": {
+      "args": [],
+      "cpp": "h.rule_gem_item_character({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "character"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "replace_existing_binding_if_present": true,
+      "result": "character"
+    },
+    "item::getGemPower": {
+      "args": [],
+      "cpp": "h.rule_gem_item_get_power({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "getGemPower"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "replace_existing_binding_if_present": true,
+      "result": "f64"
+    },
+    "item::getItem": {
+      "args": [],
+      "cpp": "h.rule_gem_item_get_item({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "getItem"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "replace_existing_binding_if_present": true,
+      "result": "item"
+    },
+    "item::isOwnedByOpponent": {
+      "args": [],
+      "cpp": "h.rule_gem_item_is_owned_by_opponent({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "isOwnedByOpponent"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "replace_existing_binding_if_present": true,
+      "result": "bool"
+    },
+    "item::isPlaced": {
+      "args": [],
+      "cpp": "h.rule_gem_item_is_placed({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "isPlaced"
+      ],
+      "ready_effect": "readonly_no_dispatch",
+      "replace_existing_binding_if_present": true,
+      "result": "bool"
+    }
+  },
+  "entry_points": {
+    "changeGemPower": {
+      "args": [
+        "f64"
+      ],
+      "result": "void"
+    },
+    "getGemMode": {
+      "args": [],
+      "result": "i64"
+    },
+    "getGemPower": {
+      "args": [],
+      "result": "f64"
+    },
+    "getItem": {
+      "args": [],
+      "result": "item"
+    },
+    "isGem": {
+      "args": [],
+      "result": "bool"
+    },
+    "isPlaced": {
+      "args": [],
+      "result": "bool"
+    }
+  },
+  "explicitly_unsupported": [
+    "UI inventory/storage/socket mutation methods not reachable in admitted battle path",
+    "getInventory/getEffectiveOwnerType/isOwnable/isInInventory not authenticated by this fragment",
+    "nested host chains where isPlaced/isOwnedByOpponent would return source Null to a fixed Bool result require nullable-Bool lowering;fail unsupported,never fabricate success",
+    "result.damageSource alias/Sapphire makeSpectral not opened here",
+    "hasDescriptor/descriptor dictionary enumeration,gateItem mutation or registry replacement after install",
+    "external scripts/classes/dynamic method reflection and getters on unrelated/unsupported kind"
+  ],
+  "fields": {
+    "gd_core_items/Gems/Gem.gd::socket": {
+      "common_lifecycle_owned": true,
+      "cpp": "h.state().item(self).host",
+      "do_not_reinitialize_in_ready": true,
+      "field_id": "gem_socket",
+      "readonly": true,
+      "source_attach": "after complete gem ready;CoreItem.setGem assigns the host object,not a slot object",
+      "source_init": "Null -> no_entity;before own init_fields",
+      "storage": "base",
+      "type": "item"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside Runtime after host_methods.inc;never global rules.hpp include",
+    "path": "native_sim_cpp/static_v1/generator/gem_base.inc",
+    "sha256": "dc78e4ec744e7a4a6a847ca6ac12286fa9427d5e7a056b9419445ce58a4c8dc7"
+  },
+  "identity_equal": {
+    "item": {
+      "cpp": "({arg0} == {arg1})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "scope": "stable per-battle CoreItem object EntityId;no_entity null;not numeric truth"
+    }
+  },
+  "implementation_boundary": "Gem.getItem is a three-line source-bound common atom to preserve explicit Null identity without general unannotated nullable-return inference;host call remains actual receiver virtual dispatch.",
+  "merge_obligations": [
+    "Add every declared entry_point to the global generated tables for all admitted active kinds;entry names in external_entry_required are object-dispatch dependencies,not a recursive compile of the caller leaf.",
+    "Replace the listed existing external aliases only after verifying their source implementation/domain. Do not retain eager same-leaf dispatch_entry that falsely rejects object graph recursion.",
+    "Include gem_base.inc inside Runtime after main Host;context package must be merged for Gem.character AST.",
+    "Verify the Box of Riches kind63/literal-token77 against the active known literal map before inclusion.",
+    "Keep common lifecycle host=no_entity through gem ready;attach only after ready;skip attaching slots>=socket_count while retaining their construction/ready work.",
+    "Keep original gem slot positions and Null holes;different slots on one host refer to the SAME socket object. No CoreSocket pool or per-slot identity.",
+    "Parent Item ready is already executed by lifecycle;Gem common ready must not replay common RNG. Its extra Book lookup remains at the original point.",
+    "Gem.combatStart AST includes an EXTRA adjustCooldown and triggerTime reset after the parent;do not drop or run twice.",
+    "gemPower must be source scalar cache,not a live parameter substitution.",
+    "Topaz speed/stun/crit/regen prerequisites do not certify all Gem leaves or whole corpus cases. Root must run native directed and whole-case validation."
+  ],
+  "native_passed": 0,
+  "numeric_source_bindings": {
+    "builtin::max": {
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "scope": "F64/F64 comparison af>bf?af:bf;Gem.getGemPower source operands are pure literal0 and cachedF64field;no extra numeric overloads",
+      "source_function": "gd_max",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+    }
+  },
+  "required_context_package": "native_sim_cpp/static_v1/generator/context_atoms_contract.json:CoreItem.ctx after_setup;context::player",
+  "required_existing_calls": [
+    "gd_core/CoreItem.gd::character",
+    "gd_core/CoreItem.gd::isOwnedByOpponent",
+    "gd_core/CoreItem.gd::hasCooldown",
+    "gd_core/CoreItem.gd::getChance",
+    "gd_core/CoreItem.gd::getChance2",
+    "character::giveStaminaRegeneration"
+  ],
+  "schema_version": 1,
+  "scope": "Source-bound common Gem object domain and Topaz prerequisites;no handwritten leaf mode rules",
+  "source_bindings": {
+    "character::changeCritResistance": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "method": "changeCritResistance",
+      "method_ast_sha256": "83bc304a75813fc63d4da7b398c0ae4aab8e82a40d69c526791dfb82927e48f1",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeStunResistance": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "method": "changeStunResistance",
+      "method_ast_sha256": "a1dc6696de350ec15d2b697215e5486979b56947da0b6c48c1342773b7e333c4",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreItem.gd::getItem": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getItem",
+      "method_ast_sha256": "323bc97721725bc84309f0c725dfb9671e8cb9b694e3fee398e45aed40de6fa0",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::isGem": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "isGem",
+      "method_ast_sha256": "630634115cb2d6cba1f3e0754efbf330a7c2854a6db38494786802622a85448c",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::isPlaced": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "isPlaced",
+      "method_ast_sha256": "8fd49ab4f7ce2d4d38fa396788e8f05e17501bca3cd1786b9f406cb0ee2b3a11",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core_items/Gems/Gem.gd::_readyInit": {
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "_readyInit",
+      "method_ast_sha256": "652220e83599dd20f0962b76cba43c0855c3f5741d973a1a5a6664d800772bf7",
+      "source": "gd_core_items/Gems/Gem.gd"
+    },
+    "gd_core_items/Gems/Gem.gd::getGemMode": {
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "getGemMode",
+      "method_ast_sha256": "b8781ac63970f622f975f63098c6df3bc57b149c64c28befba9f6b8aa82f1d16",
+      "source": "gd_core_items/Gems/Gem.gd"
+    },
+    "gd_core_items/Gems/Gem.gd::getItem": {
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "getItem",
+      "method_ast_sha256": "1b3d3b02c7446de6072f0615089e3c4e8143e686dcc2bfeacfd36828e46d810e",
+      "source": "gd_core_items/Gems/Gem.gd"
+    },
+    "item::addSpeed": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "addSpeed",
+      "method_ast_sha256": "adc02f5da0891fba57e30fb5b456b493dbdaf1d59ec32a93686b8008a3bcf479",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::changeGemPower": {
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "changeGemPower",
+      "method_ast_sha256": "1be42102e735b153d9bb3e24ea1ce510fb924f42ffcf480b0dd02cb58aa23dae",
+      "source": "gd_core_items/Gems/Gem.gd"
+    },
+    "item::character": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "character",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getGemPower": {
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "getGemPower",
+      "method_ast_sha256": "1a18c6f09596110d3506e3b867357d1eb0113f95e4128fce6e01bd7094fcf0e2",
+      "source": "gd_core_items/Gems/Gem.gd"
+    },
+    "item::getItem": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getItem",
+      "method_ast_sha256": "323bc97721725bc84309f0c725dfb9671e8cb9b694e3fee398e45aed40de6fa0",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::isOwnedByOpponent": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "isOwnedByOpponent",
+      "method_ast_sha256": "3c880af81fde5a0096a109b66e677df28b7f96ace12a9cac71d0053661e63633",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::isPlaced": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "isPlaced",
+      "method_ast_sha256": "8fd49ab4f7ce2d4d38fa396788e8f05e17501bca3cd1786b9f406cb0ee2b3a11",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_domain": {
+    "gateItem_nonnull_metadata_count": 0,
+    "gem_family_rule": "Actual Gem.gd inheritance, including six registered scripts outside the /Gems directory.",
+    "gem_script_count": 14,
+    "gem_wire_kinds": [
+      27,
+      71,
+      91,
+      92,
+      93,
+      94,
+      95,
+      104,
+      151,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      212,
+      268,
+      307,
+      308,
+      309,
+      310,
+      311,
+      365,
+      366,
+      367,
+      368,
+      369,
+      399,
+      471,
+      511
+    ],
+    "getItem_definitions": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Gems/Gem.gd"
+    ],
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "wrapper_cpp_sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+    "wrapper_gateItem": "always Str or Null;engine_wrapper.cpp:482;not Descriptor object"
+  },
+  "source_functions_left_as_ast": [
+    "Gem.character",
+    "Gem.isGem",
+    "Gem.isOwnedByOpponent",
+    "Gem.isPlaced",
+    "Gem.hasCooldown",
+    "Gem.getGemPower",
+    "Gem.changeGemPower",
+    "Gem.onPrepare",
+    "Gem.combatStart",
+    "Gem.combatEnd",
+    "all leaf prepare/combatStart/combatEnd mode functions"
+  ],
+  "text_generation_check": {
+    "blocked": [],
+    "body_closed_item_ids": [
+      95,
+      179,
+      184,
+      311,
+      369
+    ],
+    "item_ids": [
+      95,
+      179,
+      184,
+      311,
+      369
+    ],
+    "method_count": 53,
+    "native_passed": 0,
+    "scope": "in-memory merge current main+Context+Gem,Topaz source aliases only;not Native/wholecase acceptance",
+    "source_script": "gd_core_items/Gems/Topaz.gd"
+  },
+  "typed_handle_invariant": "All nonnull EntityId/CharacterId values arise from authenticated scene/lifecycle and typed calls;omit repeated numeric range/valid_item checks. Null semantics and known optional absent methods remain explicit."
+}

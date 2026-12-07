@@ -1,0 +1,72 @@
+{
+  "status": "paused_at_user_request",
+  "candidate_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+  "PGO_build_passed": true,
+  "ordinary_new_originals_passed": 272,
+  "ordinary_old_long_and_stamina_passed": true,
+  "final_full_validation_result_status": "failed",
+  "completed_final_original_records": 11,
+  "passed_final_original_records": 11,
+  "partial_json_files": [],
+  "active_task_processes": [],
+  "records": [
+    {
+      "case_id": "run100786_r10_o604537_r10",
+      "category": "pass",
+      "sha256": "407895e9008a51439d9a390a154a60500da91d179afb78854c82858e077e3a4d"
+    },
+    {
+      "case_id": "run100786_r15_o101593_r15",
+      "category": "pass",
+      "sha256": "961e978f62b594faa9fa45307abdaa71126899ab78cdc0cb5951bb537886d4b9"
+    },
+    {
+      "case_id": "run100793_r14_o604554_r14",
+      "category": "pass",
+      "sha256": "439d62be3dbbc9f839967ccf3ee6f82fa5ca486d6f971fd1dd0853a8bb9efbf1"
+    },
+    {
+      "case_id": "run985_r12",
+      "category": "pass",
+      "sha256": "013ed8ca1bcecc472d549e3dc75b0ab80b14830e5b19973a924fac751e01db30"
+    },
+    {
+      "case_id": "run986_r12",
+      "category": "pass",
+      "sha256": "7e6a5f52fdea5548f7f89150c85b0a16dd6b57bd9277ff58109ec785001bad3f"
+    },
+    {
+      "case_id": "run988_r15",
+      "category": "pass",
+      "sha256": "629dd8ac33a2c6b32a1ed290eba36a512e811437b95da67bdb1dd485ea2eb26f"
+    },
+    {
+      "case_id": "run989_r18",
+      "category": "pass",
+      "sha256": "55d0c2b8e2bbf75a34a4fed08695364d974d538a90b668a57f90420b617f5d66"
+    },
+    {
+      "case_id": "run991_r18",
+      "category": "pass",
+      "sha256": "ddd1a39fb02481e0ef596a9fc72145b2c39c7b3fed1281ec815ede29e3b833c8"
+    },
+    {
+      "case_id": "run995_r18",
+      "category": "pass",
+      "sha256": "25b7d67cb422dee602ec3080edd3dd97b3553701c64fc2f5dffbbea4c39cf473"
+    },
+    {
+      "case_id": "run996_r18",
+      "category": "pass",
+      "sha256": "5be0220ed1a1551c74252008950bdc11a7babf29dab01a61fd3cf5730883ad6c"
+    },
+    {
+      "case_id": "run997_r11",
+      "category": "pass",
+      "sha256": "9b7beae44e73bfe646d1b65ef3046d57583895bc5c65ba0758d4babcbffb4fdb"
+    }
+  ],
+  "full2604": false,
+  "timing_samples": 0,
+  "resume_rule": "Preserve interrupted first attempt. Reuse exact passed final-DLL receipts after checking admission/inventory and hashes;Root must explicitly admit only remaining or interrupted cases,not replay prior passes."
+}

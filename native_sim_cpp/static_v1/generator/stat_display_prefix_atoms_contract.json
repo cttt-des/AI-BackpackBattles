@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "scope": "Exact cached display-slot guard-return prefix;fresh3539-compatible CABI with all display overrides Null. No generic nullable scalar/Array domain.",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "automatic_admission": false,
+  "native_passed": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/stat_display_prefix_atoms.inc"
+  ],
+  "stat_display_override_prefix": {
+    "enabled": true,
+    "execution_domain": "fresh_public_cabi_null_display_overrides",
+    "actual_mask": "all_null_no_writer_transport",
+    "field": "gd_core/CoreItem.gd::statDisplayOverrides",
+    "slot": 2,
+    "truth_cpp": "h.template rule_stat_display_truth<2>({self})",
+    "value_cpp": "h.template rule_stat_display_f64_assume_truth<2>({self})",
+    "methods": {
+      "gd_core_items/Greatsword.gd::getStaminaCost": {
+        "local": "override",
+        "index_ast": {
+          "node": "AttrExpr",
+          "recv": {
+            "node": "AttrExpr",
+            "recv": {
+              "node": "IdentExpr",
+              "name": "CoreConst"
+            },
+            "attr": "ItemStat"
+          },
+          "attr": "StaminaCost"
+        },
+        "prefix_ast_sha256": "bf559c3fa4c74861ce7633aa3d816329bbaa6643116440c258c7aadf6bf19d5f"
+      }
+    }
+  },
+  "stat_display_override_prefix_source": {
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "field_effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+    "field_ast_sha256": "f284f576bbcf0619b0f5b5d3572c62d5d88cde740849efcc51aae925ea61633e",
+    "implementation": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/stat_display_prefix_atoms.inc",
+        "sha256": "79de410139a96bb56b96aa742412ecae0617e796e230433401e2c0e2e1dc24d0"
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core_items/Greatsword.gd::getStaminaCost": {
+      "source": "gd_core_items/Greatsword.gd",
+      "method": "getStaminaCost",
+      "effective_source_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+      "method_ast_sha256": "1f5037ae43581ca7a6a30f0d50d2f4d36d58bac13ec73808b6b4d3925742e234",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::setStat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setStat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2c4409d6c820bbedb3c4a4514b0b2710001f44533967b63b8c482bea41b08309",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::setup": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setup",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::_init": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_init",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "529f60db180bc0ac00df7e7ae4457c0dcc402fd5f4fffa8203cd70a7c4ec9829",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "source_evidence": {
+    "cached_once": "Greatsword.gd14-15 and shard_01.cpp4531-4544 cache one GdVal,return its original tag;the float return annotation does not coerce it.",
+    "null_initialization": "CoreItem.setup238-239/shard_00.cpp1473-1474 resize/fill Null;ItemState constructor resets the actual scalar prefix including mask/slot values.",
+    "writer_exclusion": "CoreItem.setStat accepts arbitrary tags in general Source but is NOT bound. No display Array field/alias or generic/reflective setter is exposed by this contract or current CABI/Packed/replay. Candidate CABI and constructor bytes are bound. No true-branch Float-tag claim is made outside the all-Null domain.",
+    "fp": "Absent mask returns false before any Float compare. Guarded value load has no FP arithmetic/conversion,callbacks,RNG,or writes. Remaining Source AST is unchanged."
+  },
+  "merge_obligations": [
+    "Include the optional member fragment;merge the two new prefix keys and source_bindings. Do NOT bind the entire Greatsword getter as a Host atom.",
+    "Targets are selected by real method inheritance,never a Python leaf-ID whitelist.",
+    "setStat/Array alias/reflective writer or external tagged override transport remains unbound. Reopening it or changing bound source requires explicit domain review;this fragment does not support arbitrary nonnull Int/Bool/Float overrides.",
+    "One adjacent unannotated cached local/guard-return only;no field shadow,tail use,dynamic slot,else/intervening effect."
+  ],
+  "validation_scope": {
+    "pure_only": true,
+    "native_calls": 0,
+    "compiled_cpp": false,
+    "whole_item_scan": false,
+    "test_targets_only": [
+      75,
+      208,
+      289
+    ]
+  },
+  "pure_validation": {
+    "test_module": "test_stat_display_prefix",
+    "new_tests_passed": 8,
+    "selected_dependency_regression_tests_passed": 7,
+    "actual_target_item_ids": [
+      75,
+      208,
+      289
+    ],
+    "actual_full_entry_and_ready_body_closed": [
+      75,
+      208,
+      289
+    ],
+    "whole_item_scan": false,
+    "native_calls": 0,
+    "cpp_compilation": false,
+    "performance_samples": 0,
+    "first_attempt": "one field-shadow negative test failed;fixed actual-leaf field resolution,then all15passed;first output retained in tool transcript"
+  }
+}

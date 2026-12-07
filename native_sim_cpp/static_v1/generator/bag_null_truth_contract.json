@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "automatic_admission": false,
+  "native_passed": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "Only truth of the second original getItemsInside().empty() under RangerBag362 original Unary-not/If condition;no general nullable Array API",
+  "cpp_member_includes": [
+    "../generator/bag_null_truth_atoms.inc"
+  ],
+  "bag_null_truth_projection": {
+    "enabled": true,
+    "domain": "exact_ranger_bag_second_getter_empty_truth",
+    "owner": "gd_core_items/RangerBag.gd",
+    "leaf_ids": [
+      362
+    ],
+    "method": "onPrepare",
+    "condition_ast_sha256": "5466c0a11f72bd50f4ce01cb0ce77109e3a2c655a56d7e4b4ab44cb017420f8f",
+    "second_getter_ast_sha256": "9c426452f4c48861f4e647347f0f9e58131cdba66c23eee126039151c3c1205a",
+    "field": "gd_core_items/RangerBag.gd::itemsInside",
+    "field_ast_sha256": "782c2209c725cfe2f71fe256fab1f631d346d18e598cdffd90c2f9c9c0fcaef0",
+    "writers": [
+      [
+        "gd_core_items/RangerBag.gd",
+        "onPrepare",
+        "$[0]",
+        "0967a9a0107193257e9341f877692fb4d19daabb4a5365ddb62eb0e9e1f300af"
+      ]
+    ],
+    "methods": {
+      "gd_core_items/RangerBag.gd::onPrepare": {
+        "source_sha256": "94ae70f2d5791f01b01e33730b972f92ae2a5cb1404f03296c5715efeec711ee",
+        "method_ast_sha256": "84e7ab2ef6f30665e5e5807982945a14d4b5f795cf4890d17e1c71ca632b16c5"
+      },
+      "gd_core_items/RangerBag.gd::onLuckyChanged": {
+        "source_sha256": "94ae70f2d5791f01b01e33730b972f92ae2a5cb1404f03296c5715efeec711ee",
+        "method_ast_sha256": "94f919a717b0bff68fe822913e7332e17a61a433b9db4cf48ed6b0ff33487263"
+      },
+      "gd_core_items/RangerBag.gd::canApplyEffect": {
+        "source_sha256": "94ae70f2d5791f01b01e33730b972f92ae2a5cb1404f03296c5715efeec711ee",
+        "method_ast_sha256": "43c562584e7bcdf5d0d45e5f217c7aaf9c1385163578fae97b0d8309ecf31143"
+      },
+      "gd_core_items/RangerBag.gd::_readyInit": {
+        "source_sha256": "94ae70f2d5791f01b01e33730b972f92ae2a5cb1404f03296c5715efeec711ee",
+        "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+      },
+      "gd_core_items/Bag.gd::getItemsInside": {
+        "source_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "method_ast_sha256": "1c8fdc36a5bc8150e4bf5a1dca74e026804e3eea26e8f628899129e0f90d5ab8"
+      },
+      "gd_core_items/Bag.gd::prepare": {
+        "source_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "method_ast_sha256": "dbbb680866ab828998093fb197f0b766d037cc782b69935600156af6b1138f95"
+      }
+    },
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "binding": {
+      "args": [
+        "item_array"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_bag_null_empty_truth({arg0})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "calls": {
+      "gd_core_items/Bag.gd::getItemsInside": {
+        "args": [],
+        "cpp": "h.rule_bag_get_items_inside({self})",
+        "result": "item_array",
+        "scope": "canonical Source Array header;nonempty cache aliases;empty query is fresh and not published"
+      },
+      "gd_core_items/Bag.gd::prepare": {
+        "args": [],
+        "cpp": "h.rule_bag_prepare({self})",
+        "dispatches": [
+          "canApplyEffect",
+          "onPrepare"
+        ],
+        "result": "void"
+      },
+      "gd_core/CoreItem.gd::character": {
+        "args": [],
+        "cpp": "h.rule_base_character({self})",
+        "result": "character"
+      },
+      "gd_core/CoreItem.gd::connectForCombat": null
+    },
+    "source_bindings": {
+      "gd_core_items/Bag.gd::getItemsInside": {
+        "source": "gd_core_items/Bag.gd",
+        "method": "getItemsInside",
+        "effective_source_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "method_ast_sha256": "1c8fdc36a5bc8150e4bf5a1dca74e026804e3eea26e8f628899129e0f90d5ab8",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+            "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+          }
+        ],
+        "scope": "Source canonical Bag Array cache;inside placed domain;affected placement-first and independent stale/nonempty cache,empty fresh filter;prepare appends without clearing"
+      },
+      "gd_core_items/Bag.gd::prepare": null,
+      "gd_core/CoreItem.gd::character": {
+        "dependencies": [],
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          }
+        ],
+        "method": "character",
+        "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+        "source": "gd_core/CoreItem.gd"
+      },
+      "gd_core/CoreItem.gd::connectForCombat": {
+        "dependencies": [
+          "CoreEventBus.connectEvent",
+          "CoreEventBus.registerSignalID",
+          "CoreEventBus.getEmissionID"
+        ],
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          }
+        ],
+        "method": "connectForCombat",
+        "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c",
+        "scope": "literal signal+method only;entity/null/combat/context wire domains distinct;duplicate append;registers not synchronous invoke",
+        "source": "gd_core/CoreItem.gd"
+      }
+    },
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/bag_null_truth_atoms.inc",
+        "sha256": "2de3c10a37b48223b9032321d71fbc4bd623e0518ebe2419bca7caee54637818"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/item_array_cache.hpp",
+        "sha256": "c6221eba8b6b94f135989d6bea5bd831b190ed7ce69bb59124be41718a0201d9"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+        "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      }
+    ],
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "arrays::ItemArray rule_bag_get_items_inside(EntityId self) {",
+        "sha256": "13c68bd281e0a9d29cfd90a8ab97101a60411a72767f060730d442455ea7e8d0"
+      }
+    ],
+    "boundary": "Truth projection only. Common Bag Null/cache/foreach repair and nullable assembly observer are separate Root integration obligations;no whole362 or Native result."
+  },
+  "integration": {
+    "hook": "SessionLowerer._expr pre-lower: value=bag_null_truth_policy.lower(self,node,path);if value is not None:return value",
+    "freeze": "After final shared Bag/cache fix and Host include integration,recompute make_policy(actual_program,finalMain);production entry remains Source-generated.",
+    "generic_empty": "Do not modify generic ItemArray/IntArray.empty bindings or treat Source Null as ArrayEmpty.",
+    "public_bag_and_observer": "Root reports common cache/Host/candidate-observer integration completed;this seam claims only the6 pure checks below and no whole-actor Native/observer acceptance."
+  },
+  "semantics": {
+    "null": "Null.empty() -> SourceNull -> truthfalse -> original not true",
+    "empty": "Real ArrayEmpty.empty() -> Booltrue -> original not false",
+    "nonempty": "Real ArrayNonempty.empty() -> Boolfalse -> original not true",
+    "evaluation": "Original first getter+canonical field write remains generated;second getter remains a separate single argument evaluation;connect/character/foreach/crit-modification/onLuckyChanged remain original Source. No new Float operation,RNG draw,field,allocation,cache,slot or generic nullable representation."
+  },
+  "frozen_cpp_functions": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+      "marker": "gd::GdVal Gd__gd_core_items__RangerBag::fn_onPrepare(",
+      "function_sha256": "84a6602365ff66f481a20d95c7c2c617e7d26da773b81bd33552f3d71289cc10"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+      "marker": "gd::GdVal Gd__gd_core_items__Bag::fn_getItemsInside(",
+      "function_sha256": "3ef25bcd21cc91e68e4c21fd763490394ce2c40ba22960ced5a007feb51a858d"
+    }
+  ],
+  "budget": {
+    "pure": "One narrow entry generation and negative policy/field proofs;no all-kind scan",
+    "native": "One real-arrayStore atom component reserved for Root managed runner",
+    "stop": "New timer/reflection/general nullable scalar machinery is outside scope"
+  },
+  "validation": {
+    "status": "six_pure_checks_passed_after_root_shared_reference_refresh",
+    "initial_pure_run": {
+      "tests": 6,
+      "passed": 1,
+      "errors": 4,
+      "failures": 1,
+      "seconds": 5.982,
+      "blocker": "Production Compiler constructor rejected stale shared getAffectedItems_nocache Host reference before this new hook;Root confirms common Host/cache/observer integration is in progress. Not counted as a truth-seam semantic failure."
+    },
+    "completed_without_native": [
+      "Actual Source/frozen CPP onPrepare+Bag getter shape/hash check passed.",
+      "Both new Python files AST parse passed.",
+      "Policy constructible from actual current Source/Main;fragment snapshot equals current recomputation.",
+      "Real ArrayStore/Core+Math RNG/MXCSR component prepared;not compiled or executed."
+    ],
+    "resume": "No further pure rerun needed unless Source/binding changes;managed C++ component and any actor Native acceptance are Root-owned.",
+    "after_root_refresh": {
+      "tests": 6,
+      "passed": 6,
+      "errors": 0,
+      "failures": 0,
+      "seconds": 16.422,
+      "command": "python -B -m unittest discover -s native_sim_cpp/static_v1/generator -p test_bag_null_truth.py -v",
+      "scope": "One actual RangerBag.onPrepare entry emission,Source/frozen CPP,original two-getter/write/not/register/foreach sequencing,missing/off/foreign/clone/shadow/inner escape and canonical-field drift negatives;no whole-target/fullscan/Native.",
+      "test_file_sha256": "e241211796ff343d8d91c335fc2e452133937d71c21668f9369a8b1b54316cf4",
+      "main_policy_matches_actual_recomputation": true,
+      "fragment_policy_refreshed": false,
+      "native_passed": false,
+      "cpp_component_compiled": false
+    }
+  }
+}

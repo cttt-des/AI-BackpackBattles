@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "calls": {
+    "context::scheduleParticleDraws": {
+      "args": [
+        "i64_array"
+      ],
+      "result": "void",
+      "cpp": "h.rule_schedule_particle_draws({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "attributes": {
+    "context::MEGA_CLOVER_PARTICLE_DRAWS": {
+      "type": "i64_array",
+      "cpp": "h.rule_context_mega_particle_schedule({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "context::scheduleParticleDraws": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "scheduleParticleDraws",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "69d146a678af1b2499c3cc2f296eadf4ab25642a924b15686480554e0d8573dd",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "scheduleParticleDraws",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "schedule",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreContext.gd::changeParticleDraws": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "changeParticleDraws",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "6d1e1874eb4a8937e1891568a169fefbf2a9281d53e237085318b3ec3f7eacbd",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeParticleDraws",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "schedule",
+            "type_ann": "Array",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "start",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "phase",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "direction",
+            "type_ann": "int",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::stepParticleDraws": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "stepParticleDraws",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "b27e5955c4597abc38aa94a1f9691d232555c1d2d20f7eda73ebf58c2ec812a9",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "stepParticleDraws",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::resetCriticalShake": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "resetCriticalShake",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "da81a837bb4223accdc7ae3ce82d63b6f01bf9e79e7eb5fa5b2f971ec6696438",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "resetCriticalShake",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::beginCriticalShakeFrame": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "beginCriticalShakeFrame",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "a636a34b6041eb252f0eb98400937638e135aa6a04bffc161d42b8c64bd22c03",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "beginCriticalShakeFrame",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::stepCriticalShake": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "stepCriticalShake",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "f0a4bca8297448f12c98c70b2a733e2d879dae3bece0cf7f38abf89e88bf2f0a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "stepCriticalShake",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::restoreEngineRng": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "restoreEngineRng",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "0696d4ba4e55f16885bf1ab089500b25d61da01f0ef725e18bf82f93ef211640",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "restoreEngineRng",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "activating",
+            "type_ann": "bool",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::setReplayInitial": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "setReplayInitial",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "30d7742d32698c200380bde595e3e5cea569fc2361d08d8bb1dd7cbeb4c4cba2",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setReplayInitial",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "activation_state",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "idle_left",
+            "type_ann": "Array",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "flickers",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "buff_state",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "engine_rng",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "scene_delays",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "util_time",
+            "type_ann": "float",
+            "default": {
+              "node": "LitExpr",
+              "kind": "float",
+              "val": 0.0
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    }
+  },
+  "attribute_source_bindings": {
+    "context::MEGA_CLOVER_PARTICLE_DRAWS": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "MEGA_CLOVER_PARTICLE_DRAWS",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "2358399e3151ff2f44c7229b7ebd519719769a806503e2f90bd15f3721ab399f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    }
+  },
+  "particle_draws_policy": {
+    "enabled": true,
+    "kind": 285,
+    "owner": "gd_core_items/Exclusive/MegaClover.gd",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "methods": {
+      "gd_core/CoreContext.gd::scheduleParticleDraws": "69d146a678af1b2499c3cc2f296eadf4ab25642a924b15686480554e0d8573dd",
+      "gd_core/CoreContext.gd::changeParticleDraws": "6d1e1874eb4a8937e1891568a169fefbf2a9281d53e237085318b3ec3f7eacbd",
+      "gd_core/CoreContext.gd::stepParticleDraws": "b27e5955c4597abc38aa94a1f9691d232555c1d2d20f7eda73ebf58c2ec812a9",
+      "gd_core/CoreContext.gd::resetCriticalShake": "da81a837bb4223accdc7ae3ce82d63b6f01bf9e79e7eb5fa5b2f971ec6696438",
+      "gd_core/CoreContext.gd::beginCriticalShakeFrame": "a636a34b6041eb252f0eb98400937638e135aa6a04bffc161d42b8c64bd22c03",
+      "gd_core/CoreContext.gd::stepCriticalShake": "f0a4bca8297448f12c98c70b2a733e2d879dae3bece0cf7f38abf89e88bf2f0a",
+      "gd_core/CoreContext.gd::restoreEngineRng": "0696d4ba4e55f16885bf1ab089500b25d61da01f0ef725e18bf82f93ef211640",
+      "gd_core/CoreContext.gd::setReplayInitial": "30d7742d32698c200380bde595e3e5cea569fc2361d08d8bb1dd7cbeb4c4cba2",
+      "gd_core_items/Exclusive/MegaClover.gd::onPrepare": "f5940555f13f3742b21e0e5e22fc9759bc15b675cd4517ae990fbc46cfb27b43",
+      "gd_core_items/Exclusive/MegaClover.gd::onLuckyChanged": "3d25318d2e1701ce029f52a1da26d644987193a67426eb5092bc9422a07d6bef",
+      "gd_core_items/Exclusive/MegaClover.gd::_readyInit": "c844181a229e57c6408e2b8f0f5126f5375bbe74a984259654d24bdc51649442"
+    },
+    "constant_AST_sha256": "2358399e3151ff2f44c7229b7ebd519719769a806503e2f90bd15f3721ab399f",
+    "constant_uses": [
+      [
+        "gd_core_items/Exclusive/MegaClover.gd",
+        "onLuckyChanged",
+        "$.body[0].branches[0][1][3].expr.args[0]",
+        "84194e6c39ba3653b51af296f32109977c8473d57c171ee1a3d8c1248bfd5545"
+      ]
+    ],
+    "ring_size": 15,
+    "schedule": [
+      20,
+      10,
+      10,
+      10,
+      10,
+      10,
+      0,
+      10,
+      10
+    ],
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "cpp_functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreContext::fn_scheduleParticleDraws(",
+        "sha256": "a76320c659b9a9fb402fc6430cb2559787f14e39d4ea73d133ed6366d5323776"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreContext::fn_changeParticleDraws(",
+        "sha256": "c478e5256a205de3e90a7070e60976bca467b9be8c74420f4e2928889159aa4f"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreContext::fn_stepParticleDraws(",
+        "sha256": "cc5703812ff9f827ffcd183bd6e48219032c46f162561cf466a797d1d18cb06a"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreContext::fn_beginCriticalShakeFrame(",
+        "sha256": "f40d88f0298eaff3b8ad7b0048c2550b0a46a7b0fba9526842a5be79d56cf4ba"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreContext::fn_stepCriticalShake(",
+        "sha256": "1b5b2f5908f4e9c76f1d158ab6bd4f460aeecdb2a8aa1b515ca16db6eca136a0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__MegaClover::fn_onLuckyChanged(",
+        "sha256": "db09ba36798746d4371ea632e6f013c6d2e17c811c9547539ae9ba04b23d6b5c"
+      }
+    ],
+    "refs": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+        "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "sha256": "f768a2b9f26e6709e80ef0dff6dd7ecd3cf759aea914ded1754de6ef41c9f0f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+        "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/particle_draws_runtime.hpp",
+        "sha256": "b65526e2230229ababc51e8c7ff4b45cd9c1522cc4c7b8194ab05efa12bbb8b7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/particle_draws_atoms.inc",
+        "sha256": "763f5c589aad076b47281bdaacf3feeef3b783d4f525a8b2476b2bbebf76de09"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      }
+    ],
+    "domain": "nonnull nonnegative IntArray length0..15;entry/aggregate absolute counts<=1000000;other inputs explicitly rejected only when native_frame_rng=true",
+    "literal_alias_proof": "Actual constant has one readonly argument use and never escapes schedule. One ordinary IntArray per battle,shared between its reads,is observationally equivalent;no general const Array mutation/identity API is admitted.",
+    "integration": [
+      "validate once in Compiler before admitting binding",
+      "reset alongside resetCriticalShake before any only-consumer callback",
+      "begin before critical_after_idle=false",
+      "step before critical_after_idle=true and critical draws",
+      "Math RNG randi is existing visual.math_draws;no TimedCalls or leaf replacement"
+    ],
+    "frame_integer_boundary": "State frame starts0 and only step increments;checked at I64max before mutation. Ring indexing uses modulo before adding i to avoid overflow. Count operations bounded by15-ring/cold schedule limits;no FP work."
+  },
+  "primitive_files": [
+    {
+      "path": "native_sim_cpp/static_v1/runtime/particle_draws_runtime.hpp",
+      "sha256": "b65526e2230229ababc51e8c7ff4b45cd9c1522cc4c7b8194ab05efa12bbb8b7"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/particle_draws_atoms.inc",
+      "sha256": "763f5c589aad076b47281bdaacf3feeef3b783d4f525a8b2476b2bbebf76de09"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/particle_draws_policy.py",
+      "sha256": "58f313a5044101bbb9ce02c0ebc808d735f01a780005cf1c936eef5ee6abb4ce"
+    }
+  ],
+  "cpp_includes": [
+    "../runtime/particle_draws_runtime.hpp"
+  ],
+  "cpp_member_includes": [
+    "particle_draws_atoms.inc"
+  ],
+  "semantics": {
+    "storage": "144B ring State+8B ordinary IntArray alias per Runtime;one lazy9-element IntArray allocation/copy per battle only if constant is read;reset alias before next use",
+    "ordinary_frame_cost": "begin before>0 and step pending>0 tests;no scans/allocations when inactive. frame overflow guard only on pending>0 step;no guard per RNG word",
+    "schedule_domain": "nonnull nonnegative IntArray length0..15,entry<=1000000,after mutation ring/pending/beforePhysics bounded by1000000 at schedule boundary;negative/Null/tooLong/out-of-bound explicitly rejected if native_frame_rng=true",
+    "zero_empty": "empty phase2 still queues beforePhysics10 without ring draw;first zero phase2 writes-10 and may stall pending<=0 exactly as Source;no invented nonnegative clamp",
+    "flags": "integer-only particle operations;draw lambda delegates existing visual.math_draws with retain_rng policy and exact Math/Engine RngStream",
+    "caller": "only actual Mega call and immutable constant are admitted;generic mutation/reflection/Lovers restart remain unsupported",
+    "root_required_integration": [
+      "Compiler once validate(program,contract)",
+      "reset via rule_particle_reset alongside visuals.reset_critical_shake",
+      "rule_particle_begin before existing critical_after_idle=false",
+      "rule_particle_step before visuals.step_critical_shake (which sets true and draws critical)"
+    ]
+  }
+}

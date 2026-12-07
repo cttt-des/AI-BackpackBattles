@@ -1,0 +1,29 @@
+{
+  "full2604": true,
+  "passed_originals": 2604,
+  "final_pgo_lto": true,
+  "independent_review_passed": true,
+  "independent_review_scope": "Independent Source and validation-driver reviews;Root inspects actual final-DLL2604 receipts. No independent Native execution is claimed.",
+  "candidate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "source_closed_kinds": 519,
+  "semantic_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_semantics_root_review.json",
+    "sha256": "23fe4cf4e44c6188a664049bf8c0bb2e939e377846d415ed5e1a613f32aab310"
+  },
+  "independent_source_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_source.json",
+    "sha256": "1efbc14fa68be8a59ed9cff91bb36c71a6ebe09b7a3d1fda32f78878d85d540f"
+  },
+  "independent_validation_driver_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_resume_driver.json",
+    "sha256": "690087e101f23d7d041c1ac3a0131841078ed0ad773fc2741e7f98c52a2d912d"
+  },
+  "phase1_semantics_complete": true,
+  "phase1_complete": false,
+  "performance_acceptance": false,
+  "timing_samples": 0,
+  "active_runtime_modified": false
+}

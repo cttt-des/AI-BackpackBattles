@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "scope": "Source-bound compiler grammar for canonical Context Item->Item and Agility usedStacks I64->F64 only. Default off without explicit feature;no general Dict/Variant fallback.",
+  "typed_dicts": {
+    "enabled": true,
+    "domain": "source_item_item_and_i64_f64",
+    "fields": {
+      "gd_core_items/Exclusive/AmuletofAgility.gd::usedStacks": {
+        "family": "float_dict",
+        "effective_source_sha256": "af3831d7630bb393901d63afdb50c4347aa2373018a391cd3645bc46d06630e3",
+        "field_ast_sha256": "a7e3432c0e275033c3cdc08c741f221fa618f66f57f7b8f5e3dd66a0f63ca551",
+        "writers": {
+          "gd_core_items/Exclusive/AmuletofAgility.gd::onPrepare": {
+            "method_ast_sha256": "ae739837a145da26a7224a5e8ed9d10e680460bb4d267025634b46518005cd29",
+            "writes": [
+              "9ed9424e1556fcad72aac35b7084b118c216c0d5705bfe0af8579646ab2879f5"
+            ]
+          },
+          "gd_core_items/Exclusive/AmuletofAgility.gd::onBuffChanged": {
+            "method_ast_sha256": "bbfb610016578dfdb203c37f2103a5e989466b8deba609125b52eef7488d1c07",
+            "writes": [
+              "aff15d90474befc8956c3d6ddee061e1115700b176fe28c7752465a8bf2b6931",
+              "b02e2a579d8c688c6d6d0036547381607e909d8f5de2c000739d7eb095d30dfb"
+            ]
+          }
+        }
+      }
+    },
+    "context": {
+      "source_field": "gd_core/CoreContext.gd::cube_advanced",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "b5864d5e78bea3cb6915d2e7ed8734fdc88776eb8e0b083234aafb73d5fa6a7a"
+    },
+    "float_key_coherence": {
+      "scope": "Agility registered seven Buff callbacks only;not arbitrary Event/raw external invocation",
+      "prepare": "gd_core_items/Exclusive/AmuletofAgility.gd::onPrepare",
+      "prepare_method_ast_sha256": "ae739837a145da26a7224a5e8ed9d10e680460bb4d267025634b46518005cd29",
+      "callback": "gd_core_items/Exclusive/AmuletofAgility.gd::onBuffChanged",
+      "ordered_keys": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "initialization": "One fresh empty Dict at source init_fields;connect registers without invoking,then Source loop writes seven Float0 entries with no intervening signal/foreign call. Never manufacture seven values at constructor.",
+      "read_domain": "Buff event type must be the same registered source Buff key;unknown or missing F64 remains an explicit failed run,not Null=0.",
+      "event_used": "Bool literal/read bridge remains separate;never replace an unsupported condition with false."
+    }
+  },
+  "cpp_includes": [
+    "../generator/typed_dicts.hpp"
+  ],
+  "dependency_source_bindings": {
+    "typed_dicts::gd_core_items/Exclusive/AmuletofAgility.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/AmuletofAgility.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "af3831d7630bb393901d63afdb50c4347aa2373018a391cd3645bc46d06630e3",
+      "method_ast_sha256": "ae739837a145da26a7224a5e8ed9d10e680460bb4d267025634b46518005cd29",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ]
+    },
+    "typed_dicts::gd_core_items/Exclusive/AmuletofAgility.gd::onBuffChanged": {
+      "source": "gd_core_items/Exclusive/AmuletofAgility.gd",
+      "method": "onBuffChanged",
+      "effective_source_sha256": "af3831d7630bb393901d63afdb50c4347aa2373018a391cd3645bc46d06630e3",
+      "method_ast_sha256": "bbfb610016578dfdb203c37f2103a5e989466b8deba609125b52eef7488d1c07",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ]
+    },
+    "typed_dicts::gd_core/CoreItem.gd::connectToCharacterBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToCharacterBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2d9786883b99d204044c72802282c6d328c25dabb0af4a1da45a7a4603a990a0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ]
+    },
+    "typed_dicts::gd_core/CoreConst.gd::getBuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getBuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ]
+    }
+  },
+  "implementation_dependencies": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/typed_dicts.hpp",
+      "sha256": "5ac7ae05474a0163d189e7dc9e5dd18765c979094311c9d810d20c57bbaa7ef9"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/dict_atoms.inc",
+      "sha256": "afac18ab26840b25ba0b7569ce5a8d3bfa6f2fa91333d78b719820db3db5c9c1"
+    }
+  ],
+  "integration_obligations": [
+    "Merge Types dict_atoms_contract for Runtime/views/context getter and sticky resource status.",
+    "Actual Scene/body/callback closure is still required. Bismuth While is not opened.",
+    "Empty {} requires exactly one expected family;no nonempty/mixed/string dictionaries or general reflection.",
+    "Whole Ref assignment aliases;fresh construction and keys snapshots allocate actual cold prefixes.",
+    "Index sets capture Dict/key,then RHS;compound +/- then reads current mapped value and writes,never a pre-RHS old copy. Actual admitted Agility RHS is pure scalar math;side-effectful compound RHS is not claimed Source-order equivalent beyond separately proved commutation.",
+    "All 7 Float entries remain Source onPrepare writes after registration;not constructor defaults."
+  ]
+}

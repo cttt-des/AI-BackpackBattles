@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "scope": "Native truth-only gainsStack dispatch;no general tagged value/raw foreign escape",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "stack_truth_projection": {
+    "enabled": true,
+    "domain": "source_locked_native_stack_truth_consumers",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "sources": {
+      "gd_core/CoreConst.gd": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "gd_core/CoreItem.gd": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "gd_core/CoreItemData.gd": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "gd_core_items/DeathScythe.gd": "30362dd1a7c61aa3d4582f23004cf940db6d7f2e9919995379d2dbed18003167",
+      "gd_core_items/Exclusive/Automanaton.gd": "dca513e6bb23bb5fd7652e5071da6ea80b97a53b3e99a8497bf5b976c5aec24b",
+      "gd_core_items/Exclusive/BurningSpikes.gd": "7e11c22a27ae418704c24f5a08c76aa8e70fd19c4d4659aa70ad472c6f8bff43",
+      "gd_core_items/Exclusive/CapofBrilliance.gd": "dfaa314163fcfc0022bfe23b3072ffb29a177d40dede1e1c0c1cb38e7ae3103a",
+      "gd_core_items/Exclusive/HeartShield.gd": "2c785f4ff11d56ca90c167b3590d3fbe335f76532aa3a5ba5831c37575e6b21d",
+      "gd_core_items/Exclusive/MagicBadge.gd": "943224cc9c6f1811a21be6b2c81c06df03dfb723063a07fedb60d734e09b0a0c",
+      "gd_core_items/Exclusive/MagicRing.gd": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "gd_core_items/Exclusive/ScholarBag.gd": "52e91beb836d6e34f088ebcf4fe797fc9cf6980928c1d3c4c9814e9e733f87f6",
+      "gd_core_items/Exclusive/SpintoWin.gd": "e7ed4cc1cc1ef5aed548df98cc557817b0101c5c329fd2208aa0ec08a7a400e9",
+      "gd_core_items/Exclusive/WarScythe.gd": "a19f5f5a66a14afeb68af7f223037b82dfcf78351a5ce966384a4667069c07fc",
+      "gd_core_items/VampiricScythe.gd": "db83fe3807a76499cc51ce05d59fdf8bc02e991f537c30f2898a21c73c112d76"
+    },
+    "definitions": {
+      "gd_core/CoreItem.gd::gainsStack": "45f62069538553533c58d8f2a1a5664179209753032df31d0ae35d830d451184",
+      "gd_core_items/Exclusive/MagicRing.gd::gainsStack": "32a64e4ccb30bc030d2c57ec94fa7f99d145b6654619e2a3be814a805eb6d5aa",
+      "gd_core_items/Exclusive/SpintoWin.gd::gainsStack": "e8591c64de2809a98199b7b740c8191b66c355723e2623d4d673d7e9ad2c3ffa"
+    },
+    "consumers": {
+      "gd_core_items/DeathScythe.gd::canAffect": {
+        "effective_source_sha256": "30362dd1a7c61aa3d4582f23004cf940db6d7f2e9919995379d2dbed18003167",
+        "method_ast_sha256": "023ee29fd3f0618cbe8cbf512ac3cbea1f2f6ff9a04248bc5997e89dedd5c467",
+        "call_ast_sha256": "2cea5f0253cd2cb37ef3a51594cf4b9bb328d1d9c2bf7f22f61a79ba9bb0f40e"
+      },
+      "gd_core_items/VampiricScythe.gd::canAffect": {
+        "effective_source_sha256": "db83fe3807a76499cc51ce05d59fdf8bc02e991f537c30f2898a21c73c112d76",
+        "method_ast_sha256": "a5ced48b935ff9163e2739a3c885966997a6f07154db731d8f2d404663aa8188",
+        "call_ast_sha256": "c825c74367c7d80e3c6e35255c5a357a1139b3568b15ec08735e546a6f4052f1"
+      },
+      "gd_core_items/Exclusive/BurningSpikes.gd::canAffect": {
+        "effective_source_sha256": "7e11c22a27ae418704c24f5a08c76aa8e70fd19c4d4659aa70ad472c6f8bff43",
+        "method_ast_sha256": "d8806724e8fd382ba5c219af0b73fbf67470b78e10e932fed61001cd239ef1fe",
+        "call_ast_sha256": "6fe8a7c8f1be580fd2d354fa8653d74a494de59a16cf9beeca7397f0695a0d20"
+      },
+      "gd_core_items/Exclusive/CapofBrilliance.gd::canAffect": {
+        "effective_source_sha256": "dfaa314163fcfc0022bfe23b3072ffb29a177d40dede1e1c0c1cb38e7ae3103a",
+        "method_ast_sha256": "df012a2c754fc851050b2584ae29d2b27033280d4960fbfcc2aacc66e337bca7",
+        "call_ast_sha256": "0f50020b2de5917e67c1d4da462dc387359d07c1c72d79563e8225afd5b65c20"
+      },
+      "gd_core_items/Exclusive/MagicBadge.gd::canAffect": {
+        "effective_source_sha256": "943224cc9c6f1811a21be6b2c81c06df03dfb723063a07fedb60d734e09b0a0c",
+        "method_ast_sha256": "df012a2c754fc851050b2584ae29d2b27033280d4960fbfcc2aacc66e337bca7",
+        "call_ast_sha256": "0f50020b2de5917e67c1d4da462dc387359d07c1c72d79563e8225afd5b65c20"
+      },
+      "gd_core_items/Exclusive/ScholarBag.gd::canApplyEffect": {
+        "effective_source_sha256": "52e91beb836d6e34f088ebcf4fe797fc9cf6980928c1d3c4c9814e9e733f87f6",
+        "method_ast_sha256": "d98c7f5f5fd5b1c4429a07605b28b1ba1984921960e2c87044d969fd72f2fecf",
+        "call_ast_sha256": "e593b8fa9aefac323eb3161dc4be972968f8b43a6085f762035b7a730b4097e6"
+      },
+      "gd_core_items/Exclusive/WarScythe.gd::canAffect": {
+        "effective_source_sha256": "a19f5f5a66a14afeb68af7f223037b82dfcf78351a5ce966384a4667069c07fc",
+        "method_ast_sha256": "023ee29fd3f0618cbe8cbf512ac3cbea1f2f6ff9a04248bc5997e89dedd5c467",
+        "call_ast_sha256": "2cea5f0253cd2cb37ef3a51594cf4b9bb328d1d9c2bf7f22f61a79ba9bb0f40e"
+      },
+      "gd_core_items/Exclusive/Automanaton.gd::canAffect": {
+        "effective_source_sha256": "dca513e6bb23bb5fd7652e5071da6ea80b97a53b3e99a8497bf5b976c5aec24b",
+        "method_ast_sha256": "87f5344f6ed6879821b342b0ec8d991bf912f0804e4c664e21b7c29c60cfa2f8",
+        "call_ast_sha256": "0f50020b2de5917e67c1d4da462dc387359d07c1c72d79563e8225afd5b65c20"
+      },
+      "gd_core_items/Exclusive/HeartShield.gd::canAffect": {
+        "effective_source_sha256": "2c785f4ff11d56ca90c167b3590d3fbe335f76532aa3a5ba5831c37575e6b21d",
+        "method_ast_sha256": "2bcc4e15e1051cb10a495e076d22269b29b1d2babf59ab92749461d7442f70b8",
+        "call_ast_sha256": "508dbc3b07ba781ec7cbcb591a032a7ea49a379804b58da9871ebb0dfaaae3cf"
+      }
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+        "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+        "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+        "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      }
+    ],
+    "transport": "mandatory Bool table only;Core/MagicRing Int and Spin Bool raw helpers remain distinct",
+    "host_integration": "rule_stack_truth(Item,I64): Null false;otherwise actual dispatch_gainsStack_truth;no RNG/log/FP arithmetic"
+  },
+  "entry_points": {
+    "gainsStack_truth": {
+      "method": "gainsStack",
+      "args": [
+        "i64"
+      ],
+      "result": "bool",
+      "stack_truth_projection": "numeric_or_null"
+    }
+  },
+  "merge_actions": [
+    "Remove old entry_points.gainsStack and calls.item::gainsStack;keep qualified Core raw atom",
+    "Add the mandatory gainsStack_truth signature and this explicit policy",
+    "Root Host:rule_stack_truth(EntityId,I64),Null false or actual dispatch_gainsStack_truth",
+    "Remove/disable old rule_scalar_gains_stack member referencing deleted dispatch_gainsStack;no fake I64 conversion",
+    "Keep existing five Native predicate projection schema/source proof unchanged"
+  ]
+}

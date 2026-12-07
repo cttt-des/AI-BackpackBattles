@@ -1,0 +1,337 @@
+{
+  "calls": {
+    "character::stun": [
+      {
+        "args": [
+          "f64",
+          "item"
+        ],
+        "result": "void",
+        "cpp": "h.rule_character_stun_direct({recv}, {arg0}, {arg1}, no_event)",
+        "phase": "after_setup",
+        "emits_signals": [
+          "character_stunned"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "item",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_character_stun_direct({recv}, {arg0}, {arg1}, {arg2})",
+        "phase": "after_setup",
+        "emits_signals": [
+          "character_stunned"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "character::stun": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "stun",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "fb08304a9b22578dadb92ec01fefe09d223db072e4cc6b3aa93358b2bc76a074",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "stun",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "gd_core/CoreCharacter.gd::stunResisted": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "stunResisted",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "5861b0445c41ee22faba6f0f9f0eb051e6ee466790f14070bcbf38cd3756e795",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "stunResisted",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::stun": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "stun",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "caa48f5c8269145c265bc866d9a5c231f0e838e78d4dd91cf83b2941b2cd5fa1",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "stun",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreCombatLog.gd::createEvent_Stun": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "createEvent_Stun",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "0fc2b2b66edd49acc4049e17f63aa19938e4e0a72d47387a5f25608ac04287c8",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "createEvent_Stun",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ]
+    },
+    "gd_core/CoreCombatLog.gd::createEvent_StunResist": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "createEvent_StunResist",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "c56814ae06bd1e4217199d43c713ce86bacb1d799469b01a2f8cf8ea39cc00bc",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "createEvent_StunResist",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ]
+    },
+    "gd_core/CoreHooks.gd::playStunAnimation": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "playStunAnimation",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "ee89607edbe5c31d9f56aedd59e0d6562531c9fc30dc0f674fb058ef0a62f054",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playStunAnimation",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "character",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    }
+  },
+  "cpp_member_includes": [
+    "character_stun_atoms.inc"
+  ],
+  "native_passed": false,
+  "integration": "Include character_stun_atoms before combat_scalar_atoms. SessionLowerer._expr after super lowering calls character_stun_policy.authorize(self,node,path,result);returned IR is unchanged. Refresh all old combat_scalar helper fingerprint references.",
+  "character_stun_consumers": {
+    "enabled": true,
+    "domain": "exact_bazooka_hogus_character_stun_self_origin",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "callers": {
+      "gd_core_items/Exclusive/Bazooka.gd": {
+        "method": "onDealtDamage",
+        "source_sha256": "9560386b34442f166e1313dc199ef8cb791078d072d69f3744df0a07f5f5590f",
+        "method_ast_sha256": "bc1d77636642c2d0e76b6986359f75ff9a893afd74abdb1f150279d443700dc3",
+        "expression_ast_sha256": "4f4fa2b2cb692bf2f9cf038544867ce02b2dfa85e5d08a55a7a4dcdb957c0098"
+      },
+      "gd_core_items/Exclusive/HogusBogus.gd": {
+        "method": "doCooldownEffect",
+        "source_sha256": "f2f022b696e1c64902dd50be8eaea5dd121a144368db10bff09fdd0c3deb1bb5",
+        "method_ast_sha256": "7126b0510a10fc2b16f609d32020016553ce1e6aaf040488c778d57ea544677a",
+        "expression_ast_sha256": "d990c4ce93b8a7566446e248fc9d641fa28bda1a03db3a2d49d3b634b5aeba1c"
+      }
+    },
+    "binding": [
+      {
+        "args": [
+          "f64",
+          "item"
+        ],
+        "result": "void",
+        "cpp": "h.rule_character_stun_direct({recv}, {arg0}, {arg1}, no_event)",
+        "phase": "after_setup",
+        "emits_signals": [
+          "character_stunned"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "item",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_character_stun_direct({recv}, {arg0}, {arg1}, {arg2})",
+        "phase": "after_setup",
+        "emits_signals": [
+          "character_stunned"
+        ]
+      }
+    ],
+    "common_source": {
+      "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "stun_ast_sha256": "fb08304a9b22578dadb92ec01fefe09d223db072e4cc6b3aa93358b2bc76a074"
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_stun_atoms.inc",
+        "sha256": "fe252e76f0d16dbf7d5a29a692ddae427937f9119a214231df712b9bfa6c3890"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/combat_scalar_atoms.inc",
+        "sha256": "81b70e04e0bc4146ac92d5bd5a1b621c83c05f9cd408b29bfaea5ff0e0232c33"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+        "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "sha256": "941edb8f0710a2bfe59eeaaa52baea20d72cae7df30203da2cc68b27f1abeba4"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      }
+    ]
+  }
+}

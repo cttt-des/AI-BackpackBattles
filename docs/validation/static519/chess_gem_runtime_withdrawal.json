@@ -1,0 +1,90 @@
+{
+  "status": "Game-invalid ChessGem experiment withdrawn;game Chess storage/spatial retained",
+  "authority": "User correction:Chess pieces cannot carry gems",
+  "changes": {
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\runtime\\core_runtime.hpp": [
+      "d6e31b331875c49229c7460566633b650f6f6bef8e9ad02604be6ceff02b2b03",
+      "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\runtime\\debug_events.hpp": [
+      "d3b28678baff865f7bcd10b513e26e8cc2bf527bacdedc8d945d8a2090cfaf39",
+      "5ab056355e0a835c9779988fe6da30a68eb1fce1a9504b2a0eca23c75fae5561"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\kernel_api.cpp": [
+      "2d8c65e041bc91a505273dae0bb62cf4f5cf862972a7fdafdc9f055e806d7421",
+      "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\artifact_fatigue_policy.py": [
+      "bbc3f7271eb1edacdbe9320a7ee33918fc848aa28d7f890f911669c00cfeaa76",
+      "d5caed3441504ff7ed350ff64b86313e9b1fbeb8088b591937afbaf1096e1287"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\card_chain_policy.py": [
+      "21a9c331588c28ef7069cb7e2b554bf1edfb7c29e518abfa33c99d627757ce61",
+      "94765ffd38cb58b7becb9b197d17e3593b174f481e125df174b8ce9ad72215f9"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\card_counts_policy.py": [
+      "dffca744bf5753fea5ea022f7eab4d211b59410ecfb79ec0e9c717b6b616ff6a",
+      "5ff5e3f59bed79a61723380eca48e0c041fba0a3754ed8a67269540fd57ce0af"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\cold_shop_ready_policy.py": [
+      "811d936e78d28a7edc93ff654cc1bc807231b8bc6f470f8e7937c331e179a8c8",
+      "10993f888302351b987ded541ac449743579c01d236307a6fa38b5f1af9ff0e0"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\fullbody_truth_policy.py": [
+      "b8091a0f54bdfd3e557cff1eca381ed12aee61bfd523b8ddd677ca73052f0a63",
+      "cc8a72c4d3f3055597c95d70b87c5b4ceb5c501e686664382462d3b53c246804"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\laboratory_policy.py": [
+      "b6ea0c172bf5440db9481b816bd2f0b9597425adf6141272dfac436e8cb63ec6",
+      "5049818ce1c1edc0d04566a428149bac16946613993fd8ee8b7dea61daef2618"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\prismatic_source_policy.py": [
+      "fe28692414b59ff179eb88b3acfc23beed7f3e3f38f44f728867338488d6492e",
+      "ecd2ec3cc457a9ca5f28dcaeb8730fe75699d46be11a68032dc51930bf0e5fdf"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\pumpkin_descriptor_policy.py": [
+      "1e919e8bad6c6f65fd7618617890ec402cb27ce8a6fadcb5bb85b00f230b7767",
+      "47e080c22c10c26682af0926bcd16cb910460b51c36f9b0bded5443d592df458"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\serpent_mana_stack_policy.py": [
+      "4884b30fa36b6906886ad07ebb9d8484e2cb3845e4c06e858e1be72d299c62b8",
+      "0d1313f107aa53bf0928d2492b3088203f883018f396853bd8255a90c4f7ba8a"
+    ],
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\native_sim_cpp\\static_v1\\generator\\ultima_source_policy.py": [
+      "ab3ab04c3333cf2f059bb120dbbe0f13f23bfe887d82bbac3146b80f816eeec2",
+      "1485e6797140ded8c675eefe2f1ec202af2a586b1f7bb2245b774795d249e028"
+    ]
+  },
+  "affected_policy_modules": [
+    "artifact_fatigue_policy",
+    "card_chain_policy",
+    "card_counts_policy",
+    "cold_shop_ready_policy",
+    "fullbody_truth_policy",
+    "laboratory_policy",
+    "prismatic_source_policy",
+    "pumpkin_descriptor_policy",
+    "serpent_mana_stack_policy",
+    "ultima_source_policy"
+  ],
+  "archive": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess_gem_runtime_withdrawal_preimages.zip",
+    "sha256": "bc43de388763c4d8f497e74563cb7d3b29b35c0c16ef59e5cbb0509cef1dc257"
+  },
+  "retired_sources": [
+    "native_sim_cpp\\static_v1\\runtime\\debug_gem_origin.hpp",
+    "native_sim_cpp\\static_v1\\tests\\debug_gem_origin_tests.cpp",
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\configure_chess519_build.py",
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\test_component_build_options.py",
+    "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\stage_chess519_header.py"
+  ],
+  "builder_restored_sha256": "13fca8f7ca0b3526226cdb65f821592648fede560707dc3cd82b6d5e22006f4a",
+  "kernel_compile_budget_s": 900,
+  "removed_runtime_gem_snapshot_branch": true,
+  "ordinary_item_origin_terminal": true,
+  "original_cold_gem_getter_restored": true,
+  "Chess_trait_store_spatial_retained": true,
+  "public_input_ABI_unchanged": true,
+  "Native": 0,
+  "Main_committed": false
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "status": "completed_with_conservative_skips",
+  "started": "2026-12-02 18:37:57",
+  "finished": "2026-12-02 20:43:15",
+  "planned_files": 1049980,
+  "deleted_files": 1049560,
+  "logical_deleted_bytes": 68610840748,
+  "scope_deleted_bytes": {
+    "output": 51008741991,
+    "archive": 17592376802,
+    "cache": 9721955
+  },
+  "preflight_skipped_files": 420,
+  "preflight_skipped_bytes": 575793921,
+  "skip_reasons": {
+    "protected_or_review_retained": 3,
+    "review_category_retained": 417
+  },
+  "execution_outcomes": {
+    "deleted": 1049560
+  },
+  "empty_directories_removed": 45783,
+  "verification": {
+    "mode": "lightweight_per_user_request",
+    "critical_runtime_DLL_SHA256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "current_runtime_hashes_passed": true,
+    "original_reference_and_canonical_roots_present": true,
+    "functional_check": {
+      "reference_case_counts": {
+        "base": 914,
+        "expand": 1690
+      },
+      "canonical_input_index_cases": 2604,
+      "sampled_replay_dependency_cases": 26,
+      "native_package_existing_selftest": "passed",
+      "scope": "Lightweight verification per user request: index counts, sampled replay inputs, existing two-seed selftest repeated. No bulk content hash, build or performance measurement."
+    },
+    "bulk_post_content_hash_not_run": true,
+    "HEAD_unchanged": true,
+    "Git_index_unchanged": true
+  },
+  "disk_before": {
+    "total": 785455771648,
+    "used": 382451994624,
+    "free": 403003777024
+  },
+  "disk_final": {
+    "total": 785455771648,
+    "used": 311685603328,
+    "free": 473770168320
+  },
+  "private_execution_record": ".git/workspace_audit_20261202/execution_20261202",
+  "manifest_sha256": "2f6b87410fff7fd0e617ceae0a3e0fc4d4364db4ab8f9819890e8e235f4c8664",
+  "no_compilation_or_performance_measurement": true,
+  "disk_free_change_bytes": 70766391296
+}

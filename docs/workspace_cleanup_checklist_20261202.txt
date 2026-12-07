@@ -1,0 +1,104 @@
+工作区清理清单与执行结果 — 大目录重新评估版（revision 4）
+2026-12-02；已执行：删除1,049,560文件，逻辑大小63.899GiB；保守跳过420项。实际结果见workspace_cleanup_execution_20261202.json。
+本文件与同名delete_plan JSON是统一入口；此前5.33GiB计划被本版取代，不是与本版再相加。
+
+一、为什么上一版只找到5GiB
+上一版保留了大部分旧工程、旧输入复制树和旧候选二进制，仅清理容易识别的小派生产物，确实偏保守。
+本版以当前native-only入口的实际读取闭包、独立原始参照和重要验证证据为边界；不再以旧main原位重跑为保留理由。
+低价值/过时副本直接删除；只给少量高验证价值且无复用的唯一材料考虑证据归档。
+
+二、执行前逐文件去重评估快照（计划数，实际结果见文件首行及执行报告）
+工作区原盘点 91.24GiB；准备删除 1,049,980 文件 / 69,186,634,669 B / 64.435GiB。
+其中 output/ 792,260 文件 / 48.033GiB（原62.206GiB）；_archive/ 256,785文件 / 16.393GiB。
+其余约9MiB为代码维护目录缓存。均为路径逻辑大小，包含执行前条件，不保证等量实际磁盘回收。
+
+- E3_old_project_payloads | 30棵旧Godot工程中的公共资源/导入缓存/宿主副本 | 348,291文件 | 15.250GiB
+- E1_retired_replay_trees | 143棵退役旧重放树（已扣小汇总/重要实例） | 121,099文件 | 14.215GiB
+- A4_archived_project_payloads | 已归档Godot工程的公共资源与宿主副本 | 167,688文件 | 7.290GiB
+- E5_generated_appdata_sandboxes | 自动生成的历史APPDATA沙箱（已扣机制日志） | 2,605文件 | 6.303GiB
+- E4_retired_candidate_binaries | 旧候选DLL/EXE/PYD等二进制 | 1,735文件 | 4.673GiB
+- A3_archived_derived_alignment | 已归档旧GD/Python/渲染派生输出 | 26,078文件 | 4.578GiB
+- A1_superseded_prerepair_snapshots | 两个已被修复替代的旧基准备份（已扣反例/身份） | 21,026文件 | 2.795GiB
+- D3_obsolete_source_runtime_copies | 其他旧生成源码/运行时副本 | 135,516文件 | 2.523GiB
+- E6_obsolete_console_logs | 过时Godot批量stdout与诊断中间物 | 630文件 | 2.354GiB
+- A2_retired_timing_checkpoints | 旧四方时序调查与未完成checkpoint（已扣最小验证包） | 41,993文件 | 1.730GiB
+- E2_canonical_noninputs | 11棵当前重放树中不再被native-only读取的副本 | 5,478文件 | 1.315GiB
+- P1_existing_sandboxes | 旧发布/迁移/复现/测试沙箱 | 14,776文件 | 0.699GiB
+- D6_old_directed_success_results | 旧定向比较结果（需排除唯一重要反例） | 417文件 | 0.528GiB
+- D1_old_success_gate_cases | 旧gate逐场成功收据 | 161,263文件 | 0.128GiB
+- D4_obsolete_codegen_expansion | 旧反汇编/对象/缓存 | 389文件 | 0.032GiB
+- S3_redundant_old_result_logs | 重复旧log（双删处置核对） | 5文件 | 0.010GiB
+- S1_live_python_caches | 维护目录Python缓存 | 988文件 | 0.010GiB
+- S2_rebuildable_exports | 可重建导出/统计（母本核对） | 3文件 | 0.003GiB
+
+三、output下扩大清理的实际依据
+A. 143棵旧重放树原占16,954,462,267B。它们不在当前bench/check入口输入白名单内，保留小型summary/status/manifest、首次差异实例和文档直接锚定文件后，其余不再保存。
+   精确候选净量 14.215GiB；与旧D2按路径去重，不重复计量。
+B. 11棵canonical输入只需cases.json、fixtures.json、align/lineups/*.json、fights/*/{lineups.json,rng_state.txt}。
+   native-only verifier从独立original-dir读取真值events/boundaries；这些输入树里复制的events不再需要。
+C. 旧Godot fork不再携带整套贴图、音频、字体、导入缓存和宿主。保留.gd/.tscn/.tres/.material等文本、CSV/JSON、data/history.db和原始观测。
+   完整保留oracle_project一棵暖参照、根decompiled_full、原版PCK与真实Godot宿主；旧fork删除后可能需要补资源才能再次运行。
+   此处是退役公共复制负担，不是已完成31棵逐文件SHA相等证明；未知.res资源未按贴图删除。
+D. 旧native_perf50候选DLL/EXE/PYD不再每轮长期保留。当前v0.6.3和v3正式对照保留，旧DLL/source身份、正式A/A/A/B原始样本与重要结论不改。
+E. _recovery/appdata*由godot_headless按PID/tag自动创建，oracle_history.db由工程data/history.db复制；它们不是系统真实APPDATA或真实用户存档。
+   可丢弃上千历史运行沙箱DB/配置与批量stdout，不需要逐个恢复每次旧运行。
+   特别排除117份APPDATA内机制观测日志（约0.111GiB），并保留console内61份合同/边界/舍入/RNG等日志。
+   r55/r55_manifest.txt、excluded_long_cases.json、独立机制源/JSON证据保留。
+
+四、_archive为何也能清理，而不是继续保留垃圾归档
+A. full_corpus/base|expand/align、旧Oracle align|align_expand中的gdcore/py/render是中间重放；原始fights、lineups/总账保留。
+B. 归档旧Godot工程只保独立文本覆盖/数据，删除公共媒体、导入缓存和宿主副本；不再另压一遍归档。
+C. _backup_pre_stamina_rerecord是已证实使用错误stamina列、全量重录前的保护副本；pre_deckchain是已被后续修复和完整录制替代的旧前态。
+   不是声称两个备份逐字节重复；保留case/status/来源与以下4个反例后，旧全量事件退役：
+   run100786_r15_o101593_r15
+   run695_r18
+   run726_r18
+   run942_r18
+D. _timing_four_way的full_buff等是不完整checkpoint，当前native-only入口不读；保留patch_sources/、根代码和日志、paired_layout_check、cpp_default_checked、cpp_baseline_checked、physics_first_probe等最小调查包。
+   phase/multi/buff/full_buff各variant先筛case目录，再选至少两例，另保相关已点名反例；保留例ID：
+   run100786_r10_o604537_r10
+   run100786_r15_o101593_r15
+   run100899_r15_o604666_r15
+   run100900_r15_o100932_r15
+   run101135_r18_o101142_r18
+   run101179_r10_o101218_r10
+   run569_r11
+   run570_r18
+
+五、绝不从这份清单里删除的核心集合
+1. 当前stable源码/生成配方、v0.6.3发布与运行时、step2_2证据、v3 goal_opt正式对照、实际managed/worker/估计器/比较实现。
+2. 以下独立原始reference roots（包含previous_reference哈希仍读取的旧events）与ring原始观测：
+   output/_v1110/native_shipping_base_pilot/base
+   output/_v1110/native_shipping_base_tail/base
+   output/_v1110/native_shipping_expand_live/expand
+   output/_v1110/native_corpus/expand
+   output/_v1110/native_winner_retry
+   output/_v1110/native_shipping_r18
+   output/_v1110/native_shipping_round_reference
+   output/_v1110/native_host_observed_base/base
+   output/_v1110/native_host_observed_expand/expand
+   output/_v1110/native_controlled_prismatic_run948_placement
+3. 11棵canonical的实际native-only输入闭包：
+   output/_v1110/native_host_phases_observed_base_last_cpp
+   output/_v1110/native_host_phases_reuse_0_cpp
+   output/_v1110/native_host_phases_reuse_1_cpp
+   output/_v1110/native_host_phases_reuse_2_cpp
+   output/_v1110/native_host_phases_reuse_3_cpp
+   output/_v1110/native_host_phases_reuse_4_cpp
+   output/_v1110/native_host_phases_reuse_5_cpp
+   output/_v1110/native_host_phases_reuse_6_cpp
+   output/_v1110/native_host_rng_phases_new_expand_cpp
+   output/_v1110/native_hot_verify_host_phases_observed_base_current
+   output/_v1110/native_perf50_pgo_host_phases_observed_base_current
+4. 真实database/history、原版source PCK/decompiled/Oracle母本、godot36、dist中的v0.6.1 wheel及验收清单，仍保留。
+5. archive中的oracle/fights、oracle/expand/fights、oracle/align_long/record、full_corpus/base|expand/fights没有列删。
+6. 原始A/A/A/B全部样本（包括不利/失败样本）、冻结PGO证据、独立原版契约/必要反例与活跃夹具保留。
+
+六、执行边界与精确清单
+docs/validation/workspace_cleanup_delete_plan_20261202.json：revision4范围、逐类和逐目录净量、最小输入/原始参照白名单、机制日志例外及条件。
+docs/validation/workspace_cleanup_delete_files_20261202.jsonl.gz：本版去重后的逐文件path/bytes/mtime/category；只包含清单，不包含待删内容。
+不以命中某上级目录为递归删除许可；执行时仍逐文件应用保留例外、文件变更检查和活动进程核查。
+执行时保守保留D6的417份旧定向结果、output/corpus_stats.json及两份归档history.db，共420项；没有将未完成的唯一反例核查视为通过。其余按审查后的精确清单执行，逐项结果以执行报告为准。
+本版接受旧实验main与旧完整对照不再原位可运行，不冒称所有旧实验仍可重算；保留的是当前可运行闭包与重要结论证据。
+不改写旧收据；旧CEA整理校验器不当作v0.6.3门禁。不为清理编译或重新采样性能。
+已按执行记录完成清理；未建立垃圾归档，未改变Git暂存区、HEAD或分支。

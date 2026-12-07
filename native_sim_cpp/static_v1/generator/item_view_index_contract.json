@@ -1,0 +1,22 @@
+{
+  "source": [
+    "gd_rt.cpp:963-967",
+    "gd_rt.cpp:1606-1607"
+  ],
+  "frozen_cpp": {
+    "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+    "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+  },
+  "binding_proposal": {
+    "cpp": "h.rule_item_view_index({recv}, {arg0})",
+    "result": "item",
+    "args": [
+      "i64",
+      "f64",
+      "bool"
+    ],
+    "null_cpp": "no_entity",
+    "source": "immutable Array view;negative index adds current captured length,then missing returns Null;numeric key Int coercion only after operand values evaluated"
+  },
+  "native_passed": 0
+}

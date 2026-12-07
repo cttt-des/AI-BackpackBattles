@@ -1,0 +1,176 @@
+{
+  "late_prepare_initialization": {
+    "leaves": {
+      "gd_core_items/Exclusive/PoisonSpear.gd": {
+        "schema_version": 1,
+        "leaf": "gd_core_items/Exclusive/PoisonSpear.gd",
+        "deferred_fields": [
+          "gd_core_items/Exclusive/PoisonSpear.gd::blockRemoval"
+        ],
+        "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+        "input_identity": {
+          "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+          "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+          "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+        },
+        "lineage": [
+          "gd_core_items/Exclusive/PoisonSpear.gd",
+          "gd_core_items/Weapon.gd",
+          "gd_core_items/Item.gd",
+          "gd_core/CoreItem.gd"
+        ],
+        "effective_source_sha256": "318e5a7c85ec2175d2402e29533006b61abc844a4020eddba4ef9d5994039b08",
+        "field_ast_sha256": "7373402d1996511bfc9f0014f629d9dc21838f054f3012c16468dd3e083d7c53",
+        "complete_leaf_methods_sha256": "8b80ee656e38d961b6186bf49c268b5fc6007ac1abdc82f63d5b3516b6760458",
+        "source_methods": {
+          "gd_core_items/Exclusive/PoisonSpear.gd::_readyInit": "756ab0a794a0a412e2336eb683650cf73bdb4aac84a0f147da335f3fd0820889",
+          "gd_core/CoreItem.gd::onAddToInventory": "e69f5678d6ed29adb3c36ec8f410d6f858d6f24a7dd04b929b3bec10463133f3",
+          "gd_core/CoreItem.gd::prepare": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd",
+          "gd_core_items/Exclusive/PoisonSpear.gd::onPrepare": "edb4fc5eebfd3a6c4225c6ea56961017faf248d61c9dc97c5a348406b41a6bc5",
+          "gd_core/CoreItem.gd::getNumAffectedItems": "b673980a964b8f3b159d3632a5b07291ac23fc47955be0c585149574b473a20a",
+          "gd_core/CoreItem.gd::getAffectedItems": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0",
+          "gd_core/CoreItem.gd::getNumEmptyAffectedCells": "0145e55807ada14eff545312c689158cf3c061860110cafa312fd69c125e714f",
+          "gd_core/CoreItem.gd::getAffectedCellsInInventory": "0a89743a74ec5d80c449d6f2207307e5dc08d350ded0100c5f121cd2741da03f",
+          "gd_core/CoreItem.gd::getAffectedCellsInInventory_cached": "7695467e6b7e592de4baa05228fae8992d389992ebb0a69f744ea3b75f495053",
+          "gd_core/CoreItem.gd::getItemsInAffectedCells_cached": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a",
+          "gd_core/CoreItem.gd::getOwnOrPlayerInventory": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8",
+          "gd_core_items/Exclusive/PoisonSpear.gd::onPreDealDamage_late": "deb9ec00caf1c938ab42021c57e62b1aa75a1af0c4c700457455c3b09a285814",
+          "gd_core_items/Weapon.gd::attack": "4e21d87de19553039c873d0f5a3e5fdec8193b5b40fcf4db8fa0074f6b51c219",
+          "gd_core_items/Weapon.gd::doCooldownEffect": "c6c601caeadea0314aabffe7307e27fc686fd788c1382c3be9b52c865b83a4b5",
+          "gd_core_items/Exclusive/PoisonSpear.gd::canAffect": "8e5e7237074a847ec3083b82d79845cf788e1ce546d95e6576905dfb9babe830",
+          "gd_core_items/Exclusive/PoisonSpear.gd::affectsEmpty": "24187d278df7afc8855f99715af918ea626a711d0aea8dff55809ce4e792b724",
+          "gd_core_items/Weapon.gd::_readyInit": "61e5e103277c07f4a1ab4f9ef7798c5379bdb5db419c83f4d0d5d2d568705486",
+          "gd_core/CoreItem.gd::onPrepare": "877708f66abf326a7097400352da5b36f42bc3e6b107b5b5bb076412b6e13779",
+          "gd_core/CoreItem.gd::canAffect": "71452c8126306c4226399582881e5ba004b8e5d86e78582cbc61f59022b1d9c2",
+          "gd_core/CoreItem.gd::affectsEmpty": "53cbaa21097c76bc96f8a90b2c9ec5977a3c357ee66046ddce3682dcd4791fcc",
+          "gd_core_items/Item.gd::_readyInit": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+          "gd_core/CoreItem.gd::doCooldownEffect": "660ee3e9cedead60483a5d1e0bb9e169b3e436a132ef5769911e06fb08aa3d67",
+          "gd_core/CoreItem.gd::_readyInit": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+          "gd_core_items/Gems/Amethyst.gd::prepareWeapon": "3b849623f523207eacd2344c0085de86df572e352bd258f86830eb1809a0b1cb",
+          "gd_core_items/Gems/Amethyst.gd::prepareArmor": "57f458fcd46ef7c1180a56bd7928235d7f2a7280455664bd7e1b91ffef03ce90",
+          "gd_core_items/Gems/Amethyst.gd::_readyInit": "f4ccdd1e704341471fc6c380a17f4ade5c0c409d52abbc2bc4e3fd5a19a5f1f4",
+          "gd_core_items/Gems/CorruptedCrystal.gd::prepareWeapon": "c027bfba0e909483954dd511f676c60f53355478fbc6b2e08954f92f3015aafb",
+          "gd_core_items/Gems/CorruptedCrystal.gd::prepareArmor": "40dc954fd9872c83ae5a48f9387bd4d75a6379035300a0532f5d6c1364520893",
+          "gd_core_items/Gems/CorruptedCrystal.gd::_readyInit": "3807c8aab9ea1383644d592e5f8d6c8bb3ce32da44f9908413625bc57172d015",
+          "gd_core_items/Gems/Emerald.gd::prepareWeapon": "3b849623f523207eacd2344c0085de86df572e352bd258f86830eb1809a0b1cb",
+          "gd_core_items/Gems/Emerald.gd::prepareArmor": "fd6cc72977482846266a3e00f0fad90f1e326edabcf14b35cfb6552b8fb9c5d0",
+          "gd_core_items/Gems/Emerald.gd::_readyInit": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093",
+          "gd_core_items/Gems/Gem.gd::prepareInventory": "9840c731336b7e8982858a250dcb1a131627fa729a4089e5de630cc07e9a33b3",
+          "gd_core_items/Gems/Gem.gd::prepareWeapon": "a0a44cb363fe680257ae71e19186f1ee3c31ea5118d2be7581bd13acb01ac7fd",
+          "gd_core_items/Gems/Gem.gd::prepareArmor": "db4c188a6a1cc1f9fa9b7aa91fc3c8b47423fa76c34bd8fe9b16801cd7b27b2a",
+          "gd_core_items/Gems/Gem.gd::onPrepare": "b6f636ab6d721fbab5f8ded27ee8ed7d325ad26335a5cca50c8d99a7d8e5b684",
+          "gd_core_items/Gems/Gem.gd::_readyInit": "652220e83599dd20f0962b76cba43c0855c3f5741d973a1a5a6664d800772bf7",
+          "gd_core_items/Gems/LumpofCoal.gd::prepareWeapon": "ddf312c78157666725462634bbb187e3f8e012497204f0902db511ea9b90fee9",
+          "gd_core_items/Gems/LumpofCoal.gd::prepareArmor": "f5e75801f2fefeb57e97405319745544f518f37cf2903113217b77ca5900c355",
+          "gd_core_items/Gems/LumpofCoal.gd::_readyInit": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093",
+          "gd_core_items/Gems/Ruby.gd::prepareWeapon": "3b849623f523207eacd2344c0085de86df572e352bd258f86830eb1809a0b1cb",
+          "gd_core_items/Gems/Ruby.gd::prepareArmor": "62688fa13f071bc59b4e7464581a3e0b2afff7dc8d9d6881538097d37e0c27b0",
+          "gd_core_items/Gems/Ruby.gd::_readyInit": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093",
+          "gd_core_items/Gems/Sapphire.gd::prepareWeapon": "5d1f8af10f3631b6955e0c90025138a3c181de1c726ec90dbafb77c3c3aac51d",
+          "gd_core_items/Gems/Sapphire.gd::prepareArmor": "5a6af9dfa4816608c94a6744691d9315e13a156c40d85c42a41b2d8f3ec1f991",
+          "gd_core_items/Gems/Sapphire.gd::_readyInit": "2228bd66810e43dfaa9bd93ba564ffea586df9a65a13fbf0facb4b68508c636b",
+          "gd_core_items/Gems/Skull.gd::prepareInventory": "6f3ec605807a65989385c8fcb02b115dd7ad203085277b1531bfcec89cb1bfb5",
+          "gd_core_items/Gems/Skull.gd::prepareWeapon": "3b849623f523207eacd2344c0085de86df572e352bd258f86830eb1809a0b1cb",
+          "gd_core_items/Gems/Skull.gd::prepareArmor": "970d67d4c481ae985f46f885dbb8d1400f849a6db848e780c880dde9073d2548",
+          "gd_core_items/Gems/Skull.gd::_readyInit": "f5ae52e76c7346632a65097b10dd9f33476e8c03981f572a5d369d933a749394",
+          "gd_core_items/Gems/Topaz.gd::prepareInventory": "54059de39083def52f1b0a2cb83add47e4c7573c6fa25c1fae0d7e828af7a95b",
+          "gd_core_items/Gems/Topaz.gd::prepareWeapon": "8966718db5cfa3eeb4ace5cfb78e26fd60bf96468614f4d5c4d752af79ad42a8",
+          "gd_core_items/Gems/Topaz.gd::prepareArmor": "47d6fa5933ba8fcde5843d198ed4f8ed195798def322b482b6d06bf24a14c177",
+          "gd_core_items/Gems/Topaz.gd::_readyInit": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093",
+          "gd_core/CoreItem.gd::hasType": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9",
+          "gd_core_items/Exclusive/MagicRing.gd::hasType": "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e",
+          "gd_core/CoreItem.gd::canAffect_color": "7ff50836f1825aa99f90e96ccb1dee0bf0a769eaa3ae732ef9f1062f463ccf28"
+        },
+        "contract_bindings": {
+          "calls": {
+            "gd_core/CoreItem.gd::getNumAffectedItems": "2a584d52feaf38e621f6c1065ecdb4faedc60307ca0e74fb6df371aa78ba7d98",
+            "gd_core/CoreItem.gd::getAffectedItems": "e474621ce1ffb45f8e48d15f29e102991aa43edba3c487ad5d3930ed74bb3a32",
+            "gd_core/CoreItem.gd::getNumEmptyAffectedCells": "fed7b5d5cfb1b8fb06b2cc87b347a693bee3015147efe6078f1730b89788bd12"
+          }
+        },
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+            "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+            "sha256": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+            "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+          }
+        ],
+        "implementation_fragments": [],
+        "implementation_functions": [
+          {
+            "path": "native_sim_cpp/static_v1/generator/prepare_dispatch_atoms.inc",
+            "begin": "void rule_base_prepare(EntityId self)",
+            "function_sha256": "1581283457f0ee20a3d5b34309fae2a2a64c0f404e813601a8ae879ccb5c99e1"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+            "begin": "I64 rule_num_affected_items(EntityId self,I64 color=0)",
+            "function_sha256": "1f02399f8df0181ad436bef8a077016a1dc69de9e08b49e6ffa65a1086a485bf"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+            "begin": "arrays::ItemArray rule_base_affected_items(EntityId self,I64 color=0)",
+            "function_sha256": "7cc7892a0e94022dce22e4bc630f39818e93b167ed9993fe6c9b9da0194c5bda"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/item_query_atoms.inc",
+            "begin": "I64 rule_query_empty_affected(EntityId self,I64 color=0)",
+            "function_sha256": "1ccccb1a963b2b5beaccdb96bdd10953b322a7901502a22a0b37bf049b2adafc"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+            "begin": "template<class Host> Status prepare_items(Host& h)",
+            "function_sha256": "38079b653788f441414196884846c6d39d1ad4348d9775d5551dc86b337ee902"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+            "begin": "template<class Host> Status activate_begin(Host& h)",
+            "function_sha256": "7ab319ed8521996ce99eeaa0b67f376c12f4774a1a46e55f7d3a7c86e0183ab4"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+            "begin": "arrays::ItemArray rule_affected_items(EntityId self,I64 color=0)",
+            "function_sha256": "333502baab3d9eab108b02339fbf0d8d6e0f092a26946a46e75190fdc1d1a6d4"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+            "begin": "arrays::Result<arrays::ItemArray> rule_fresh_affected_items(EntityId self,unsigned color)",
+            "function_sha256": "265975059663f2423be6382974d3029a1f9db34009ce83ef2518a6fcd22d405a"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+            "begin": "void rule_behavior_damage(EntityId self,damage::Behavior behavior,DamageId result)",
+            "function_sha256": "1936085f6f34085ad0962a31fbbbf99f7f43f68e1dc4d6d5aadfba77f74d46e3"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+            "begin": "template<class Host> Status prepare_common_item(Host& h, EntityId id)",
+            "function_sha256": "e47ee485036e0685cd452684759cbfc6422cbf6145917df3fbfc09dcc1f12c00"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+            "begin": "gd::GdVal Gd__gd_core_items__Exclusive__PoisonSpear::fn_onPrepare(",
+            "function_sha256": "4d818a68d1d33a2215b881f8a978463a4136e238d43f87851aa85e7a172fb66e"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+            "begin": "gd::GdVal Gd__gd_core_items__Exclusive__PoisonSpear::fn_onPreDealDamage_late(",
+            "function_sha256": "88cd6b97667a40d0e5c189f7f73a05c62e3f24348e6aa59d30bad76556b04347"
+          }
+        ],
+        "proof": "blockRemoval remains Source Null through assembly and ready. Actual onPrepare assigns its one formula;its sole business reader is onPreDealDamage_late. Common prepare recursively prepares actual gems before parent onPrepare;weapon-gem preparation registers attacked/pre_deal_damage listeners or modifies damage/stamina fields,never calls parent attack. Startup completes all prepare before activate/frame damage. S.prove_ready checks actual IR and repeated prepare;no runtime initialization is added. Only exact qualified CoreItem.getAffectedItems is given proof-only emits_signals=[]:its actual cached/fresh path does not emit synchronously under the Source-locked own canAffect/hasType inventory. Virtual dispatch/mutation facts/runtime CPP remain unchanged.",
+        "item_has_type_owners": [
+          "gd_core/CoreItem.gd::hasType",
+          "gd_core_items/Exclusive/MagicRing.gd::hasType"
+        ]
+      }
+    }
+  }
+}

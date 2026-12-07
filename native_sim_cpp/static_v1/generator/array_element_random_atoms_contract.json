@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "scope": "CoreRng/CoreUtil.pickRandomElement over ItemView/ItemArray;nullable Item identity only",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/array_element_random_atoms.inc"
+  ],
+  "requires_existing_fragments": [
+    "context_atoms.inc",
+    "array_atoms.inc",
+    "RuleItemView from host_methods.inc"
+  ],
+  "calls": {
+    "core_rng::pickRandomElement": [
+      {
+        "args": [
+          "item_view"
+        ],
+        "result": "item",
+        "cpp": "h.rule_core_random_item({recv}, {arg0})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "item_array"
+        ],
+        "result": "item",
+        "cpp": "h.rule_core_random_item({recv}, {arg0})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "result": "item",
+        "cpp": "h.rule_core_random_item_null({recv})",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ],
+    "core_util::pickRandomElement": [
+      {
+        "args": [
+          "item_view"
+        ],
+        "result": "item",
+        "cpp": "h.rule_util_random_item({recv}, {arg0})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "item_array"
+        ],
+        "result": "item",
+        "cpp": "h.rule_util_random_item({recv}, {arg0})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "result": "item",
+        "cpp": "h.rule_util_random_item_null({recv})",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ]
+  },
+  "source_bindings": {
+    "core_rng::pickRandomElement": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "pickRandomElement",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "array",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1360,
+        "last_line": 1365,
+        "body_sha256": "5ea71ad8d74d2932498a50be9983544a8f1c34a4cc4a92f02328f7fd8a04b1c2"
+      }
+    },
+    "core_util::pickRandomElement": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "00d479f24b3096c4d3874073066964c8fb7e7572dc6a639d32886829e00cd417",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "pickRandomElement",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "array",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 2041,
+        "last_line": 2046,
+        "body_sha256": "d79e3cea4f1a0d3078670d52abae6da2ddee7e7f6ad4c8395a7fcb20063606f7"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreRng.gd::randi_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "randi_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "fca1de58bdf965302fbf2770c7102deb35eebc07318dd0931d1d10fc5cce6ad5",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "randi_range",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "from",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "to",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "tag",
+            "type_ann": "String",
+            "default": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "randi_range"
+            }
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1345,
+        "last_line": 1359,
+        "body_sha256": "f1dff568df761717cc45b5438f825fb7a21d0e3502b17ab1249f339d0d54b3bf"
+      }
+    },
+    "gd_core/CoreUtil.gd::_init": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "_init",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "2a2e4744da8d2ba64919eea4362e18d6ae105c2cfc4ac2eea1d68eca1f5dbf7f",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_init",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_rng",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 1907,
+        "last_line": 1912,
+        "body_sha256": "3f3fd315bd6293603e121b2c2ed26902e705eacecbda09ca3b2d2472dd85320b"
+      }
+    },
+    "gd_core/CoreContext.gd::_init": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "_init",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_init",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_seed",
+            "type_ann": "int",
+            "default": {
+              "node": "LitExpr",
+              "kind": "int",
+              "val": 0
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "_hooks",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 826,
+        "last_line": 847,
+        "body_sha256": "76e4fef526d7eea9c4aa408eedcaec7b9cf46521022471dd436576721ba38143"
+      }
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "effective_sources": {
+      "gd_core/CoreRng.gd": {
+        "repository_sha256": "110661a3ac8b4a233624a144365340e763d818c7c986cf9e99b25931365c5d80",
+        "effective_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+        "adapted": true
+      },
+      "gd_core/CoreUtil.gd": {
+        "repository_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+        "effective_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+        "adapted": false
+      },
+      "gd_core/CoreContext.gd": {
+        "repository_sha256": "02cf79c85ba5d4e50dbc4796e70c968ae96c51162b44c117da40b48aa8a46118",
+        "effective_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+        "adapted": true
+      },
+      "gd_core_items/Flute.gd": {
+        "repository_sha256": "d5e8b09ed0004ac17b2c7bc6f9f5f5c9cb72f7e82605c57ef6e0024d2c1b49d6",
+        "effective_sha256": "d5e8b09ed0004ac17b2c7bc6f9f5f5c9cb72f7e82605c57ef6e0024d2c1b49d6",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Cthulhu.gd": {
+        "repository_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+        "effective_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/HeavyDrinking.gd": {
+        "repository_sha256": "1e2ffc910ad6a2ad3c25f4b0c6a65566d18d5028a5dbc3deda7cdfa817741005",
+        "effective_sha256": "1e2ffc910ad6a2ad3c25f4b0c6a65566d18d5028a5dbc3deda7cdfa817741005",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Joker.gd": {
+        "repository_sha256": "a6483bda36560f251232c6f3de085c1f7f1e2ca7b20b1d219894e874f3f39dab",
+        "effective_sha256": "a6483bda36560f251232c6f3de085c1f7f1e2ca7b20b1d219894e874f3f39dab",
+        "adapted": false
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/array_element_random_atoms.inc",
+    "sha256": "54ed3a71d4a597458f5af956636d87356da2783f83fd09730add87dd508f1bf4"
+  },
+  "dependency_implementation_sha256": {
+    "native_sim_cpp/static_v1/generator/context_atoms.inc": "7dfe1cf1b6d4ef0aca171ae1d705c7eca5faa89ea0f64f60898c02c06672f051",
+    "native_sim_cpp/static_v1/generator/array_atoms.inc": "97b55069c93c2f04e50a870a2ead41ce5118426de20893cf64f44737e4e39b08",
+    "native_sim_cpp/static_v1/generator/typed_arrays.hpp": "8a79dae638792668cb536990ea3f49435dfbb8d3a14a732dbba7f172be277735",
+    "native_sim_cpp/stage0/rng.hpp": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+  },
+  "frozen_support_source": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+    }
+  ],
+  "source_semantics": {
+    "corrected_empty_hypothesis": "Source has NO empty/no-draw branch. Nonnull empty Array invokes randi_range(Int0,Int-1) then indexes actual Array and returns Null. A singleton still invokes0..0. Fixed primitive draws one raw PCG32 word and modulo span,not rejection sampling or a different integer API.",
+    "util_rng": "CoreUtil forwards exactly once to f_rng.pickRandomElement. CoreContext._init passes the same already-created CoreRng to CoreUtil._init. Both overload families therefore reuse the same bounded Core primitive;no independent Math/Engine/Balanced stream or extra draw.",
+    "null_array_annotation": "Frozen pickRandomElement has Array annotation but performs no Array coercion. Null.size() and Null-Int1 are Null;callee randi_range Int annotation converts high to0. It invokes0..0 once and Null indexing yields Null. Null ItemArray and literalNull follow this distinct path,not empty0..-1.",
+    "views": "Only existing immutable RuleItemView producers (borrowed cached/fresh-owned snapshots) enter view overload. The const-reference preserves owning temporary lifetime through selection;no input copy/dedup/sort or maximum storage scan.",
+    "array_alias": "Copy only the existing ItemArray handle. Read its length before draw and live slot after. Source range/trace helpers cannot synchronously mutate arrays in the fixed trace-off domain;Source duplicate slots retain selection weight and item identity.",
+    "evaluation": "Ordinary frozen nonempty AttrCall evaluates supplied array expression before receiver. Existing compiler ANF remains unchanged;arguments are fully produced before Host entry. Core pick computes size/high then bounded draw then Array index. No callbacks/signals/logs/FP numeric work are invented.",
+    "result": "Item identity no_entity represents actual Source Null,including empty input,Null input and a Null element. No successful numeric0 substitutes for Null. Do not widen ItemArray element family to Character/Origin/Descriptor or mixed scalar values."
+  },
+  "merge_obligations": [
+    "Append the three new forms to EACH existing core_rng/core_util pickRandomElement overload family;retain prior i64_enum_view row and its authenticated static producer guard.",
+    "Do not replace existing scalar_view/context RNG helpers or alter old receipts. Only include this member fragment after required existing helpers.",
+    "No new compiler type,nullable number,foreign Array,or Source generic reflection is introduced. Result type is Item only.",
+    "Actual item/listener/wholebattle closure remains Root-owned. This package alone makes no new-kind count claim."
+  ],
+  "actual_callers": [
+    {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "doCooldownEffect",
+      "shape": "affectedFood ItemArray;explicit empty guard;selected Item.doCooldownEffect;other dependencies remain actual AST"
+    },
+    {
+      "source": "gd_core_items/Exclusive/HeavyDrinking.gd",
+      "method": "doCooldownEffect",
+      "shape": "allPotions ItemArray;explicit empty guard;keep separate selected.triggerPotion and selected.miniActivate"
+    },
+    {
+      "source": "gd_core_items/Exclusive/Joker.gd",
+      "method": "doRevealEffect",
+      "shape": "legitCards ItemArray;selected target/erase keeps actual Card rules and deck closure separate"
+    }
+  ],
+  "blocked_numeric_callers": {
+    "Flute185": "options contains I64 and has Source2/3-length lifecycle invariant,but generic IntArray pick may return Null on empty. This package does NOT supply I64 result/Num/nonempty proof.",
+    "other_numeric_arrays": "Fanfare/Cauldron/PowerPuppy/Ukulele/CupcakeDragon/WandofDissonance remain outside this Item-return family."
+  },
+  "pure_validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_codegen_scan": false,
+    "source_binding_and_model_checks": 71,
+    "raw_word_fixtures": 35,
+    "compiler_source_binding_validation": true,
+    "typed_method_probes": [
+      "gd_core_items/Exclusive/Cthulhu.gd::doCooldownEffect",
+      "gd_core_items/Exclusive/HeavyDrinking.gd::doCooldownEffect",
+      "ItemView",
+      "ItemArray with duplicate/Null Item",
+      "Util literalNull",
+      "CoreRng literalNull"
+    ],
+    "remaining_actual_method_blockers": [],
+    "negative_probes": [
+      "generic IntArray not opened"
+    ]
+  }
+}

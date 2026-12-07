@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "scope": "Item-only flat Array duplicate/append/shuffle family;no heterogeneous/general Array engine",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/item_array_more_atoms.inc"
+  ],
+  "calls": {
+    "item_view::duplicate": [
+      {
+        "args": [],
+        "cpp": "h.rule_item_view_duplicate_more({recv})",
+        "result": "item_array",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_item_view_duplicate_more({recv}, {arg0})",
+        "result": "item_array",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ],
+    "item_array::duplicate": {
+      "args": [
+        "bool"
+      ],
+      "cpp": "h.rule_item_array_duplicate_more({recv}, {arg0})",
+      "result": "item_array",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "item_array::append_array": [
+      {
+        "args": [
+          "item_array"
+        ],
+        "cpp": "h.rule_item_array_append_more({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "item_view"
+        ],
+        "cpp": "h.rule_item_array_append_view_more({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_item_array_append_null_more({recv})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ],
+    "item_array::shuffle": {
+      "args": [],
+      "cpp": "h.rule_item_array_math_shuffle_more({recv})",
+      "result": "void",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "core_rng::shuffleEngine": {
+      "args": [
+        "item_array"
+      ],
+      "cpp": "h.rule_core_shuffle_engine_item_more({recv}, {arg0})",
+      "result": "void",
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "core_rng::shuffleEngine": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "shuffleEngine",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "362b2d3d9bec4e0d12f378ae2f89af29ef13510f7c50c7f24742ba869aa0948b",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "shuffleEngine",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "array",
+            "type_ann": "Array",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "tag",
+            "type_ann": "String",
+            "default": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "Gshuffle"
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    }
+  },
+  "builtin_source_bindings": {
+    "item_view::duplicate": {
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "source_range": [
+        949,
+        961
+      ]
+    },
+    "item_array::duplicate": {
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "source_range": [
+        949,
+        961
+      ]
+    },
+    "item_array::append_array": {
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "source_range": [
+        868,
+        880
+      ]
+    },
+    "item_array::shuffle": {
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "source_range": [
+        1398,
+        1405
+      ]
+    }
+  },
+  "input_identity": {
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc",
+    "sha256": "d7bde8a7aa6bd6b1ba700af89995e369dce8c74d3ae58c91bf388d546150509b",
+    "requires": [
+      "existing typed_arrays ItemArray Store and stable headers/highwater slots",
+      "existing RuleItemView representation",
+      "existing s.rng.math bound to3539 BattleCtx.math_rng",
+      "existing Source trace-off global shuffle domain"
+    ]
+  },
+  "dependency_sha256": {
+    "native_sim_cpp/static_v1/generator/typed_arrays.hpp": "e9936ec508cd832cd408738e6c4f0b967fa8b3e3f2caedaf56939565260b19da",
+    "native_sim_cpp/static_v1/generator/array_atoms.inc": "432454bbb9133a4d17d306836882b773f6909f192fc6baccfbea022677263177",
+    "native_sim_cpp/static_v1/runtime/rng.hpp": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881",
+    "native_sim_cpp/stage0/rng.hpp": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+  },
+  "source_semantics": {
+    "duplicate": "Source duplicate949 allocates a fresh header and copies live prefix. Booldeep recursively copies only Array/Dict elements;flat Item/Null elements remain object identities either way. Null source returns ArrayNull;nonnull empty source returns fresh empty Array. Existing noarg ItemArray binding is preserved.",
+    "view_duplicate": "The immutable ItemView parameter remains alive through existing Store.make copy;do not copy a borrowed pointer into a new Array header. Descriptor/Item objects are not cloned.",
+    "append": "Source append_array868 captures source old live prefix and appends it once. Alias/self-append shifts nothing before source prefix;retain every initialized highwater tail beyond newlen. Grow target slots once,read through stable source header after growth,then publish newlen. No element references survive growth. Null target/source or empty source changes nothing.",
+    "append_view": "Materialize source view first using existing ItemArray Store,then same append algorithm. This is one actual private copy/header cost when source nonempty;no performance benefit claimed. Null target skips body after argument evaluation.",
+    "shuffle": "gd_rt.cpp1398 reverse Fisher-Yates:fori=n-1..1,j=Math.randi()%(i+1),swap. Nonnull length0/1 andNull draw0;lengthn>=2 draws n-1 raw Math words. Preserve input alias/header/live len/highwater. No Core/Balanced draws or bounded range sampler.",
+    "shuffle_engine": "CoreRng.shuffleEngine sh03:1392 invokes exact Array.shuffle and only trace-gated logging afterward. Default-tag single-array form uses same Math helper;SourceCoreRng.shuffle is forward/Core and explicitly not bound.",
+    "evaluation": "Existing Source nonempty AttrCall ANF evaluates original arguments before receiver. Only Booldeep supplied or noarg accepted;Bool truth is identity. No unknown flags/Float/Int/String/deep containers opened.",
+    "resources": "Combined logical length checked againstexisting uint32 family resource capacity;allocation failure is sticky existing resource status,not successful truncation. Current flat Item arrays are not CoreTimer watched arrays."
+  },
+  "remaining_real_source_blockers": {
+    "EchoingBattlecry": "Diagnostic String locals/trace-only If blocks andItemArray.pop_back remain separate;trailing String literal shuffle is now implemented.",
+    "TeslaCoil": "Both literal-tag shuffleEngine sites are implemented;other state/cooldown/charge/array-index dependencies remain separately verified by Root."
+  },
+  "merge_obligations": [
+    "Append Boolduplicate row without dropping old ItemArray.duplicate[];addnew ItemView.duplicate andItemArray.append_array/shuffle rows.",
+    "Enable item_array_more Source/fragment gate. core_rng.shuffleEngine defaults or exact second String literal use Math helper;dynamic/local/expression tags andCoreRng.shuffle remain unsupported.",
+    "Do not open mutable shuffle over ItemView without a real Source array materialization/alias contract.",
+    "Root integrates global/main policy and Native;typed_pass carries exact gated builtin forms and the single Source-bound trailing-literal branch."
+  ],
+  "validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_codegen_scan": false,
+    "source_template_and_pure_model_checks": 22,
+    "append_alias_fixtures": 5,
+    "shuffle_lengths": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "compiler_source_binding_validation": true,
+    "status": "pure_checks_passed",
+    "python_unittests": 22,
+    "python_unittests_seconds": 14.218,
+    "actual_method_probes": [
+      {
+        "leaf": "gd_core_items/Exclusive/TeslaCoil.gd",
+        "method": "onPrepare",
+        "status": "still_blocked",
+        "reason": "$.body[0].branches[0].condition:identity equality requires an explicit matching domain contract"
+      },
+      {
+        "leaf": "gd_core_items/Exclusive/EchoingBattlecry.gd",
+        "method": "onPrepare",
+        "status": "still_blocked",
+        "reason": "gd_core_items/Exclusive/EchoingBattlecry.gd::affectedItems:scalar type/initializer not closed;container or unknown call is unsupported"
+      }
+    ]
+  },
+  "item_array_more": {
+    "enabled": true,
+    "scope": "flat_item_copy_append_math_shuffle",
+    "execution_domain": "fresh_public_cabi_rng_trace_off",
+    "source_method": "gd_core/CoreRng.gd::shuffleEngine",
+    "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+    "method_ast_sha256": "362b2d3d9bec4e0d12f378ae2f89af29ef13510f7c50c7f24742ba869aa0948b",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      }
+    ],
+    "member_fragment": {
+      "path": "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc",
+      "sha256": "d7bde8a7aa6bd6b1ba700af89995e369dce8c74d3ae58c91bf388d546150509b"
+    }
+  },
+  "literal_tag_adapter": {
+    "key": "core_rng::shuffleEngine",
+    "source_method": "gd_core/CoreRng.gd::shuffleEngine",
+    "argument_types_before_tag": [
+      "item_array"
+    ],
+    "literal_tag_position": 1,
+    "tag_annotation": "String",
+    "required_scope": "Source exact trailing literal only;evaluate array argument before singleton receiver,discard only inert literal under authenticated trace-off Source body",
+    "cpp": "h.rule_core_shuffle_engine_item_more({recv}, {arg0})",
+    "not_active": false,
+    "reason": "Dedicated typed_pass Source-bound branch only;actual CoreRng receiver+ItemArray+String literal. No general trailing argument framework or String transport."
+  },
+  "compiler_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+    "sha256": "bd2f749a30205ef6f675fa76fa5b032f3db1aa2f629f9468e4604823ddeb523d",
+    "scope": "gated Item Array fixed signatures plus onlyCoreRng.shuffleEngine(Array,Stringliteral)"
+  }
+}

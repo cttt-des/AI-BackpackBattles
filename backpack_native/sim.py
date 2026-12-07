@@ -241,7 +241,7 @@ class NativeSimulator:
     def __init__(self, lib_path: Path | str = _DEFAULT_LIB_PATH, *, runtime_path: Path | None = None) -> None:
         self.lib = ctypes.CDLL(str(lib_path))
         self._bind_signatures()
-        self.data = runtime_data() if runtime_path is None else json.loads(Path(runtime_path).read_bytes())
+        self.data = json.loads((_ROOT / "gd_core_runtime.json").read_bytes()) if runtime_path is None else json.loads(Path(runtime_path).read_bytes())
         self.item_ids: Dict[str, int] = {}
         self.lib.gd_sim_init()
         self._register_runtime()

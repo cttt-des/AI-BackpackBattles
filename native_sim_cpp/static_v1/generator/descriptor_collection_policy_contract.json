@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "scope": "King DescriptorArray and Bagtacular literal-true DescriptorSet only",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "descriptor_collection_policy": {
+    "enabled": true,
+    "domain": "source_locked_king_array_bagtacular_true_key_set",
+    "fields": {
+      "gd_core_items/Exclusive/KingoftheBling.gd::relatedItems": {
+        "family": "descriptor_array",
+        "effective_source_sha256": "b0ab80267453add4e069bad89036eda2443905647034684703cdbd7fdc4a4a49",
+        "field_ast_sha256": "19d19317ce75538539cdf7bbeebb74ed555fc084ae9219305c981a550db32989",
+        "uses": {
+          "gd_core_items/Exclusive/KingoftheBling.gd::getRelatedItems": {
+            "method_ast_sha256": "7597f9b8672989bef588a8bc1c6172cd260eec97bb7d5758e8d830ba3afd5c99",
+            "accesses": [
+              "a0d06aa64a4dfa55ab2e9fa8c9287a5817c553384f080e42522a865062487cba"
+            ]
+          },
+          "gd_core_items/Exclusive/KingoftheBling.gd::_readyInit": {
+            "method_ast_sha256": "0ba869d77b5664768a7cd8c7858035228ace68f4f83b086b4a5a1964f1c4ab50",
+            "accesses": [
+              "a0d06aa64a4dfa55ab2e9fa8c9287a5817c553384f080e42522a865062487cba"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/KingoftheBling.gd::_readyInit": {
+            "method_ast_sha256": "0ba869d77b5664768a7cd8c7858035228ace68f4f83b086b4a5a1964f1c4ab50",
+            "writes": [
+              "c82b8d015c119de09085c1e79a19a72d53e426188def1f9570f61f7ae04a8606"
+            ]
+          }
+        },
+        "literal_ast_sha256": "69c2a72ca9a37f3be61681fed78b988c580c402fd8e2f6f8df3bc9368a55f52b",
+        "names": [
+          "Magic Ring",
+          "Amulet Unidentified",
+          "Blood Amulet"
+        ],
+        "membership_ast_sha256": []
+      },
+      "gd_core_items/Exclusive/Bagtacular.gd::affectedBagDescriptors": {
+        "family": "descriptor_set",
+        "effective_source_sha256": "d36b4a4a4ca6d649b741bac495b013c2509b17d282fd6c2057f090d68bdc1ebd",
+        "field_ast_sha256": "fa49a052d754dbc983e9ed62f83a738b6da1fed17b9c0fae77e0e48a2eb487b8",
+        "uses": {
+          "gd_core_items/Exclusive/Bagtacular.gd::canAffect_global": {
+            "method_ast_sha256": "07d85ac9c3fd520f95562842714d3ac5a0a7b656368350540f6292bbb7b1ff92",
+            "accesses": [
+              "c96dd502f44f5abdce1eb11b38a7c96d73eabd44f9a634245c0170ff70470719"
+            ]
+          },
+          "gd_core_items/Exclusive/Bagtacular.gd::_readyInit": {
+            "method_ast_sha256": "d67295756267d1ecbad78189b6908dbc9bc891a1138c9dca5274b3c8821246b7",
+            "accesses": [
+              "c96dd502f44f5abdce1eb11b38a7c96d73eabd44f9a634245c0170ff70470719"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/Bagtacular.gd::_readyInit": {
+            "method_ast_sha256": "d67295756267d1ecbad78189b6908dbc9bc891a1138c9dca5274b3c8821246b7",
+            "writes": [
+              "49406f519e817742a18edcbadba8174e84608e61d4121d8f1cb31a1ca39495da"
+            ]
+          }
+        },
+        "literal_ast_sha256": "120bdc6dac69d0a52703ca24eb30808f9be93b418421c0902c4dd81f4a8fbb2b",
+        "names": [
+          "Fanny Pack",
+          "Stamina Sack",
+          "Potion Belt",
+          "Protective Purse"
+        ],
+        "membership_ast_sha256": [
+          "79286f65cb094b4271696ba14364a8b67dcc2af307a7a6501e73bbc6d9f7f124"
+        ]
+      }
+    },
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "literal_keys_sha256": "014b42f5cbf07fc9af9322c3e8a7832435922cb5e99fef4de1ea0c07b4aa6d98",
+    "literal_ids_sha256": "2b2bf57faa68fcb60cdc926a41c784928f1d06cc5604cf63a09001b7d149c5a9",
+    "descriptor_attribute": {
+      "cpp": "h.rule_item_descriptor({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "type": "descriptor"
+    },
+    "descriptor_getter_cpp_sha256": "39e4da87fc9848e1df169d6b83d1cfd75ac6ed58ea7a60f1c2dd0b6d1634a094",
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_collections.hpp",
+        "sha256": "df0701c31c065ee2f06936cc219621f517ba8e3e25d070c254ffc1ead571d81e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+        "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+        "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+        "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      }
+    ],
+    "scope": "Null until real ready assignment;fresh headers;exact descriptor identity/order;no numeric backing exposure/collection escape"
+  },
+  "merge_actions": [
+    "Merge only descriptor_collection_policy section;do not extend existing typed_arrays families",
+    "Root Host uses exact five previously agreed descriptor collection functions;membership(DescriptorRef,DescriptorSet)",
+    "Root owns Store active-prefix reset and optional cold observation;no private descriptor observation has been claimed",
+    "C report may include descriptor_collection_policy;runtime methods/primitive tests are separate gates",
+    "Add descriptor_collections.hpp to cpp_includes;C report may pass through the policy section without new Runtime entries"
+  ],
+  "cpp_includes": [
+    "descriptor_collections.hpp"
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "CoreItem.multiplyBuffsLimit(F64,I64) with omitted availableBuffs only;private default101..107 fraction records",
+  "cpp_member_includes": [
+    "buff_fraction_atoms.inc"
+  ],
+  "requires_existing_fragments": [
+    "random_stack_atoms.inc",
+    "runtime/startup_runtime.hpp (frozen native_godot_sort.hpp)"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::multiplyBuffsLimit": {
+      "args": [
+        "f64",
+        "i64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_multiply_buffs_limit_default({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "character"
+      ]
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::multiplyBuffsLimit": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "multiplyBuffsLimit",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e3fa57c670380d06fcd8e1c9cc1295f7c4414ecc3d6305b08af17404a725cf1a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getStackFraction": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getStackFraction",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a5bc7d2a3f12a2c161463b4bbf2c488c8421ac2beb78cedb1d443bde4ecc6d85",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::giveStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreCharacter.gd::getStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreCharacter.gd::gainStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreConst.gd::getBuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getBuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreRng.gd::shuffleEngine": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "shuffleEngine",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "362b2d3d9bec4e0d12f378ae2f89af29ef13510f7c50c7f24742ba869aa0948b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreUtil.gd::DictSorter::sort": {
+      "source": "gd_core/CoreUtil.gd::DictSorter",
+      "method": "sort",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "3404466fb0148daab6937bdbae439e1276a4c71c4bf6fbb435f1488b27926c93",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    },
+    "gd_core/CoreUtil.gd::DictSorter::_init": {
+      "source": "gd_core/CoreUtil.gd::DictSorter",
+      "method": "_init",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "91e002173695bd537a2915c78264946052e276d19d35e31f52de57faf13d7568",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+          "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+        }
+      ]
+    }
+  },
+  "override_audit": {
+    "multiplyBuffsLimit": [
+      "gd_core/CoreItem.gd"
+    ],
+    "getStackFraction": [
+      "gd_core/CoreItem.gd"
+    ],
+    "giveStacks": [
+      "gd_core/CoreItem.gd"
+    ],
+    "getStacks": [
+      "gd_core/CoreBuff.gd",
+      "gd_core/CoreCharacter.gd",
+      "gd_core/CoreConst.gd"
+    ]
+  },
+  "semantics": {
+    "representation": "Seven private ordered entries replace three unobservable local Dictionaries;the default Array has distinct keys101..107,all key iteration snapshots remain same order;no returned Dictionary/Array identity is exposed",
+    "numeric": "Keep each I64 prior->Float product;ordered Float sum;round;Float min(Int limit,Float sumRounded);division;product;truncating Int guaranteed;Float overflow subtraction;Int sum;Float totalToGive-totalGiven then Int conversion. No reassociation or aggregate replacement",
+    "null": "Null target produces Null products,each Float sum assignment becomes+0,then round(+0)==0;no logging or RNG. NonNull zero sum returnsNull before division/shuffle/logging. NonNull all-zero dict from limit0 still shuffles/sorts,sets delayed,gives all7zerorows and flushes",
+    "rng_sort": "Exact Math reverse shuffle6 draws after overflow computation,even if no overflow allocation needed;then frozen gd::godot36::SortArray with DictSorter.sort Float greater-than comparator;Core chain unchanged",
+    "application": "Delayed mode2 only after completed nonNull selection;giveStacks in original101..107 insertion order;each resolves actual virtual character after prior synchronous callbacks and then uses current item.buff_power via shared rule_random_stack_give;Null parent;flush after all7 including zero rows",
+    "signals": "No blanket emits_signals[]:give may synchronously emit actual stack signals and flush consumes existing logging queue",
+    "unsupported": [
+      "third availableBuffs argument (including explicitNull) without separate overload",
+      "direct getStackFraction/returned Dict exposure",
+      "removeBuffsFraction/stealBuffsFraction",
+      "other numeric argument tags",
+      "general Dict sorting/array combinators",
+      "handwritten item leaves",
+      "Native acceptance claim"
+    ]
+  },
+  "actual_callers": [
+    "gd_core_items/Exclusive/MagicMirror.gd",
+    "gd_core_items/Exclusive/SpiritBells.gd"
+  ],
+  "merge_actions": [
+    "merge calls and all source_bindings (dependencies are validated the same as wrapper)",
+    "append buff_fraction_atoms.inc after random_stack_atoms.inc",
+    "do not open direct getStackFraction or fraction remove/steal",
+    "run necessary Native mechanism/strict corpus admission centrally before accepting"
+  ]
+}

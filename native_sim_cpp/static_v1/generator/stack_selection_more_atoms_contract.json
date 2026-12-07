@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "CoreItem.getMostStacks over authenticated flat I64 array/readonly CoreConst enum lists;fresh I64 Array return only",
+  "cpp_member_includes": [
+    "../generator/stack_selection_more_atoms.inc"
+  ],
+  "requires_existing_fragments": [
+    "array_atoms.inc",
+    "array_random_atoms.inc",
+    "scalar_views.hpp",
+    "typed_arrays.hpp"
+  ],
+  "existing_fragment_sha256": {
+    "array_atoms.inc": "97b55069c93c2f04e50a870a2ead41ce5118426de20893cf64f44737e4e39b08",
+    "array_random_atoms.inc": "1e8cee5aaf29417e956fd438944aa6a8eea9a3385845cfbc20bafb1121ad33d6",
+    "scalar_views.hpp": "9932e97fb9d6f09a55ce61a3b9a3fdf21a2994190385544c7e5b3f27432ad76c",
+    "typed_arrays.hpp": "8a79dae638792668cb536990ea3f49435dfbb8d3a14a732dbba7f172be277735"
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::getMostStacks": [
+      {
+        "args": [
+          "character",
+          "i64_array"
+        ],
+        "result": "i64_array",
+        "cpp": "h.rule_get_most_stacks_array({arg0}, {arg1})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "character",
+          "i64_enum_view"
+        ],
+        "result": "i64_array",
+        "cpp": "h.rule_get_most_stacks_enum({arg0}, {arg1})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "character",
+          "null"
+        ],
+        "result": "i64_array",
+        "cpp": "h.rule_get_most_stacks_null({arg0})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "i64_array"
+        ],
+        "result": "i64_array",
+        "cpp": "h.rule_get_most_stacks_array(no_entity, {arg1})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "i64_enum_view"
+        ],
+        "result": "i64_array",
+        "cpp": "h.rule_get_most_stacks_enum(no_entity, {arg1})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "null"
+        ],
+        "result": "i64_array",
+        "cpp": "h.rule_get_most_stacks_null(no_entity)",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::getMostStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getMostStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "888bf62738b09823a10773b15ee154372bd228699fc514f3c0968535e630ce7b",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getMostStacks",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "target",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "availableStacks",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4350,
+        "last_line": 4384,
+        "body_sha256": "d366813413af6e805545b70c04b6fcdee9462d90132f61bd973af1e3a3e13e71"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::getStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getStacks",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "buffType",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3714,
+        "last_line": 3730,
+        "body_sha256": "e677dc621b3f084d71e331caee85065787631ffadc3c9520ddc739456699d429"
+      }
+    },
+    "gd_core/CoreBuff.gd::getStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "68a6aaa56cef0923e8de322487a7263031ed37778995eade000a03b8e15ec9e4",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getStacks",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 6432,
+        "last_line": 6436,
+        "body_sha256": "173a6c72e9faf67ff964ca0ae1cab083f4af2fdf0d4bf4b6552850c867cc85c3"
+      }
+    }
+  },
+  "blocked_methods": {
+    "gd_core/CoreItem.gd::getLeastStacks": {
+      "reason": "Ordered Dictionary<I64-or-Null key,I64> result;caller mutates/iterates it. Current flat Array types cannot preserve that API.",
+      "source_binding": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "getLeastStacks",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "19522e7ceea4acd6eaa6bf0f1d7c8a7a3946a18c923b3c83dbf7cafa3891a0be",
+        "signature": {
+          "node": "FuncDecl",
+          "name": "getLeastStacks",
+          "is_static": false,
+          "params": [
+            {
+              "node": "ParamDecl",
+              "name": "numStacks",
+              "type_ann": null,
+              "default": null
+            },
+            {
+              "node": "ParamDecl",
+              "name": "target",
+              "type_ann": null,
+              "default": null
+            },
+            {
+              "node": "ParamDecl",
+              "name": "availableStacks",
+              "type_ann": null,
+              "default": null
+            }
+          ],
+          "ret_type": null
+        },
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          }
+        ],
+        "cpp_method_range": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "first_line": 4307,
+          "last_line": 4349,
+          "body_sha256": "8cc817810fd6769f6dd2202fbe721d21c00a072b406939b7ea23fc3d58f63b04"
+        }
+      },
+      "active_calls": false
+    },
+    "gd_core/CoreItem.gd::pickRandomStacks": {
+      "reason": "Ordered Dictionary result with first-pick insertion order and priority-dependent numeric count tags. Existing snapshot helper is internal,not a typed Source Dictionary.",
+      "source_binding": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "pickRandomStacks",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "fe6a89b19e86c878a4d9e7563d8042853a9dff3b1f6d52b24f4b8dc9a85012b5",
+        "signature": {
+          "node": "FuncDecl",
+          "name": "pickRandomStacks",
+          "is_static": false,
+          "params": [
+            {
+              "node": "ParamDecl",
+              "name": "stackTypes",
+              "type_ann": null,
+              "default": null
+            },
+            {
+              "node": "ParamDecl",
+              "name": "numStacks",
+              "type_ann": null,
+              "default": null
+            },
+            {
+              "node": "ParamDecl",
+              "name": "target",
+              "type_ann": null,
+              "default": null
+            },
+            {
+              "node": "ParamDecl",
+              "name": "priorityStack",
+              "type_ann": null,
+              "default": {
+                "node": "LitExpr",
+                "kind": "null",
+                "val": null
+              }
+            }
+          ],
+          "ret_type": null
+        },
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          }
+        ],
+        "cpp_method_range": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "first_line": 4245,
+          "last_line": 4288,
+          "body_sha256": "61402db15b9bfa7b1a476d4f3a12189b17116c9ece5322bbfe228ffd22bffa47"
+        }
+      },
+      "active_calls": false
+    },
+    "gd_core/CoreItem.gd::useRandomBuffs": {
+      "reason": "LiteralNull or fresh Array<EventId-or-Null>,not ItemArray/I64Array. Empty picked returns before delayed mode;nonnull array retains every returned Null event slot.",
+      "source_binding": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "useRandomBuffs",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "7ae1af487c579573d2b5ffb75afde088d15e95eeb09d9c3b0a8e1c565c7e54d1",
+        "signature": {
+          "node": "FuncDecl",
+          "name": "useRandomBuffs",
+          "is_static": false,
+          "params": [
+            {
+              "node": "ParamDecl",
+              "name": "numBuffs",
+              "type_ann": null,
+              "default": null
+            },
+            {
+              "node": "ParamDecl",
+              "name": "triggerEvent",
+              "type_ann": null,
+              "default": {
+                "node": "LitExpr",
+                "kind": "null",
+                "val": null
+              }
+            },
+            {
+              "node": "ParamDecl",
+              "name": "availableBuffs",
+              "type_ann": null,
+              "default": {
+                "node": "LitExpr",
+                "kind": "null",
+                "val": null
+              }
+            }
+          ],
+          "ret_type": null
+        },
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          }
+        ],
+        "cpp_method_range": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "first_line": 4645,
+          "last_line": 4672,
+          "body_sha256": "90d82b9b1046a1873b7b2a9cc9f8fd86cefd5ec7ad22546991c6f291b2a7af32"
+        }
+      },
+      "active_calls": false
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      },
+      "gd_core/CoreBuff.gd": {
+        "repository_sha256": "fc37ca3390aa9480e058fb3e50aeb4eab000f833133dfcb519a06662fbfbf526",
+        "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "adapted": true
+      },
+      "gd_core_items/Exclusive/Bewitchment.gd": {
+        "repository_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+        "effective_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+        "adapted": false
+      },
+      "gd_core_items/CorruptedArmor.gd": {
+        "repository_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+        "effective_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Cupcake.gd": {
+        "repository_sha256": "1b58ef0d5d8aec3cf820ebae23efd179b99978aee531829e95ea4531172acd3b",
+        "effective_sha256": "1b58ef0d5d8aec3cf820ebae23efd179b99978aee531829e95ea4531172acd3b",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/CupcakeDragon.gd": {
+        "repository_sha256": "d6e171d0f4abdd1b6b22d93bc2e95b5a9ca8b46bda9cc5a77b98da2252c9d798",
+        "effective_sha256": "d6e171d0f4abdd1b6b22d93bc2e95b5a9ca8b46bda9cc5a77b98da2252c9d798",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Ghost.gd": {
+        "repository_sha256": "c31bb30d7910a209db0a65170bdadf39580aadf8312ceff4bd0dc83c53bfb660",
+        "effective_sha256": "c31bb30d7910a209db0a65170bdadf39580aadf8312ceff4bd0dc83c53bfb660",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/WandofDissonance.gd": {
+        "repository_sha256": "b3f543ec8912bbf04667ed26679aef0933fcf8d132ec0fd7b84a9599e411ee3f",
+        "effective_sha256": "b3f543ec8912bbf04667ed26679aef0933fcf8d132ec0fd7b84a9599e411ee3f",
+        "adapted": false
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/stack_selection_more_atoms.inc",
+    "sha256": "b084819bf686afd2f8a34ee1596fb8a94777b535ac3a43cf4e795e95c7870a93"
+  },
+  "source_semantics": {
+    "snapshot": "Complete ordered snapshot precedes result Array allocation. Duplicate I64 keys overwrite count without moving first insertion position. The shared helper captures input length/live slots;fixed Character.getStacks has no callback/RNG/mutation.",
+    "tags": "Known current stacks and maxStacks remain I64. Equality of two I64 is exact;ordering follows numeric::gt (both convert to F64,including values beyond2^53). Missing keys/Null target remain actual Null and never compare equal to Int0.",
+    "ordering": "maximum starts Int0. All known zero stacks tie;negative-only or missing-only input returns fresh empty Array. Clear/append preserve exact source order. This helper never chooses a random element or performs a shuffle.",
+    "arrays": "I64 input aliases the existing array header and is not modified. Returned Array is a fresh existing battle Store node,never a borrowed candidate buffer. No Array identity/equality/general reflection API is added.",
+    "enum_projection": "Authenticated CoreConst readonly list view uses the existing fresh IntArray projection before the shared snapshot;the temporary input cannot escape. This adds one actual Array copy/allocation and does not claim a performance benefit.",
+    "null_available": "getMostStacks has no default list. Direct Null availableStacks foreach has zero entries;return a fresh nonnull empty Array. Do not reuse array_random wrapper Null=>101..107 default here.",
+    "null_target": "Known I64 keys snapshot Null counts;all skip. The result is fresh empty Array,not successful I64 zero or a fabricated positive candidate.",
+    "scope": "Only lexical CoreItem method bindings and exact Character-or-Null producers. No foreign Character subclass/reflection,non-I64 elements,or generic Dictionary/EventArray support."
+  },
+  "override_audit": {
+    "getMostStacks_definitions": [
+      "gd_core/CoreItem.gd"
+    ],
+    "getLeastStacks_definitions": [
+      "gd_core/CoreItem.gd"
+    ],
+    "pickRandomStacks_definitions": [
+      "gd_core/CoreItem.gd"
+    ],
+    "useRandomBuffs_definitions": [
+      "gd_core/CoreItem.gd"
+    ],
+    "full_item_codegen_scan": false,
+    "method_name_only_fixed_sources": 663
+  },
+  "merge_obligations": [
+    "Add the new CoreItem.getMostStacks overload list;there is no existing active call row to replace. Keep existing dependency proof records.",
+    "Require existing typed_arrays flat i64 family and authenticated CoreConst fresh-enum producer guard. No new compiler type or fallback.",
+    "Include fragment after array_atoms.inc/array_random_atoms.inc and before generated rules instantiate it.",
+    "Do not mark Bewitchment/CorruptedArmor/Ghost closed:their actual Dictionary/EventArray consumers remain blocked. CupcakeDragon also requires its real shuffleEngine consumer;this package does not bind it.",
+    "Do not add these blocked methods to calls or reinterpret their results as ordinary I64 arrays."
+  ],
+  "minimum_checks": [
+    "all-zero tie and duplicate key first insertion order",
+    "negative and missing-only candidates yield fresh empty result",
+    "Null target/Null available remain distinct from default buffs list",
+    "I64 ordering at2^53 vs exact equality",
+    "actual CupcakeDragon shuffle and following pick stay separate Core/math streams if later admitted"
+  ],
+  "pure_validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_codegen_scan": false,
+    "method_definition_audit_only": true,
+    "source_bindings_and_models_checks": 51,
+    "differential_fixtures": 10,
+    "compiler_source_binding_validation": true,
+    "typed_method_probes": [
+      "fresh CoreConst enum view",
+      "literalNull target/available",
+      "actual IntArray duplicate list"
+    ]
+  }
+}

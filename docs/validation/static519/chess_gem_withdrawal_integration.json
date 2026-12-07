@@ -1,0 +1,542 @@
+{
+  "status": "User game-domain correction integrated;no business Source changed",
+  "Main_sha256": "109ac905b8f632a3eabb7d7474c1adf0f3db78ca0310e3176bbefa5918dd6f8e",
+  "remade": [
+    "artifact_fatigue_policy",
+    "card_chain_policy",
+    "card_counts_policy",
+    "cold_shop_ready_policy",
+    "fullbody_truth_policy",
+    "laboratory_policy",
+    "prismatic_source_policy",
+    "pumpkin_descriptor_policy",
+    "serpent_mana_stack_policy",
+    "ultima_source_policy"
+  ],
+  "withdrawal": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess_gem_runtime_withdrawal.json",
+    "sha256": "5040001fc50e8a2ec57c3d4e903d8dbdfcc19ed1bd19ecf3349ec34944a77802"
+  },
+  "archive": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess_gem_withdrawal_metadata_before.zip",
+    "sha256": "6bc65f1c830d48b4c3fb40d43d2a30618a981ad350ff8bb38f05e68fb2577051"
+  },
+  "refreshed": [
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\acorn_ace_contract.json",
+      "locations": [
+        "/acorn_ace_projection/refs/5"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\artifact_fatigue_contract.json",
+      "locations": [
+        "/artifact_published_fatigue/files/1",
+        "/artifact_published_fatigue/files/10"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\bomb_stack_contract.json",
+      "locations": [
+        "/bomb_stack_consumer/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\card_counts_contract.json",
+      "locations": [
+        "/card_counts/files/native_sim_cpp/static_v1/generator/card_chain_policy.py"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\chain_whip_connection_contract.json",
+      "locations": [
+        "/chain_whip_opponent_buffs/files/10"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\character_reincarnate_contract.json",
+      "locations": [
+        "/character_reincarnate_consumers/refs/4"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\cold_shop_ready_contract.json",
+      "locations": [
+        "/cold_shop_ready_projection/files/native_sim_cpp/static_v1/runtime/core_runtime.hpp"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\combat_tail_contract.json",
+      "locations": [
+        "/source_bindings/character::changeTypedDamageFactor/frozen_cpp/4",
+        "/source_bindings/item::purgeDamage/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::changeTypedDamageFactor/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::changeEffectDamageFactor/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::cleanse/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::_init/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreItem.gd::purgeDamage/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreItem.gd::spawnLabel/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreItem.gd::setup/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core_items/Gems/Gem.gd::character/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreDamageSource.gd::hasType/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreCombatLog.gd::snapshotItemTooltipStat/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreCombatLog.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreHooks.gd::snapshotItemTooltipStat/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreHooks.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/dependency_source_bindings/gd_core/CoreHooks.gd::spawnLabelOnItem/frozen_cpp/4",
+        "/combat_tail_consumers/source_bindings/character::changeTypedDamageFactor/frozen_cpp/4",
+        "/combat_tail_consumers/source_bindings/item::purgeDamage/frozen_cpp/4",
+        "/combat_tail_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::character/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::opponent/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::setup/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCombatLog.gd::snapshotItemTooltipStat/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreHooks.gd::snapshotItemTooltipStat/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::changeTypedDamageFactor/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::changeEffectDamageFactor/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::cleanse/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::_init/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::purgeDamage/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::spawnLabel/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core_items/Gems/Gem.gd::character/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreDamageSource.gd::hasType/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCombatLog.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreHooks.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreHooks.gd::spawnLabelOnItem/frozen_cpp/4",
+        "/combat_tail_consumers/primitive_files/4"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\context_bool_contract.json",
+      "locations": [
+        "/source_context_bool/runtime_cpp/1"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\dark_lantern_damage_contract.json",
+      "locations": [
+        "/dark_lantern_min_damage/refs/4"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\fullbody_truth_contract.json",
+      "locations": [
+        "/fullbody_active_truth/frozen_files/0",
+        "/fullbody_active_truth/implementation_files/8"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\host_contract.json",
+      "locations": [
+        "/source_bindings/gd_core/CoreBuff.gd::changeCurrentLogShowLabel/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreCharacter.gd::useStamina/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/source_bindings/gd_core/CoreItem.gd::setup/frozen_cpp/5",
+        "/source_bindings/gd_core/CoreCombatLog.gd::snapshotItemTooltipStat/frozen_cpp/5",
+        "/source_bindings/gd_core/CoreHooks.gd::snapshotItemTooltipStat/frozen_cpp/5",
+        "/source_bindings/gd_core/CoreItem.gd::isClassItem/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreItemData.gd::isClassItem/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreItemData.gd::isAvailableFor/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreItem.gd::connectToCharacterBuffs/frozen_cpp/28",
+        "/source_bindings/gd_core/CoreEventBus.gd::flushLoggingQueue/frozen_cpp/36",
+        "/source_bindings/character::changeTypedDamageFactor/frozen_cpp/4",
+        "/source_bindings/item::purgeDamage/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreCharacter.gd::changeTypedDamageFactor/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreCharacter.gd::changeEffectDamageFactor/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreCharacter.gd::cleanse/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreCharacter.gd::_init/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreItem.gd::purgeDamage/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreItem.gd::spawnLabel/frozen_cpp/4",
+        "/source_bindings/gd_core_items/Gems/Gem.gd::character/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreDamageSource.gd::hasType/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreCombatLog.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreHooks.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/source_bindings/gd_core/CoreHooks.gd::spawnLabelOnItem/frozen_cpp/4",
+        "/source_bindings/character::changeSpikesCritChancePercent/frozen_cpp/8",
+        "/source_bindings/inventory::changeBuffAmplification_allItems/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::changeSpikesCritChancePercent/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::_init/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::cleanse/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::applySpikes/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreGrid.gd::changeBuffAmplification_allItems/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreGrid.gd::getItemsAndGems/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreDamageSource.gd::addCritChancePercent/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreDamageSource.gd::getCritChancePercent/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreDamageSource.gd::setDamage/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::changeAmplificiationChancePercent/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getGemsNoNull/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::setup/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::character/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getChance/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getChance2/frozen_cpp/8",
+        "/source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getNumAffectedItems/frozen_cpp/8",
+        "/source_bindings/gd_core/CoreEventBus.gd::connectEvent/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreEventBus.gd::emitEvent/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreEventBus.gd::emitAndLog/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreEventBus.gd::queueSignal/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreBuff.gd::init/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreBuff.gd::gainStacks/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreBuff.gd::gainTemporary/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreBuff.gd::onTimeout/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreCombatLog.gd::createEvent_Stack/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreCombatLog.gd::createEvent_StackTimeout/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreCombatLog.gd::createEvent_StackTemporary/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreCombatLog.gd::createEvent/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreEvent.gd::_init/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreEvent.gd::getType/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreEvent.gd::getParam/frozen_cpp/27",
+        "/source_bindings/gd_core/CoreCharacter.gd::gainStamina/frozen_cpp/27",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onDealtDamage/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onDealtDamage/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPreDealDamage_early/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPreDealDamage_early/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPrepare/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPrepare/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::attack/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::attack/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::doCooldownEffect/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::doCooldownEffect/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Item.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Item.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::tryUseMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::tryUseMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::useMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::useMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::addBonusDamage/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::addBonusDamage/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::inflictPoison/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::inflictPoison/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::character/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::character/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::opponent/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::opponent/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::getMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::getMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useStacks/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useStacks/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::loseStacks/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::loseStacks/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::changeCurrentLogShowLabel/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::changeCurrentLogShowLabel/frozen_cpp/16",
+        "/stat_display_override_prefix_source/implementation/5",
+        "/source_context_bool/runtime_cpp/1",
+        "/acorn_ace_projection/refs/5",
+        "/speak_animals_projection/refs/6",
+        "/rat_source_factory/cpp_refs/1",
+        "/recombobulator_cache_projection/refs/5",
+        "/character_reincarnate_consumers/refs/4",
+        "/dark_lantern_min_damage/refs/4",
+        "/ring_cold_projection/refs/2",
+        "/ring_typed_bridge/references/7",
+        "/ring_typed_bridge/references/10",
+        "/steal_stack_consumer/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/steal_stack_consumer/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/bag_null_truth_projection/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/priority_steal_consumer/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/priority_steal_consumer/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/character_tail_consumers/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/character_tail_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/rope_ledger_consumer/refs/6",
+        "/combat_tail_consumers/source_bindings/character::changeTypedDamageFactor/frozen_cpp/4",
+        "/combat_tail_consumers/source_bindings/item::purgeDamage/frozen_cpp/4",
+        "/combat_tail_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::setup/frozen_cpp/5",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCombatLog.gd::snapshotItemTooltipStat/frozen_cpp/5",
+        "/combat_tail_consumers/dependencies/gd_core/CoreHooks.gd::snapshotItemTooltipStat/frozen_cpp/5",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::changeTypedDamageFactor/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::changeEffectDamageFactor/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::cleanse/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCharacter.gd::_init/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::purgeDamage/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreItem.gd::spawnLabel/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core_items/Gems/Gem.gd::character/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreDamageSource.gd::hasType/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreCombatLog.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreHooks.gd::snapshotCharacterStat/frozen_cpp/4",
+        "/combat_tail_consumers/dependencies/gd_core/CoreHooks.gd::spawnLabelOnItem/frozen_cpp/4",
+        "/combat_tail_consumers/primitive_files/4",
+        "/mr_struggles_consumers/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/mr_struggles_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/spike_inventory_consumers/files/8",
+        "/perpetuum_consumers/primitive_files/15",
+        "/thunder_count_consumers/primitive_files/12",
+        "/fullbody_active_truth/frozen_files/0",
+        "/fullbody_active_truth/implementation_files/8",
+        "/random_stack_consumers/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/random_stack_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/random_stack_consumers/files/12",
+        "/pumpkin_descriptor_projection/implementation_files/4",
+        "/cold_shop_ready_projection/files/native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "/bomb_stack_consumer/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/ice_lethal_consumer/getter_source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/ice_lethal_consumer/getter_source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/thor_owned_effect_source/files/5",
+        "/thor_owned_effect_source/files/6",
+        "/artifact_published_fatigue/files/1",
+        "/artifact_published_fatigue/files/10",
+        "/serpent_mana_stack/frozen_cpp/5",
+        "/serpent_mana_stack/frozen_cpp/16",
+        "/serpent_mana_stack/files/1",
+        "/chain_whip_opponent_buffs/files/10",
+        "/laboratory_source/files/7",
+        "/laboratory_source/files/16",
+        "/prismatic_source/files/8",
+        "/prismatic_source/files/18",
+        "/ultima_source/files/8",
+        "/ultima_source/files/18",
+        "/card_counts/files/native_sim_cpp/static_v1/generator/card_chain_policy.py"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\ice_lethal_contract.json",
+      "locations": [
+        "/ice_lethal_consumer/getter_source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/ice_lethal_consumer/getter_source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\laboratory_contract.json",
+      "locations": [
+        "/laboratory_source/files/7",
+        "/laboratory_source/files/16"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\mr_struggles_contract.json",
+      "locations": [
+        "/mr_struggles_consumers/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/mr_struggles_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\perpetuum_contract.json",
+      "locations": [
+        "/dependency_source_bindings/gd_core/CoreItem.gd::isClassItem/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreItemData.gd::isClassItem/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreItemData.gd::isAvailableFor/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreItem.gd::connectToCharacterBuffs/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEventBus.gd::connectEvent/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEventBus.gd::emitEvent/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEventBus.gd::emitAndLog/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEventBus.gd::flushLoggingQueue/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEventBus.gd::queueSignal/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreBuff.gd::init/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreBuff.gd::gainStacks/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreBuff.gd::gainTemporary/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreBuff.gd::changeCurrentLogShowLabel/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreBuff.gd::onTimeout/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCombatLog.gd::createEvent_Stack/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCombatLog.gd::createEvent_StackTimeout/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCombatLog.gd::createEvent_StackTemporary/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCombatLog.gd::createEvent/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEvent.gd::_init/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEvent.gd::getType/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreEvent.gd::getParam/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::_init/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::useStamina/frozen_cpp/15",
+        "/dependency_source_bindings/gd_core/CoreCharacter.gd::gainStamina/frozen_cpp/15",
+        "/perpetuum_consumers/primitive_files/15"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\prismatic_source_contract.json",
+      "locations": [
+        "/prismatic_source/files/8",
+        "/prismatic_source/files/18"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\pumpkin_descriptor_contract.json",
+      "locations": [
+        "/pumpkin_descriptor_projection/implementation_files/4"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\random_stacks_contract.json",
+      "locations": [
+        "/random_stack_consumers/source_bindings/gd_core/CoreItem.gd::character/frozen_cpp/18",
+        "/random_stack_consumers/source_bindings/gd_core/CoreItem.gd::opponent/frozen_cpp/18",
+        "/random_stack_consumers/files/12"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\rat_source_factory_contract.json",
+      "locations": [
+        "/rat_source_factory/cpp_refs/1"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\recombobulator_contract.json",
+      "locations": [
+        "/recombobulator_cache_projection/refs/5"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\ring_projection_contract.json",
+      "locations": [
+        "/ring_cold_projection/refs/2"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\rope_ledger_contract.json",
+      "locations": [
+        "/rope_ledger_consumer/refs/6"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\serpent_mana_stack_contract.json",
+      "locations": [
+        "/serpent_mana_stack/frozen_cpp/5",
+        "/serpent_mana_stack/frozen_cpp/16",
+        "/serpent_mana_stack/files/1",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onDealtDamage/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onDealtDamage/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPreDealDamage_early/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPreDealDamage_early/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPrepare/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Exclusive/SerpentStaff.gd::onPrepare/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::attack/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::attack/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::doCooldownEffect/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::doCooldownEffect/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Weapon.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Item.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core_items/Item.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::_readyInit/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::_readyInit/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::tryUseMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::tryUseMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::useMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::useMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::addBonusDamage/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::addBonusDamage/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::inflictPoison/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::inflictPoison/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::character/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::character/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::opponent/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreItem.gd::opponent/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::getMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::getMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useMana/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useMana/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useStacks/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreCharacter.gd::useStacks/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::loseStacks/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::loseStacks/frozen_cpp/16",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::changeCurrentLogShowLabel/frozen_cpp/5",
+        "/source_bindings/serpent_mana_stack::gd_core/CoreBuff.gd::changeCurrentLogShowLabel/frozen_cpp/16"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\speak_animals_contract.json",
+      "locations": [
+        "/speak_animals_projection/refs/6"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\spike_inventory_contract.json",
+      "locations": [
+        "/source_bindings/character::changeSpikesCritChancePercent/frozen_cpp/8",
+        "/source_bindings/inventory::changeBuffAmplification_allItems/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::changeSpikesCritChancePercent/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::_init/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::cleanse/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreCharacter.gd::applySpikes/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreGrid.gd::changeBuffAmplification_allItems/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreGrid.gd::getItemsAndGems/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreDamageSource.gd::addCritChancePercent/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreDamageSource.gd::getCritChancePercent/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreDamageSource.gd::setDamage/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::changeAmplificiationChancePercent/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getGemsNoNull/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::setup/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::character/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getChance/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getChance2/frozen_cpp/8",
+        "/dependency_source_bindings/spike_inventory_consumers::gd_core/CoreItem.gd::getNumAffectedItems/frozen_cpp/8",
+        "/spike_inventory_consumers/files/8"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\stat_display_prefix_atoms_contract.json",
+      "locations": [
+        "/stat_display_override_prefix_source/implementation/5"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\thor_source_contract.json",
+      "locations": [
+        "/thor_owned_effect_source/files/5",
+        "/thor_owned_effect_source/files/6"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\thunder_count_contract.json",
+      "locations": [
+        "/thunder_count_consumers/primitive_files/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::countItemsInAffectedCells_cached/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::getOwnOrPlayerInventory/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::getAffectedCellsInInventory_cached/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::cacheAffectedCells/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::cacheAffectedItemsForCombat/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::getAffectedItems/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::onItemAdded/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::isItemAffected/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::addSpeed/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::reduceSpeed/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::character/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreItem.gd::getAffectedCells_noRotate/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreGrid.gd::countItemsInCells/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreGrid.gd::addItem/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreGrid.gd::addItemCells/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreGrid.gd::getItemsInCells/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreUtil.gd::dictAdd/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreCombatLog.gd::snapshotItemTooltipStat/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core/CoreHooks.gd::snapshotItemTooltipStat/frozen_cpp/12",
+        "/dependency_source_bindings/thunder_count_consumers::gd_core_items/Gems/Gem.gd::character/frozen_cpp/12"
+      ]
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\ultima_source_contract.json",
+      "locations": [
+        "/ultima_source/files/8",
+        "/ultima_source/files/18"
+      ]
+    }
+  ],
+  "historical_refs": [
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\context_atoms_contract.json",
+      "location": "/source_evidence/7"
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\dict_atoms_contract.json",
+      "location": "/implementation/3"
+    },
+    {
+      "path": "native_sim_cpp\\static_v1\\generator\\dynamic_type_atoms_contract.json",
+      "location": "/implementation_dependencies/2"
+    }
+  ],
+  "old_whole519_report_preserved": true,
+  "old_12_and45_target_evidence_reused": true,
+  "Compiler": 0,
+  "Native": 0
+}

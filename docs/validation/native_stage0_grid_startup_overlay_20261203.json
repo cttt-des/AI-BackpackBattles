@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "status": "isolated_source_overlay_prepared_not_built_not_run",
+  "purpose": "Correct the source-defined FrameGrid60Hz TRAINING Activate startup timer boundary; do not adjust exported ticks or tune a statistical metric.",
+  "protected_original": {
+    "path": "native_sim_cpp/stage0/core_des.inc",
+    "sha256": "5d8a1f3a77a7c82a91525490062e932d9947fa03cef252726fd703b067b03755",
+    "unchanged": true
+  },
+  "overlay": {
+    "path": "native_sim_cpp/stage0/grid_startup_fix/core_des.inc",
+    "sha256": "9106e212ca946b7bd4e1ea5da4f90d6133d313c442c0dd57877bcce57785a03e",
+    "managed_destination": "<NEW_MANAGED_SOURCE_COPY>/core_des.inc"
+  },
+  "fixture": {
+    "path": "native_sim_cpp/stage0/grid_startup_fix/startup_delay_tests.cpp",
+    "sha256": "c5e5f3e3e0607b1a7fb37d545a8d60fdb851724e0d42100a92b03770c0ebf901",
+    "status": "text_only_not_compiled",
+    "reference": "Existing shared visual::Runtime.call_delayed_host/flush_timed queue, not a mirrored recurrence and not an actual DLL differential."
+  },
+  "protected_source_sha256": {
+    "native_sim_cpp/stage0/core_runtime.hpp": "a6856568ab89f9fd22fc6dd61576134fa8faeb86347a88f2ff1a2caeeb1caf35",
+    "native_sim_cpp/stage0/core_frame.inc": "66a8e796d5394d70019808d0f212316868f3be915cd67f916c9789db46d68966",
+    "native_sim_cpp/stage0/core_des.inc": "5d8a1f3a77a7c82a91525490062e932d9947fa03cef252726fd703b067b03755",
+    "native_sim_cpp/stage0/kernel_api.cpp": "7a17f0d56cfef4753f41f677183a0748746fc2c8ec6eea3943be7f6495890763",
+    "native_sim_cpp/stage0/kernel_observation.hpp": "8b0e64a0d2d68577a64f54e11c3cdc2d5c164200a390d1bdc485e18f11036c26",
+    "native_sim_cpp/stage0/finite_contract.hpp": "2907ee5e569e0664ce611fa4fba44dfbb3537d3c0c2af01d5f0bc1d8d3768b36",
+    "native_sim_cpp/stage0/construction.hpp": "3e1ccddf06820ab46b40580a1904d4f774c7b7fdebb140cf8fa02db0ebbfd25d",
+    "native_sim_cpp/stage0/lifecycle.hpp": "bf66831c4c91e347bf3bb55dc22658a68e509e8dae3a0883d78d85a39646c702",
+    "native_sim_cpp/stage0/item_rules.hpp": "8e74649ea240c6197dfdf6a7d5d464d752242dc3984c5eba044f0e23c29da3c7",
+    "native_sim_cpp/stage0/battle_state.hpp": "508953da105aa84917425781887164cbbd62b556fca335ba9e1e85e4d8d6c032",
+    "native_sim_cpp/stage0/packed_input.hpp": "8808bc7b0b8b45f18f5eae0aca6bd13e95e0ec5036c7ad7543d38b18fe69821d",
+    "native_sim_cpp/stage0/event_runtime.hpp": "d333c996679c8e5e0408c4a549b13f2cc917ea7fd365d05291b0587eef2b1670",
+    "native_sim_cpp/stage0/buff_runtime.hpp": "c765232d9e8d38496613b7ecffe5782a35367eb23c6db495d445da7a723a83ec",
+    "native_sim_cpp/stage0/damage_runtime.hpp": "166779e45c7aa1b1f3aa83a7448781f5082cc937b2d66c5821e10da2750ec9cf",
+    "native_sim_cpp/stage0/frame_runtime.hpp": "fa97c3ec04a3be220f987002ffe89314532c53c6e6146ce3828819ee7a948f13",
+    "native_sim_cpp/stage0/des_runtime.hpp": "e6e92dea5e3f7ac0e717e8dcd9a29003e184a6de47b84afb4eb0a91d8364896e",
+    "native_sim_cpp/stage0/startup_runtime.hpp": "35d048153d865783ed073e0abfeebe998dc095f5d4454d395d68baeadd66205c",
+    "native_sim_cpp/stage0/visual_runtime.hpp": "034b39a598b0d74f1a5b45dc26465341dc8aeb9d5954d03fe3aed0177e0bdadc",
+    "native_sim_cpp/stage0/kernel_result.hpp": "eca70c2f4ccff2196d33b2ae69690157283b09dc85eb92e9728beeb45b4b319c",
+    "native_sim_cpp/stage0/compact_events.hpp": "a0446784b90f0e7e27886316dc723d2c417167e32c8b0ac01091b23f19dc290a",
+    "native_sim_cpp/stage0/rng.hpp": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+  },
+  "protected_source_files_unchanged": 21,
+  "allowlisted_diff_groups": [
+    "One introductory isolated-overlay comment.",
+    "Add bounded static GridStartupStatus/GridStartupExpiry/grid_startup_expiry preparation helper inside Runtime; no new instance fields or business-rule copy.",
+    "In des_schedule only, replace the ideal deadline for FrameGrid60Hz && state.training_start with the derived original FP32 queue expiry step times exact grid_delta. The ContinuousTime and nontraining expressions remain des_clock+delay."
+  ],
+  "reverse_allowlisted_edits_recovers_original_text": true,
+  "native_execution": false,
+  "compilation_performed": false,
+  "timing_samples": 0,
+  "candidate_accepted": false,
+  "production_deployed": false,
+  "source_evidence": [
+    {
+      "source": "native_sim_cpp/stage0/visual_runtime.hpp:230",
+      "fact": "The original native_scene_delays queue ages each stored delay using left=f32(left-physics_delta) on every call; expiry is strict left<0. Snapshot/compaction keeps same-frame append tails unaged."
+    },
+    {
+      "source": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp:571",
+      "fact": "Training start schedules Clash at1.0 and activateItems at COMBAT_DELAY2.5 through CoreContext.callDelayed."
+    },
+    {
+      "source": "native_sim_cpp/stage0/core_frame.inc:30",
+      "fact": "Strict A training routes these callbacks to the original shared visual Host queue; B routes training callbacks to des_schedule."
+    },
+    {
+      "source": "native_sim_cpp/stage0/des_runtime.hpp:172",
+      "fact": "Original B1 quantizes ideal absolute deadlines with Inclusive>= for Startup. That produces150 preparation frames for2.5 seconds, unlike the original FP32 training queue's151."
+    },
+    {
+      "source": "native_sim_cpp/stage0/kernel_observation.hpp:27",
+      "fact": "end_frame directly observes BattleResult.ticks; extract uses frames.driver_ticks. B1's old reported150+activeTicks agrees with its actual old startup clock; this is not a seconds/frame field mixup."
+    }
+  ],
+  "small_existing_raw_evidence": {
+    "v063_rows": "output/_v1110/native_perf50/stage0_impl_finite_20261203/statistics_fixed_v2/rows/mirror_170_170_v063.jsonl",
+    "candidate_rows": "output/_v1110/native_perf50/stage0_impl_finite_20261203/statistics_completion_v2/rows/mirror_170_170_{A,B1}.jsonl",
+    "observed_prefix": [
+      {
+        "mode": "v063/A",
+        "seed": 0,
+        "combat_time_s": 25.283334651961923,
+        "ticks": 1668,
+        "active_frames": 1517,
+        "preparation_frames": 151
+      },
+      {
+        "mode": "v063/A",
+        "seed": 1,
+        "combat_time_s": 26.00000135600567,
+        "ticks": 1711,
+        "active_frames": 1560,
+        "preparation_frames": 151
+      },
+      {
+        "mode": "v063/A",
+        "seed": 42,
+        "combat_time_s": 25.26666798442602,
+        "ticks": 1667,
+        "active_frames": 1516,
+        "preparation_frames": 151
+      },
+      {
+        "mode": "B1_old",
+        "seed": 0,
+        "combat_time_s": 26.00000135600567,
+        "ticks": 1710,
+        "active_frames": 1560,
+        "preparation_frames": 150
+      },
+      {
+        "mode": "B1_old",
+        "seed": 1,
+        "combat_time_s": 25.516667997464538,
+        "ticks": 1681,
+        "active_frames": 1531,
+        "preparation_frames": 150
+      },
+      {
+        "mode": "B1_old",
+        "seed": 42,
+        "combat_time_s": 26.00000135600567,
+        "ticks": 1710,
+        "active_frames": 1560,
+        "preparation_frames": 150
+      }
+    ],
+    "old_report_end_frame_mean_difference": -1.012939453125,
+    "old_report_combat_time_mean_difference_in_frame_units": -0.012939453125,
+    "old_report_end_frame_cdf_D": 0.590240478515625,
+    "interpretation": "The additional -1 preparation-frame offset is source-founded. A lattice CDF can reject a constant one-frame shift even when combat_time excludes startup and passes. This does not authorize changing CDF margins, deleting end_frame, relabeling old rows, or assuming the new candidate passes."
+  },
+  "semantic_contract": {
+    "supported_scope": "Nineteen selected full-inventory item/gem kinds. Only FrameGrid60Hz training Startup preparation delays scheduled by frame::start are changed.",
+    "initial_left": "visual::f32(delay), matching original native_scene_delays insertion.",
+    "step": "left=visual::f32(left-des::grid_delta), exact shared float32 PHYSICS_DELTA.",
+    "expiry": "First preparation step with left<0; equality zero stays pending.",
+    "known_boundaries": {
+      "zero": 1,
+      "negative_zero": 1,
+      "half_second": 30,
+      "one_second": 61,
+      "activation_two_point_five": 151,
+      "exact_delta": 2
+    },
+    "negative_or_nonfinite": "Explicit helper status, never fabricated expiry. Values above finite float32 max are rejected BEFORE narrowing, avoiding an out-of-range float conversion.",
+    "failure_mapping": "Helper non_finite maps to existing des::Error::NonFinite; other preparation failure maps to existing ClockOverflow. Existing des_schedule finite/negative/callback-capacity guards remain.",
+    "B1_clock": "Actual Startup deadline is moved to the real original queue expiry grid step; des_activation_tick, activation clock, subsequent timers/context clocks and real completed virtual ticks derive from that event. No ticks+1 output adjustment exists.",
+    "B2_clock": "ContinuousTime keeps the explicitly defined continuous threshold Startup deadlines, including2.5 seconds. It is not quantized to make a statistical metric pass.",
+    "nontraining": "Keeps original des_clock+delay and existing B1 Inclusive quantization; native nontraining countdown differs from training's FP32 delayed queue.",
+    "scheduler_and_rules": "des_runtime.hpp and every item/damage/buff/common rule remain unchanged. No full physicsTick loop, RNG draw, callback or combat work runs inside the new expiry helper.",
+    "same_deadline_order": "Original Startup registration order and scheduler phase/source ordering are unchanged."
+  },
+  "preparation_resource_bounds": {
+    "maximum_steps_per_helper": 4096,
+    "caller_cannot_raise_limit": true,
+    "maximum_queued_startup_callbacks": 8,
+    "absolute_preparation_step_upper_bound": 32768,
+    "actual_selected_training_callbacks": 2,
+    "actual_selected_preparation_steps": 212,
+    "cost_interpretation": "These are bounded arithmetic work counts, not performance estimates. Every new operation must be charged in candidate end-to-end timing. The limit is a support boundary, not silent truncation or a frame-driven battle fallback."
+  },
+  "fixture_checks": [
+    "Known2.5->151,1.0->61,.5->30; zero/-zero; exact delta and immediately adjacent FP32 values.",
+    "Negative/NaN/Inf and finite-double-to-float overflow rejection; zero/raised work limit; insufficient29-step .5 budget; exact30-step budget; large delay step-limit rejection.",
+    "Reference the existing shared FP32 queue directly for all supported boundary samples.",
+    "Same-deadline insertion order and callback-appended zero-delay tail waiting until the next queue pass.",
+    "No whole battle, DLL differential, statistical acceptance or timing claim."
+  ],
+  "required_new_candidate_work": [
+    "After current formal timing releases the native owner, create a NEW managed source copy, authenticate all protected source hashes, copy only this overlay over that COPY's core_des.inc, and preserve pre/post overlay identity. Never overwrite the repository original or any old candidate/receipt.",
+    "Compile and execute the provided fixture with the original shared headers and overlaid managed copy. A non-overlaid source copy lacks the helper and must not masquerade as this fixture.",
+    "Build a NEW identified B1 DLL. Validate actual full fixed inventory/socket/geometry and genuine natural closure, expected151-frame training activation, active/timer/fatigue/reentry order, complete results/metrics/events, deterministic repeats, both RNG streams and MXCSR.",
+    "Keep unchanged97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac for strict A and existing B2 if those remain the chosen references; bind each backend DLL separately in the NEW collector/statistical scope. Do not claim one shared old candidate identity covers new B1.",
+    "The already identified health_override packing defect must be fixed and checked in a separate explicit input/producer revision. Verify actual packed/decoded health for all three distinct variants before any new collection. The old three labels all represented170/170 and are not three-variant coverage.",
+    "Use the same frozen seed schedule/N/metrics/margins/interval algorithms; preserve old rejection and resource receipts. A changed startup clock requires actual new native observations, not an algebraic+1 transformation of old raw end_frame.",
+    "Revalidate full B1 log on/off business-state/RNG/FP and codec coverage on the actual new variant inputs. Do not use a passing old shared-rule source audit as new binary acceptance.",
+    "Only after complete prerequisites should a prospectively frozen B1 performance scope use the independently reviewed cached/offcore observer. No compile/native/timing was started by this source preparation."
+  ]
+}

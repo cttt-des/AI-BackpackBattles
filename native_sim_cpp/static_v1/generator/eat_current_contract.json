@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "eat_current_membership": {
+    "enabled": true,
+    "domain": "exact147_canAffect_global_primary_current_membership",
+    "field": "gd_core/CoreItem.gd::currentAffectedItems",
+    "primary": 0,
+    "leaf": "gd_core_items/Exclusive/Eat-o-matic.gd",
+    "method": "canAffect_global",
+    "node_path": "$.body[1].branches[0][0]",
+    "node_ast_sha256": "8266fa04b7fedbfe5fe0ff763a81d5a001cd89960cdf1f9f95358c19674f3031",
+    "binding": {
+      "args": [
+        "item",
+        "i64"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_dynamic_current_affected_contains({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "reference_inventory": {
+      "gd_core/CoreItem.gd::setup": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "gd_core/CoreItem.gd::cacheAffectedItemsForCombat": "bef16772cd15f1601e3fea67673089a96a29e5697016e71ef0e9ea9f7eb72c3d",
+      "gd_core/CoreItem.gd::addToInventory": "d2a6abac26e05bd9ee0f63187669d43cc33021e4621d994ded6bb86ca61437c4",
+      "gd_core/CoreItem.gd::cleanCachedAffectedItems": "ad5c01eac872c7db869ce43802b5c4d3128d04e424041c5246dafe071a3c90d2",
+      "gd_core/CoreItem.gd::onItemAdded": "f9d2dd093ea571811905915a35a95ee0da29aa64c4d989a712568d523ffbffc9",
+      "gd_core/CoreItem.gd::onItemRemoved": "e41e7193239b4ccc215be6f5ed86481f91e18784cf5b4e68f64f47cfe81aae86",
+      "gd_core/CoreItem.gd::onItemTypeChanged": "e45a93a1abfbe0f0cd1d84764221acc8b177076aecd1466575baf2cb194da9fd",
+      "gd_core/CorruptedArmor.gd::reactToItemTypeChange": "34501f7899d48d2a7571d3a4b20b4b9cb8cad66c82e22a689c66d9a97c1f0096",
+      "gd_core_items/CorruptedArmor.gd::reactToItemTypeChange": "34501f7899d48d2a7571d3a4b20b4b9cb8cad66c82e22a689c66d9a97c1f0096",
+      "gd_core_items/Exclusive/SunArmor.gd::reactToItemTypeChange": "4a157a9d78da032874e67fef41a912ed2b099bca89e4bcc974e0211247d3103d",
+      "gd_core_items/Exclusive/Eat-o-matic.gd::canAffect_global": "367979889a4fc48f82e74abd16a4888030cb7e0c93ee8367bb5281230adc32d0"
+    },
+    "runtime_bindings": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_query_atoms.inc",
+        "sha256": "60c256f05380b722e1fdc17ae5b4f8fd2f9c6a0968243695998fff7b3e8f313b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp",
+        "sha256": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp",
+        "sha256": "7a0a34ca33ad2678f3e145f7ed27e88c579ebf96e33c1b031e0441bff24bbb28"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "backpack_native/gd_core_runtime.json",
+        "sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e"
+      }
+    ]
+  },
+  "integration_required": [
+    "Compiler calls guard_contract before Host selection evenoff/missing;validate enabled section.",
+    "SessionLowerer._expr calls lower before generic field/bin lowering;do not edit old current_affected_projection.",
+    "Only make_policy(existing_program,Main) may replace disabled section;no new Host/runtime binding."
+  ],
+  "source_scope": {
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "classes": {
+      "gd_core/CoreItem.gd": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "class_ast_sha256": "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23"
+      },
+      "gd_core/CoreGrid.gd": {
+        "source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+        "class_ast_sha256": "acd2ce25c7d748bb5b42816a69dcdceca7772812aa18e195c800e7df414177da"
+      },
+      "gd_core/CorruptedArmor.gd": {
+        "source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+        "class_ast_sha256": "468111a1a71c27c9198610124c371619a0be2bf20d5abbe7f9be6342e47a75f5"
+      },
+      "gd_core_items/CorruptedArmor.gd": {
+        "source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+        "class_ast_sha256": "468111a1a71c27c9198610124c371619a0be2bf20d5abbe7f9be6342e47a75f5"
+      },
+      "gd_core_items/Exclusive/SunArmor.gd": {
+        "source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+        "class_ast_sha256": "c36644c872314c52bd4429d3eb794d16a18022be1a392c7db441a2be8d080e25"
+      },
+      "gd_core_items/Exclusive/Eat-o-matic.gd": {
+        "source_sha256": "3c64f28aeb5f442470609657074a109e092f050c1f12643a7316a590400c0568",
+        "class_ast_sha256": "0107b0552e34a4faffa870fbebaddb5e9474dbb8fbe224eb32e57ed554221f0d"
+      },
+      "gd_core_items/Item.gd": {
+        "source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "class_ast_sha256": "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972"
+      },
+      "gd_core/CoreConst.gd": {
+        "source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+        "class_ast_sha256": "dfd5ae7bfcccdd77cdc4de8013902d3aab81bc40608ca8d641ddd9a21cf77bc2"
+      }
+    },
+    "reference_owners": [
+      "gd_core/CoreItem.gd",
+      "gd_core/CoreGrid.gd",
+      "gd_core/CorruptedArmor.gd",
+      "gd_core_items/CorruptedArmor.gd",
+      "gd_core_items/Exclusive/SunArmor.gd",
+      "gd_core_items/Exclusive/Eat-o-matic.gd"
+    ],
+    "reference_inventory": {
+      "gd_core/CoreItem.gd::setup": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "gd_core/CoreItem.gd::cacheAffectedItemsForCombat": "bef16772cd15f1601e3fea67673089a96a29e5697016e71ef0e9ea9f7eb72c3d",
+      "gd_core/CoreItem.gd::addToInventory": "d2a6abac26e05bd9ee0f63187669d43cc33021e4621d994ded6bb86ca61437c4",
+      "gd_core/CoreItem.gd::cleanCachedAffectedItems": "ad5c01eac872c7db869ce43802b5c4d3128d04e424041c5246dafe071a3c90d2",
+      "gd_core/CoreItem.gd::onItemAdded": "f9d2dd093ea571811905915a35a95ee0da29aa64c4d989a712568d523ffbffc9",
+      "gd_core/CoreItem.gd::onItemRemoved": "e41e7193239b4ccc215be6f5ed86481f91e18784cf5b4e68f64f47cfe81aae86",
+      "gd_core/CoreItem.gd::onItemTypeChanged": "e45a93a1abfbe0f0cd1d84764221acc8b177076aecd1466575baf2cb194da9fd",
+      "gd_core/CorruptedArmor.gd::reactToItemTypeChange": "34501f7899d48d2a7571d3a4b20b4b9cb8cad66c82e22a689c66d9a97c1f0096",
+      "gd_core_items/CorruptedArmor.gd::reactToItemTypeChange": "34501f7899d48d2a7571d3a4b20b4b9cb8cad66c82e22a689c66d9a97c1f0096",
+      "gd_core_items/Exclusive/SunArmor.gd::reactToItemTypeChange": "4a157a9d78da032874e67fef41a912ed2b099bca89e4bcc974e0211247d3103d",
+      "gd_core_items/Exclusive/Eat-o-matic.gd::canAffect_global": "367979889a4fc48f82e74abd16a4888030cb7e0c93ee8367bb5281230adc32d0"
+    },
+    "resolution": [
+      [
+        "gd_core_items",
+        "Eat-o-matic",
+        "gd_core_items/Exclusive/Eat-o-matic.gd"
+      ],
+      [
+        "gd_core_items",
+        "Item",
+        "gd_core_items/Item.gd"
+      ],
+      [
+        "gd_core",
+        "CoreItem",
+        "gd_core/CoreItem.gd"
+      ],
+      [
+        "gd_core",
+        "CoreConst",
+        "gd_core/CoreConst.gd"
+      ],
+      [
+        "gd_core_items",
+        "CoreConst",
+        null
+      ]
+    ],
+    "leaf_methods": [
+      "canAffect",
+      "canAffect_global",
+      "onPrepare",
+      "combatStart",
+      "onChargeReceived",
+      "onChargeLeft",
+      "onCombatEnd",
+      "onShopEntered",
+      "stopArmAni",
+      "onStateChanged",
+      "_readyInit"
+    ],
+    "method_ast_sha256": "367979889a4fc48f82e74abd16a4888030cb7e0c93ee8367bb5281230adc32d0",
+    "node_path": "$.body[1].branches[0][0]",
+    "node_ast_sha256": "8266fa04b7fedbfe5fe0ff763a81d5a001cd89960cdf1f9f95358c19674f3031",
+    "field_ast_sha256": "c4981b453ade47d772d01f930fb6001f6a321d44ab88898bd1bcfc9102da1d3c",
+    "canonical_calls": {
+      "gd_core/CoreItem.gd::hasType": "ae132aa3685777672c7f6b0cfeeb03ef8521ef6f302ffd2119853f247fedbe10",
+      "item::hasType": "569f7d34e91aaac6724d8cf25af18875df0be7b5ee62d472eb51421ee71d89a4",
+      "gd_core/CoreItem.gd::onItemAdded": "b211807b8db634d7b0b3e68c0e0338f04bbacc5cf09daf0811786df0063aa7d0",
+      "gd_core/CoreItem.gd::onItemRemoved": "5f0c60c324d58f32808c28d2f8b4c49919d1154cca327c90107bd0db23035cb9",
+      "gd_core/CoreItem.gd::onItemTypeChanged": "9c56336fc930110c879cf4936508258c5606f81955e53d2202555bb8357963fd",
+      "gd_core/CoreItem.gd::cacheAffectedItemsForCombat": "7dc0d5344c8632e30bb77eb7009b16a3776e386d734598c1ca4bd70ba008f5be",
+      "gd_core/CoreItem.gd::getAffectedItems": "e474621ce1ffb45f8e48d15f29e102991aa43edba3c487ad5d3930ed74bb3a32",
+      "gd_core/CoreItem.gd::canAffect_global": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "old_projection_sha256": "f8bddf97dc0d2433f07d7c050e0bf49fe5b675858664226f65de784b95fa0f62",
+    "entry_inventory": {
+      "_readyInit": {
+        "args": [],
+        "result": "void"
+      },
+      "canAffect": {
+        "args": [
+          "item"
+        ],
+        "native_truth_projection": "numeric_or_null",
+        "result": "bool"
+      },
+      "combatStart": {
+        "args": [],
+        "result": "void"
+      },
+      "onChargeLeft": {
+        "args": [
+          "charge"
+        ],
+        "optional": true,
+        "result": "void"
+      },
+      "onChargeReceived": {
+        "args": [
+          "charge"
+        ],
+        "optional": true,
+        "result": "void"
+      },
+      "onCombatEnd": {
+        "args": [],
+        "result": "void"
+      },
+      "onPrepare": {
+        "args": [],
+        "result": "void"
+      },
+      "onStateChanged_bool": {
+        "args": [
+          "bool"
+        ],
+        "dependency_only": true,
+        "method": "onStateChanged",
+        "result": "void"
+      },
+      "onStateChanged_f64": {
+        "args": [
+          "f64"
+        ],
+        "dependency_only": true,
+        "method": "onStateChanged",
+        "result": "void"
+      },
+      "onStateChanged_i64": {
+        "args": [
+          "i64"
+        ],
+        "dependency_only": true,
+        "method": "onStateChanged",
+        "result": "void"
+      },
+      "onChargeReceived_item": {
+        "method": "onChargeReceived",
+        "args": [
+          "item"
+        ],
+        "result": "void",
+        "optional": true
+      },
+      "onChargeLeft_item": {
+        "method": "onChargeLeft",
+        "args": [
+          "item"
+        ],
+        "result": "void",
+        "optional": true
+      }
+    },
+    "runtime_bindings": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_query_atoms.inc",
+        "sha256": "60c256f05380b722e1fdc17ae5b4f8fd2f9c6a0968243695998fff7b3e8f313b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp",
+        "sha256": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp",
+        "sha256": "7a0a34ca33ad2678f3e145f7ed27e88c579ebf96e33c1b031e0441bff24bbb28"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "backpack_native/gd_core_runtime.json",
+        "sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e"
+      }
+    ],
+    "compiler_constants": [
+      "NATIVE_TRUTH_ENTRIES",
+      "DYNAMIC_RUNTIME_SIGNATURES",
+      "DYNAMIC_NOTIFICATION_ENTRIES"
+    ],
+    "compiler_surface": {
+      "NATIVE_TRUTH_ENTRIES": "51d516b157547ac0585858495b8fc7a28b1de781737e81ba1c95426fb729f317",
+      "DYNAMIC_RUNTIME_SIGNATURES": "99695453390e926ae2e97147029406028239afa8e6826deea59855ecd9e781d6",
+      "DYNAMIC_NOTIFICATION_ENTRIES": "62bee5ddc0ace557b021001fae01b22fcef9802e5eaf001b3562a38c1450020e",
+      "callback_dispatch_header": "e2ae62a87cf6bd288f5e6d9127e6a2742adeae20001f071739ab650e223ba8d4",
+      "Compiler.callback": "f8b4c0d91d8aa24ec9c76847cae811b80684679d30c960e05fed55e378fc8080",
+      "Compiler.require_host_dependencies": "d238427f467a833d2a72d66fd2a7f4a4885d7eacfaa26903aa3842a0369e991b",
+      "Compiler.entry": "7e84fbadaa799b2d025299e03158c314ec2eab38ce073dacfbced91ec081d7ca"
+    }
+  },
+  "evidence": {
+    "preparation": "Only8 recipe-bound classes parsed,noProgram/F.load/target/Native.",
+    "current_semantics": "LIVE current Primary0,not cached Array or geometry;source fullFood filter/if/returns remaingenerated.",
+    "writers": "Core ctor4freshdicts;addToInventory/onItemAdded/onItemRemoved/clear/onItemTypeChanged mutatecanonical current;SunArmor/Corrupt exacterase. Full Source universe and6ownerAST reference inventory sealed.",
+    "aliases": "Read noallocation/rebind/notify/RNG/FP;old published arrays stay separate. membership exactEntityId/Null;first not item.hasType(Food) retainsNull earlyfalse. No new runtimeguard.",
+    "business": "No manualonPrepare/charge/setState/array rewrite. Other possible blockers not ruled out until Root finiteprobe.",
+    "component": {
+      "path": "native_sim_cpp/static_v1/tests/dynamic_type_atoms_tests.cpp",
+      "sha256": "9328dab8bd99e19a1c5147e0e39e896d7f011534a860312aa3fa8b911becc23c",
+      "scope": "Existing live current-set/dynamic reentrancy/cache alias evidence,NOT147generatedbody/Native."
+    },
+    "Null": "Only actual147 caller is onPrepare inventory.getItems foreach constructed nonNull entities. WholecanAffect_global arbitraryNull is NOT certified: existing rule_has_type dispatch dereferences item. Keep Source firstFood test;no public/remapped/callback entry to private globalfilter allowed. Membership itself remains exactEntityId compare,no newguard.",
+    "dispatch_surface": {
+      "Main_entry_points": "only4 canAffect colors(no global);privatecanAffect_global absent",
+      "Compiler": "native_truth+dynamic_runtime+dynamic_notification all excludeglobal;entry requires exact Main row;callback emission requires registered actualSource producer",
+      "Runtime": "rule_can_affect switches0/1/2/defaultLightning;no globalbranch;geometryappend skipsno_entity andstorage",
+      "typed_payload": "item callback payload can beNull,so typeditem alone is insufficient. No actual147 callbacks/currentreport globalcallbacks,protectednewcallback targets rejected.",
+      "guards": "Compiler AST surface and Main entryinventory pinned,including canonicalabsence Core::canAffect_global;no substring matching",
+      "full147_target_status": "NOT_RUN;currentreport blocked oncurset only,not proof finalclosure"
+    }
+  }
+}

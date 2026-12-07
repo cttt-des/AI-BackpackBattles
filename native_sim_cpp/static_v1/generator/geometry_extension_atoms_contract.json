@@ -1,0 +1,903 @@
+{
+  "automatic_admission": false,
+  "calls": {},
+  "cpp_includes": [
+    "../runtime/geometry_runtime.hpp"
+  ],
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::_init": {
+      "cpp_method_range": {
+        "first_line": 1434,
+        "last_line": 1497,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "_init",
+      "method_ast_sha256": "6c406b9c2a0ebce7b81b73eafbe5135a12ea13dc88c5d22668b7910a86532e05",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreGrid.gd::getEmptyCellsInCells": {
+      "cpp_method_range": {
+        "first_line": 482,
+        "last_line": 499,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp"
+      },
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "getEmptyCellsInCells",
+      "method_ast_sha256": "228a3028b3b8de3a1f93bdabeb02a699bef6a7c105b6a58e7d7b572d60f5902e",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "gd_core/CoreGrid.gd::getItemsInCells": {
+      "cpp_method_range": {
+        "first_line": 506,
+        "last_line": 527,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp"
+      },
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "getItemsInCells",
+      "method_ast_sha256": "69f5a85dc617719154e9e4fa5f321d6998d9430b7e5f1dd4d144e851c4f38752",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "gd_core/CoreGrid.gd::isCellEmpty": {
+      "cpp_method_range": {
+        "first_line": 476,
+        "last_line": 481,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp"
+      },
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "isCellEmpty",
+      "method_ast_sha256": "a8c49af03ff47a8c11f232cfa3b96b8c07db96cbf45dc023d9977d477115b91b",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "gd_core/CoreItem.gd::addToInventory": {
+      "cpp_method_range": {
+        "first_line": 1861,
+        "last_line": 1900,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "addToInventory",
+      "method_ast_sha256": "d2a6abac26e05bd9ee0f63187669d43cc33021e4621d994ded6bb86ca61437c4",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::cacheAffectedCells": {
+      "cpp_method_range": {
+        "first_line": 5066,
+        "last_line": 5078,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "cacheAffectedCells",
+      "method_ast_sha256": "630bcdc582621e2fb1728b6639381a178e8e967418ab29608d95c389900dd3f2",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::cacheAffectedItemsForCombat": {
+      "cpp_method_range": {
+        "first_line": 1848,
+        "last_line": 1860,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "cacheAffectedItemsForCombat",
+      "method_ast_sha256": "bef16772cd15f1601e3fea67673089a96a29e5697016e71ef0e9ea9f7eb72c3d",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsAfterRotate": {
+      "cpp_method_range": {
+        "first_line": 5003,
+        "last_line": 5017,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCellsAfterRotate",
+      "method_ast_sha256": "fdadea6b715b736e30c97a713d94e35672a0752b0c48716fcd3a5b8a45d73579",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsAfterRotate_primary": {
+      "cpp_method_range": {
+        "first_line": 5018,
+        "last_line": 5026,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCellsAfterRotate_primary",
+      "method_ast_sha256": "8468c821a08de5a30a994c93c1adf9c1048e1a3d2f0cbbdd013f42a75bb6ca86",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsAfterRotate_secondary": {
+      "cpp_method_range": {
+        "first_line": 5027,
+        "last_line": 5035,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCellsAfterRotate_secondary",
+      "method_ast_sha256": "2567b1dd1b294b4e402d254e2239825a3d636a3dbdff9354a686726f6a081c85",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsInInventory": {
+      "cpp_method_range": {
+        "first_line": 5048,
+        "last_line": 5053,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCellsInInventory",
+      "method_ast_sha256": "0a89743a74ec5d80c449d6f2207307e5dc08d350ded0100c5f121cd2741da03f",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsInInventory_cached": {
+      "cpp_method_range": {
+        "first_line": 5054,
+        "last_line": 5065,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCellsInInventory_cached",
+      "method_ast_sha256": "7695467e6b7e592de4baa05228fae8992d389992ebb0a69f744ea3b75f495053",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCells_noRotate": {
+      "cpp_method_range": {
+        "first_line": 5036,
+        "last_line": 5041,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCells_noRotate",
+      "method_ast_sha256": "e3290bcc9aa2221f680f4d81965d25e4ca3bfd3d6ca51e3704db967112482935",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCells_tilemap": {
+      "cpp_method_range": {
+        "first_line": 4997,
+        "last_line": 5002,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCells_tilemap",
+      "method_ast_sha256": "612ee086b3a9fc52bfc566db20eb711ac0cce2bfe8a7f0c7d7826a52a11441fe",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedPoints": {
+      "cpp_method_range": {
+        "first_line": 5042,
+        "last_line": 5047,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedPoints",
+      "method_ast_sha256": "dc0868762099839156a402fcfb4ea55755bf4189765083f2925b69953adaf065",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+      "cpp_method_range": {
+        "first_line": 4948,
+        "last_line": 4958,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getOwnOrPlayerInventory",
+      "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::prepare": {
+      "cpp_method_range": {
+        "first_line": 1906,
+        "last_line": 1922,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "prepare",
+      "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fixture_reuse": [
+    {
+      "case_id": "run1053_r7",
+      "cohort": "base",
+      "item_id": 30,
+      "lineups_path": "output/_v1110/native_host_observed_base/base/run1053_r7/lineups.json",
+      "lineups_sha256": "57ca2ac96c42b82f4d2a6d6beef7d153467ee5712f902b8d70d3696185b61c4a"
+    },
+    {
+      "case_id": "run1100_r5",
+      "cohort": "base",
+      "item_id": 415,
+      "lineups_path": "output/_v1110/native_shipping_base_pilot/base/run1100_r5/lineups.json",
+      "lineups_sha256": "8dd4b04a0ba0908d56dbcb8c0bfa818668921afb0465671801302369093effd8"
+    }
+  ],
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside kernel::Runtime",
+    "path": "native_sim_cpp/static_v1/generator/geometry_extension_atoms.inc",
+    "requires": [
+      "Global shared charge_ref.hpp CellF64{F64x,y}/CellView{data,count};T2 owns this header.",
+      "actual-count vector<CellF64> result;Root keeps compact packed pools and separate sparse computed/cache F64 pools."
+    ],
+    "sha256": "05d4b4e65d87f89c0bc7661919a1895ee99fb437b9118b7f836f822720fe5d77",
+    "shared_kernel": {
+      "path": "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp",
+      "sha256": "db54530b159e1520596cc354a8d498584131d07c5125aef18028d96175371d43"
+    }
+  },
+  "integration": {
+    "cache_hook": "geometry::cache_affected_cells(s,id) after placed=true and before first placement query/callback",
+    "cached": "geometry::cached_points(s,id,color);before explicit placement materialization is empty;no lazy fresh fallback",
+    "catalog_selection": "catalog::kNoRotateRecipes from exact Source owner/FuncDecl/effective SHA/frozen CPP;unknown owner Unsupported",
+    "cold_gate": "geometry::validate(scene) in select_rule_backend before begin/reset/setup/RNG",
+    "create_hook": "geometry::initialize_item(s,id) after collision/tile copy and before Ready;slot0 uses original Int16 path",
+    "files_not_modified_by_fragment_owner": [
+      "runtime/lifecycle.hpp",
+      "runtime/core_runtime.hpp",
+      "runtime/assembly_observation.hpp",
+      "generator/host_methods.inc",
+      "generator/host_contract.json",
+      "kernel_api.cpp"
+    ],
+    "fresh": "Hold geometry::FreshPoints local returned by fresh_points(s,id,color);then .view(). Fresh reads recompute,never mutate cache.",
+    "observation": "ItemAffectedCells must render cached_points count and exactF64 x/y;current/cached entity lists remain separate",
+    "queries": "geometry::items_in_points(s,side,Points,out);geometry::intersects(Points,side,occupiedSpan)",
+    "status": "source_implemented_root_hooks_pending_not_native_admission",
+    "storage": "Item computed_geometry_slot=0 resides in existing memset prefix;SideState vector only actual special entities,each4 F64 cached arrays;reset clears actual previous pool",
+    "unchanged": "None recipe retains packed Int16 affected spans and no computed allocation;metadata does not imply body/Host/native closure"
+  },
+  "integration_required": true,
+  "merge_obligations": [
+    "Root integrates distinct raw tile/cache spans;fragment changes no shared Runtime/Catalog/Python.",
+    "Root must certify source recipe and required index BEFORE setup/RNG;do not invoke assume_valid after partialexecution or route a runtime fallback.",
+    "Empty geometry is certified base-only,not an unknown-script default.",
+    "Do not mistake extension for whole points or dedup concatenated halves.",
+    "Computed F64 lookup compares actual F64 to registered integer keys;outside keys naturally nohit,never narrow/floor.",
+    "Assembly observation must render computedcells/order/root cache presence,not substitute packed tiles.",
+    "Geometry recipe does not close other Potion gameplay/lifecycle/callback methods."
+  ],
+  "native_passed": false,
+  "override_audit": {
+    "definitions": {
+      "getAffectedCellsAfterRotate_primary": [
+        "gd_core/BagofStones.gd",
+        "gd_core/CoreItem.gd",
+        "gd_core/Potion.gd",
+        "gd_core_items/BagofStones.gd",
+        "gd_core_items/Exclusive/RainbowPotion.gd",
+        "gd_core_items/Potion.gd"
+      ],
+      "getAffectedCellsAfterRotate_secondary": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getAffectedCells_noRotate": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getAffectedPoints": [
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "extra_backpack_override": "No extra actual backpack override beyond BagofStones;gd_core duplicate sources are not interchangeable with gd_core_items owners.",
+    "scope": "663 effective method definitions only;not all519 body compilation",
+    "spear": "wire415 Spear inherits CoreItem empty primary;empty-cell consumer is not a geometry override."
+  },
+  "pure_validation": {
+    "compilation": false,
+    "dependency_bindings": 17,
+    "directed_model_checks": 12,
+    "directed_models": [
+      {
+        "case": "exclude complete collision",
+        "expected": [
+          [
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "case": "retain outer order",
+        "expected": [
+          [
+            1,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "case": "line internal duplicates removed",
+        "expected": [
+          [
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "case": "tile-extension concatenation retains duplicate",
+        "expected": 2
+      },
+      {
+        "case": "empty line is valid Array",
+        "expected": []
+      },
+      {
+        "case": "empty select produces unsupported Null cell",
+        "expected": false
+      },
+      {
+        "case": "Potion DOWN requires second cell only",
+        "expected": true
+      },
+      {
+        "case": "Rainbow LEFT distinct from Potion DOWN",
+        "expected": true
+      },
+      {
+        "case": "derived coordinates not Int16 narrowed",
+        "expected": [
+          -32768,
+          -32769
+        ]
+      },
+      {
+        "case": "global UP independent of facing",
+        "expected": [
+          5,
+          3
+        ]
+      },
+      {
+        "case": "three strict method AST patterns",
+        "expected": 3
+      },
+      {
+        "case": "Spear has base empty extension",
+        "expected": true
+      }
+    ],
+    "integration_checks": 19,
+    "integration_negative_source_and_ast_checks": 2,
+    "limitations": "Python exact AST/domain/order models only;no C++/FP/native fight or performance proof.",
+    "native_calls": 0,
+    "old_catalog_header_unchanged": {
+      "bytes": 2625979,
+      "comparison": "Remove only new NoRotateRecipe enum and kNoRotateRecipes table;remaining header byte-identical.",
+      "old_header_sha256": "8610fcbb79de7f15058028990041d59ace330573dc1b1c2418ce779a2550c638",
+      "source_archive": "output/_v1110/static_v1/wave1/artifacts/kernel-ed44293663932a0c-attempt1.sources.zip"
+    },
+    "recipe_shape_assertions": 3,
+    "source_bindings": 4,
+    "whole_catalog_scan": false
+  },
+  "recipe_authentication": {
+    "dynamic_behavior_objects_admitted": false,
+    "full_ast_exact": true,
+    "item_ids_in_dispatch": false,
+    "required_order": [
+      "Verify exact declaring source,effective source SHA,methodAST SHA and frozenCPP references.",
+      "Resolve actual inherited owner per registered leaf;never ItemID/display-name matching.",
+      "Compare entire serialized FuncDecl with expected_exact_ast and hash;partial token patterns not sufficient.",
+      "Verify certified CoreConst.DOWN2/LEFT3 and Vector2.UP(0,-1).",
+      "Primary owner must be one certified recipe;secondary and2/3 empty require complete base/router proof.",
+      "Unknown/changed geometry/behavior or missing collision index cold-reject wholeinput before setup/RNG."
+    ]
+  },
+  "recipes": {
+    "line_up_one": {
+      "cpp": "h.rule_geometry_line({collision}, CellF64{{0.0, -1.0}}, I64{{1}})",
+      "declaring_source": "gd_core_items/BagofStones.gd",
+      "expected_exact_ast": {
+        "body": [
+          {
+            "expr": {
+              "args": [
+                {
+                  "name": "rotatedCells",
+                  "node": "IdentExpr"
+                },
+                {
+                  "attr": "UP",
+                  "node": "AttrExpr",
+                  "recv": {
+                    "name": "Vector2",
+                    "node": "IdentExpr"
+                  }
+                },
+                {
+                  "kind": "int",
+                  "node": "LitExpr",
+                  "val": 1
+                }
+              ],
+              "callee": {
+                "attr": "getCellsInLine",
+                "node": "AttrExpr",
+                "recv": {
+                  "attr": "INVENTORY",
+                  "node": "AttrExpr",
+                  "recv": {
+                    "attr": "player",
+                    "node": "AttrExpr",
+                    "recv": {
+                      "name": "ctx",
+                      "node": "IdentExpr"
+                    }
+                  }
+                }
+              },
+              "node": "CallExpr"
+            },
+            "node": "ReturnStmt"
+          }
+        ],
+        "is_static": false,
+        "name": "getAffectedCellsAfterRotate_primary",
+        "node": "FuncDecl",
+        "params": [
+          {
+            "default": null,
+            "name": "rotatedCells",
+            "node": "ParamDecl",
+            "type_ann": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "method": "getAffectedCellsAfterRotate_primary",
+      "other_colors": "Only source-certified base secondary and router2/3 are empty.",
+      "recipe_not_native_admission": true,
+      "second_face": null,
+      "shape_gate": null,
+      "source_binding": "gd_core_items/BagofStones.gd::getAffectedCellsAfterRotate_primary",
+      "supported_colors": [
+        0
+      ]
+    },
+    "select_up_down": {
+      "cpp": "h.rule_geometry_choose_up_assume_valid({collision}, {face}, I64{{2}})",
+      "declaring_source": "gd_core_items/Potion.gd",
+      "expected_exact_ast": {
+        "body": [
+          {
+            "branches": [
+              [
+                {
+                  "left": {
+                    "name": "faceDirection",
+                    "node": "IdentExpr"
+                  },
+                  "node": "BinExpr",
+                  "op": "==",
+                  "right": {
+                    "attr": "DOWN",
+                    "node": "AttrExpr",
+                    "recv": {
+                      "attr": "FaceDirection",
+                      "node": "AttrExpr",
+                      "recv": {
+                        "name": "CoreConst",
+                        "node": "IdentExpr"
+                      }
+                    }
+                  }
+                },
+                [
+                  {
+                    "expr": {
+                      "elems": [
+                        {
+                          "left": {
+                            "key": {
+                              "kind": "int",
+                              "node": "LitExpr",
+                              "val": 1
+                            },
+                            "node": "IndexExpr",
+                            "recv": {
+                              "name": "rotatedCells",
+                              "node": "IdentExpr"
+                            }
+                          },
+                          "node": "BinExpr",
+                          "op": "+",
+                          "right": {
+                            "attr": "UP",
+                            "node": "AttrExpr",
+                            "recv": {
+                              "name": "Vector2",
+                              "node": "IdentExpr"
+                            }
+                          }
+                        }
+                      ],
+                      "node": "ArrayExpr"
+                    },
+                    "node": "ReturnStmt"
+                  }
+                ]
+              ]
+            ],
+            "else_body": [
+              {
+                "expr": {
+                  "elems": [
+                    {
+                      "left": {
+                        "key": {
+                          "kind": "int",
+                          "node": "LitExpr",
+                          "val": 0
+                        },
+                        "node": "IndexExpr",
+                        "recv": {
+                          "name": "rotatedCells",
+                          "node": "IdentExpr"
+                        }
+                      },
+                      "node": "BinExpr",
+                      "op": "+",
+                      "right": {
+                        "attr": "UP",
+                        "node": "AttrExpr",
+                        "recv": {
+                          "name": "Vector2",
+                          "node": "IdentExpr"
+                        }
+                      }
+                    }
+                  ],
+                  "node": "ArrayExpr"
+                },
+                "node": "ReturnStmt"
+              }
+            ],
+            "node": "IfStmt"
+          }
+        ],
+        "is_static": false,
+        "name": "getAffectedCellsAfterRotate_primary",
+        "node": "FuncDecl",
+        "params": [
+          {
+            "default": null,
+            "name": "rotatedCells",
+            "node": "ParamDecl",
+            "type_ann": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "method": "getAffectedCellsAfterRotate_primary",
+      "other_colors": "Only source-certified base secondary and router2/3 are empty.",
+      "recipe_not_native_admission": true,
+      "second_face": 2,
+      "shape_gate": {
+        "cpp": "h.rule_geometry_choose_up_shape({collision}, {face}, I64{{2}})",
+        "failure": "unsupported_source_null_element",
+        "phase": "cold_before_setup_rng"
+      },
+      "source_binding": "gd_core_items/Potion.gd::getAffectedCellsAfterRotate_primary",
+      "supported_colors": [
+        0
+      ]
+    },
+    "select_up_left": {
+      "cpp": "h.rule_geometry_choose_up_assume_valid({collision}, {face}, I64{{3}})",
+      "declaring_source": "gd_core_items/Exclusive/RainbowPotion.gd",
+      "expected_exact_ast": {
+        "body": [
+          {
+            "branches": [
+              [
+                {
+                  "left": {
+                    "name": "faceDirection",
+                    "node": "IdentExpr"
+                  },
+                  "node": "BinExpr",
+                  "op": "==",
+                  "right": {
+                    "attr": "LEFT",
+                    "node": "AttrExpr",
+                    "recv": {
+                      "attr": "FaceDirection",
+                      "node": "AttrExpr",
+                      "recv": {
+                        "name": "CoreConst",
+                        "node": "IdentExpr"
+                      }
+                    }
+                  }
+                },
+                [
+                  {
+                    "expr": {
+                      "elems": [
+                        {
+                          "left": {
+                            "key": {
+                              "kind": "int",
+                              "node": "LitExpr",
+                              "val": 1
+                            },
+                            "node": "IndexExpr",
+                            "recv": {
+                              "name": "rotatedCells",
+                              "node": "IdentExpr"
+                            }
+                          },
+                          "node": "BinExpr",
+                          "op": "+",
+                          "right": {
+                            "attr": "UP",
+                            "node": "AttrExpr",
+                            "recv": {
+                              "name": "Vector2",
+                              "node": "IdentExpr"
+                            }
+                          }
+                        }
+                      ],
+                      "node": "ArrayExpr"
+                    },
+                    "node": "ReturnStmt"
+                  }
+                ]
+              ]
+            ],
+            "else_body": [
+              {
+                "expr": {
+                  "elems": [
+                    {
+                      "left": {
+                        "key": {
+                          "kind": "int",
+                          "node": "LitExpr",
+                          "val": 0
+                        },
+                        "node": "IndexExpr",
+                        "recv": {
+                          "name": "rotatedCells",
+                          "node": "IdentExpr"
+                        }
+                      },
+                      "node": "BinExpr",
+                      "op": "+",
+                      "right": {
+                        "attr": "UP",
+                        "node": "AttrExpr",
+                        "recv": {
+                          "name": "Vector2",
+                          "node": "IdentExpr"
+                        }
+                      }
+                    }
+                  ],
+                  "node": "ArrayExpr"
+                },
+                "node": "ReturnStmt"
+              }
+            ],
+            "node": "IfStmt"
+          }
+        ],
+        "is_static": false,
+        "name": "getAffectedCellsAfterRotate_primary",
+        "node": "FuncDecl",
+        "params": [
+          {
+            "default": null,
+            "name": "rotatedCells",
+            "node": "ParamDecl",
+            "type_ann": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "method": "getAffectedCellsAfterRotate_primary",
+      "other_colors": "Only source-certified base secondary and router2/3 are empty.",
+      "recipe_not_native_admission": true,
+      "second_face": 3,
+      "shape_gate": {
+        "cpp": "h.rule_geometry_choose_up_shape({collision}, {face}, I64{{3}})",
+        "failure": "unsupported_source_null_element",
+        "phase": "cold_before_setup_rng"
+      },
+      "source_binding": "gd_core_items/Exclusive/RainbowPotion.gd::getAffectedCellsAfterRotate_primary",
+      "supported_colors": [
+        0
+      ]
+    }
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Three Source-certified NoRotate recipes;shared ordered line and single-point kernels only.",
+  "semantics": {
+    "FP_rng": "No Source RNG/signal/callback/rotation matrices/item query. Finite packed integer/cardinal arithmetic is exact F64;kernel keeps arithmetic instead of fenv resets or hot finite checks. Source class/shape/domain validation belongs before setup/RNG.",
+    "cache_phase": "CoreGrid.addItem writes cellmap/list,then CoreItem.addToInventory setsplaced/inventory/owner and cacheAffectedCells BEFORE predicates/onAdd/inventory callbacks. Four color cellcache keys exist even empty. Fresh queries recompute points;cached views read original materialization. CoreItem.prepare creates separate cachedAffectedItems key snapshots;not the same pointcache.",
+    "composition": "Fresh getAffectedPoints=immutable packed tile cells FOLLOWED BY extension;duplicates across halves retained. Item lookup later dedups first-seen entity;empty-cell counts count repeated cells.",
+    "coordinates": "Reuse CellF64;packedInt16 converts exactly,computed(-32768)+UP may exceedInt16 and must not wrap/clamp. Explicit F64 component mul/add and x+0/y-1 retained;no f32/round or coordinate normalization. Charge has broader F64 domain and remains independent;do not widen every existing packed Cell.",
+    "line": "Source sh13:569:capture collision length,outer cell order then offset1..distance. Compute cell+direction*offset;exclude all original cells and previous output. Never clip to inventory/filled/bags/board. Only current literalUP,Int1 recipe is admitted;no generic CoreGrid static/instance API opened.",
+    "null_shape": "Line(empty) yields valid []. Missing Potion/Rainbow required index gives Source [Null] (Null+UPNull),not []/(0,0). Typed CellView cannot represent it: cold choose_up_shape false;assume_valid kernel may run only after Root entry certification. No invented default/negative indexing.",
+    "player_inventory": "Bag literally calls ctx.player.INVENTORY static helper via Grid object. CoreCharacter._init sh02:1446 setsINVENTORY=inventory,andplayer construction precedes CABI itemsetup. Helper reads no Grid state;receiver erasure only justified within this closed nonnull phase. No fake [] for Nullctx/player/INVENTORY.",
+    "single": "Potion index1 iff DOWN2,else0;Rainbow index1 iff LEFT3,else0,then GLOBAL UP. collision is already actual packed/rotated absolute Source sequence;no second rotation/sort.",
+    "unplaced": "Pure fresh points remain meaningful after collision assigned even if unplaced. Fresh getOwnOrPlayerInventory then choosesPLAYER grid ifpresent else emptyGrid,not packed/opponent side. Cached points stayempty until original cache call. No global fresh-unplaced-empty shortcut;removal/UI cache lifecycle outside present closed phase."
+  },
+  "source_bindings": {
+    "gd_core/CoreGrid.gd::getCellsInLine": {
+      "cpp_method_range": {
+        "first_line": 569,
+        "last_line": 596,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp"
+      },
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "getCellsInLine",
+      "method_ast_sha256": "a76fb41775a4f57f37b10630c012361c709c8b6ef5791227f8e2ae7238244fef",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "gd_core_items/BagofStones.gd::getAffectedCellsAfterRotate_primary": {
+      "cpp_method_range": {
+        "first_line": 1425,
+        "last_line": 1430,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp"
+      },
+      "effective_source_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ],
+      "method": "getAffectedCellsAfterRotate_primary",
+      "method_ast_sha256": "a4328df5d8225e8d6958f75a60589ef6fc8a19f13757e7e31b98df6629870fe9",
+      "source": "gd_core_items/BagofStones.gd"
+    },
+    "gd_core_items/Exclusive/RainbowPotion.gd::getAffectedCellsAfterRotate_primary": {
+      "cpp_method_range": {
+        "first_line": 3639,
+        "last_line": 3649,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp"
+      },
+      "effective_source_sha256": "af4d9f152a4488f3817f87403358121c192d86d2207f6a9f86c05505b7ce6765",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+          "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+        }
+      ],
+      "method": "getAffectedCellsAfterRotate_primary",
+      "method_ast_sha256": "1232a817c616c209286566d8169b610e8805b5d2ad0a2afa8d6145399798b6e7",
+      "source": "gd_core_items/Exclusive/RainbowPotion.gd"
+    },
+    "gd_core_items/Potion.gd::getAffectedCellsAfterRotate_primary": {
+      "cpp_method_range": {
+        "first_line": 1247,
+        "last_line": 1257,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp"
+      },
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ],
+      "method": "getAffectedCellsAfterRotate_primary",
+      "method_ast_sha256": "b2d7ac232feb364f51d4e52852a4655a53758261ca0ce1a8cd8247e6349f954e",
+      "source": "gd_core_items/Potion.gd"
+    }
+  }
+}

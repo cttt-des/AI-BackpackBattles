@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "scope": "I64/F64/Bool scalar intrinsic domains only;reuse unchanged numeric.hpp;no Null/container coercion",
+  "calls": {
+    "builtin::min": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "result": "i64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::max": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "result": "i64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::max({arg0}, {arg1})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::clamp": [
+      {
+        "args": [
+          "i64",
+          "i64",
+          "i64"
+        ],
+        "result": "i64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "i64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "i64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::clamp({arg0}, {arg1}, {arg2})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::abs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "i64",
+        "cpp": "numeric::abs({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::abs({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::abs({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::sign": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "i64",
+        "cpp": "numeric::sign({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::sign({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::sign({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::floor": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::floor({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::floor({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::floor({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::ceil": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::ceil({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::ceil({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::ceil({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "builtin::round": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::round({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "f64",
+        "cpp": "numeric::round({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "f64",
+        "cpp": "numeric::round({arg0})",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ]
+  },
+  "numeric_source_bindings": {
+    "builtin::min": {
+      "source_function": "gd_min",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::max": {
+      "source_function": "gd_max",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::clamp": {
+      "source_function": "gd_clamp",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::abs": {
+      "source_function": "gd_abs",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::sign": {
+      "source_function": "gd_sign",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::floor": {
+      "source_function": "gd_floor",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::ceil": {
+      "source_function": "gd_ceil",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    },
+    "builtin::round": {
+      "source_function": "gd_round",
+      "cpp_path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "cpp_sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "typed_runtime_path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "typed_runtime_sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "scope": "Original scalar branches,return tags,operand choices and FP order;exactly the declared arity;no new arithmetic implementation."
+    }
+  }
+}

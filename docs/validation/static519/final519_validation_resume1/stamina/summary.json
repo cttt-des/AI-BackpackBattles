@@ -1,0 +1,45 @@
+{
+ "reference_mode": "directed-native-only",
+ "total": 1,
+ "passed": 1,
+ "whole_corpus_cases": 0,
+ "category": {
+  "pass": 1
+ },
+ "reference_cache": {
+  "hits": 1,
+  "created": 0,
+  "new_reference_native_battles": 0
+ },
+ "candidate_loaded": {
+  "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+  "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+ },
+ "runner_sha256": "4da611c303ca01d1150f7c547404ac3abf323a0d9f15c42ea17f342530091268",
+ "phase_checks_executed": 1,
+ "phase_checks_passed": 1,
+ "timing_samples": 0,
+ "performance_acceptance": false,
+ "assembly_observation": {
+  "reference": {
+   "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave1\\artifacts\\assembly-oracle-34a94869dcf57808-attempt1.dll",
+   "sha256": "e6b55540392fd85137e52e672a4940ecef3a9730996b2b56f7b6f1188e3e7856",
+   "gate_path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave1\\gate.json",
+   "gate_sha256": "2fe9b52633ad7bd7ae6cf537e1c882757e6728d3cc7cf78985b735325b74e6fc",
+   "build_record": "34a94869dcf578083abcf052b21357b5f7bd722e8b1c498f11b3a1734bc672c0/attempt1",
+   "build_record_sha256": "94f273b7288192fee384d832482ec06e0e9571c3cfe6edd78ce3f98343ea208b",
+   "diagnostic_only": true,
+   "build_record_is_semantic_proof": false
+  },
+  "new_reference_native_battles": 0,
+  "reference_initialization_attempts": 0,
+  "reference_cache_hits": 1,
+  "reference_cache_created": 0,
+  "reference_cache_imported": 0,
+  "checks_executed": 1,
+  "checks_passed": 1,
+  "diagnostic_only": true,
+  "all_mutable_state_proved": false,
+  "timing_samples": 0
+ }
+}

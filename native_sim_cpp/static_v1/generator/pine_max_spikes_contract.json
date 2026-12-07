@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "SpikedShield declaring maxSpikes Int/Float slot for Pine320 without changing Shield424/SpikedWall426 Source tags",
+  "numeric_evolution": {
+    "enabled": true,
+    "domain": "source_unannotated_int_float_fields",
+    "same_cpp_host_joins": true,
+    "fields": {
+      "gd_core_items/SpikedShield.gd::maxSpikes": {
+        "effective_source_sha256": "881500c57182da17ffcc29c0e7b044ebe0cf17521eb305162015268077ee5fe1",
+        "field_ast_sha256": "6e0908c823974f1e8ed257bac7a2e13c555be4654125e8afc07c1c0dcf40e837",
+        "writers": {
+          "gd_core_items/Exclusive/PineProtector.gd::onPrepare": {
+            "method_ast_sha256": "7ea99ba215c1eab90a23af05f8e992cecbc0b88fce3ac6ae9573661f7e89e110",
+            "writes": [
+              "febce4a16ff3bcc5066fc912c3a6c7a46f69dae3a417343a86b0a8f6128d2c57"
+            ]
+          },
+          "gd_core_items/SpikedShield.gd::_readyInit": {
+            "method_ast_sha256": "b1fe43f95e44cc1192a0325f6b4cfb89be248f9b6b82c039df978ecb61c06a98",
+            "writes": [
+              "02be51c5520c23a0c4c4886f12dac215185d8a3fb244a4a1170b9496c974d5e9"
+            ]
+          }
+        },
+        "initialization": "source_null_until_ready",
+        "ready_assignment": {
+          "method": "_readyInit",
+          "write_ast_sha256": "02be51c5520c23a0c4c4886f12dac215185d8a3fb244a4a1170b9496c974d5e9",
+          "result": "i64"
+        },
+        "scope": "One shared declaring field across SpikedShield/PineProtector/SpikedWall;SourceNull until inherited ready Int assignment;Pine onPrepare overwrites Float;no numericNull transport"
+      }
+    }
+  },
+  "source_dependencies": {
+    "accessors": {
+      "gd_core_items/Exclusive/PineProtector.gd::onPrepare": {
+        "source_sha256": "9f1d5ad6693fe10fa14e15e400d66aa795dd62847c9581e9c6e47a3c0eebf8fc",
+        "method_ast_sha256": "7ea99ba215c1eab90a23af05f8e992cecbc0b88fce3ac6ae9573661f7e89e110"
+      },
+      "gd_core_items/SpikedShield.gd::beforeBlock": {
+        "source_sha256": "881500c57182da17ffcc29c0e7b044ebe0cf17521eb305162015268077ee5fe1",
+        "method_ast_sha256": "bc5d28082e9717bf1116eaa0974dcba020a434332b55be5271e6ed967d2a310a"
+      },
+      "gd_core_items/SpikedShield.gd::_readyInit": {
+        "source_sha256": "881500c57182da17ffcc29c0e7b044ebe0cf17521eb305162015268077ee5fe1",
+        "method_ast_sha256": "b1fe43f95e44cc1192a0325f6b4cfb89be248f9b6b82c039df978ecb61c06a98"
+      }
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+        "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric_value.hpp",
+        "sha256": "d279c9fc0045c555b9fd7fb5c8293cfbce272b85eb3483e82d71de099dfdc8a0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+        "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+      }
+    ],
+    "builtin_min_original_bindings": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "numeric::min({arg0}, {arg1})",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ]
+  },
+  "registered_targets": [
+    320,
+    424,
+    426
+  ],
+  "semantics": {
+    "initial": "maxSpikes is SourceNull with no initializer;physical two-tag payload never proves initialization;existing layout/prove_ready obligations must discharge on each admitted leaf",
+    "writers": "SpikedShield._readyInit int(getP(maxspikes)) storesInt;only Pine.onPrepare raw getP+getP*getNumAffectedItems storesFloat,after base prepare resets spikesGiven Int0",
+    "consumer": "SpikedShield.beforeBlock invokes virtual base Shield.beforeBlock first,then maxSpikes-spikesGiven,>0,min(spikesLeft,spikes);spikesGiven annotatedInt converts at assignment before giveSpikes receives original selected tag",
+    "callback": "Pine registers affected-item activated callbacks before its Float cap write;onItemActivated affects separate tagged damblockIncrease with Float min/cap then heal;no assumed maxSpikes cache crosses damage/stack callbacks",
+    "layout": "All three actual registered leaves must use same declaring maxSpikes int_float storage;never select shared type by build order or force only Pine Float",
+    "unsupported": "No Null or Bool stored in numeric Value;no onPrepare-only first assignment,conditional ready initializer,foreign field writes or broad generalized Null join"
+  },
+  "merge_actions": [
+    "merge only numeric_evolution.fields entry into Main existing policy;retain every old field/local and same_cpp_host_joins",
+    "append the single builtin::min int_float/i64 overload to existing exact9 scalar bindings;do not replace their matrix or change ordinary Host join",
+    "typed_pass Source-null policy extension is required;state_layout unchanged and must keep initial_value=None and initialized_before_read",
+    "generate target320+424+426 together before integrated emission;all ready/write/dependency obligations remain enforced",
+    "Native component numeric_value reused by identity if unchanged;new DLL strict cases and actual Pine beforeBlock cap/callback hits still required"
+  ],
+  "calls": {
+    "builtin::min": [
+      {
+        "args": [
+          "int_float",
+          "i64"
+        ],
+        "cpp": "numeric_value::binary({arg0}, {arg1}, [](auto x, auto y) {{ return numeric::min(x, y); }})",
+        "result": "int_float",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ]
+  }
+}

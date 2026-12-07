@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "frozen narrow generated-name compatibility alias;Native not run",
+  "archive": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess_cells_capture_alias_before.zip",
+    "sha256": "c5d92af848476b26dc765b3c290f561525e673d2f410183f9e287dbbe3d060a6"
+  },
+  "changes": {
+    "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\chess_cells_types.hpp": [
+      "b469d1df3e40820b56857d91157c2dfe96551149ecff77275fd3c09c5047a64e",
+      "5512c6ec7d4483ceeca10422236f7a28cb9d83a5d5ce60b5ebafc4b2f0a926d6"
+    ],
+    "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\tests\\chess_cells_tests.cpp": [
+      "3b9c8a8a1492e9e746c85ce977ec86631bfccaa2230fdc2475425fe118437b9b",
+      "2d4a1269fb77eb0fae40db72a2c6016ac84d4ea0939e382befdf2e17b688d3c2"
+    ]
+  },
+  "patches": [
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\chess_cells_types.hpp",
+      "before": "inline CellChoice captured_at(Capture captured,std::uint32_t index) noexcept {\n    return arrays::captured_at_assume_in_range(captured,index);\n}",
+      "after": "inline CellChoice captured_at(Capture captured,std::uint32_t index) noexcept {\n    return arrays::captured_at_assume_in_range(captured,index);\n}\n// Exact name emitted by normal foreach lowering;retain the original wrapper.\ninline CellChoice captured_at_assume_in_range(Capture captured,std::uint32_t index) noexcept {\n    return captured_at(captured,index);\n}",
+      "count": 1
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\tests\\chess_cells_tests.cpp",
+      "before": "    check(cap.length==2&&cc::captured_at(cap,1)==cc::CellChoice::from_xy(7.0,8.0),\"captured old count survives reallocation,not new tail\");",
+      "after": "    check(cap.length==2&&cc::captured_at(cap,1)==cc::CellChoice::from_xy(7.0,8.0),\"captured old count survives reallocation,not new tail\");\r\n    check(cap.length==2&&cc::captured_at_assume_in_range(cap,0).is_null()&&cc::captured_at_assume_in_range(cap,1)==cc::CellChoice::from_xy(7.0,8.0),\"generated foreach symbol retains captured length and original slots after growth\");",
+      "count": 1
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\tests\\chess_cells_tests.cpp",
+      "before": "    check(cc::captured_at(cap,0)==cc::CellChoice::from_xy(9.0,10.0)&&cc::captured_at(cap,1)==cc::CellChoice::from_xy(7.0,8.0),\"old capture reads current slots and retained old tail\");",
+      "after": "    check(cc::captured_at(cap,0)==cc::CellChoice::from_xy(9.0,10.0)&&cc::captured_at(cap,1)==cc::CellChoice::from_xy(7.0,8.0),\"old capture reads current slots and retained old tail\");\r\n    check(cc::captured_at_assume_in_range(cap,0)==cc::CellChoice::from_xy(9.0,10.0)&&cc::captured_at_assume_in_range(cap,1)==cc::CellChoice::from_xy(7.0,8.0),\"generated foreach symbol reads live slots and retained tail after clear and append\");",
+      "count": 1
+    }
+  ],
+  "complete_inverse": true,
+  "old_captured_at_unchanged": true,
+  "generated_consumer": "typed_pass.py CppEmitter.statements calls chess_cells::captured_at_assume_in_range(captured,index),captured once/bound captured.length;index uint32",
+  "new_signature": "inline CellChoice captured_at_assume_in_range(Capture captured,std::uint32_t index) noexcept",
+  "new_body": "return captured_at(captured,index);",
+  "runtime_work": "No new guard,count/index read,storage,FP or RNG operation;thin inline alias to unchanged existing wrapper and actual arrays primitive.",
+  "tests": "Two assertions call actual new generated symbol:old captured count and Null/Vec2 slots after1500appends;live overwritten slot and retained old tail after clear+append. Existing matrix unchanged and not rerun.",
+  "affected_current_identity_references": [
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\chess_protocol_contract.json",
+      "sha256": "d47b9f27928aae6cb3ce330b4f706399d92ed4d1938333bd2907dbd252177353",
+      "reason": "contains old complete types-header identity"
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\chess_protocol_policy.py",
+      "sha256": "c68367143b04a75c15bf744a0714f815b0452236edf7a457aa0e5316118cda7d",
+      "reason": "contains old complete types-header identity"
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\host_contract.json",
+      "sha256": "109ac905b8f632a3eabb7d7474c1adf0f3db78ca0310e3176bbefa5918dd6f8e",
+      "reason": "contains old complete types-header identity"
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\test_chess_spatial.py",
+      "sha256": "0c67a290c85a4f62dede0a67bef7dbf32d6cf37bc25ce2e1e13ee82760661523",
+      "reason": "contains old complete types-header identity"
+    }
+  ],
+  "Source_contracts": [
+    "chess_protocol_policy.py::_STATIC.files[chess_cells_types.hpp]",
+    "chess_protocol_contract.json",
+    "host_contract.json"
+  ],
+  "additional_text_test_pin": "test_chess_spatial.py holds old complete types SHA;outside this writer scope;Root owns justified update",
+  "Main_or_proof_changed": false,
+  "compiler_or_emitter_changed": false,
+  "old_generated_hpp_inc_changed": false,
+  "Program": 0,
+  "Native": 0
+}

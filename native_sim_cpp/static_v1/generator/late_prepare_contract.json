@@ -1,0 +1,153 @@
+{
+  "late_prepare_initialization": {
+    "schema_version": 1,
+    "enabled": true,
+    "leaf": "gd_core_items/Wolpertinger.gd",
+    "deferred_fields": [
+      "gd_core_items/Wolpertinger.gd::staminaRegenPerBuff"
+    ],
+    "lineage": [
+      "gd_core_items/Wolpertinger.gd",
+      "gd_core_items/Item.gd",
+      "gd_core/CoreItem.gd"
+    ],
+    "input_identity": {
+      "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+      "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+      "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+    },
+    "sources": {
+      "gd_core/CoreItem.gd": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "gd_core_items/Exclusive/MagicRing.gd": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "gd_core_items/Item.gd": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "gd_core_items/Wolpertinger.gd": "c7635d394635930641c2e9185c5cdd5c98758f83975925c8f02f580b4dfbe282",
+      "gd_core/CoreCombatLog.gd": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "gd_core/CoreHooks.gd": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "gd_core/CoreRng.gd": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8"
+    },
+    "source_methods": {
+      "gd_core/CoreItem.gd::character": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+      "gd_core/CoreItem.gd::addSpeed": "adc02f5da0891fba57e30fb5b456b493dbdaf1d59ec32a93686b8008a3bcf479",
+      "gd_core/CoreItem.gd::getNumAffectedItems": "b673980a964b8f3b159d3632a5b07291ac23fc47955be0c585149574b473a20a",
+      "gd_core/CoreItem.gd::getAffectedItems": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0",
+      "gd_core/CoreItem.gd::canAffect_color": "7ff50836f1825aa99f90e96ccb1dee0bf0a769eaa3ae732ef9f1062f463ccf28",
+      "gd_core/CoreItem.gd::canAffect_secondary": "4a443b04056361f9b3a4fc8fe9da1c5fc084a95c0dd1281d5d9f3df9685fc1b2",
+      "gd_core/CoreItem.gd::canAffect_tertiary": "d2048107298955b8bcb5461da8a0ecefb1e733f9c423271fa149899fdebd01d9",
+      "gd_core/CoreItem.gd::canAffect_lightning": "45c911597028dfd8db544f22f9a094b518dd925c567a096f603e9ec0c4e8005b",
+      "gd_core/CoreItem.gd::getItemsInAffectedCells_cached": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a",
+      "gd_core/CoreItem.gd::getOwnOrPlayerInventory": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8",
+      "gd_core/CoreItem.gd::getAffectedCellsInInventory_cached": "7695467e6b7e592de4baa05228fae8992d389992ebb0a69f744ea3b75f495053",
+      "gd_core/CoreItem.gd::connectToCharacterBuffs": "2d9786883b99d204044c72802282c6d328c25dabb0af4a1da45a7a4603a990a0",
+      "gd_core/CoreItem.gd::_readyInit": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+      "gd_core/CoreItem.gd::hasType": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9",
+      "gd_core_items/Wolpertinger.gd::canAffect": "a6164eaafa5e99448a563816319895bd7aaa019ce2399a5a08866661be075fcb",
+      "gd_core_items/Wolpertinger.gd::onPrepare": "4e7affe904f2224775340105b71bcd068543f6051fb7297229ef66d57c32071d",
+      "gd_core_items/Wolpertinger.gd::doCooldownEffect": "3cf15615b6360c93d5f96a74076a1c992092afc0adcb6c6e665faed61ce41ba0",
+      "gd_core_items/Wolpertinger.gd::onBuffChanged": "f8c274b8ac6d7ad855cb5e48dd849b4109965682d207c464fb08221b7ba90b16",
+      "gd_core_items/Wolpertinger.gd::_readyInit": "08e3411f610a813e15fed5330c5ed81631fde089c5c96a3de55a7fe7c63afa9d",
+      "gd_core_items/Item.gd::_readyInit": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+      "gd_core_items/Exclusive/MagicRing.gd::hasType": "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e",
+      "gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065",
+      "gd_core/CoreHooks.gd::snapshotItemTooltipStat": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154",
+      "gd_core/CoreRng.gd::trace_diag": "84e42b9aee5990bd90c29d8b38cb0dc111aad467b0c9a1a6f93b5d36e886dc96"
+    },
+    "field_ast_sha256": "9658d2cc326eb9431b48fa773b505ec685921661ec382fe97c0ed4cb54693a48",
+    "complete_leaf_methods_sha256": "7b5cd676f4ceb62f7b9057aa7e6729cd6685a0bb23a2c39cb7b699b562067223",
+    "contract_bindings": {
+      "calls": {
+        "gd_core/CoreItem.gd::character": "6c2acf0fcc8f7696cf3e02119c7ff935a61a90fa7e0a6015cc5ffc7f114b92de",
+        "gd_core/CoreItem.gd::addSpeed": "a54384e6b443cef79c0c92bbbf30858373e522a394816602fbe9a6ac5eaaf1de",
+        "gd_core/CoreItem.gd::getNumAffectedItems": "2a584d52feaf38e621f6c1065ecdb4faedc60307ca0e74fb6df371aa78ba7d98",
+        "gd_core/CoreItem.gd::getAffectedItems": "e474621ce1ffb45f8e48d15f29e102991aa43edba3c487ad5d3930ed74bb3a32",
+        "item::hasType": "569f7d34e91aaac6724d8cf25af18875df0be7b5ee62d472eb51421ee71d89a4",
+        "gd_core/CoreItem.gd::hasType": "ae132aa3685777672c7f6b0cfeeb03ef8521ef6f302ffd2119853f247fedbe10",
+        "gd_core/CoreItem.gd::_readyInit": "c51d7988a2799cb5dcf76a108eb6944438745d26c5d1c7473d9c926c4610d0a4",
+        "gd_core_items/Item.gd::_readyInit": "c51d7988a2799cb5dcf76a108eb6944438745d26c5d1c7473d9c926c4610d0a4"
+      },
+      "attributes": {
+        "character::baseStaminaRegen": "be9a28377055e20f2df230b21e4fd6f63b7f2e4987d2dd703eac9bfe6a521050"
+      },
+      "literal_callback_fanouts": {
+        "gd_core/CoreItem.gd::connectToCharacterBuffs": "1ca62cc39e2c777802697415e2094d2da23fdce67f05beb1f0f685a9acedacf8"
+      }
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+        "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+      }
+    ],
+    "implementation_fragments": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "begin": "    void add_speed(EntityId id, double amount)",
+        "end": "\n",
+        "sha256": "faeded09eaf6f73490f988cb9fac7683a4864cf1c623f762f45faee5a614a714"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "begin": "EntityId rule_base_character(EntityId self)",
+        "end": "\n",
+        "sha256": "9c156b293277388bf962b8ce897e481b6885409efaf447e9bc09d827410f094b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "begin": "bool rule_has_type(EntityId self,I64 type)",
+        "end": "\n",
+        "sha256": "bac2c3649ec71d70234394f4b21260c9a4ebde0fada5719d10adb31d4ce102ef"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "begin": "bool rule_can_affect(EntityId self,EntityId target,std::uint8_t color)",
+        "end": "bool rule_is_item_affected(",
+        "sha256": "57f79ad6c40a0cd4f566b091abbd41dad09e9e31b2c9227f8359e58ebbec323b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "begin": "arrays::Result<arrays::ItemArray> rule_fresh_affected_items(EntityId self,unsigned color)",
+        "end": "I64 rule_num_affected_type(",
+        "sha256": "3346c95e9f42ea97fe575b12b436abd8603b733c0e393a6a06ec1006193b0c7a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "begin": "bool rule_dynamic_base_has_type(EntityId self,I64 type)",
+        "end": "bool rule_dynamic_has_type_from(",
+        "sha256": "ddbc2dca547c4f54adcd91becce10ca4e4e5f366c7ff26e61043fcb6d9693ec4"
+      }
+    ],
+    "item_has_type_owners": [
+      "gd_core/CoreItem.gd::hasType",
+      "gd_core_items/Exclusive/MagicRing.gd::hasType"
+    ],
+    "proof_scope": {
+      "provider": "onPrepare",
+      "reader": "onBuffChanged",
+      "registration": "only onPrepare via seven character Buff signals",
+      "initial_value": "Source Null; no C++ numeric initialization is inserted",
+      "prepare_order": [
+        "addSpeed(getNumAffectedItems()*getP3()/100.0)",
+        "seven callback connections; no immediate dispatch",
+        "base character_ readonly; baseStaminaRegen readonly",
+        "getP1()*baseStaminaRegen/100.0 assignment"
+      ],
+      "no_emission_chain": "only exact Wolp canAffect Pet -> actual Item.hasType implementations; cached geometry selection; no deferred-field read",
+      "add_speed": "Float speedScale += amount; trace disabled and tooltip snapshots do not dispatch Bus callbacks; real FP and runtime calls remain",
+      "common_prepare": "Core prepare handles gems before the Wolp onPrepare hook; no own listener is registered before the hook; repeated prepare is checked with live listeners",
+      "readonly_claim": false,
+      "unknown_leaves_or_changed_bindings": "reject or retain original ready proof; never generalize this metadata"
+    },
+    "native_admission": false
+  }
+}

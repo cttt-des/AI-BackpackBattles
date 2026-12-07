@@ -1,0 +1,975 @@
+{
+  "schema_version": 1,
+  "scope": "Optional source-bound Character scalar atoms;nine methods,existing state only",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/character_scalar_atoms.inc"
+  ],
+  "calls": {
+    "character::changeResistChance": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_character_change_resist_chance({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "CoreBuff dictionary Int key;100..110 existing;other Int key is source missing-Buff void noop",
+          "arg1": "unannotated original scalar;no eager Int conversion or clamp"
+        }
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_character_change_resist_chance({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "CoreBuff dictionary Int key;100..110 existing;other Int key is source missing-Buff void noop",
+          "arg1": "unannotated original scalar;no eager Int conversion or clamp"
+        }
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_character_change_resist_chance({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "CoreBuff dictionary Int key;100..110 existing;other Int key is source missing-Buff void noop",
+          "arg1": "unannotated original scalar;no eager Int conversion or clamp"
+        }
+      }
+    ],
+    "character::addHealingEfficiency": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<true>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_annotation": "Float at callee entry,after receiver Null check"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<true>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_annotation": "Float at callee entry,after receiver Null check"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<true>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_annotation": "Float at callee entry,after receiver Null check"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<true>({recv}, F64{{0.0}})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "null_argument_proof": "Only annotated amount:Float(Null) is +0.0;unannotated Null is not generalized."
+      }
+    ],
+    "character::reduceHealingEfficiency": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<false>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_annotation": "Float at callee entry,after receiver Null check"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<false>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_annotation": "Float at callee entry,after receiver Null check"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<false>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_annotation": "Float at callee entry,after receiver Null check"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.template rule_character_healing_efficiency<false>({recv}, F64{{0.0}})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "null_argument_proof": "Only annotated amount:Float(Null) is +0.0;unannotated Null is not generalized."
+      }
+    ],
+    "character::getCurrentStamina": {
+      "args": [],
+      "cpp": "h.rule_character_current_stamina({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true
+    },
+    "character::getMaxStamina": {
+      "args": [],
+      "cpp": "h.rule_character_max_stamina({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true
+    },
+    "character::isBattleRaging": {
+      "args": [],
+      "cpp": "h.rule_character_is_battle_raging({recv})",
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true
+    },
+    "character::getCurrentHealth": {
+      "args": [],
+      "cpp": "h.rule_character_current_health({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true
+    },
+    "character::getMaxHealth": {
+      "args": [],
+      "cpp": "h.rule_character_max_health({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true
+    },
+    "character::getMissingHealth": {
+      "args": [],
+      "cpp": "h.rule_character_missing_health({recv})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true
+    }
+  },
+  "source_bindings": {
+    "character::changeResistChance": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "changeResistChance",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "d73e30cf28cbd9daa588de6f17d03c43ee9f40517c77101c0133fe97188204cd",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeResistChance",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "buffType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "chance",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3843,
+        "last_line": 3848,
+        "body_sha256": "1b6f602ac8ebc91183ac4401aaa8387a1d8c1b37074f92a10254efa928e4522d"
+      }
+    },
+    "character::reduceHealingEfficiency": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "reduceHealingEfficiency",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "bfe30a174773bd3ffa1ba7e46317931976e912056f8f44577587d48ed59340d8",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "reduceHealingEfficiency",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3175,
+        "last_line": 3188,
+        "body_sha256": "2fa42f8878cb5b78f5d37b21a80a261c65b12439ecb21efbf2216399ff1484da"
+      }
+    },
+    "character::addHealingEfficiency": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "addHealingEfficiency",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "af4b44a2f60ce88ff12971ac84a54d0d37c5ab6dc1421fa05cbc727324528729",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addHealingEfficiency",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3160,
+        "last_line": 3173,
+        "body_sha256": "c46bf02e4e5fdcf6c5ce7277404a82694450f7685e90398c764df0c13d91e357"
+      }
+    },
+    "character::getCurrentStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getCurrentStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "6fb1ad769097dacdc31a88b8b058346f4d22c4805a384228b1fcdd08c2cc4014",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getCurrentStamina",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4214,
+        "last_line": 4217,
+        "body_sha256": "04b8e6797c750d9cd097c4bd97cefc1412043399290d5697e689332702bb22f4"
+      }
+    },
+    "character::getMaxStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getMaxStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "b88446cc6829670bc73a5062db0ff66814e0ec75174602b32060b6ab44e990e9",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getMaxStamina",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2807,
+        "last_line": 2810,
+        "body_sha256": "64a516cb0a7469cfb9908bb97bc18fa0c5ad121f61f3fc6ce6ff3f32becbfe58"
+      }
+    },
+    "character::isBattleRaging": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "isBattleRaging",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e437d33eeeb37ef9753bed7504add972490b89f4428b7a31d4c7c7f2386bb0d0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isBattleRaging",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3605,
+        "last_line": 3608,
+        "body_sha256": "63c60e8e13110f4904c72d6a979c47b52b969ba1489f1685abb54839c9884db9"
+      }
+    },
+    "character::getCurrentHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getCurrentHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getCurrentHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2663,
+        "last_line": 2666,
+        "body_sha256": "79d83af59fad747615a2042a96295dfdaef487da2422eb618c5ebaf0824fd6c3"
+      }
+    },
+    "character::getMaxHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getMaxHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "b3c677e198f97e581c10cdd57eca0d9b3edea65e1d4e948322e88c9c1b0888c9",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getMaxHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2767,
+        "last_line": 2770,
+        "body_sha256": "6f995c2274caae9e7dc8918d0c8e375933a8ba3055e07066537869ad7259aa6d"
+      }
+    },
+    "character::getMissingHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getMissingHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "51e71113f5ef02944ede665fe51bc891473338e92dff0ce6718de14a6ad2ede6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getMissingHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2673,
+        "last_line": 2676,
+        "body_sha256": "dd8012e73dd7e634e0065d02ea8b2738d22aede41d3f3acb0eaff0a20349dfc0"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreBuff.gd::changeResistChance": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "changeResistChance",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "f9ce897509cb6c99a693b3d9484749c82dda20fe6a34aeaddef61291d1b8b133",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeResistChance",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "chance",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 6469,
+        "last_line": 6473,
+        "body_sha256": "7cb98a5543fc88ec24d5158dff687b57ef5be10b7d898a1664e1ee428c714ac3"
+      }
+    },
+    "gd_core/CoreCombatLog.gd::snapshotCharacterStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotCharacterStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0872bb6ce3c8ecb89b0076a3347b0d158a53229ab908449fbd45e46796acfd0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotCharacterStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "character",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "statType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 1440,
+        "last_line": 1457,
+        "body_sha256": "63a3f28cadd46e7d07e19d81a9e99d1c5f751ef14c64c22fa206d2cfdeefad8f"
+      }
+    },
+    "gd_core/CoreHooks.gd::snapshotCharacterStat": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotCharacterStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "5d22649672d283f4ceb5780b4db9b48d18858f1738943b681f916784a75373ec",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotCharacterStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "character",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "statType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 737,
+        "last_line": 744,
+        "body_sha256": "be67630c407865030d72ebb404df1cc8688857f3284cb6b6d14f12821b832b3c"
+      }
+    }
+  },
+  "state_mapping_proofs": {
+    "gd_core/CoreCharacter.gd::healingEfficiency": {
+      "cpp": "h.state().characters[target].healing_efficiency",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "healingEfficiency",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 1.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "2c76437ecfa0711a31547362290e56419f7cd8c4367e9135a665ad5f22b87650",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::curStamina": {
+      "cpp": "h.state().characters[target].cur_stamina",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "curStamina",
+        "type_ann": "float",
+        "init": null,
+        "is_const": false
+      },
+      "field_ast_sha256": "599d5f3430a75e5b02d63d670b5f4eec99a95027441bb91904fed975fbaa656e",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::maxStamina": {
+      "cpp": "h.state().characters[target].max_stamina",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "maxStamina",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 5.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "a1443f3ffe1d9240b4770a0fbe04ecc484e75184f7a1029c802b20ef826f9ca1",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::temporaryMaxStamina": {
+      "cpp": "h.state().characters[target].temp_max_stamina",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "temporaryMaxStamina",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "f57a088580f983b232ab03b80be3db0c62d40f49135a049cf0ba2e597caced88",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::curHealth": {
+      "cpp": "h.state().characters[target].cur_health",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "curHealth",
+        "type_ann": "float",
+        "init": null,
+        "is_const": false
+      },
+      "field_ast_sha256": "794275d3f1e5bf17e06bb07a9a8157b361167b741025ca5540a89c64a49cf607",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::maxHealth": {
+      "cpp": "h.state().characters[target].max_health",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "maxHealth",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 30.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "47aef460b0bb3dae2c9abc544073be5dd803e01098e9ce178db832234e02540b",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::temporaryMaxHealth": {
+      "cpp": "h.state().characters[target].temp_max_health",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "temporaryMaxHealth",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "4b641b383ee1e1c69f617ac620748b75c45c3798d7f05c5b5d94a43d2bda25aa",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::_rage_active": {
+      "cpp": "h.state().characters[target].rage_active",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "_rage_active",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "941df2401cf90c2d6110edad13e616489fa3d379b5451b1c3de5d722afe0c2fd",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreCharacter.gd::_rage_left": {
+      "cpp": "h.state().characters[target].rage_left",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "_rage_left",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "2ec48bb5f4051e470395930e155938c19196834df8ac16685df0b1d9d8f90afc",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    },
+    "gd_core/CoreBuff.gd::resistChancePercent": {
+      "cpp": "h.state().characters[target].buff[type-100].resist_chance_percent",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "resistChancePercent",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "ed0eddc5210cb22fdc1038e3a6796e2b520492d7e5604a5401c8682b8f2a466e",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "storage": "existing CharacterState/BuffState only;no new member/pool/reset"
+    }
+  },
+  "input_identity": {
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_files": {
+      "native_sim_cpp/static_v1/generator/frontend.py": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+      "backpack_native/gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+      "native_sim_cpp/static_v1/runtime/battle_state.hpp": "779831c20c020d07355e66120a9dd318ba5a01fdf63f8af559a816ab0af49c3a",
+      "native_sim_cpp/static_v1/runtime/lifecycle.hpp": "156d4d29c36249bf3b1f2c4f4b841be4740203ac56cd44f609b057f5cf87b677",
+      "native_sim_cpp/static_v1/runtime/buff_runtime.hpp": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16",
+      "native_sim_cpp/static_v1/runtime/damage_runtime.hpp": "941edb8f0710a2bfe59eeaaa52baea20d72cae7df30203da2cc68b27f1abeba4",
+      "docs/validation/native_1_1_10_source.json": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+    },
+    "effective_sources": {
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      },
+      "gd_core/CoreBuff.gd": {
+        "repository_sha256": "fc37ca3390aa9480e058fb3e50aeb4eab000f833133dfcb519a06662fbfbf526",
+        "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "adapted": true
+      },
+      "gd_core/CoreCombatLog.gd": {
+        "repository_sha256": "dcd7b3bfecc64d6bb4b65bf3a35bb3fb11a1babdabc9f7de12552ecad000a8be",
+        "effective_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "adapted": true
+      },
+      "gd_core/CoreHooks.gd": {
+        "repository_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+        "effective_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+        "adapted": false
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/character_scalar_atoms.inc",
+    "sha256": "b71223ca45f192c8af69c2a7f4f3794e81add079324d68e9509f44f0adcecc31",
+    "include_scope": "inside kernel::Runtime after common Host",
+    "requires": [
+      "sealed Character EntityId0/1 or no_entity;no foreign handles",
+      "existing CharacterState/BuffState members",
+      "numeric::scalar/as_float/as_int/add/sub/ceil/gt",
+      "stop(Domain::unsupported,...)"
+    ]
+  },
+  "source_semantics": {
+    "changeResistChance": "Resolve actual character before callee. Null character skips all work. For Int key100..110 add original unannotated scalar chance to current Float resistChancePercent,then Float field assignment. Missing Int key has Null Buff receiver and does no arithmetic. No clamp/log/event/RNG/snapshot. Float/Bool/Null keys are not coerced to an Int key.",
+    "healing_efficiency": "Null character skips annotation conversion/body. Otherwise Float(amount) before exact add/sub to current Float field,then snapshotCharacterStat14(defaultBoolfalse,parentNull) delegates to empty installed NativeHook. No clamp here;common damage::heal uses max(0.0,current efficiency) at actual heal time.",
+    "stamina": "Current is live Float curStamina. Max is Float(maxStamina+temporaryMaxStamina),not baseMaxStamina or maximum with0.",
+    "health": "Current is live Float curHealth. Max is Float(maxHealth+temporaryMaxHealth). Missing is Int(ceil((maxHealth+temporaryMaxHealth)-curHealth)),including negative results;not max0/round/truncate-before-ceil.",
+    "isBattleRaging": "Effective adapted AST and frozen sh02:3605 are _rage_active AND _rage_left>Float0. Keep short-circuit/strict test;raw repository GD active-only body is not authority.",
+    "nullable_results": "No NullableScalar representation is introduced. Fixed scalar calls succeed only for real0/1 characters;actual Null receiver explicitly rejects the run before arithmetic. Failure payload0/false is never accepted as Null or numeric success.",
+    "state_lifetime": "Reuse actual existing per-character/Buff slots;healingEfficiency initial1 and resistChancePercent initial0 follow common lifecycle/reset. No new maximum-sized clearing,parallel caches or extra RNG stream."
+  },
+  "override_audit": {
+    "character_lineage_definitions": {
+      "changeResistChance": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "d73e30cf28cbd9daa588de6f17d03c43ee9f40517c77101c0133fe97188204cd"
+        }
+      ],
+      "reduceHealingEfficiency": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "bfe30a174773bd3ffa1ba7e46317931976e912056f8f44577587d48ed59340d8"
+        }
+      ],
+      "addHealingEfficiency": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "af4b44a2f60ce88ff12971ac84a54d0d37c5ab6dc1421fa05cbc727324528729"
+        }
+      ],
+      "getCurrentStamina": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "6fb1ad769097dacdc31a88b8b058346f4d22c4805a384228b1fcdd08c2cc4014"
+        }
+      ],
+      "getMaxStamina": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "b88446cc6829670bc73a5062db0ff66814e0ec75174602b32060b6ab44e990e9"
+        }
+      ],
+      "isBattleRaging": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "e437d33eeeb37ef9753bed7504add972490b89f4428b7a31d4c7c7f2386bb0d0"
+        }
+      ],
+      "getCurrentHealth": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812"
+        }
+      ],
+      "getMaxHealth": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "b3c677e198f97e581c10cdd57eca0d9b3edea65e1d4e948322e88c9c1b0888c9"
+        }
+      ],
+      "getMissingHealth": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "51e71113f5ef02944ede665fe51bc891473338e92dff0ce6718de14a6ad2ede6"
+        }
+      ]
+    },
+    "leaf_overrides_found": false,
+    "scope": "targeted nine method declarations in hash-bound effective AST Character lineage only;not519whole-rule scan",
+    "future": "Any changed/derived source must be re-proved or generated/rejected;do not silently freeze a virtual override."
+  },
+  "explicitly_unsupported": [
+    "Fixed F64/I64/Bool success on actual Null character;nullable-scalar fusion or fake numeric zero.",
+    "changeResistChance Bool/Float/Null dictionary key,unannotated Null chance,mutable buffs dictionary replacement or external Buff handles.",
+    "String/object amounts,unrepresentable Float->Int/overflow domains,custom NativeHooks or descriptor/registry mutation.",
+    "Character subclasses/external class registration/changed effective source;no dynamic fallback.",
+    "getRelativeHealth already exists in main contract and is deliberately not duplicated."
+  ],
+  "merge_obligations": [
+    "Merge only currently missing call keys and source bindings;preserve newer existing binding instead of silently replacing it.",
+    "Keep Null receiver check before callee annotation conversion;explicit Null amount only for annotated healing-efficiency Float methods.",
+    "Do not substitute item.side for actual caller character/opponent identity.",
+    "No extra clamp or eager Int coercion;resist and healing efficiency are live mutable source fields.",
+    "Retain isBattleRaging active&&left>0 from effective source,not raw GD active-only.",
+    "All potential future overrides need real generated dispatch/rejection;no rule/listener/lifecycle/admission claim from method counts.",
+    "Root managed component/full-case gates own actual FP/RNG/event/state acceptance;pure models are not C++ DLL comparisons."
+  ],
+  "pure_validation": {
+    "source_methods": 9,
+    "dependencies": 3,
+    "overloads": 17,
+    "model_checks": 14,
+    "models": [
+      {
+        "case": "healing add Bool coerces Float before addition",
+        "expected": 2.0
+      },
+      {
+        "case": "healing reduce is not clamped",
+        "expected": -0.75
+      },
+      {
+        "case": "healing negative amount keeps ordinary subtraction",
+        "expected": 1.5
+      },
+      {
+        "case": "resist negative chance is not clamped",
+        "expected": -0.5
+      },
+      {
+        "case": "resist chance Bool retains Float field",
+        "expected": 1.5
+      },
+      {
+        "case": "max stamina includes temporary not base",
+        "expected": 6.25
+      },
+      {
+        "case": "missing health ceil then Int",
+        "expected": 2
+      },
+      {
+        "case": "missing health may be negative",
+        "expected": -1
+      },
+      {
+        "case": "rage active=False left=1.0",
+        "expected": false
+      },
+      {
+        "case": "rage active=True left=0.0",
+        "expected": false
+      },
+      {
+        "case": "rage active=True left=-0.0",
+        "expected": false
+      },
+      {
+        "case": "rage active=True left=-1.0",
+        "expected": false
+      },
+      {
+        "case": "rage active=True left=0.01",
+        "expected": true
+      },
+      {
+        "case": "explicit annotated Null amount maps to Float positive zero",
+        "expected": "0000000000000000"
+      }
+    ],
+    "native_calls": 0,
+    "compiled": false,
+    "whole_catalog_scan": false,
+    "compiler_source_bindings_checked": true
+  }
+}

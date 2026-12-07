@@ -1,0 +1,64 @@
+{
+  "calls": {
+    "gd_core/CoreItem.gd::isTreasure": {
+      "args": [],
+      "result": "bool",
+      "cpp": "h.rule_base_is_treasure({self})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "item::isTreasure": {
+      "args": [],
+      "result": "bool",
+      "cpp": "h.rule_item_is_treasure({recv})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::isTreasure": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isTreasure",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "548308999cf0e6c68f64b552f930d7434b30c45b9a8a10db349df58f534b7c42",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ],
+      "scope": "readonly descriptor randomUniquePool Bool validated at current public-CABI cold registration;no Item override;Null fixed-scalar failure is not a successful Bool result"
+    },
+    "item::isTreasure": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isTreasure",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "548308999cf0e6c68f64b552f930d7434b30c45b9a8a10db349df58f534b7c42",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ],
+      "scope": "readonly descriptor randomUniquePool Bool validated at current public-CABI cold registration;no Item override;Null fixed-scalar failure is not a successful Bool result"
+    }
+  }
+}

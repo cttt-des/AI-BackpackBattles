@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "scope": "CoreItem.isClassItem default/literalNull and CoreItemData readonly zero-argument predicate;no nonnull classIndex overload",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/class_item_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::isClassItem": [
+      {
+        "args": [],
+        "cpp": "h.rule_base_is_class_item({self})",
+        "result": "bool",
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_base_is_class_item({self})",
+        "result": "bool",
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "item::isClassItem": [
+      {
+        "args": [],
+        "cpp": "h.rule_item_is_class_item({recv})",
+        "result": "bool",
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_item_is_class_item({recv})",
+        "result": "bool",
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "emits_signals": []
+      }
+    ],
+    "descriptor::isClassItem": {
+      "args": [],
+      "cpp": "h.rule_descriptor_is_class_item({recv})",
+      "result": "bool",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::isClassItem": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isClassItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2df4d8a23946277852484c1935434959e00908dd6a1904d1246e3e25d43cb600",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isClassItem",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "classIndex",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3227,
+        "last_line": 3235
+      }
+    },
+    "item::isClassItem": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isClassItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2df4d8a23946277852484c1935434959e00908dd6a1904d1246e3e25d43cb600",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isClassItem",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "classIndex",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3227,
+        "last_line": 3235
+      }
+    },
+    "descriptor::isClassItem": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "isClassItem",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "fc4e5d929039928e0f1caa29a5675219f738597cb197c6201890bab4afe5ebc3",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isClassItem",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 5178,
+        "last_line": 5182
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::isClassItem": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isClassItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2df4d8a23946277852484c1935434959e00908dd6a1904d1246e3e25d43cb600",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isClassItem",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "classIndex",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3227,
+        "last_line": 3235
+      }
+    },
+    "gd_core/CoreItemData.gd::isClassItem": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "isClassItem",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "fc4e5d929039928e0f1caa29a5675219f738597cb197c6201890bab4afe5ebc3",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isClassItem",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 5178,
+        "last_line": 5182
+      }
+    },
+    "gd_core/CoreItemData.gd::isAvailableFor": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "isAvailableFor",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "c1bbf7bd289d93c70143842ca1b5fc50ed50c2943cd86113172331a3f44011c6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isAvailableFor",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "classId",
+            "type_ann": "int",
+            "default": null
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 5166,
+        "last_line": 5172
+      }
+    },
+    "gd_core/CoreItemData.gd::isNeutral": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "isNeutral",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "2ed75fecbbcae026fcf3f05d3d93dfb53011d5f49312e9b361b4b9ae3ccf50c0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isNeutral",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 5173,
+        "last_line": 5177
+      }
+    }
+  },
+  "input_identity": {
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "effective_gd_count": 663,
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreItemData.gd": {
+        "repository_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "effective_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "adapted": false
+      },
+      "gd_core/CoreConst.gd": {
+        "repository_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+        "effective_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+        "adapted": false
+      },
+      "gd_core_items/Item.gd": {
+        "repository_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "effective_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "adapted": false
+      },
+      "gd_core_items/Bag.gd": {
+        "repository_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "effective_sha256": "154d6fd9db5bdd004a50cfc65f0ed437ea4761f63ab57d38f04772c499b7a0dc",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/BagofGiving.gd": {
+        "repository_sha256": "8f085e1ac01aacd66842a50ee6542c9801e91e671c62ba80ebe4a441b5980dd0",
+        "effective_sha256": "8f085e1ac01aacd66842a50ee6542c9801e91e671c62ba80ebe4a441b5980dd0",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/GirlPower.gd": {
+        "repository_sha256": "108400a6a974f31fef49dd547220689bbafcf79e53ea639a4d39b26a6b8cadd5",
+        "effective_sha256": "108400a6a974f31fef49dd547220689bbafcf79e53ea639a4d39b26a6b8cadd5",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Laboratory.gd": {
+        "repository_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+        "effective_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/PerpetuumMobile.gd": {
+        "repository_sha256": "5d2dca6baf9cc5ac061f600291520b13d36d98a2faf1dde0ae0a89e668639700",
+        "effective_sha256": "5d2dca6baf9cc5ac061f600291520b13d36d98a2faf1dde0ae0a89e668639700",
+        "adapted": false
+      }
+    },
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "frozen_source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/class_item_atoms.inc",
+    "sha256": "c816bf43a49634e928b6745bfcb0063661630fd12401eb1f8402e769e216ea90"
+  },
+  "dependency_implementation_sha256": {
+    "native_sim_cpp/static_v1/generator/descriptor_atoms.inc": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162",
+    "native_sim_cpp/static_v1/generator/descriptor_ref.hpp": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32",
+    "native_sim_cpp/static_v1/generator/item_trait_atoms.inc": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+  },
+  "source_semantics": {
+    "predicate": "classes != Int127 AND classes != Int0,returns Bool;NOT simply !descriptor.isNeutral()",
+    "default_and_null": "CoreItem.classIndex is unannotated defaultNull;both omitted and literalNull skip isAvailableFor and directly return descriptor.isClassItem. LiteralNull is not class ordinal0.",
+    "placeholder": "CoreItemData.classes declaration defaultInt0 and fromDict.get(classes,Int0);full=false placeholder is nonnull but its isClassItem=false. Full descriptor reads immutable catalog classesInt.",
+    "null_receiver": "Null Item method or descriptor method yields raw Null in Source;fixed Bool call must fail rather than fabricate accepted false. Existing trait/descriptor failure boundaries are reused.",
+    "dispatch": "Frozen663 only CoreItem and separate CoreItemData define isClassItem;no Item leaf override exists. No Source character()/opponent() call or callback occurs in this getter.",
+    "available_for": "Nonnull path first evaluates descriptor.isClassItem. Only if true calls isAvailableFor(classIndex),whose int annotation coerces at that later point;it computes classes & (Int1 << classId) != Int0. CoreConst.Classes_Full.Engineer is ordinalInt6,not stuffed mask64.",
+    "numeric": "Only integer comparisons,no FP arithmetic/flags/RNG/signals/logging/mutable cache state."
+  },
+  "override_inventory": [
+    {
+      "path": "gd_core/CoreItem.gd",
+      "method": "isClassItem"
+    },
+    {
+      "path": "gd_core/CoreItemData.gd",
+      "method": "isClassItem"
+    }
+  ],
+  "actual_callers": {
+    "zero_args": [
+      "gd_core_items/Exclusive/BagofGiving.gd::canApplyEffect",
+      "gd_core_items/Exclusive/GirlPower.gd::canAffect"
+    ],
+    "nonnull_ordinal": [
+      "gd_core_items/Exclusive/Laboratory.gd::canAffect/doCooldownEffect",
+      "gd_core_items/Exclusive/PerpetuumMobile.gd::canAffect"
+    ],
+    "nonnull_value": "CoreConst.Classes_Full.Engineer(Int6) only in current frozen textual callers"
+  },
+  "explicitly_unsupported": [
+    "Nonnull I64/Float/Bool/Num classIndex forms:current compiler has no ordinal/literal proof constraint on this normal call binding. Do not expose arbitrary signed shift counts or add hot coercion/range guards here.",
+    "General descriptor mutation/fromDict/reflective setters outside the existing immutable registry domain.",
+    "No arbitrary unknown-method reflection/virtual fallback;future Item override requires a new dispatch proof."
+  ],
+  "merge_obligations": [
+    "Include after descriptor_atoms.inc and item_trait_atoms.inc;merge calls/source_bindings. No new entry or state pool is required.",
+    "Append both zero-argument and literalNull forms to the same family;the latter deliberately omits the pure null literal from C++ arguments,while ordinary caller ANF/evaluation remains intact.",
+    "Do not bind nonnull classIndex until its legitimate ordinal domain is statically closed. Descriptor.isAvailableFor source proof here is a dependency explanation,not an opened call."
+  ],
+  "pure_validation": {
+    "source_and_ir_checks": 19,
+    "actual_BagOfGiving29_all_entries_ready_body_closed": true,
+    "caller_only_forms": [
+      "Item zero args",
+      "Item literalNull",
+      "Core lexical zero args",
+      "Core lexical literalNull",
+      "Descriptor zero args"
+    ],
+    "rejected_forms": [
+      "nonnull I64",
+      "nonnull F64",
+      "nonnull Bool"
+    ],
+    "placeholder_classes_default": "Int0 -> false",
+    "cpp_compiled": false,
+    "whole_item_scan": false,
+    "native_calls": 0,
+    "performance_samples": 0,
+    "status": "passed_pure_only"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "empirical background20 conversion recomputed",
+  "estimate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\estimate.json",
+    "sha256": "336b6e41fe1eb4f0f078a43f8b241dc9d772b3e9696d85c00c4184731316c5ce"
+  },
+  "independent_formula_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_load20.json",
+    "sha256": "78f7e1ff728e01aac6557445b178f25cfd1c7c3130bc5492e69fccf24621e431"
+  },
+  "withdraw_previous_quota_estimates": [
+    807,
+    101
+  ],
+  "meaning": "Background CPU load20%,not simulator CPU quota20%",
+  "fitted_FPS20": 557.6260925524126,
+  "normalized_samples": {
+    "median": 548.6537933839588,
+    "minimum": 450.68768204785613,
+    "maximum": 659.1799840879421
+  },
+  "extrapolation": true
+}

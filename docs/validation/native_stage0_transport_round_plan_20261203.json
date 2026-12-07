@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "plan_id": "stage0_transport_and_B1_startup_correction_20261203_v1",
+  "status": "prospective_new_experiment_before_corrected_B1_MC_observation",
+  "authority": "Explicit ROOT request to finish Phase0 after identifying a physical-input transport error and a business-startup candidate defect. These engineering budgets and the original numeric statistical margins were not user-specified values.",
+  "scientific_plan": "docs/validation/native_stage0_statistical_plan_20261203.json",
+  "scientific_plan_sha256": "8bc2746d33e775fb06ff01c8eaf498015de77905a545f15a93f60dc4169e1bbd",
+  "legacy_dll_sha256": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac",
+  "oracle_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+  "backend_routes": {
+    "v063": {"implementation": "published3539 debug-observed C API", "mode": null},
+    "A": {"implementation": "original97e DLL", "mode": 0},
+    "B1": {"implementation": "new identified isolated overlay DLL; only FrameGrid training Activate startup f32-subtract/strict-negative schedule correction", "mode": 1},
+    "B2": {"implementation": "original97e DLL", "mode": 2}
+  },
+  "candidate_freeze_prerequisites": "Require an identified B1 build receipt, overlay source-diff manifest, actual-DLL startup fixture and full-modes fixture, with passed=true and SHA-bound raw references. A/B2 routes must match original97e; B1 identity must differ. No B1/native collection begins until every gate is present. Preserve the independent112 scheduler recording-host gate and the original actual-battle/full-state gate distinctions.",
+  "candidate_reference_binding": "All provided gates.references entries are SHA-bound, including optional b1_build_plan,195-check queue fixture/stdout, actual preflight plan and all9 actual512 result blobs. Required5 references remain mandatory. startup_fixture denotes the actual6144-battle preflight receipt; the195 original-queue comparison is separate evidence, not a substitute for actual-DLL validation.",
+  "candidate_gates_schema": {
+    "schema_version": 1,
+    "passed": true,
+    "backend_dlls": {"A": {"path": "ABSOLUTE", "sha256": "97e...", "mode": 0}, "B1": {"path": "ABSOLUTE", "sha256": "NEW", "mode": 1}, "B2": {"path": "SAME_AS_A", "sha256": "97e...", "mode": 2}},
+    "references": {"b1_build": {"path": "ABSOLUTE", "sha256": "HEX64"}, "overlay_diff": {"path": "ABSOLUTE", "sha256": "HEX64"}, "startup_fixture": {"path": "ABSOLUTE", "sha256": "HEX64", "passed": true}, "full_modes": {"path": "ABSOLUTE", "sha256": "HEX64", "passed": true}, "scheduler_recording_host": {"path": "ABSOLUTE", "sha256": "HEX64", "passed": true}},
+    "correction": "FrameGrid_training_Activate_f32_strict_negative_only"
+  },
+  "physical_input_contract": "Keep all original full19-kind geometry, item order, effects and occupied/null socket bytes. Explicitly map each template side health_override into the actual PackedSide.health field after frozen pack_side returns. Assert the actual LE-f64 bits are [170,170], [136,204] or [204,136] before any battle. Compare side bytes before/after with ONLY the8 health bytes excluded, and compare complete pointer-free side+item/cell/group/order identities against the ROOT A_longcall_correctness inputs. Each row records actual_packed_template_sha256 and backend_dll_sha256; administrative template hashes alone are insufficient.",
+  "longcall_binding": {
+    "directory": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_longcall_correctness",
+    "receipt": "receipt.json",
+    "plan": "plan.json",
+    "blobs": ["mirror_170_170_results512.bin", "player136_opponent204_results512.bin", "player204_opponent136_results512.bin"],
+    "require": "Bind passed actual512 receipt, plan, producer/source-audit identity and all3 complete204800B result blobs. Plan must contain the fixed256 seed prefix twice, exact intended three health vectors, legacy97e/published3539 and512 batch identity. Assert each blob repeats its first256 results byte-for-byte. In this round compare v063 and A first256 actual400B results against their corresponding original ROOT blob slots, without additional battles. Physical input identity is also compared to the ROOT frozen training packed fixture with only health changed."
+  },
+  "reuse": {
+    "original_scope": "output/_v1110/native_perf50/stage0_impl_finite_20261203/statistics_fixed_v2",
+    "completed_scope": "output/_v1110/native_perf50/stage0_impl_finite_20261203/statistics_completion_v2",
+    "variant": "mirror_170_170",
+    "modes": ["v063", "A", "B2"],
+    "main_cells": 98304,
+    "repeat_proofs": 96,
+    "log_audit_proofs": 256,
+    "logical_evidence": 98656,
+    "contract": "Reuse exactly the unchanged physical170/170 mirror, unchanged actual backend DLL and original seed/option identity. Mechanically authenticate source files/producers/manifests, every row identity,27 raw f64 metrics, RNG/FP fields where observable, and all corresponding prefix proofs. v063 retains all400B originals; A result hashes are checked against those and the prior actual per-row memcmp gate. B2 outside prefix has only the original authenticated producer's400B resultSHA,216B metrics and exposed state: do not claim independently reconstructed400B bytes. Keep read-only bounded source views; never copy/rewrite old result rows.",
+    "old_negative_evidence": "Retain old B1 mirror outside_tolerance as the genuine old-candidate result, never import it as new B1. Retain old B2 mirror outside_tolerance/inconclusive unchanged and import it as the SAME B2 candidate result; the other strata cannot rescue a failed required mirror gate.",
+    "invalid_labels": "Both former non-mirror strata in the old experiment were physically170/170 because health_override was ignored. Declare ALL their modes invalid_input_transport regardless of favorable or unfavorable outcomes; preserve files and old reports. Do not treat them as two health variants, independent replication, extraN or substitute repeats."
+  },
+  "fixed_matrix": {"seeds_per_variant": 32768, "variants": 3, "modes": 4, "main_cells": 393216, "repeat_proofs": 384, "log_audit_proofs": 1536, "unique_logical_battles": 395136, "new_main_cells": 294912, "new_repeat_battles": 288, "new_emit_on_battles": 1280, "new_native_calls_hard_cap": 296480},
+  "unchanged_inference": "Execute the original scientific plan/read_rows/evaluate without changing seeds, N, geometry, metric definitions, margins, power, multiplicity, interval algorithms, CDF sensitivity, coverage requirements or admission/stop rules. No intermediate CI. This is a prospectively frozen physical-input and candidate correction, not sample top-up, favorable-receipt selection or using new strata to rescue old B1/B2. It does not prove unbiasedness or generalization.",
+  "resources": {"collection_cpu_seconds": 1500, "collection_wall_seconds": 1500, "analysis_seconds": 180, "compute_workers": 1, "priority": "BelowNormal", "batch_size": 256, "maximum_worker_private_bytes": 1073741824, "minimum_available_memory_bytes": 2147483648, "round_raw_max_bytes": 1073741824, "round_details_max_bytes": 268435456, "round_total_max_bytes": 1342177280, "all_Phase0_statistics_total_max_bytes": 2684354560},
+  "resource_accounting": "New-round freeze, input/proof/hash validation, setup, DLL observation, worker, writer, parent supervision and verified System32 conhost CPU/wall count toward1500. Original failed/completed experiments remain separately reported and are not reclassified as having passed prior budgets. New-round storage limits apply once; the union of every retained statistics_* scope plus this round must also stay within2.5GiB. One-second monitoring and bounded PermissionError retry/cache protocol are reused; no periodic recursive growing-tree scan. No Native/build/heavy work concurrent with formal A timing.",
+  "stops": ["Missing/wrong candidate gate, physical health/geometry/socket mismatch, source identity change or complete invalid row/proof aborts before statistical acceptance.", "Any actual semantic/state/strictA/longcall/repeat/emit/codec counterexample aborts and remains evidence; no outcome-based omission or retry-until-pass.", "Any1500s/resource/call cap leaves this round incomplete with no CI and no automatic extension.", "Only after all393216 unique main cells and1920 validated proofs complete may original evaluate run once. Report every backend failure/inconclusive result, original private RNG/FP observability limits and no-timing status."],
+  "tool_interface": "python tools/stage0_transport_statistics.py freeze --work NEW --candidate-gates GATES [--original-scope PATH --reuse-scope PATH --longcall-dir PATH]; then existing-managed-launcher python tools/stage0_transport_statistics.py collect --work NEW. No freeze or collection succeeds with missing provisional B1 identity/gates.",
+  "phase0_accepted": false
+}

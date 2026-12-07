@@ -1,0 +1,72 @@
+{
+  "driver": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\final_timing_full200.py",
+    "sha256": "447367a8eadf3c565e5faf4f558cae87e310e93a2633afc96948445b68141d5d"
+  },
+  "user_authorization": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\explicit_user_AB_override_plan.json",
+    "sha256": "bbd288784ec943597fdfb307f487000ad26a0702da2f9f6cdb5e5f6327a2037d"
+  },
+  "AA_calibration_passed": false,
+  "AA_pass_requirement_overridden": true,
+  "inputs": [
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\final_timing_user_override.py",
+      "sha256": "d483abace4e379ed28721ae94a8bd7d8cb924b54c7630cabce53a14f3ec82dea"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\explicit_user_AB_override_plan.json",
+      "sha256": "bbd288784ec943597fdfb307f487000ad26a0702da2f9f6cdb5e5f6327a2037d"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_plan.json",
+      "sha256": "5148c2ae05e037959452f11be0fe2d08a800712ce0c70d2ac419d1a0d9b11f14"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_session_1.json",
+      "sha256": "8fba75df66e8e3134a172f7adbf9b711f302b95a6c0ea48f23b9724237a67e97"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_full200_plan.json",
+      "sha256": "ee08579eae75b30e3064228e15b62822eea22e165ec9061965df8ff5a750e51d"
+    }
+  ],
+  "reason": "Observed short-window CPU=0 with positive wall/cycles;log interpolation undefined. Expand every arm to full200;retain all old complete and partial windows separately.",
+  "changes": [
+    [
+      " if mode=='ab':",
+      " if mode=='ab_full200':"
+    ],
+    [
+      "  assert load(work/'independent_aa_gate.json')['passed']",
+      "  assert authorized_full200(work)"
+    ],
+    [
+      "assert row['verified_cases']==25 and",
+      "assert row['verified_cases']==200 and"
+    ],
+    [
+      "exact_real_fights_per_pair=3200,interpolated_fight_equivalents_per_label=800,",
+      "exact_real_fights_per_pair=25600,interpolated_fight_equivalents_per_label=6400,"
+    ]
+  ],
+  "original_session_sha256": "e0fa24dbbf97229edfac979532f961991f6a255cc4c1408491dce582a1d03c96",
+  "executed_session_sha256": "19c307d9f554e597fbbcad0b6d6a76dc3a86b66cddb77026bf52a89f8e27fff2",
+  "real_fights_per_pair": 25600,
+  "interpolated_equivalent_fights_per_label": 6400,
+  "normalization": "200-fight cost=macro/32;CPU fights_per_second=6400/macroCPU. Old25-window samples not pooled.",
+  "original_short_window_result": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_session_1.json",
+    "sha256": "8fba75df66e8e3134a172f7adbf9b711f302b95a6c0ea48f23b9724237a67e97"
+  },
+  "zero_reading": {
+    "cpu_s": 0.0,
+    "wall_s": 0.04457770008593798,
+    "cycles": 72850010,
+    "midpoint": 1140248.58591185,
+    "logical_cpu": 6,
+    "verified_cases": 25,
+    "label": "B"
+  },
+  "reporting": "Observed full200-window AB despite failed original AA;not calibrated performance acceptance."
+}

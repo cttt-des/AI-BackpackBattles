@@ -1,0 +1,60 @@
+{
+  "user_instruction": "\u5ffd\u7565\u95e8\u7981\uff0c\u76f4\u63a5\u5f00\u59cbA/B\u6d4b\u901f\u3002",
+  "AA_pass_requirement_overridden": true,
+  "AA_calibration_passed": false,
+  "driver": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\final_timing_user_override.py",
+    "sha256": "d483abace4e379ed28721ae94a8bd7d8cb924b54c7630cabce53a14f3ec82dea"
+  },
+  "base_driver": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\final_timing.py",
+    "sha256": "56604864a041722503e4ea48f95143b309c0ec2c341b1dbc740e74c841029ad5"
+  },
+  "frozen_inputs": [
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\manifest.json",
+      "sha256": "5fc1558ecc880603a89564fd3fb843925e67416d18efdb8b7f6e46e73defc079"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\prepared_seal.json",
+      "sha256": "f9f02d930b0b999f79d4681e423961c7db14d0e0584d96196dc259f2c4c748e2"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\control_seal.json",
+      "sha256": "671a21531f77679d347d6d2086f781726957991dc8c9ad9726a8a19a8cd03e1a"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_plan.json",
+      "sha256": "5148c2ae05e037959452f11be0fe2d08a800712ce0c70d2ac419d1a0d9b11f14"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_gate.json",
+      "sha256": "23c8984b4b6bfcf882aebd45be01f44ccef1ba564e7aac990915448608d43503"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\net_interpretation_plan.json",
+      "sha256": "e0f086d657208444220b88060141ebaa005ef1a5c97963da64625ecf2bb16bc4"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_session_1.json",
+      "sha256": "2fece9eef21730428fe52a310ea46d97979bae35317be576186b9802783204c9"
+    },
+    {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_session_2.json",
+      "sha256": "7dd3c70b58986786a95cefc9ef18941429c3670d9bf06752e041bc3b4c531416"
+    }
+  ],
+  "scope": "Only AA passed prerequisite overridden. Original AA result,thresholds,seals and all samples retained. AB measurement protocol unchanged.",
+  "session_patch": {
+    "before": "  assert load(work/'independent_aa_gate.json')['passed']",
+    "after": "  assert explicit_user_override(work)",
+    "original_sha256": "e0fa24dbbf97229edfac979532f961991f6a255cc4c1408491dce582a1d03c96",
+    "executed_sha256": "3d262cb864f3c7d3de29901b20f081b81571b1c74afc9a03aa740a6825a2cab1"
+  },
+  "reporting": "Report actual AB median/minimum/maximum with failed-AA and user-override annotation;do not relabel AA as passed.",
+  "original_AA_stop_result": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_result.json",
+    "sha256": "5c35fee47b0e5fcbba1c726580714c6df35ac33f8db7121a0688bc1743fdb2bc"
+  },
+  "timing_samples_before_AB": 0
+}

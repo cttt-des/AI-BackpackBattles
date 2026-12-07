@@ -1,0 +1,150 @@
+{
+  "source_empty_environment_ifs": {
+    "enabled": true,
+    "execution_domain": "frozen_emitter_literal_empty_environment_string",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "emitter_binding": {
+      "repository_path": "native_sim_cpp/tools/gd_to_cpp.py",
+      "repository_sha256": "a6d1b8193837cf85260d31c28da46f5239ff82451a1c141c09e98fa796878661",
+      "patch_path": "native_sim_cpp/generation/1.1.10/generator/math_rng.patch",
+      "patch_sha256": "0937bd1b12eb0578ef37054dff33e3767ca346cc0cb5609e60adaf9f0be20035",
+      "effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04"
+    },
+    "entries": [
+      {
+        "owner": "gd_core_items/Exclusive/AmuletofFortune.gd",
+        "method": "onPrepare",
+        "node_path": "$.body[1]",
+        "environment_literal": "GD_FORTPROBE",
+        "effective_source_sha256": "783b9c105670413c2c801e07d24da5e46966dad46425a724a12bc1a2dbca291a",
+        "if_ast_sha256": "a6f379f0fa9c3af98dd68a7836f5c960095d86e6dd3c16c4cab648fb3523038e",
+        "cpp_witness": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "function": "Gd__gd_core_items__Exclusive__AmuletofFortune::fn_onPrepare",
+          "empty_literal_index": 25,
+          "condition_ordinal": 0
+        },
+        "required_frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+            "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+            "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+          }
+        ],
+        "reason": "Frozen effective gd_to_cpp.py:1294-1295 emits an empty Str for this literal OS.get_environment call; actual caller compares it with its empty static literal using native_scalar_ne/gd_eq content equality. The whole no-else If is false; statements before/after remain Source AST. This certifies neither other OS APIs nor a diagnostic-body heuristic."
+      },
+      {
+        "owner": "gd_core_items/Exclusive/AmuletofDarkness.gd",
+        "method": "onPrepare",
+        "node_path": "$.body[2].body[0]",
+        "environment_literal": "GD_AODPROBE",
+        "effective_source_sha256": "49343fa694db03a4f2b4a2b4bdee46467e98aed163a3d2d256fb9c678f76a62a",
+        "if_ast_sha256": "1879aa868a2884d6aa9cd92fb52f1f60fc7db1656852197aaad633e02e71c74d",
+        "cpp_witness": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "function": "Gd__gd_core_items__Exclusive__AmuletofDarkness::fn_onPrepare",
+          "empty_literal_index": 17,
+          "condition_ordinal": 0
+        },
+        "required_frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+            "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+            "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+          }
+        ],
+        "reason": "Frozen effective gd_to_cpp.py:1294-1295 emits an empty Str for this literal OS.get_environment call; actual caller compares it with its empty static literal using native_scalar_ne/gd_eq content equality. The whole no-else If is false; statements before/after remain Source AST. This certifies neither other OS APIs nor a diagnostic-body heuristic."
+      },
+      {
+        "owner": "gd_core_items/Exclusive/AmuletofDarkness.gd",
+        "method": "onItemActivated",
+        "node_path": "$.body[0]",
+        "environment_literal": "GD_AODPROBE",
+        "effective_source_sha256": "49343fa694db03a4f2b4a2b4bdee46467e98aed163a3d2d256fb9c678f76a62a",
+        "if_ast_sha256": "edcd32b5f8936d0f11296ad8f6e87fe2f6f4ab3120c04fc3679f0c2017c79050",
+        "cpp_witness": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "function": "Gd__gd_core_items__Exclusive__AmuletofDarkness::fn_onItemActivated",
+          "empty_literal_index": 17,
+          "condition_ordinal": 0
+        },
+        "required_frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+            "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+            "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+          }
+        ],
+        "reason": "Frozen effective gd_to_cpp.py:1294-1295 emits an empty Str for this literal OS.get_environment call; actual caller compares it with its empty static literal using native_scalar_ne/gd_eq content equality. The whole no-else If is false; statements before/after remain Source AST. This certifies neither other OS APIs nor a diagnostic-body heuristic."
+      },
+      {
+        "owner": "gd_core_items/Exclusive/AmuletofDarkness.gd",
+        "method": "onItemActivated",
+        "node_path": "$.body[1]",
+        "environment_literal": "GD_CHUPROBE",
+        "effective_source_sha256": "49343fa694db03a4f2b4a2b4bdee46467e98aed163a3d2d256fb9c678f76a62a",
+        "if_ast_sha256": "99ed896f0019eaca150120007f3de2c9fe5cf6b9fbd8138804ec309a11cc12c0",
+        "cpp_witness": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "function": "Gd__gd_core_items__Exclusive__AmuletofDarkness::fn_onItemActivated",
+          "empty_literal_index": 17,
+          "condition_ordinal": 1
+        },
+        "required_frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+            "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+            "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+          }
+        ],
+        "reason": "Frozen effective gd_to_cpp.py:1294-1295 emits an empty Str for this literal OS.get_environment call; actual caller compares it with its empty static literal using native_scalar_ne/gd_eq content equality. The whole no-else If is false; statements before/after remain Source AST. This certifies neither other OS APIs nor a diagnostic-body heuristic."
+      }
+    ]
+  }
+}

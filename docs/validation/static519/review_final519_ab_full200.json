@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "accepted_for_separate_user_authorized_full200_measurement;AA_uncalibrated",
+  "scope": "Light readonly wrapper/plan/rawpartial inspection and pure extraction/hash comparisons;no import/execute measurement wrapper,worker,DLLload,Native/newtiming.",
+  "driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\final_timing_full200.py",
+    "sha256": "447367a8eadf3c565e5faf4f558cae87e310e93a2633afc96948445b68141d5d"
+  },
+  "full200_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_full200_plan.json",
+    "sha256": "ee08579eae75b30e3064228e15b62822eea22e165ec9061965df8ff5a750e51d"
+  },
+  "authorization": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\explicit_user_AB_full200_plan.json",
+    "sha256": "e6ecdf58c0d1d1dd340c04997f37da40ae96d7c069dcf2238686f9e2e13586a4"
+  },
+  "original_base": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\final_timing.py",
+    "sha256": "56604864a041722503e4ea48f95143b309c0ec2c341b1dbc740e74c841029ad5"
+  },
+  "old_override_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_ab_user_override.json",
+    "sha256": "23c261506d86c3180b8d15ad061f613047c908c032d47edfaac903b616dfeb04"
+  },
+  "preserved_short_session": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_session_1.json",
+    "sha256": "8fba75df66e8e3134a172f7adbf9b711f302b95a6c0ea48f23b9724237a67e97"
+  },
+  "checks": {
+    "four_exact_session_text_replacements_and_inverse": true,
+    "original_and_executed_sessionSHA_match_authorization": true,
+    "all_five_authorization_inputs_SHA_match": true,
+    "newplan_only_mode_full200chunks_and_resolutionmetadata": true,
+    "oldfivepairs_plus_partial_preserved": true,
+    "zeroCPU_positiveWallCycles_actualrow_matches_plan": true,
+    "AA_failed_unchanged": true,
+    "no_sharedworker_counter_interpolation_change": true
+  },
+  "normalization": {
+    "actual_fights_per_pair": 25600,
+    "interpolated_fight_equivalents_per_label": 6400,
+    "cost_per200": "macro_cost/32",
+    "CPU_fights_per_second": "6400/macro_CPU_s",
+    "derivation": "4passes*8windows*4arms*200actual;32interpolatedwindows*200equivalents perlabel."
+  },
+  "analysis_scope": "engine.analyze(MODE) reads only independent_ab_full200_plan/session files and writes independent_ab_full200_assessment. NonAA mode uses same AB analysis branch. Newwrapper report explicitly uncalibrated;no oldshort samples pooled.",
+  "limits": [
+    "Full200 increases windowCPU resolution;it cannot guarantee no future zero counter. Any newfailure must retain separate full200partial;no synthesized CPU or replay of oldacceptedpairs.",
+    "AAfailure remains;all AB results descriptive under explicit userauthorization,not calibratedperformanceacceptance.",
+    "OriginalAAseals/short5complete+partial retained and never pooled into new12pairgroup."
+  ],
+  "decision": "No blocking discrepancy found in exact authorized measurement-resolution change. Reviewer stops before central measurement continues."
+}

@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "scope": "two fixed foreign scalar mutators via actual receiver optional entries;real ManaOrb/Garlic field updates remain generated Source AST",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "targeted_scalar_atoms.inc"
+  ],
+  "entry_points": {
+    "addBonusRandomBuffs": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "optional": true
+    },
+    "addBonusBlock": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "optional": true
+    }
+  },
+  "calls": {
+    "item::addBonusRandomBuffs": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_external_add_bonus_random_buffs({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "external_entry_required": [
+        "addBonusRandomBuffs"
+      ]
+    },
+    "item::addBonusBlock": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_external_add_bonus_block({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "external_entry_required": [
+        "addBonusBlock"
+      ]
+    }
+  },
+  "source_bindings": {
+    "item::addBonusRandomBuffs": {
+      "source": "gd_core_items/ManaOrb.gd",
+      "method": "addBonusRandomBuffs",
+      "effective_source_sha256": "30a1646bd3ae27f096578c6bee66f46f5ea2083eb2be3877896edd2bf3e81441",
+      "method_ast_sha256": "7cb5fcf485b7eba936b48d02ddc8a21ae77f0a6f957e54d02926d163d11cba91",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addBonusRandomBuffs",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "int",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 10748,
+        "last_line": 10753,
+        "body_sha256": "131b7b27eacd7b121e1506540448f55aa8d1bb62c8c835acddb0c75a75725b9d"
+      }
+    },
+    "item::addBonusBlock": {
+      "source": "gd_core_items/Garlic.gd",
+      "method": "addBonusBlock",
+      "effective_source_sha256": "90093c53216d3a4149a10f6912db7056e19fd1d5087c34cd8b4a065caaaeac17",
+      "method_ast_sha256": "6cce271de1f63caa9fe8b408ec85b2ea3d2760ac530c64f43fd31b6ca086cb93",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addBonusBlock",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_extraBlock",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 6931,
+        "last_line": 6935,
+        "body_sha256": "6e5390a62ebfe3011281dfb1c4d68f61781c62fa31bde27eeccf42021c5461d3"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/ManaOrb.gd::addBonusRandomBuffs": {
+      "source": "gd_core/ManaOrb.gd",
+      "method": "addBonusRandomBuffs",
+      "effective_source_sha256": "859c791194e4ea91c2fdac276f2bba045696595f44de427b1498ea90e0ffb5b5",
+      "method_ast_sha256": "7cb5fcf485b7eba936b48d02ddc8a21ae77f0a6f957e54d02926d163d11cba91",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addBonusRandomBuffs",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "int",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 7790,
+        "last_line": 7795,
+        "body_sha256": "5f3d614e193ae21e9c862c5fe9a666d2630ebb653c52567ae58e226f0dc1a2f6"
+      }
+    },
+    "gd_core/Garlic.gd::addBonusBlock": {
+      "source": "gd_core/Garlic.gd",
+      "method": "addBonusBlock",
+      "effective_source_sha256": "90093c53216d3a4149a10f6912db7056e19fd1d5087c34cd8b4a065caaaeac17",
+      "method_ast_sha256": "6cce271de1f63caa9fe8b408ec85b2ea3d2760ac530c64f43fd31b6ca086cb93",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addBonusBlock",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_extraBlock",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1592,
+        "last_line": 1596,
+        "body_sha256": "bcac997f1d667eadc59a3596e1ca49d3eaead60e3c94deb4ac006edc79ffeddd"
+      }
+    },
+    "gd_core_items/Exclusive/ManaMastery.gd::onPreCombatStart": {
+      "source": "gd_core_items/Exclusive/ManaMastery.gd",
+      "method": "onPreCombatStart",
+      "effective_source_sha256": "f249bcbd21254b87817d88689f81e58e6377f410a8bad225bc9f7f7841a87d81",
+      "method_ast_sha256": "0335ef9cc858f930c239a2338b287b58151192618f7a0b19f4784b6015948666",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onPreCombatStart",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 3014,
+        "last_line": 3025,
+        "body_sha256": "a394f817323fa72a50d963f98fa5768b58960686d5dd530ef49071d80c6eb7c6"
+      }
+    },
+    "gd_core_items/Exclusive/ManaMastery.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/ManaMastery.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "f249bcbd21254b87817d88689f81e58e6377f410a8bad225bc9f7f7841a87d81",
+      "method_ast_sha256": "379bf29282072030b1ba8f42a9b2e467e8db62ddd6165aab98fbf6317916ab2c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_readyInit",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 3046,
+        "last_line": 3066,
+        "body_sha256": "1af05c0005d09a5aa657ef0299e0b5efd7ee4dcfde8b284ea2b7988e55002926"
+      }
+    },
+    "gd_core_items/Exclusive/SmellyBarrier.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/SmellyBarrier.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "bc12efacaab7ec2788a5804951606ad1fd80967f2c388bbee0917f02cf21aeb2",
+      "method_ast_sha256": "b668064e11604d7baed528139da0e7dfe2503af12da17f797968cdcb7bbb3f19",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onPrepare",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+          "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "first_line": 4049,
+        "last_line": 4066,
+        "body_sha256": "a1fd2f8d039b59e9afc5d1c380e6023877f886f0611c353ef81fdf9a0633f90b"
+      }
+    },
+    "gd_core_items/Exclusive/SmellyBarrier.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/SmellyBarrier.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "bc12efacaab7ec2788a5804951606ad1fd80967f2c388bbee0917f02cf21aeb2",
+      "method_ast_sha256": "d95e591e410c6f7c2df463e012818d1dcfc6a6dacf731a5680eac472f8eebc4c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_readyInit",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+          "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "first_line": 4094,
+        "last_line": 4109,
+        "body_sha256": "7f3fc14d88b7196adec3cc1eeabd58ee76aa62c48f25fe60897076eae9c48db4"
+      }
+    }
+  },
+  "override_audit": {
+    "exact_all_effective_definitions": {
+      "addBonusRandomBuffs": [
+        "gd_core/ManaOrb.gd::addBonusRandomBuffs",
+        "gd_core_items/ManaOrb.gd::addBonusRandomBuffs"
+      ],
+      "addBonusBlock": [
+        "gd_core/Garlic.gd::addBonusBlock",
+        "gd_core_items/Garlic.gd::addBonusBlock"
+      ]
+    },
+    "scope": "663 effective Source function declarations/inheritance audit,not whole-kind rule scan",
+    "actual_table_owners": [
+      "gd_core_items/ManaOrb.gd",
+      "gd_core_items/Garlic.gd"
+    ],
+    "mirror_note": "gd_core mirrors are independently source-hashed evidence only;registered item lineage/table resolution uses actual gd_core_items owner"
+  },
+  "field_proof": {
+    "gd_core_items/ManaOrb.gd::bonusBuffs": {
+      "source": "gd_core_items/ManaOrb.gd",
+      "field_ast_sha256": "5062fdc32fd5d041ec4b13fc0ee006775b11ede887db19b6a370bb7b207359df",
+      "declaration_ast": {
+        "node": "VarDecl",
+        "name": "bonusBuffs",
+        "type_ann": "int",
+        "init": null,
+        "is_const": false
+      },
+      "effective_source_sha256": "30a1646bd3ae27f096578c6bee66f46f5ea2083eb2be3877896edd2bf3e81441",
+      "no_manual_storage_binding": true
+    },
+    "gd_core_items/Garlic.gd::extraBlock": {
+      "source": "gd_core_items/Garlic.gd",
+      "field_ast_sha256": "324c901e066cdab751fbb24ea0e97b01801521ee40b7cf124cfb65ddda2bcfbb",
+      "declaration_ast": {
+        "node": "VarDecl",
+        "name": "extraBlock",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "effective_source_sha256": "90093c53216d3a4149a10f6912db7056e19fd1d5087c34cd8b4a065caaaeac17",
+      "no_manual_storage_binding": true
+    }
+  },
+  "missing_call_source": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "ranges": [
+        [
+          1650,
+          1670
+        ],
+        [
+          1696,
+          1700
+        ]
+      ],
+      "contract": "null object or no generated/inherited method and no builtin ->Null;caller discards return"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "ranges": [
+        [
+          701,
+          703
+        ]
+      ],
+      "contract": "default GdObj.call_method returnsfalse"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+      "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15",
+      "ranges": [
+        [
+          514,
+          532
+        ],
+        [
+          622,
+          624
+        ]
+      ],
+      "contract": "resolved native target ifpresent;otherwise exactfallback call_method once"
+    }
+  ],
+  "runtime_cpp": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/targeted_scalar_atoms.inc",
+      "sha256": "e22f8162cff429f233d784b60c95aa2c26e5c6ac55bfc87e379274cf729243fe"
+    }
+  ],
+  "source_semantics": {
+    "amount": "Only I64 external forms. ManaOrb amount:int coerceInt is an identity here and bonusBuffs field assignment coerceInt remains in generated AST. Garlic amount is unannotated and supplied source Int;extraBlock Int+Int tag remains Int. Float/Bool/Null/extra args are not bound",
+    "return": "both actual methods implicitNull;bridge void is only discarded-return projection",
+    "lifetime": "ManaOrb bonusBuffs annotatedInt native0 then onPrepare reset0;Garlic extraBlock:=0 at own construction and onShopEntered reset0,NOT an invented prepare reset. All fields and ready/prepare bodies remain Source generated",
+    "ordering": "source argument evaluation remains compiler ANF before receiver/Hostcall;nonnull bridge reads actual receiverkind once and calls exactentry once;no caller-self routing or additional predicate check",
+    "effects": "actual target bodies only +=on initialized Int fields;no own FP/RNG/log/event/parent. Source caller descriptor checks and loops are retained,not replaced with id-based assumptions",
+    "nonnull_failure": "a present method whose AST/type/ready closure fails must fail cold whole-kind admission. Only actual absence yields nullptr;optional is not a rescue for unsupported bodies",
+    "null": "Nullreceiver returnsvoid before state/table lookup;the external I64 argument has already been evaluated by the caller",
+    "unsupported": [
+      "non-I64 amount",
+      "result-valued/reflective use",
+      "arbitrary names or unknown kind fallback",
+      "direct ScalarLayout field access/shared bonus pool",
+      "assuming all items have either method"
+    ]
+  },
+  "merge_obligations": [
+    "add both optionalglobal entry_points for every actually constructed kind,including actual target AST bodies and inherited resolution",
+    "merge only two item::call rows and include fragment insideRuntime",
+    "do not add caller-self dispatches;external_entry_required denotes completeactualreceiver table obligation",
+    "do not Host-bind/handwrite ManaOrb orGarlic methodbody;compiler must emit actual Source += and original fieldcoercions",
+    "cold gate rejects present-but-unclosed methods/kinds;nullptr reservedfor actualmissing method",
+    "preserve source caller descriptorfilters;do not derive targetkind fromcaller or assume itemID constants"
+  ],
+  "pure_validation": {
+    "status": "passed",
+    "checks": 16,
+    "native_calls": 0,
+    "compiled": false,
+    "whole_kind_rule_scan": false,
+    "complete_kind_or_ready_finalize_claim": false,
+    "actual_target_ast_emission": [
+      {
+        "owner": "gd_core_items/ManaOrb.gd",
+        "method": "addBonusRandomBuffs",
+        "cpp_name": "rule_ManaOrb_ba38105588__addBonusRandomBuffs",
+        "params": [
+          "i64"
+        ],
+        "result": "void",
+        "numeric_add_present": true
+      },
+      {
+        "owner": "gd_core_items/Garlic.gd",
+        "method": "addBonusBlock",
+        "cpp_name": "rule_Garlic_747d23d771__addBonusBlock",
+        "params": [
+          "i64"
+        ],
+        "result": "void",
+        "numeric_add_present": true
+      }
+    ],
+    "actual_caller_ast_emission": [
+      {
+        "owner": "gd_core_items/Exclusive/ManaMastery.gd",
+        "method": "onPreCombatStart",
+        "external_bridge": "rule_external_add_bonus_random_buffs"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/SmellyBarrier.gd",
+        "method": "onPrepare",
+        "external_bridge": "rule_external_add_bonus_block"
+      }
+    ],
+    "component_status": "source prepared only;managed build/run byRoot"
+  }
+}

@@ -1,0 +1,1101 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "ice_lethal_consumer": {
+    "enabled": true,
+    "domain": "actual419_two_original_callback_expressions_only",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "nodes": {
+      "lethal": "d1833dfae67ae5b6ccaa2dd079c9c8d3a044b8ea6eb60afc477970cd00052e2d",
+      "cold": "0435362bccfee3f46231df9fd6a8ec13e761d25325d38de062c9e2f045774be5"
+    },
+    "bindings": {
+      "lethal": {
+        "args": [
+          "character"
+        ],
+        "result": "bool",
+        "cpp": "h.rule_ice_will_be_lethal({recv}, {arg0})",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      "cold": {
+        "args": [
+          "i64",
+          "item",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_ice_lose_cold({recv}, {arg0}, {arg1}, {arg2})",
+        "phase": "after_setup"
+      }
+    },
+    "primitives": {
+      "gd_core/CoreItem.gd::character": {
+        "args": [],
+        "cpp": "h.rule_base_character({self})",
+        "result": "character"
+      },
+      "gd_core/CoreItem.gd::opponent": {
+        "args": [],
+        "cpp": "h.rule_base_opponent({self})",
+        "result": "character"
+      },
+      "character::getCurrentHealth": {
+        "args": [],
+        "cpp": "h.rule_character_current_health({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "requires_nonnull_numeric_result": true,
+        "result": "f64"
+      },
+      "character::getBlock": {
+        "args": [],
+        "cpp": "h.rule_character_stack({recv}, 100)",
+        "result": "i64"
+      },
+      "character::getCold": {
+        "args": [],
+        "cpp": "h.rule_character_stack({recv}, 110)",
+        "result": "i64"
+      },
+      "damage_result::getDamage": {
+        "args": [],
+        "cpp": "h.rule_damage_result_damage({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    },
+    "parent_attribute": {
+      "cpp": "h.rule_damage_result_event({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "type": "event"
+    },
+    "methods": {
+      "gd_core_items/Exclusive/SpellScrollIce.gd::_readyInit": {
+        "owner": "gd_core_items/Exclusive/SpellScrollIce.gd",
+        "ast": "afce46a9509fe78cde88677dbca891ad6594a1436d8ec49a968245d5c0ae0220",
+        "source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e"
+      },
+      "gd_core_items/Exclusive/SpellScrollIce.gd::canAffect": {
+        "owner": "gd_core_items/Exclusive/SpellScrollIce.gd",
+        "ast": "d9fc1dee68cea81efa64201ff56d4b27f994df2ba59a6e9fbc1c97354a6aa3cc",
+        "source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e"
+      },
+      "gd_core_items/Exclusive/SpellScrollIce.gd::onCharacterAttacked": {
+        "owner": "gd_core_items/Exclusive/SpellScrollIce.gd",
+        "ast": "41d8b92b2b62e284760089d0f79c4175b758e7ce55c6edb6a9f2fea1e566e8c5",
+        "source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e"
+      },
+      "gd_core_items/Exclusive/SpellScrollIce.gd::onPrepare": {
+        "owner": "gd_core_items/Exclusive/SpellScrollIce.gd",
+        "ast": "dca4ccb8ec382542e164312016cb04349d78558e6460a9313db718caa3ef1f75",
+        "source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e"
+      },
+      "gd_core_items/Exclusive/SpellScrollIce.gd::onShieldOrArmorActivated": {
+        "owner": "gd_core_items/Exclusive/SpellScrollIce.gd",
+        "ast": "c862b2520d65eab78bce8e0d2630dc5a22308445396a928b71303031af843463",
+        "source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e"
+      },
+      "gd_core/CoreDamageResult.gd::willBeLethal": {
+        "owner": "gd_core/CoreDamageResult.gd",
+        "ast": "5e070f6b6ffbb0494ca8046b9736d6bc81e8987df2077e005b46dad0833db0f6",
+        "source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b"
+      },
+      "gd_core/CoreDamageResult.gd::reset": {
+        "owner": "gd_core/CoreDamageResult.gd",
+        "ast": "ebc2be50329c05a30218dbdea5952f8f53f7639ff71183165ce06aa1dc4110d1",
+        "source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b"
+      },
+      "gd_core/CoreDamageResult.gd::getDamage": {
+        "owner": "gd_core/CoreDamageResult.gd",
+        "ast": "1442e14376b05676a4dd6d20354a1757026dcc556a2cd47258a7bb971b554015",
+        "source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b"
+      },
+      "gd_core/CoreCharacter.gd::_init": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "6c406b9c2a0ebce7b81b73eafbe5135a12ea13dc88c5d22668b7910a86532e05",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreCharacter.gd::takeDamage": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "7d1dddd50300419a285f68e58e92789e591868694d19a938f574a3643737bac9",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreCharacter.gd::getCurrentHealth": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreCharacter.gd::getBlock": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "e47f4333545a49a289a518ba06950039e3aa4f9b5b98c4ce7cbf2c26bfec1780",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreCharacter.gd::getCold": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "7fafbe7cd34ec7b622f5c0501f5695fc8342299279c5ba507fe777960d7c472c",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreCharacter.gd::loseCold": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "6e4428330e77e24b5f87f2048823ad7bb6501bd1d38ee494aa12209ccde7ade4",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreCharacter.gd::loseStacks": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+        "source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+      },
+      "gd_core/CoreItem.gd::character": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      "gd_core/CoreItem.gd::opponent": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011",
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      "gd_core/CoreItem.gd::setup": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      "gd_core/CoreItem.gd::connectForCombat": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c",
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      "gd_core/CoreBuff.gd::loseStacks": {
+        "owner": "gd_core/CoreBuff.gd",
+        "ast": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132",
+        "source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873"
+      },
+      "gd_core/CoreBuff.gd::changeCurrentLogShowLabel": {
+        "owner": "gd_core/CoreBuff.gd",
+        "ast": "54ce63553b4796111e5e36559dbfc96f48ad85fcf951b5e4c1e09d087f32c09a",
+        "source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873"
+      }
+    },
+    "signal_payload_producer": {
+      "name": "pre_take_damage_late",
+      "key": 35,
+      "transport": "core_event_bus",
+      "shape": "damage_result",
+      "payload": [
+        "damage_result"
+      ],
+      "emit_sites": [
+        {
+          "source": "gd_core/CoreCharacter.gd",
+          "owner": "gd_core/CoreCharacter.gd",
+          "method": "takeDamage",
+          "node_path": "$[15].branches[0][1][11].expr",
+          "callee": "ctx.bus.emitSignal",
+          "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+          "payload_ast": [
+            {
+              "node": "IdentExpr",
+              "name": "damageRes"
+            }
+          ],
+          "logs_event": false
+        }
+      ],
+      "connect_sites": [
+        {
+          "source": "gd_core_items/Exclusive/SpellScrollIce.gd",
+          "owner": "gd_core_items/Exclusive/SpellScrollIce.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onCharacterAttacked"
+          },
+          "callback_implementation_accepted": false
+        }
+      ],
+      "listener_implementation_accepted": false
+    },
+    "callback_connect": {
+      "binds": "not forwarded in frozenCPP;provided effects evaluated in source order then discarded",
+      "cpp": "h.rule_connect_for_combat({self}, {arg0}, SignalKey{{{signal_key}}}, MethodId{{{callback_id}}})",
+      "emits_signals": [],
+      "emitters": {
+        "combat_cpp": "h.rule_combat_emitter()",
+        "context_cpp": "h.rule_context_emitter()",
+        "entity_cpp": "h.rule_entity_emitter({entity})"
+      },
+      "phase": "after_setup",
+      "receiver": "self,never emitter;literal leaf method closure mandatory",
+      "receiver_field": "gd_core/CoreItem.gd::ctx",
+      "source_method": "gd_core/CoreItem.gd::connectForCombat"
+    },
+    "frozen_cpp": {
+      "native_sim_cpp/versions/1.1.10/gd_rt.hpp": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "native_sim_cpp/versions/1.1.10/gd_rt.cpp": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc",
+      "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "native_sim_cpp/static_v1/runtime/buff_runtime.hpp": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16",
+      "native_sim_cpp/static_v1/catalog/signal_schema.json": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+    },
+    "functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "const damage::Result* rule_damage_result_state(",
+        "sha256": "78ca07f485d648bc1c6d44172cee3a33ed5165becce975d3651555bffd624514"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "I64 rule_damage_result_damage(",
+        "sha256": "bcd885b237996a183ad70e4794b52859a77c818af4040162cd8c661b0f3e3843"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EventId rule_damage_result_event(",
+        "sha256": "bdd3526aa2dc6b87671626a00c0ddcfb0d1cdfdf5834fd9afab52ba19e591512"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "I64 rule_character_stack(",
+        "sha256": "bd4b289aabb2c48989db0e075801c94ba2b780d24c142f6c14b5033a23461f7e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_base_character(EntityId self)",
+        "sha256": "ff2e67b3d97609f1e47da8ea47ca6bd89febd4a2ac34b0421d166048b187e459"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_base_opponent(EntityId self)",
+        "sha256": "fdc4dc3a4f76c960b0822afe8b5becdd8107ed342b60f75ecac807c24e769c72"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_scalar_atoms.inc",
+        "marker": "bool rule_character_require_scalar_result(",
+        "sha256": "7bfe14025e160d1bc6bafeaa7bf8bcd3f8a7f422418378fa01fc2508c6a37e00"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_scalar_atoms.inc",
+        "marker": "F64 rule_character_current_health(",
+        "sha256": "338ea34412745dfdc43d01f494a46f459ac7a29279b0d12913263950f7b1af5b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "template<std::size_t Capacity=0> struct Pool",
+        "sha256": "bcf974882ba4ab522e003793e5a86bb695c6b4244b1a78c9550a1c64111aab84"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "DamageId take_damage(Host& h,",
+        "sha256": "01a5181757b8a56068c6ba4403d5d1613219d880560d1e095ae055eb33cf966f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "std::uint16_t damage_signal(",
+        "sha256": "cd7a6b690fcb9ee14c590b6545226631bcce5b6b009c7670fc60b3dc44179117"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "void emit_damage(",
+        "sha256": "12b6af43da14bc947bc9221a32202e306d6b0fb71d44bad0aea6d3d67ce15cac"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_connect_for_combat(",
+        "sha256": "158b46d9a0f97c418673e6140a929d0cb35c4d90736bd9f861d93036261ca3ac"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "class ResultPages",
+        "sha256": "53ab6673ea695138ddc91904471285e78741f02f1221ef09e090cc9820d9d630"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "template<> struct Pool<0>",
+        "sha256": "ef7fd33ded98e2e2419bf2411478177e32c9675e04d1115bee47a71e17d7e91e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "template<std::size_t Capacity=0> struct RuntimeState",
+        "sha256": "367834e2be1789cf2e064683d00fa35c70d03fb198789bf71987532e5e33de89"
+      }
+    ],
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/ice_lethal_atoms.inc",
+        "sha256": "8411b62b2b59440754b0eee3948c0a39761d78a4ec1aca4168adf648305fa393"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "sha256": "941edb8f0710a2bfe59eeaaa52baea20d72cae7df30203da2cc68b27f1abeba4"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+        "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+        "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+      }
+    ],
+    "getter_source_bindings": {
+      "gd_core/CoreItem.gd::character": {
+        "dependencies": [],
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/chainsaw_fraction_atoms.inc",
+            "sha256": "a13835f343ddd81a6766f27cb07d105a7efb2e99175654f0d12ad4fc7e62ff1a"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/buff_fraction_atoms.inc",
+            "sha256": "c4d7dcec24703f89524ba8846ec62fd35c26e49462cf88185fa692c522a45e41"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/steal_stack_atoms.inc",
+            "sha256": "94ff904f0b7b06acf41fe5fa0e770f1e6b9195aaeb801c97e1d62a67bec7c774"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+            "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+            "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+            "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+            "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+            "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+            "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+            "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+            "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/combat_tail_atoms.inc",
+            "sha256": "d305f695a6a8bd0655f3ab2da3153ca322a5b51ebb866e9d04e7f39cf19c2cc4"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/shared_scalar_tail_atoms.inc",
+            "sha256": "95fad7d429383d730d4480e79124bf12f5726e878ea9af8fcb9867ed41e5b324"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/services_atoms.inc",
+            "sha256": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+            "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+            "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+            "sha256": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb"
+          },
+          {
+            "path": "native_sim_cpp/stage0/rng.hpp",
+            "sha256": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+            "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+            "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+            "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+            "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+            "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+          }
+        ],
+        "method": "character",
+        "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+        "source": "gd_core/CoreItem.gd"
+      },
+      "gd_core/CoreItem.gd::opponent": {
+        "dependencies": [],
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/chainsaw_fraction_atoms.inc",
+            "sha256": "a13835f343ddd81a6766f27cb07d105a7efb2e99175654f0d12ad4fc7e62ff1a"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/buff_fraction_atoms.inc",
+            "sha256": "c4d7dcec24703f89524ba8846ec62fd35c26e49462cf88185fa692c522a45e41"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/steal_stack_atoms.inc",
+            "sha256": "94ff904f0b7b06acf41fe5fa0e770f1e6b9195aaeb801c97e1d62a67bec7c774"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+            "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+            "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+            "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+            "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+            "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+            "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+            "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+            "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/combat_tail_atoms.inc",
+            "sha256": "d305f695a6a8bd0655f3ab2da3153ca322a5b51ebb866e9d04e7f39cf19c2cc4"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/shared_scalar_tail_atoms.inc",
+            "sha256": "95fad7d429383d730d4480e79124bf12f5726e878ea9af8fcb9867ed41e5b324"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/services_atoms.inc",
+            "sha256": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+            "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+            "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+            "sha256": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb"
+          },
+          {
+            "path": "native_sim_cpp/stage0/rng.hpp",
+            "sha256": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+            "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+            "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+            "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+            "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+            "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+          }
+        ],
+        "method": "opponent",
+        "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011",
+        "source": "gd_core/CoreItem.gd"
+      },
+      "character::getCurrentHealth": {
+        "cpp_method_range": {
+          "body_sha256": "79d83af59fad747615a2042a96295dfdaef487da2422eb618c5ebaf0824fd6c3",
+          "first_line": 2663,
+          "last_line": 2666,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+        },
+        "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          }
+        ],
+        "method": "getCurrentHealth",
+        "method_ast_sha256": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812",
+        "signature": {
+          "is_static": false,
+          "name": "getCurrentHealth",
+          "node": "FuncDecl",
+          "params": [],
+          "ret_type": null
+        },
+        "source": "gd_core/CoreCharacter.gd"
+      },
+      "character::getBlock": {
+        "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          }
+        ],
+        "method": "getBlock",
+        "method_ast_sha256": "e47f4333545a49a289a518ba06950039e3aa4f9b5b98c4ce7cbf2c26bfec1780",
+        "scope": "exact I64 CoreBuff.amount;no double adapter",
+        "source": "gd_core/CoreCharacter.gd"
+      },
+      "character::getCold": {
+        "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          }
+        ],
+        "method": "getCold",
+        "method_ast_sha256": "7fafbe7cd34ec7b622f5c0501f5695fc8342299279c5ba507fe777960d7c472c",
+        "scope": "exact I64 CoreBuff.amount;no double adapter",
+        "source": "gd_core/CoreCharacter.gd"
+      },
+      "damage_result::getDamage": {
+        "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+            "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+          }
+        ],
+        "method": "getDamage",
+        "method_ast_sha256": "1442e14376b05676a4dd6d20354a1757026dcc556a2cd47258a7bb971b554015",
+        "source": "gd_core/CoreDamageResult.gd"
+      },
+      "damage_result::event": null
+    },
+    "Null": "Only original if observes Null result via truth=false. NullCharacter:Null+Null ->Null;gd_ge(Int,Null)=gd_le_slow(Null,Int)=false,0FP. No numeric0 substitute,nullableNumber or general Result API.",
+    "numeric": "damage Int;curHealth Float;Block Int. Execute original F64 health+IntBlock,then gd_le(sum,IntDamage) with original casts/FP. Getter reads commute:actual sealed CoreCharacter getters are field reads,no dispatch/FP/RNG/signal.",
+    "lifetime": "pre_take_damage_late passes actual fresh Result id after allocation,prior to block/health subtraction. Pool monotonic/stable through nested damage. Live fields read per call,no cache. Core takeDamage writes result.event after this phase;retain original live parent getter anyway.",
+    "loss": "Actual getCold Int local;CoreCharacter.loseCold forwards to annotated-Int loseStacks/CoreBuff.loseStacks. Nullable Event kept;ordinary used=false,full protection/labels/synchronous/open-delayed fanout. No new queue/flush/state/Source.",
+    "cost": "Two private Null sentinel tests plus existing getter checks and real add/compare;Cold Nulltarget/status path plus existing Buff lose. No hot common getter changes or additional pool/range/key guards."
+  },
+  "source_bindings": {
+    "ice_lethal_dependency::gd_core_items/Exclusive/SpellScrollIce.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/SpellScrollIce.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e",
+      "method_ast_sha256": "afce46a9509fe78cde88677dbca891ad6594a1436d8ec49a968245d5c0ae0220",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core_items/Exclusive/SpellScrollIce.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/SpellScrollIce.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e",
+      "method_ast_sha256": "d9fc1dee68cea81efa64201ff56d4b27f994df2ba59a6e9fbc1c97354a6aa3cc",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core_items/Exclusive/SpellScrollIce.gd::onCharacterAttacked": {
+      "source": "gd_core_items/Exclusive/SpellScrollIce.gd",
+      "method": "onCharacterAttacked",
+      "effective_source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e",
+      "method_ast_sha256": "41d8b92b2b62e284760089d0f79c4175b758e7ce55c6edb6a9f2fea1e566e8c5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core_items/Exclusive/SpellScrollIce.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/SpellScrollIce.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e",
+      "method_ast_sha256": "dca4ccb8ec382542e164312016cb04349d78558e6460a9313db718caa3ef1f75",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core_items/Exclusive/SpellScrollIce.gd::onShieldOrArmorActivated": {
+      "source": "gd_core_items/Exclusive/SpellScrollIce.gd",
+      "method": "onShieldOrArmorActivated",
+      "effective_source_sha256": "2afa3c7f1ca68f02c6c99e1458af1d5b7ab3e72a1e8889989b268f023ffa442e",
+      "method_ast_sha256": "c862b2520d65eab78bce8e0d2630dc5a22308445396a928b71303031af843463",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreDamageResult.gd::willBeLethal": {
+      "source": "gd_core/CoreDamageResult.gd",
+      "method": "willBeLethal",
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "method_ast_sha256": "5e070f6b6ffbb0494ca8046b9736d6bc81e8987df2077e005b46dad0833db0f6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreDamageResult.gd::reset": {
+      "source": "gd_core/CoreDamageResult.gd",
+      "method": "reset",
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "method_ast_sha256": "ebc2be50329c05a30218dbdea5952f8f53f7639ff71183165ce06aa1dc4110d1",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreDamageResult.gd::getDamage": {
+      "source": "gd_core/CoreDamageResult.gd",
+      "method": "getDamage",
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "method_ast_sha256": "1442e14376b05676a4dd6d20354a1757026dcc556a2cd47258a7bb971b554015",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::_init": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "_init",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "6c406b9c2a0ebce7b81b73eafbe5135a12ea13dc88c5d22668b7910a86532e05",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::takeDamage": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "takeDamage",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7d1dddd50300419a285f68e58e92789e591868694d19a938f574a3643737bac9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::getCurrentHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getCurrentHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::getBlock": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getBlock",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e47f4333545a49a289a518ba06950039e3aa4f9b5b98c4ce7cbf2c26bfec1780",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::getCold": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getCold",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7fafbe7cd34ec7b622f5c0501f5695fc8342299279c5ba507fe777960d7c472c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::loseCold": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseCold",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "6e4428330e77e24b5f87f2048823ad7bb6501bd1d38ee494aa12209ccde7ade4",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreCharacter.gd::loseStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreItem.gd::setup": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setup",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreBuff.gd::loseStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "loseStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    },
+    "ice_lethal_dependency::gd_core/CoreBuff.gd::changeCurrentLogShowLabel": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "changeCurrentLogShowLabel",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "54ce63553b4796111e5e36559dbfc96f48ad85fcf951b5e4c1e09d087f32c09a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ]
+    }
+  },
+  "integration": {
+    "Compiler": "Unconditional guard_contract before Host override;enabled global validate+cache. Expr prehook lower before ordinary bound AttrCall. No generic calls/entries/fields/result API.",
+    "Host": "Include ice_lethal_atoms.inc inside Runtime after existing strict Result/Character getters and stacks/stop. No Runtime/shared getter change.",
+    "scope": "Original419 whole Leaf remains Source;two expressions only. Root normal target/component/Native acceptance still pending."
+  }
+}

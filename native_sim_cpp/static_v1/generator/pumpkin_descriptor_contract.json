@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "pumpkin_descriptor_projection": {
+    "enabled": true,
+    "domain": "actual343_first_descriptor_Null_to_Int15_unobserved_write",
+    "Source_initial_tag": "Null",
+    "Source_written_tag": [
+      "Int",
+      15
+    ],
+    "not_idempotent": true,
+    "Source_classes": {
+      "gd_core_items/Pumpkin.gd": [
+        "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+        "cbeecb4a7ead42a31ce9d1501680569f2fd7385e34cb3cd4b347cf6763594d50"
+      ],
+      "gd_core/Pumpkin.gd": [
+        "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+        "cbeecb4a7ead42a31ce9d1501680569f2fd7385e34cb3cd4b347cf6763594d50"
+      ],
+      "gd_core_items/Food.gd": [
+        "2868efae865f52a0dec16f011c857cb764fbe93afc3ee4d9b9ab60e740c1bf0c",
+        "0d7f4fa783f885aac55d554426c38a06e30b2c0cc6ab9959f7f33f591a3a3b59"
+      ],
+      "gd_core_items/Item.gd": [
+        "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972"
+      ],
+      "gd_core/Item.gd": [
+        "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+        "6e1b33a7cbefd0af868bc98f9c550eb5d71131f2630b9c2feddb12fbde4b6efc"
+      ],
+      "gd_core/CoreItem.gd": [
+        "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23"
+      ],
+      "gd_core/CoreItemData.gd": [
+        "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "6e766210e580b3543e1f7d5e9d7cd38256d729d4609ff20e5e745e5d753f9899"
+      ],
+      "gd_core/Card.gd": [
+        "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+        "5850c131b26b89111d0a6ffeb853f5e7ee0dfe9e8e176a80e951fa76726139fc"
+      ],
+      "gd_core_items/Card.gd": [
+        "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+        "5850c131b26b89111d0a6ffeb853f5e7ee0dfe9e8e176a80e951fa76726139fc"
+      ]
+    },
+    "Source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "reference_identities": {
+      "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+      "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+      "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+    },
+    "statement_ast_sha256": "6d0059c7bbd3636078c9995c6d481a0e8649a8a6c5301ffc6602ebb8bfedaf54",
+    "path": "$.body[0]",
+    "read_write_inventory": [
+      [
+        "gd_core/Card.gd",
+        "playActivationAnimation",
+        "$.params[0].default",
+        "c53ec8468bc56a4cb599de3d652aacdbee4a855951183fb7547b5cb44d718764"
+      ],
+      [
+        "gd_core/Item.gd",
+        "playActivationAnimation",
+        "$.params[0].default",
+        "c53ec8468bc56a4cb599de3d652aacdbee4a855951183fb7547b5cb44d718764"
+      ],
+      [
+        "gd_core/Pumpkin.gd",
+        "onPrepare",
+        "$.body[0].target",
+        "c53ec8468bc56a4cb599de3d652aacdbee4a855951183fb7547b5cb44d718764"
+      ],
+      [
+        "gd_core_items/Card.gd",
+        "playActivationAnimation",
+        "$.params[0].default",
+        "c53ec8468bc56a4cb599de3d652aacdbee4a855951183fb7547b5cb44d718764"
+      ],
+      [
+        "gd_core_items/Item.gd",
+        "playActivationAnimation",
+        "$.params[0].default",
+        "c53ec8468bc56a4cb599de3d652aacdbee4a855951183fb7547b5cb44d718764"
+      ],
+      [
+        "gd_core_items/Pumpkin.gd",
+        "onPrepare",
+        "$.body[0].target",
+        "c53ec8468bc56a4cb599de3d652aacdbee4a855951183fb7547b5cb44d718764"
+      ]
+    ],
+    "frozen_files": {
+      "static_v1/generator/activation_animation_atoms_contract.json": "46b99fe8e50420fef66b99e352ac89f3b9ec6c1582b47b70f87f624020789bfa",
+      "static_v1/generator/activation_animation_atoms.inc": "30cd8ac33d338977e57a840f07f10ac688ab995c48c4d3d2d4b6404f749b78c7",
+      "static_v1/generator/descriptor_atoms_contract.json": "46a2ad083fe60e97035c4ed4f747500b70d623f6930a4d73e89493703dc98662",
+      "static_v1/generator/descriptor_atoms.inc": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162",
+      "static_v1/generator/descriptor_ref.hpp": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32",
+      "versions/1.1.10/engine_wrapper.cpp": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+      "versions/1.1.10/gen/shards/shard_01.cpp": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e",
+      "versions/1.1.10/gen/shards/shard_02.cpp": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+      "versions/1.1.10/gen/shards/shard_05.cpp": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325",
+      "versions/1.1.10/gen/shards/shard_06.cpp": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c",
+      "versions/1.1.10/gd_rt.hpp": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "versions/1.1.10/gd_rt.cpp": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "versions/1.1.10/native_scalar_equal.hpp": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0",
+      "static_v1/kernel_api.cpp": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5",
+      "static_v1/runtime/assembly_schema.hpp": "62b49fb3566f506eb3348fc2eedef4c6fb913f5c8bc198029cca44be9189b020",
+      "static_v1/runtime/assembly_observation.hpp": "27b1f31bc936ef32fc107a1fc9c732c6c546e81000baa7773009359152d72b8d"
+    },
+    "implementation_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+        "sha256": "e6f794d79c3a1e72052a92671f9686cea83fddcfbf0fe2c8fd43b566dd736ffb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+        "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+        "sha256": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb"
+      }
+    ],
+    "preserved": "Original second fatigue_start registration and every other Source statement;activation sound/animationScene RNG,damage/stun/cooldown remain live. No overlay or hot branch.",
+    "boundary": "Shared kind343 descriptor really changes Null->Int15 in Source. All admitted exact Item/Card default readers are zeroFP/RNG for BOTH states. Existing readonly identity aliases retained;arbitraryreflection/tag export/newreader rejects. Not a generic mutable-descriptor/dead-write API."
+  },
+  "dependency_source_bindings": {
+    "pumpkin_descriptor_projection::gd_core_items/Pumpkin.gd::doCooldownEffect": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "050df5052cb5518065ded42bbe2df73d704c60ed13eb75aea991eb04f666ab9e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "pumpkin_descriptor_projection::gd_core_items/Pumpkin.gd::onPrepare": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "4be5276a58231e9fb159a5c6952bee7a1dc9206de85cfc75d3ac5e3204ce60ec",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "pumpkin_descriptor_projection::gd_core_items/Pumpkin.gd::onDealtDamage": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "onDealtDamage",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "4faa4acc0b289971f6c98a68e52bb81ee06e32757092efeaf93055cb1ae4446b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "pumpkin_descriptor_projection::gd_core_items/Pumpkin.gd::onFatigueStarted": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "onFatigueStarted",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "9d6288f4cc265fd507257e7b655983cd6bc54ddebd162ba3725a32f7d1576b3b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "pumpkin_descriptor_projection::gd_core_items/Pumpkin.gd::onShopEntered": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "onShopEntered",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "4aee2bd1ac59ecf4d1514eb93d31408e4c438825693929edf192e5448c3318f7",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "pumpkin_descriptor_projection::gd_core_items/Pumpkin.gd::_readyInit": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "075cacde799ae7bc86896992216f44aefe4da0de53a9fbb7c979e7acc05b58ad",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    }
+  },
+  "integration": {
+    "global_guard": "Unconditional guard_contract(originalMain) before Host selection,including off/missing;enabledvalidate returns actual node cached as _pumpkin_descriptor_node.",
+    "statement_hook": "Call skip_statement at existing exact Source dead-statement hook. Only onPrepare $.body[0] may skip;remaining AST normal Lowerer. Session originalMain must precede automaticfield overlay.",
+    "identity": "Source changes Null->Int15,NOT idempotent. Static readonly descriptor remains unmodified because exact existing Item/Card default consumer domain is output/FP/RNG equivalent forboth. Do not expose activationAni through newgetter,setter,index,reflection or observer.",
+    "scope": "No overlay/Runtime/atom/commonhotbranch;old two lexical animationbindings unchanged;no whole343/target/Native claim."
+  },
+  "pure_acceptance": {
+    "cached_Program": true,
+    "F_load": 0,
+    "necessary_suite": {
+      "tests": 5,
+      "passed": 5,
+      "seconds": 12.277
+    },
+    "reader_Data_alias_delta": {
+      "tests": 1,
+      "passed": 1,
+      "seconds": 0.669
+    },
+    "factory_identity_delta": {
+      "tests": 1,
+      "passed": 1,
+      "seconds": 0.749
+    },
+    "target": 0,
+    "Native": 0,
+    "scope": "Actual Source proof/node/readonlybridge/JSON/negativechecks only;not integrated Lowerer or wholeleaf."
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "scope": "Optional four-atom CoreItem Host fragment; not merged into active generated closure",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/core_atoms.inc",
+    "sha256": "4a70ed3a98d330224fc674c387f9ff44242a5bedc88884eeb2904bdc9beeab71",
+    "include_scope": "inside kernel::Runtime,after host_methods.inc;do not put this member fragment into global generated rules.hpp",
+    "requires": [
+      "I64,F64,EntityId,EventId,no_entity,no_event",
+      "numeric::is_scalar/gt/lt/mul/round/as_int",
+      "rule_character(self),rule_opponent(self): generated leaf dispatch",
+      "rule_character_stack(character,105):I64",
+      "s.item(self).buff_power[0..10]",
+      "stacks.gain/use,Outcome.status/event",
+      "stop(Domain::unsupported/Domain::buff,code,self)"
+    ]
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::inflictPoison": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_atom_inflict_poison({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_poison({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_atom_inflict_poison({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_poison({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_atom_inflict_poison({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_poison({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::inflictBlind": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_atom_inflict_blind({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_blind({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_atom_inflict_blind({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_blind({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_atom_inflict_blind({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_blind({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::inflictCold": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_atom_inflict_cold({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_cold({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_atom_inflict_cold({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_cold({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_atom_inflict_cold({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_atom_inflict_cold({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::tryUseMana": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_atom_try_use_mana({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_try_use_mana({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_atom_try_use_mana({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_atom_try_use_mana({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_atom_try_use_mana({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_atom_try_use_mana({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::inflictPoison": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "inflictPoison",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "9d3d317e318814dc3e2a14e675ee6fc7d66d726afe5778a1998bb4d2cda1b3bc",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2922,
+        "last_line": 2928
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreItem.giveStacks",
+        "CoreCharacter.gainStacks",
+        "CoreBuff.gainStacks",
+        "CoreBuff.gainTemporary"
+      ],
+      "amount_type": "unannotated source numeric input; I64/F64/Bool typed subset only",
+      "default_parent": "Null -> no_event",
+      "scope": "Base-body adapter; concrete character/opponent overrides remain generated dispatch. No direct concrete leaf rule is implemented."
+    },
+    "gd_core/CoreItem.gd::inflictBlind": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "inflictBlind",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "300a26a256f1ac56dc5cf06a720fecf37dfc6990ec888356de0aea0dc05f0299",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2936,
+        "last_line": 2942
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreItem.giveStacks",
+        "CoreCharacter.gainStacks",
+        "CoreBuff.gainStacks",
+        "CoreBuff.gainTemporary"
+      ],
+      "amount_type": "unannotated source numeric input; I64/F64/Bool typed subset only",
+      "default_parent": "Null -> no_event",
+      "scope": "Base-body adapter; concrete character/opponent overrides remain generated dispatch. No direct concrete leaf rule is implemented."
+    },
+    "gd_core/CoreItem.gd::inflictCold": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "inflictCold",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "41b6c7bff692727e2f059dc5c73a90add83e8b9abe842cddeb06f676edabba71",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4163,
+        "last_line": 4168
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreItem.giveStacks",
+        "CoreCharacter.gainStacks",
+        "CoreBuff.gainStacks",
+        "CoreBuff.gainTemporary"
+      ],
+      "amount_type": "unannotated source numeric input; I64/F64/Bool typed subset only",
+      "default_parent": "Null -> no_event",
+      "scope": "Base-body adapter; concrete character/opponent overrides remain generated dispatch. No direct concrete leaf rule is implemented."
+    },
+    "gd_core/CoreItem.gd::tryUseMana": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "tryUseMana",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b4218b11aab84da3dec040cfe7bc3787e209632e28677c926eea28897a79bd5b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4000,
+        "last_line": 4011
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.getMana",
+        "CoreItem.useMana",
+        "CoreCharacter.useMana",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "unannotated source numeric input; I64/F64/Bool typed subset only",
+      "default_parent": "Null -> no_event",
+      "scope": "Base-body adapter; concrete character/opponent overrides remain generated dispatch. No direct concrete leaf rule is implemented."
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::giveStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03"
+    },
+    "gd_core/CoreItem.gd::useMana": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useMana",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f037bf254760091a4f30e641f2d6b8a501e15926f77adc53b4ff86cea5b0cae6"
+    },
+    "gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "gd_core/CoreCharacter.gd::getMana": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getMana",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "ce9f150218025e8023392025b059630341831db6cee4cd62b93f9223d85b9801"
+    },
+    "gd_core/CoreCharacter.gd::useMana": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "useMana",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "24431b001bf03057dd391c4b7045aa253b21d40c30244abe106221f7db9de12d"
+    },
+    "gd_core/CoreCharacter.gd::useStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "useStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "9dcd564f930cc3b36ba320154312d89c9c1628c06717a2625f0aed41aa200a36"
+    },
+    "gd_core/CoreCharacter.gd::gainStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01"
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      }
+    },
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03"
+  },
+  "override_audit": {
+    "gd_definitions": {
+      "inflictPoison": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "line": 1452,
+          "declaration": "func inflictPoison(amount, triggerEvent = null):"
+        }
+      ],
+      "inflictBlind": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "line": 1460,
+          "declaration": "func inflictBlind(amount, triggerEvent = null):"
+        }
+      ],
+      "inflictCold": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "line": 2474,
+          "declaration": "func inflictCold(amount, triggerEvent = null):"
+        }
+      ],
+      "tryUseMana": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "line": 2354,
+          "declaration": "func tryUseMana(amount, triggerEvent = null):"
+        }
+      ]
+    },
+    "cpp_definitions": {
+      "inflictPoison": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "line": 2922,
+          "class": "Gd__gd_core__CoreItem"
+        }
+      ],
+      "inflictBlind": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "line": 2936,
+          "class": "Gd__gd_core__CoreItem"
+        }
+      ],
+      "inflictCold": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "line": 4163,
+          "class": "Gd__gd_core__CoreItem"
+        }
+      ],
+      "tryUseMana": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "line": 4000,
+          "class": "Gd__gd_core__CoreItem"
+        }
+      ]
+    },
+    "leaf_overrides_found": false,
+    "fixed_input_domain": "663 recipe-bound effective GD files and actual frozen CPP method definitions. New external scripts/classes are not certified.",
+    "virtual_dependencies_preserved": [
+      "opponent() is resolved before all inflict amount guards",
+      "character() is resolved once for the mana test and again only on the use path",
+      "null character receiver is a distinct source state,not integer0"
+    ]
+  },
+  "semantics": {
+    "inflictPoison": "opponent -> giveStacks type108 -> amount>Int0 -> round(amount*current item.buffPowers[108]) -> target.gainStacks Int boundary. Return event/null.",
+    "inflictBlind": "Identical source chain with type109. Return event/null.",
+    "inflictCold": "Identical source chain with type110,but original wrapper discards event and returns only Null; typed result is void.",
+    "tryUseMana": "First character().getMana compared with ORIGINAL amount. Insufficient returns null;otherwise resolve character again,then CoreCharacter.useMana coerces amount to I64 and uses type105. Return event/null,not Bool.",
+    "null_target": "Inflict target Null still evaluates positive amount multiplication/round,but does not enter the character Int coercion. tryUseMana first character Null means getMana Null and gd_lt_slow false,so it still resolves character a second time.",
+    "negative_and_zero": "Inflict guard prevents nonpositive amount buffPower reads. Rounded nonpositive counts reach the common Buff source no-op. Mana use has no positive guard; negative used amount retains source permanent-stack behavior.",
+    "metrics_labels_rng": "No manual wrapper event,metric,label or RNG. Existing source-bound Buff transition owns its counters,metric sign/side,amplification/resistance/reflection,label-before/after-emit order and synchronous listeners.",
+    "event_parent": "self remains the originating item;parent is forwarded unchanged. Omitted/default parent Null is no_event. No wrapper replaces it with a new activation event.",
+    "parameters": "All four source amount parameters are required and unannotated. No internal getP_m or omitted-amount parameter fallback exists. Caller raw/live modified-parameter reads stay at their original generated expression position;none are cached by this fragment."
+  },
+  "null_and_default_contract": {
+    "parent_default_and_explicit_null": "event identity/no_event through source-bound call argument lowering",
+    "amount_null_or_missing": "Not admitted by these numeric overloads. Do not synthesize0 or getP_m default. A future Null call requires its own explicit source-domain contract.",
+    "character_null": "Implemented distinct receiver branch;it is not a numeric current-mana value.",
+    "nonnull_character_identity": "Only Entity0/1 are supported. Other identities fail Domain::unsupported 901/902/903,never index arbitrary state."
+  },
+  "merge_obligations": [
+    "Do not set host_effects_closed/native_passed from this fragment or count method bodies as accepted whole cases.",
+    "Keep CoreItem/Character dependency source bindings and current Buff semantic closure;existing calls/default/source bindings must merge without collisions.",
+    "Typed call inputs must be finite and I64 coercions representable;this fragment adds no hot finite guards or alternate dynamic route.",
+    "Non-numeric amount domains,arbitrary reflection and externally injected classes remain unsupported.",
+    "Current common Buff item_side/label bridge must match virtual item.character() for every admitted origin;do not infer future inactive/unplaced Gem coverage from nongem cases.",
+    "Root must run managed directed mana boundary/negative/power/parent/label-RNG tests and actual admitted whole-case validation before admission."
+  ],
+  "unmerged_receiver_aliases": "Only source-qualified self call keys are proposed here. Arbitrary item::method aliases need their own receiver-kind/lifecycle closure before adding them."
+}

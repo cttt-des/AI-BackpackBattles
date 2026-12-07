@@ -1,0 +1,597 @@
+{
+  "calls": {
+    "character::changeBuffProtectStacks": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::buff_protect_stacks>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::buff_protect_stacks>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::buff_protect_stacks>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeDebuffResistStacks": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::debuff_resist_stacks>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::debuff_resist_stacks>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::debuff_resist_stacks>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeEffectSpikesLimit": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::effect_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::effect_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::effect_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeMeleeSpikesLimit": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::melee_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::melee_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::melee_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeMeleeVampirismLimit": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::melee_vampirism_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::melee_vampirism_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::melee_vampirism_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeProtectionChance": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.template rule_character_change_buff_field<&battle::BuffState::cleanse_protection_chance_percent>({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.template rule_character_change_buff_field<&battle::BuffState::cleanse_protection_chance_percent>({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.template rule_character_change_buff_field<&battle::BuffState::cleanse_protection_chance_percent>({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeRangedSpikesLimit": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::ranged_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::ranged_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::ranged_spikes_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeRangedVampirismLimit": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::ranged_vampirism_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::ranged_vampirism_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_float<&battle::CharacterState::ranged_vampirism_limit>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::changeReflectChance": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.template rule_character_change_buff_field<&battle::BuffState::reflect_chance_percent>({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.template rule_character_change_buff_field<&battle::BuffState::reflect_chance_percent>({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.template rule_character_change_buff_field<&battle::BuffState::reflect_chance_percent>({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::gainCritTokens": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::crit_tokens>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::crit_tokens>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_add_int<&battle::CharacterState::crit_tokens>({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::reduceUnhealing": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_character_reduce_unhealing({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_character_reduce_unhealing({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_character_reduce_unhealing({recv}, {arg0})",
+        "emits_signals": [],
+        "result": "void"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_character_reduce_unhealing({recv}, F64{{0.0}})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    ],
+    "character::startBattleRage": [
+      {
+        "args": [
+          "item",
+          "i64"
+        ],
+        "cpp": "h.rule_character_start_rage({recv}, {arg0}, {arg1})",
+        "emits_signals": [
+          "battle_rage_started"
+        ],
+        "result": "event"
+      },
+      {
+        "args": [
+          "item",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_character_start_rage({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [
+          "battle_rage_started"
+        ],
+        "result": "event"
+      },
+      {
+        "args": [
+          "item",
+          "i64",
+          "event",
+          "bool"
+        ],
+        "cpp": "h.rule_character_start_rage({recv}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "battle_rage_started"
+        ],
+        "result": "event"
+      },
+      {
+        "args": [
+          "item",
+          "f64"
+        ],
+        "cpp": "h.rule_character_start_rage({recv}, {arg0}, {arg1})",
+        "emits_signals": [
+          "battle_rage_started"
+        ],
+        "result": "event"
+      },
+      {
+        "args": [
+          "item",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_character_start_rage({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [
+          "battle_rage_started"
+        ],
+        "result": "event"
+      },
+      {
+        "args": [
+          "item",
+          "f64",
+          "event",
+          "bool"
+        ],
+        "cpp": "h.rule_character_start_rage({recv}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "battle_rage_started"
+        ],
+        "result": "event"
+      }
+    ],
+    "item::doCooldownEffect": {
+      "args": [],
+      "cpp": "h.rule_item_cooldown_effect({recv})",
+      "external_entry_required": [
+        "doCooldownEffect"
+      ],
+      "result": "void"
+    }
+  },
+  "dependency_source_bindings": {
+    "protection": {
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "changeCleanseProtectionChance",
+      "method_ast_sha256": "faffa6655ec3eefef5f0edff7357438f1768872cf86dabbf6da6aa150715043e",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "reflect": {
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "changeReflectChance",
+      "method_ast_sha256": "c29ee012e20d7a6f641b6f76488e43b154ec73a84c6ef2cdec648991a5d5f8d3",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "snapshot": {
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "method": "snapshotCharacterStat",
+      "method_ast_sha256": "5d22649672d283f4ceb5780b4db9b48d18858f1738943b681f916784a75373ec",
+      "source": "gd_core/CoreHooks.gd"
+    }
+  },
+  "host_effects_closed": false,
+  "host_implementation": {
+    "path": "native_sim_cpp\\static_v1\\generator\\character_extra_atoms.inc",
+    "sha256": "f5ce644fd22944d765a229a88c3deba64688326b3a11d0e86b7708cb5c6b324b"
+  },
+  "native_passed": 0,
+  "schema_version": 1,
+  "scope": "Character modifiers with exact field annotation boundaries and existing rage lifecycle;actual virtual item cooldown effect",
+  "source_bindings": {
+    "character::changeBuffProtectStacks": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeBuffProtectStacks",
+      "method_ast_sha256": "40eb2a3072a257a25cad4974adb1a5ce325232cad876b341b0a79575515c11df",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeDebuffResistStacks": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeDebuffResistStacks",
+      "method_ast_sha256": "a47e59069c9f7789808920d42353453d7bb630f53a3845bc68dfb86d4ae6e91a",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeEffectSpikesLimit": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeEffectSpikesLimit",
+      "method_ast_sha256": "f60a4a7ba58137ee99ed4ea69521700cf81a8579e3742126618ac5f643b1af75",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeMeleeSpikesLimit": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeMeleeSpikesLimit",
+      "method_ast_sha256": "7a6108c76ae63b4dcbb8d4848a878e7a1c5f80e7f19eee2c61fb6dbcfddcc880",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeMeleeVampirismLimit": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeMeleeVampirismLimit",
+      "method_ast_sha256": "d0b769e050457ecb8ca3d85c2767fc5dfc9009d1eaaaa1e1d31a4e0b40a966a4",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeProtectionChance": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeProtectionChance",
+      "method_ast_sha256": "cdb8a785d608a0a57b4e626eb3bc8a1bf93e6025ca481171d9ce9f65252b4dee",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeRangedSpikesLimit": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeRangedSpikesLimit",
+      "method_ast_sha256": "14d9a81ccadf46e8e4a8e3697249be1db394e5ffbfff7c31d84449c3c517bd94",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeRangedVampirismLimit": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeRangedVampirismLimit",
+      "method_ast_sha256": "48fb20bb55e262c2481838088c635cc98e857adfeb1ee028173380ea0b935d81",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeReflectChance": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeReflectChance",
+      "method_ast_sha256": "87b387c5bf593d6cdee16ab63630b882157d971cda37454aacf29c8a31ee6acc",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::gainCritTokens": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "gainCritTokens",
+      "method_ast_sha256": "1f3713e03517818057b38c9e1935f53d85083871b4ed2d9905039a98702263cc",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::reduceUnhealing": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "reduceUnhealing",
+      "method_ast_sha256": "8663f3804e131fedafaa2bd4c7d029306b90ca07662879117280edd20644fd27",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::startBattleRage": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "startBattleRage",
+      "method_ast_sha256": "6f02b228c60e2d80219debbcb2dfea7c7bc507f9a92313803e2f5f33613d2bfc",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "item::doCooldownEffect": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "doCooldownEffect",
+      "method_ast_sha256": "660ee3e9cedead60483a5d1e0bb9e169b3e436a132ef5769911e06fb08aa3d67",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_boundary": {
+    "buff_keys": "Only Intkeys are bound;unknown Int addresses Null Buff and performs void no-op before arithmetic. Bool/Float/Null keys unbound.",
+    "effect": "Actual receiver leaf table,no extra activation/trigger/parent/gem passes;Null void call no-op.",
+    "float_fields": "Original Float field plus original numeric amount,then annotated Float assignment. No clamping except reduceUnhealing max(0.0,old-coerced).",
+    "integer_fields": "Unannotated amount participates in original add before annotated Int field truncation;never pre-truncate. Snapshot-only methods retain no extra work under fixed installed NativeHooks.",
+    "rage": "I64/F64 duration,optional Event parent and Bool applyBonus;source existing Runtime handles original fullDur promotion,f32 wait,log tag and synchronous started signal. Bool duration unbound."
+  }
+}

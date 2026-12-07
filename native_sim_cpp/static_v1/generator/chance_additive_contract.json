@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "scope": "CoreItem.addBonusChance_additive explicit(Float,Int) only;actual Shielded second argument is literal Int0",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/chance_additive_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::addBonusChance_additive": {
+      "args": [
+        "f64",
+        "i64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_item_additive_chance_float_int({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "character"
+      ],
+      "emits_signals": []
+    },
+    "item::addBonusChance_additive": {
+      "args": [
+        "f64",
+        "i64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_item_additive_chance_float_int({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "character"
+      ],
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::addBonusChance_additive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addBonusChance_additive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "75bfda58e258bb36619158c506e3edfc271d4a714f746b444842af3b26daf5b5",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addBonusChance_additive",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount1",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "amount2",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item::addBonusChance_additive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addBonusChance_additive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "75bfda58e258bb36619158c506e3edfc271d4a714f746b444842af3b26daf5b5",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addBonusChance_additive",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount1",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "amount2",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "chance_additive::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotItemTooltipStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "statType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ]
+    },
+    "chance_additive::snapshotHook": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotItemTooltipStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "statType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    }
+  },
+  "caller_evidence": {
+    "gd_core_items/Exclusive/Shielded.gd::onPrepare": {
+      "effective_source_sha256": "26426f9ab608b6713e28dc5f70909bc9ed008378bee8c4ad670efed2f6f6544e",
+      "method_ast_sha256": "39bad80c8ff3e87cc66082be9c18a081f9e5d8c15da6fbbd80362fe66f4c49ec"
+    },
+    "gd_core_items/Exclusive/Shielded.gd::_readyInit": {
+      "effective_source_sha256": "26426f9ab608b6713e28dc5f70909bc9ed008378bee8c4ad670efed2f6f6544e",
+      "method_ast_sha256": "e45808997dcab6695213e1b137974a37b62f453005e6acc22a851a6ee0b5a1d8"
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/chance_additive_atoms.inc",
+    "sha256": "978c872cbfdf906584261392316630352f9f43d35f308c8f476bfe2e29fdf2de",
+    "requires": [
+      "ItemState.bonus_chance_additive1/2 Float fields",
+      "numeric::add/as_float/eq",
+      "existing rule_log_snapshot_tooltip with each real virtual character lookup"
+    ]
+  },
+  "field_contract": {
+    "bonusChancePercent_additive1": {
+      "source_annotation": "float",
+      "field_ast_sha256": "1c86ffccafae6040deda03c334dfbc8cc0d4cd478ac221d4e5a22c2c6dc340cf",
+      "cpp": "s.item(receiver).bonus_chance_additive1"
+    },
+    "bonusChancePercent_additive2": {
+      "source_annotation": "float",
+      "field_ast_sha256": "c4634401f4b1a5e6fbfe294670fc2de3f057e51d2be8fbb571809f0ff74e7516",
+      "cpp": "s.item(receiver).bonus_chance_additive2"
+    }
+  },
+  "input_identity": {
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003"
+  },
+  "support_implementation_sha256": {
+    "native_sim_cpp/static_v1/runtime/battle_state.hpp": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5",
+    "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+    "native_sim_cpp/static_v1/generator/services_atoms.inc": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c"
+  },
+  "source_semantics": {
+    "arguments": "Both Source parameters are unannotated. Bind only original Float first/Int second, including literal Int0 used by Shielded;no eager cast, Bool/Float second, Int first, Null/omitted second, or general numeric-value overload. All Int second values follow the same exact explicit branch,including nonzero snapshot2.",
+    "arithmetic": "First live Float addition/store precedes second live Float+Int addition/store. Each destination uses as_float. Do not skip +Int0,fold fields,divide by100,clamp,add finite/positive guards,or use percent-mult field.",
+    "snapshots": "After both stores call Chance7 snapshot;only if original Int amount2 !=0 call Chance2 8 separately. Existing helper independently dispatches item.character() at each call;unobservable playerId/eventNum attribute reads are omitted in the installed empty Hook domain;no cached character,temporary state rollback,or post-snapshot overwrite. Actual NativeHook is empty and emits no Bus signal.",
+    "null": "Actual Null item receiver returns void after caller operand evaluation. It never executes field reads/conversions/snapshots. Literal Null amount2 differs from Int0:Source copies amount1 into second field and still takes amount2!=0 snapshot2;this branch is NOT admitted.",
+    "scope": "Shared scalar Host method only;Shielded getAffectedItems loop,predicate,armor-speed branch and constructor/ready remain generated Source."
+  },
+  "merge_obligations": [
+    "Merge calls/source_bindings/dependency_source_bindings;include member fragment after services_atoms.inc.",
+    "Run necessary Root-managed Native component/directeds before claiming runtime acceptance;pure Source closure is insufficient."
+  ]
+}

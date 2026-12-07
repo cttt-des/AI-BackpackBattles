@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "scope": "Runtime-only sealed Item->Item/I64->F64 Dict Host and one canonical Context cube_advanced;compiler grammar not enabled",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "cpp_includes": [
+    "../generator/typed_dicts.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/dict_atoms.inc"
+  ],
+  "views": {
+    "item_dict": {
+      "cpp": "static_v1::dicts::ItemDict"
+    },
+    "float_dict": {
+      "cpp": "static_v1::dicts::FloatDict"
+    }
+  },
+  "attributes": {
+    "context::cube_advanced": {
+      "type": "item_dict",
+      "cpp": "h.rule_context_cube_advanced({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attribute_source_bindings": {
+    "context::cube_advanced": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "cube_advanced",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "b5864d5e78bea3cb6915d2e7ed8734fdc88776eb8e0b083234aafb73d5fa6a7a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCombat.gd::combatEndDeferred": {
+      "source": "gd_core/CoreCombat.gd",
+      "method": "combatEndDeferred",
+      "effective_source_sha256": "7bd9a59d20abfb3c39bc56895c601920508ffa685e418f67caf984059b274f70",
+      "method_ast_sha256": "291aa0e6d6ebcf836357233a373f932a0dd0ee0df2fa7c733ef2d374c531b4a2",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    }
+  },
+  "input_identity": {
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04"
+  },
+  "frozen_cpp": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+      "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+      "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+      "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/typed_dicts.hpp",
+      "sha256": "5ac7ae05474a0163d189e7dc9e5dd18765c979094311c9d810d20c57bbaa7ef9"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+      "sha256": "e9936ec508cd832cd408738e6c4f0b967fa8b3e3f2caedaf56939565260b19da"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/dict_atoms.inc",
+      "sha256": "afac18ab26840b25ba0b7569ce5a8d3bfa6f2fa91333d78b719820db3db5c9c1"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+      "sha256": "29ca5c6f213eebb33df3b126314dc6050d523ef3a5832d6b7e2dc0ca59209553"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+      "sha256": "274449b66918865e7b684ab5fdbc91df0aa7afa005df2b24de1e698ca55dcc01"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+      "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+    }
+  ],
+  "runtime_layout": {
+    "stores": {
+      "generated_item_dicts": "dicts::ItemStore",
+      "generated_float_dicts": "dicts::FloatStore"
+    },
+    "shared_first_error": "dicts::Status generated_dict_status",
+    "canonical_context_field": "dicts::ItemDict context_cube_advanced",
+    "reset": "Runtime.reset -> reset_generated_dict_runtime:expire prior Refs,reset only old active prefixes,allocate one fresh Context empty map before assembly Context/items. Per-instance maps are allocated only by actual cold field/local constructors.",
+    "end": "frame::flush_combat_end -> all item_end -> clear_end_lists -> clear_context_cube_advanced:clear same Node in place,no reset/replacement and no unrelated FloatDict clear. No prepare/tick/CAPI extraction clear."
+  },
+  "api": {
+    "rule_item_dict_empty": "()->ItemDict,fresh",
+    "rule_float_dict_empty": "()->FloatDict,fresh",
+    "rule_dict_set": "(Ref<K,V>,K,V)->void;exact Family only,no coercion",
+    "rule_dict_lookup": [
+      "(ItemDict,EntityId)->EntityId,missing/Null receiver -> no_entity",
+      "(FloatDict,I64)->F64,missing/Null receiver -> explicit failure"
+    ],
+    "rule_dict_get_or": [
+      "(ItemDict,EntityId,EntityId)->EntityId;Null receiver -> no_entity,real missing selects default,stored Null retained",
+      "(FloatDict,I64,F64)->F64;Null receiver fails,real missing selects supplied F64 default"
+    ],
+    "rule_dict_contains": "(Ref<K,V>,K)->Bool;Null fixed result fails",
+    "rule_dict_size": "(Ref<K,V>)->I64;Null fails",
+    "rule_dict_empty": "(Ref<K,V>)->Bool;Null fails",
+    "rule_dict_clear": "(Ref<K,V>)->void;Null noop",
+    "rule_dict_erase": "(Ref<K,V>,K)->Bool;real map returns true even absent,Null fails",
+    "rule_dict_keys": [
+      "(ItemDict)->fresh ItemArray",
+      "(FloatDict)->fresh IntArray"
+    ],
+    "rule_context_cube_advanced": "(ContextRef)->const ItemDict alias",
+    "reset_generated_dict_runtime": "cold per-battle boundary only",
+    "clear_context_cube_advanced": "Source combatEndDeferred final Context clear only"
+  },
+  "compiler_integration_pending": {
+    "status": "Root/T2 must separately authenticate and enable Map literals/fields/index/methods/foreach;views do not close those mechanisms",
+    "key_and_value_tags": "Only Item-or-Null keys/values and exact I64 keys/F64 values. No Float key,Int value in FloatDict,generic Null=0,mixed object or container family.",
+    "construction": "Annotated var:Dictionary with no initializer must create a fresh empty map exactly at original init_fields. Unannotated absent initializer remains Null until Source assignment. Context field is NOT an item pool/factory.",
+    "assignment": "Refs alias headers;lookup returns value copies,no retained vector-entry lvalue across RHS. Index/compound Source evaluation order remains compiler responsibility.",
+    "keys_iteration": "Actual fresh keys Array snapshot then existing captured-length/live-array-slot iteration. Dict entry mutation cannot change the snapshot. Null Dict iteration is NOT projected here.",
+    "null_defaults": "Item get_or Null receiver returns Source Null even though caller still evaluates key/default. Float default must really have F64 tag;no automatic Int/Bool/Null conversion.",
+    "source_in_vs_method_has": "contains wrapper models nonnull fixed Bool method. Generic gd_in(Null) false projection requires a separate certified compiler context;it is not implicitly opened."
+  },
+  "failure_contract": {
+    "first_error": "Shared generated_dict_status records first Dict error across both Stores and keys snapshot allocation;Runtime.stop preserves first outer failure. No later Dict allocation/mutation after that error until reset.",
+    "missing_float": "Failure-only C++ payload may be0.0,with Runtime invalid;never a successful Source value or equality result.",
+    "item_failure_payload": "no_entity,not invented Character0;Source successful missing Item/null remains separately handled.",
+    "cross_battle": "No Ref/capture survives reset;no hot epoch/owner scan introduced."
+  },
+  "validation": {
+    "component_source": "native_sim_cpp/static_v1/tests/dict_runtime_tests.cpp",
+    "test_includes_actual_members": true,
+    "test_instantiates_actual_frame_flush_combat_end": true,
+    "native_calls": 0,
+    "cpp_compiled": false,
+    "whole_rule_scan": false,
+    "scope": "Host/component source only,not complete battle,Wave acceptance or performance"
+  }
+}

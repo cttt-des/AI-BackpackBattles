@@ -1,0 +1,3651 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "Actual3539 seven-field charge object,synchronous first cell plus strict per-frame callback path;not old repository-GD two-field/sync-only comments",
+  "cpp_includes": [
+    "../generator/charge_ref.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/charge_atoms.inc"
+  ],
+  "views": {
+    "charge": {
+      "cpp": "static_v1::ChargeRef"
+    },
+    "cell_view": {
+      "cpp": "static_v1::CellView"
+    }
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::sendCharge": [
+      {
+        "args": [
+          "bool",
+          "cell_view",
+          "bool",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "cell_view",
+          "i64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "cell_view",
+          "f64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "cell_view",
+          "num",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "cell_view",
+          "null",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "cell_view",
+          "bool",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "cell_view",
+          "i64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "cell_view",
+          "f64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "cell_view",
+          "num",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "cell_view",
+          "null",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "cell_view",
+          "bool",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "cell_view",
+          "i64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "cell_view",
+          "f64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "cell_view",
+          "num",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "cell_view",
+          "null",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "num",
+          "cell_view",
+          "bool",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "num",
+          "cell_view",
+          "i64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "num",
+          "cell_view",
+          "f64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "num",
+          "cell_view",
+          "num",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "num",
+          "cell_view",
+          "null",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "cell_view",
+          "bool",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "cell_view",
+          "i64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "cell_view",
+          "f64",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "cell_view",
+          "num",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "null",
+          "cell_view",
+          "null",
+          "event"
+        ],
+        "result": "void",
+        "cpp": "h.rule_send_charge({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "dispatches": [
+          "onChargeEnteredCell",
+          "onChargeReceived",
+          "onChargeLeft"
+        ],
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ],
+    "gd_core/CoreItem.gd::changeChargedItemStat": {
+      "args": [
+        "charge",
+        "i64",
+        "f64",
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_change_charged_stat({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+      "dispatches": [
+        "chargedItemStatChange"
+      ],
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::chargeReceived": {
+      "args": [
+        "charge"
+      ],
+      "result": "void",
+      "cpp": "h.rule_charge_received({self}, {arg0})",
+      "dispatches": [
+        "onChargeReceived"
+      ],
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::chargeLeft": {
+      "args": [
+        "charge"
+      ],
+      "result": "void",
+      "cpp": "h.rule_charge_left({self}, {arg0})",
+      "dispatches": [
+        "onChargeLeft"
+      ],
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "attributes": {
+    "charge::lastChargedItem": {
+      "type": "item",
+      "cpp": "h.rule_charge_last({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "charge::curChargedItem": {
+      "type": "item",
+      "cpp": "h.rule_charge_current({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "entry_points": {
+    "onChargeEnteredCell": {
+      "args": [
+        "charge",
+        "i64"
+      ],
+      "result": "void",
+      "optional": true
+    },
+    "onChargeReceived": {
+      "args": [
+        "charge"
+      ],
+      "result": "void",
+      "optional": true
+    },
+    "onChargeLeft": {
+      "args": [
+        "charge"
+      ],
+      "result": "void",
+      "optional": true
+    },
+    "chargedItemStatChange": {
+      "args": [
+        "item",
+        "f64"
+      ],
+      "result": "void",
+      "optional": true
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::sendCharge": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "sendCharge",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "fee4880ad47da34f62fae05249258924f5a82a04d3d9d907f468a6a02308e1f0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "sendCharge",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "durPerTile",
+            "type_ann": "float",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "cells",
+            "type_ann": "Array",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "speedFactor",
+            "type_ann": "float",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::chargeReceived": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "chargeReceived",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e53b7679144adfe4653fac5f3a65f15bb7bbcffbe94b47bd0b5fbb9168126b08",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "chargeReceived",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "charge",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::chargeLeft": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "chargeLeft",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "670ecc0a944a1e09a85731589d2546559e9f0bdc7241ec9a8bbd59e2b366d01e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "chargeLeft",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "charge",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::changeChargedItemStat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "changeChargedItemStat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6a44d93805d4ca9600945c3c74e62444e0ee71288f97956009cca69b2e24545e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeChargedItemStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "charge",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "cellIndex",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "flatVal",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "valPerTile",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "attribute_source_bindings": {
+    "charge::lastChargedItem": {
+      "source": "gd_core/CoreItem.gd::CoreElectricalCharge",
+      "field": "lastChargedItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "field_ast_sha256": "8f1f3c0b073a65c52a11a8ec21b6501a70cb9993ce240645861af05ea5fc9ee5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ]
+    },
+    "charge::curChargedItem": {
+      "source": "gd_core/CoreItem.gd::CoreElectricalCharge",
+      "field": "curChargedItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "field_ast_sha256": "e299f38ccbcd04cd48300f7529fb7209db6502e78e3be92bea6601dca8879caa",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::_chargeInventoryCells": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_chargeInventoryCells",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e832476ddb53f3846ce88f75b0fcf36663995ef54f2391cffa911de2893cdf64",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_chargeInventoryCells",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "cells",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::_rotVecQuarterTurns": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_rotVecQuarterTurns",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3ea4e18f15b77575002d2537f9404f0a20ccf95d9854b140bf0aa9a4e68e350e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_rotVecQuarterTurns",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "v",
+            "type_ann": "Vector2",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "n",
+            "type_ann": "int",
+            "default": null
+          }
+        ],
+        "ret_type": "Vector2"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::_chargeEnterCell": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_chargeEnterCell",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5b08a85fb231154b4aae581e2f0b035c93fe7b77fef577ae68d7e92623f8306d",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_chargeEnterCell",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "charge",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "cell_index",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "inv_cells",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::_tickChargePath": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_tickChargePath",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c70c13f1e479be99b110f58c3f10f793f04e498d6bb82c0d3e885ffa87e1fcaf",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_tickChargePath",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "charge",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "delta",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::_f32eng": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_f32eng",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "23871656602db56a0efa6781acb77d17255dca326cf187190c44fae032d82ed5",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_f32eng",
+        "is_static": true,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "value",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getTopLeftCell": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTopLeftCell",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a680fe8a690785f1286ac7a4912a1e554f8969ef24068c696110fe62b10be1fb",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getTopLeftCell",
+        "is_static": false,
+        "params": [],
+        "ret_type": "Vector2"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "CoreContext.registerMotion": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "registerMotion",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "c4b57ecd3ace36f0ba26c85efade21f0638b6d0806dac037ab9958053fd37c21",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "registerMotion",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "kind",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "subject",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "token",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "CoreContext.tickMotion": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "tickMotion",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "cadeac24b8ae7d40ccd8f4dcd4a0d48ec23c8dd87897ceab4da08335ce08e31c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "tickMotion",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "delta",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "CoreGrid.getCellsForGlobalPositions": {
+      "source": "gd_core/CoreGrid.gd",
+      "method": "getCellsForGlobalPositions",
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "method_ast_sha256": "d4d849b5e262f7fc246449fcec658f04019ed588787a37407d364ec323563608",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getCellsForGlobalPositions",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "points",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ]
+    },
+    "CoreGrid.getItemInCell": {
+      "source": "gd_core/CoreGrid.gd",
+      "method": "getItemInCell",
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "method_ast_sha256": "3ffc092ec1f4c3d24776f2b235d9de47e6235a8be94d26cd53e424c99bc48bf0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getItemInCell",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "cell",
+            "type_ann": "Vector2",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ]
+    },
+    "CoreHooks.sendCharge": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "sendCharge",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "c758f7d13dea40f53743aad0c3235e737ead519180b66cdf81a368d9c863a290",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "sendCharge",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "cells",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    }
+  },
+  "electrical_charge_fields": {
+    "source": "gd_core/CoreItem.gd::CoreElectricalCharge",
+    "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+    "fields": [
+      {
+        "node": "VarDecl",
+        "name": "lastChargedItem",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "null",
+          "val": null
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "curChargedItem",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "null",
+          "val": null
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "inventoryCells",
+        "type_ann": "Array",
+        "init": {
+          "node": "ArrayExpr",
+          "elems": []
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "callbackDelays",
+        "type_ann": "Array",
+        "init": {
+          "node": "ArrayExpr",
+          "elems": []
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "elapsed",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "nextCell",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 2
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "active",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": true
+        },
+        "is_const": false
+      }
+    ],
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+        "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+      }
+    ],
+    "cpp_header": {
+      "path": "native_sim_cpp/versions/1.1.10/gen/hdrs/Gd__gd_core__CoreItem__INNER__CoreElectricalCharge.hpp",
+      "sha256": "86408daedbc98282d852eb8f116939d315e442c5e57e8efd2e044b71bd2b1a1e"
+    }
+  },
+  "senders": [
+    {
+      "script": "gd_core_items/Exclusive/Battery.gd",
+      "wire_ids": [
+        33
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/Battery.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "5b59f5865821933e197330df0c8589e1c158afd304f6d6026f86e2e426fa3983",
+          "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+              "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/Battery.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "5b59f5865821933e197330df0c8589e1c158afd304f6d6026f86e2e426fa3983",
+          "method_ast_sha256": "3a07f5496c2852357779b5ddc4c80a2557106f65af42ce616990c720c7cebf68",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+              "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+            }
+          ]
+        },
+        "chargedItemStatChange": {
+          "source": "gd_core_items/Exclusive/Battery.gd",
+          "method": "chargedItemStatChange",
+          "effective_source_sha256": "5b59f5865821933e197330df0c8589e1c158afd304f6d6026f86e2e426fa3983",
+          "method_ast_sha256": "6b3d3e79e91a1674563afc50e9db75f8ec5205f26d123a015ec363e3ed043175",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "chargedItemStatChange",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "item",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "value",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+              "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 5
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    },
+    {
+      "script": "gd_core_items/Exclusive/ChargeSplitter.gd",
+      "wire_ids": [
+        84
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/ChargeSplitter.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "6aadc26bff7efa0bdc59928dc46644114aff0243c15b2439a4ccb8b2e0857724",
+          "method_ast_sha256": "79ce918a575cfbb494ad291c9b2b0bb7ae65f2dc10a75e2d6b77170b4eb439da",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+              "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/ChargeSplitter.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "6aadc26bff7efa0bdc59928dc46644114aff0243c15b2439a4ccb8b2e0857724",
+          "method_ast_sha256": "3f79e29e93a0fbd421422f34f4516b5bb18121291f91e81f40d94eff44b49d06",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+              "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+            }
+          ]
+        },
+        "chargedItemStatChange": {
+          "source": "gd_core_items/Exclusive/ChargeSplitter.gd",
+          "method": "chargedItemStatChange",
+          "effective_source_sha256": "6aadc26bff7efa0bdc59928dc46644114aff0243c15b2439a4ccb8b2e0857724",
+          "method_ast_sha256": "a375fb34ce05971f0d9f5e8c370cbfe7a91a7ce60212da991bc77b8106d90e77",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "chargedItemStatChange",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "item",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "value",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+              "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells1",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 4
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 4
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        },
+        {
+          "node": "VarDecl",
+          "name": "chargeCells2",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    },
+    {
+      "script": "gd_core_items/Exclusive/CogBadge.gd",
+      "wire_ids": [
+        99
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/CogBadge.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "9236240f0c548e197501cae0b6fa95fc58263c4adb08e27af11c231671d25540",
+          "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+              "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/CogBadge.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "9236240f0c548e197501cae0b6fa95fc58263c4adb08e27af11c231671d25540",
+          "method_ast_sha256": "3a07f5496c2852357779b5ddc4c80a2557106f65af42ce616990c720c7cebf68",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+              "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+            }
+          ]
+        },
+        "chargedItemStatChange": {
+          "source": "gd_core_items/Exclusive/CogBadge.gd",
+          "method": "chargedItemStatChange",
+          "effective_source_sha256": "9236240f0c548e197501cae0b6fa95fc58263c4adb08e27af11c231671d25540",
+          "method_ast_sha256": "6b3d3e79e91a1674563afc50e9db75f8ec5205f26d123a015ec363e3ed043175",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "chargedItemStatChange",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "item",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "value",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+              "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 4
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    },
+    {
+      "script": "gd_core_items/Exclusive/ConTrapTron.gd",
+      "wire_ids": [
+        102
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/ConTrapTron.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "2bffe46efb42fa31171255bcf2867c4d45e94990f6004d7a19b2fa5fcde7bb2e",
+          "method_ast_sha256": "79ce918a575cfbb494ad291c9b2b0bb7ae65f2dc10a75e2d6b77170b4eb439da",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+              "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/ConTrapTron.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "2bffe46efb42fa31171255bcf2867c4d45e94990f6004d7a19b2fa5fcde7bb2e",
+          "method_ast_sha256": "3f79e29e93a0fbd421422f34f4516b5bb18121291f91e81f40d94eff44b49d06",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+              "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+            }
+          ]
+        },
+        "chargedItemStatChange": {
+          "source": "gd_core_items/Exclusive/ConTrapTron.gd",
+          "method": "chargedItemStatChange",
+          "effective_source_sha256": "2bffe46efb42fa31171255bcf2867c4d45e94990f6004d7a19b2fa5fcde7bb2e",
+          "method_ast_sha256": "a375fb34ce05971f0d9f5e8c370cbfe7a91a7ce60212da991bc77b8106d90e77",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "chargedItemStatChange",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "item",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "value",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+              "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells1",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        },
+        {
+          "node": "VarDecl",
+          "name": "chargeCells2",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    },
+    {
+      "script": "gd_core_items/Exclusive/Generator.gd",
+      "wire_ids": [
+        198
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/Generator.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "e0d6cdac3b1b563671bea9dff63b30bf7544a8b0f94fd20fca50a178170667e6",
+          "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+              "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/Generator.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "e0d6cdac3b1b563671bea9dff63b30bf7544a8b0f94fd20fca50a178170667e6",
+          "method_ast_sha256": "3a07f5496c2852357779b5ddc4c80a2557106f65af42ce616990c720c7cebf68",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+              "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+            }
+          ]
+        },
+        "chargedItemStatChange": {
+          "source": "gd_core_items/Exclusive/Generator.gd",
+          "method": "chargedItemStatChange",
+          "effective_source_sha256": "e0d6cdac3b1b563671bea9dff63b30bf7544a8b0f94fd20fca50a178170667e6",
+          "method_ast_sha256": "6b3d3e79e91a1674563afc50e9db75f8ec5205f26d123a015ec363e3ed043175",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "chargedItemStatChange",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "item",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "value",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+              "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 3
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 4
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 5
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 5
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    },
+    {
+      "script": "gd_core_items/Exclusive/LightningStaff.gd",
+      "wire_ids": [
+        258
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/LightningStaff.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "9fb25879a0b621d44cf470d87a1ed982a7ff9bcc0274523e78de4913f1960ccc",
+          "method_ast_sha256": "73dc3d162f139dc2ae80fa2f00ee9d722f514738ec497d5eac48f252c5d8a1cd",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/LightningStaff.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "9fb25879a0b621d44cf470d87a1ed982a7ff9bcc0274523e78de4913f1960ccc",
+          "method_ast_sha256": "41f92f938977a49c982f1bcf689ff23e6077b418d0b65f8eb25adcaa6182b78e",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        },
+        "chargedItemStatChange": {
+          "source": "gd_core_items/Exclusive/LightningStaff.gd",
+          "method": "chargedItemStatChange",
+          "effective_source_sha256": "9fb25879a0b621d44cf470d87a1ed982a7ff9bcc0274523e78de4913f1960ccc",
+          "method_ast_sha256": "0b54dcf065b4e7833aae25bf0674dd3c7bb10108431fe6523dd9152cb710bcdf",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "chargedItemStatChange",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "item",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "value",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 2
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 3
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 4
+                  },
+                  {
+                    "node": "UnaryExpr",
+                    "op": "-",
+                    "expr": {
+                      "node": "LitExpr",
+                      "kind": "int",
+                      "val": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 5
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 0
+                  }
+                ]
+              },
+              {
+                "node": "CallExpr",
+                "callee": {
+                  "node": "IdentExpr",
+                  "name": "Vector2"
+                },
+                "args": [
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 4
+                  },
+                  {
+                    "node": "LitExpr",
+                    "kind": "int",
+                    "val": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    },
+    {
+      "script": "gd_core_items/Exclusive/ManaCrystal.gd",
+      "wire_ids": [
+        277
+      ],
+      "callbacks": {
+        "emitCharge": {
+          "source": "gd_core_items/Exclusive/ManaCrystal.gd",
+          "method": "emitCharge",
+          "effective_source_sha256": "00131c0a1cdda2d5ef21da6e190e1596703b4587c888e8ab61d7e019399213c2",
+          "method_ast_sha256": "3e3e7d4d7e6cc57139d5633eddc2ad794ef8334bda75f4851518b742ddf976c1",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "emitCharge",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "speedFactor",
+                "type_ann": null,
+                "default": {
+                  "node": "LitExpr",
+                  "kind": "float",
+                  "val": 1.0
+                }
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+              "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+            }
+          ]
+        },
+        "onChargeEnteredCell": {
+          "source": "gd_core_items/Exclusive/ManaCrystal.gd",
+          "method": "onChargeEnteredCell",
+          "effective_source_sha256": "00131c0a1cdda2d5ef21da6e190e1596703b4587c888e8ab61d7e019399213c2",
+          "method_ast_sha256": "35f190318eef3d78774667bafa9ae35a18acccf5d66dc5e2fc76341dba7d2e53",
+          "signature": {
+            "node": "FuncDecl",
+            "name": "onChargeEnteredCell",
+            "is_static": false,
+            "params": [
+              {
+                "node": "ParamDecl",
+                "name": "charge",
+                "type_ann": null,
+                "default": null
+              },
+              {
+                "node": "ParamDecl",
+                "name": "cellIndex",
+                "type_ann": null,
+                "default": null
+              }
+            ],
+            "ret_type": null
+          },
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+              "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+            }
+          ]
+        }
+      },
+      "literal_cell_declarations": [
+        {
+          "node": "VarDecl",
+          "name": "chargeCells",
+          "type_ann": null,
+          "init": {
+            "node": "ArrayExpr",
+            "elems": [
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "UnaryExpr",
+                        "op": "-",
+                        "expr": {
+                          "node": "LitExpr",
+                          "kind": "int",
+                          "val": 1
+                        }
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "UnaryExpr",
+                        "op": "-",
+                        "expr": {
+                          "node": "LitExpr",
+                          "kind": "int",
+                          "val": 2
+                        }
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "UnaryExpr",
+                        "op": "-",
+                        "expr": {
+                          "node": "LitExpr",
+                          "kind": "int",
+                          "val": 3
+                        }
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "UnaryExpr",
+                        "op": "-",
+                        "expr": {
+                          "node": "LitExpr",
+                          "kind": "int",
+                          "val": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "UnaryExpr",
+                        "op": "-",
+                        "expr": {
+                          "node": "LitExpr",
+                          "kind": "int",
+                          "val": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 1
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 2
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 3
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 1
+                      }
+                    ]
+                  },
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "IdentExpr",
+                      "name": "Vector2"
+                    },
+                    "args": [
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 0
+                      },
+                      {
+                        "node": "LitExpr",
+                        "kind": "int",
+                        "val": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "is_const": true
+        }
+      ]
+    }
+  ],
+  "input_identity": {
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "catalog_sha256": "2e70d285995b25daee284f3c986177a737405304435a99809e872096396cd93d",
+    "baseline_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04"
+  },
+  "required_runtime_integration": {
+    "storage": "Include charge_ref.hpp then charge_atoms.inc in Runtime;reset_charge_runtime() once per battle before any ready/callback. Source fields/rules carryingChargeRef must reset in the same battle lifecycle. No cached states or cross-battle handles.",
+    "register": "ROOT implements rule_register_charge_motion(EntityId emitter,ChargeRef) to append to the SAME ordered motion queue as character kind0;charge is kind1. Append occurs before synchronous cell1 and any nested send.",
+    "queue": "Capture initial queue len once;copy each tuple before dispatch so nested append cannot invalidate references. Keep active original entries in original order;move any newly appended tail after them;do not process that tail this pass. If no original dropped,leave appended tail as-is. No per-frame alive-pool scan.",
+    "tick": "On kind1 call rule_tick_charge_path(subject,ref,F64 delta),then read ref.value->active forkeep. Do not reorder all charge entries after all character entries.",
+    "frame_sites": {
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp": [
+        753,
+        763,
+        846
+      ]
+    },
+    "source_queue_sites": {
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp": [
+        1451,
+        1460,
+        1495
+      ]
+    },
+    "callbacks": "Generate optional four tables with exactly entry_points signatures;real leaf bodies remain AST. CoreItem cached charge_received/left flags still gate receiver callbacks. No generic missing-method scalar fallback.",
+    "geometry": "Only actual seven sender scripts placed with nonempty occupied geometry,and nonnull literal cell views(count>=2) are opened. Cells are SourceF64;rotation+top+frame subtraction preserved percomponent for every element. Query compares actual filledCell keys without int16 narrowing;outside coordinates naturally miss.",
+    "cold_admission": "Prove sender placement/nonempty occupied and literal CellView shape before hot rules. Null/mutable/nested general Arrays,unplaced/UI inventory fallback,arbitrarymethod receivers remain unsupported."
+  },
+  "compiler_integration_pending": {
+    "cell_literals": "Readonly CellView optin for exact Vector2 literal arrays;ManaCrystal needs finite table of four CellViews+integer index. No genericVector2 Array API implied.",
+    "charge_identity": "Distinct opaque nullable ChargeRef;truth is charge_truth/ref.value!=nullptr even when inactive. Default Null is no_charge;do not treat as ItemId or timer id.",
+    "attributes": "Two readonly fields only;Null.get_prop produces typedItemNull. Inventory/delay/elapsed/nextCell/active are internal common-runtime state,not generic properties.",
+    "numeric": "sendCharge annotated float args acceptScalar/Num/Bool/explicitNull with duration conversion before speed conversion;Num uses active payload only. CellsNull is not empty and is not bound.",
+    "charged_stat": "Only actual I64 cellIndex and F64flat/perTile family opened. Other rawtag/Null/mixed return callback overloads stay unsupported.",
+    "optin_only": "This fragment must not be merged into admission until callbacks,readonly literals,Root queue/reset/frame hooks and real differential evidence close."
+  },
+  "source_boundary": {
+    "lifetime": "Source ctx.registerMotion retainscharge beyondsend return;callback chargeSplitter can recursively send. Stable heapnodes live throughbattle even inactive;reset invalidatesall aliases atSource arena boundary.",
+    "reentrancy": "No source callback retainsa vector elementref;charge node stable duringStore growth. Read last/current again aftereach callback;no source-visible copy ofcharge object.",
+    "FP": "duration=Floatdur*(Intlen-Int1);half=.5*(duration/speed)/(len-1);delay+=half twice persegment thenf32;elapsed=f32(elapsed+delta). Do not algebraically cancelor aggregate steps. Preservepost-entry hook-duration division even emptyNativeHook.",
+    "RNG": "enter callback\u2192lastleft\u2192newreceived\u2192live hasOnChargeReceivedEffectZap range(4,4.02);send then range(-12,-5) thenrange(.7,1.3). Allarecorestream. No skip on business fightEnded beyondsource branches.",
+    "finished": "tick finalcell==len entersNull,emitterstatremoval andlastchargeLeft happen there;afterloopactivefalse,last/currentNull withno extra callback.",
+    "trace": "Fixed CABI native_trace_diag_enabled false;CHRGstring formatting/trace tag domain not opened.",
+    "unknown": "No GdVal,Dict,reflection,forged handles,foreign charge objects,delayedTween framework orDES. Actualframe motion is required business logic."
+  },
+  "minimum_native_fixtures": [
+    "firstcell hitEmpty/no receiver/hitResistor/cachedreceiverflag",
+    "ChargeSplitter nested two senders withstable outercharge and ordered append tail",
+    "multi-cell differentitem/sameitem/terminalcellNull withF64stat revert andnumCharges",
+    "dur0 advancesallremainingcells onfirstmotiontick;nonbinary duration nearF32delayboundary",
+    "rotations0..3 plusnegative literalcells andchargeFrame rawmin offset;derivedoutsideint16 misseswithoutwrap",
+    "ManaCrystal four readonlyCellViews andMagic/nonMagic branch",
+    "mixed charmotion+charge registration inoneframe;newappend deferred to nextqueuepass",
+    "fresh/repeated battle reset with inactive and active charges;full raw events+400B+sixphase RNG/FP"
+  ],
+  "validation": {
+    "kind": "selected source/AST/CPP metadata preparation only",
+    "native_calls": 0,
+    "compilations": 0,
+    "full_item_codegen_scans": 0,
+    "selected_sources_parsed": 11,
+    "no_native_pass_claim": true,
+    "frozen_CPP_identity_checks": 37,
+    "native_CPP_semantics_checked": false
+  },
+  "generated_runtime_sha256": {
+    "charge_ref.hpp": "dc6ae534b34bb6e5ac13ac37b581e013e4aaa49486aac983d568efd66c5dc80b",
+    "charge_atoms.inc": "d6f9e84b3c3d8fc0382db8d6ab59e61dde401765373eb80d20d5557752d0493b"
+  }
+}

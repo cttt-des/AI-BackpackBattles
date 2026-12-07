@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "dual_stamina_truth": {
+    "enabled": true,
+    "domain": "actual146_two_lazy_weapon_raw_stamina_whole_Bool_comparisons",
+    "sources": {
+      "gd_core_items/Exclusive/DualWielding.gd": "c44c841c18ea507eedb2d1f210e5085d242b0c61d062dbd7dfa8bfe954b77b06",
+      "gd_core/CoreItem.gd": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "gd_core/CoreItemData.gd": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "gd_core/CoreConst.gd": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606"
+    },
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "class_ast_sha256": "9754a40c86629cb54316c2fba228c83bf8d4d4c11d3e35968f4784b8be4862ae",
+    "methods": {
+      "onItemAdded": "8c501ef6e69e9c5440abea737c44f7c0ccbe383507a9648686ff3e5e03dfb257",
+      "onItemRemoved": "0bd85795c20ed2877fee5e8fb5d6ed6a6f3b06a2bd6c436d0c87ff50191a9685",
+      "onRemoveFromInventory": "18f8ee5ecbbe84da3e85033e235ccf9e3813b4068782af9086a5979aad981440",
+      "canAffect_global": "7d185a87f32120ebe4fc71918fe9bfc0eb61d0adb157cf5759ccf991631f4aa0",
+      "checkItems": "f08774652c25214b4d96aea24abd25b488f8d662b7bf60b9364c692ab3a52181",
+      "onPrepare": "21dc076847832ec10b6ca4e2f3c3e37d66a9f41f0d145c6f758a8cb336bfc3c3",
+      "_readyInit": "34ed25ebe3ea1521343cd35df4b81c1f4397076d6cb4372bacc70b4bde037157"
+    },
+    "comparisons": {
+      "canAffect_global": {
+        "and_ast_sha256": "6c18beedc4102956f711d53968d508ceb56862b6789be2ed12cba9a8a4946c62",
+        "comparison_ast_sha256": "7d62d1257732c8e2b76e3fd76f43d1829f7383d3c7283e87112d9e2d79e35558"
+      },
+      "onPrepare": {
+        "and_ast_sha256": "520e4844168cab4fa338a3ceeeef388a9d1ee8711d84e065ab58c2ae78902a73",
+        "comparison_ast_sha256": "7d62d1257732c8e2b76e3fd76f43d1829f7383d3c7283e87112d9e2d79e35558"
+      }
+    },
+    "raw_getter_ast_sha256": "029b71c63bc7fe031e89911482417371cffc7cab7a68da63fb360d0054b90992",
+    "field_declarations": {
+      "active": "2b0e706cce814728bbc1fa5ff9b0b6badb1a6f204c761d273a1fd13aca2901c7",
+      "weaponSpeed": "82c849d79b9e05861021dcfe9a95808b17d13af79546c8fc7fded51c8e84fbe7",
+      "weaponStamina": "fbc9473d3a8ecac5264ef298aa75338032d89a91116b636254203ea4f570be17"
+    },
+    "binding": {
+      "args": [
+        "item"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_stamina_base_capable({arg0})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "primitive_bindings": {
+      "calls": {
+        "item::isWeapon": {
+          "args": [],
+          "cpp": "h.rule_is_weapon({recv})",
+          "dispatch_entry": "isWeapon",
+          "result": "bool"
+        },
+        "item::hasType": [
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_has_type({recv}, numeric::as_int({arg0}))",
+            "dispatch_entry": "hasType",
+            "result": "bool"
+          },
+          {
+            "args": [
+              "f64"
+            ],
+            "cpp": "h.rule_has_type({recv}, numeric::as_int({arg0}))",
+            "dispatch_entry": "hasType",
+            "result": "bool"
+          },
+          {
+            "args": [
+              "bool"
+            ],
+            "cpp": "h.rule_has_type({recv}, numeric::as_int({arg0}))",
+            "dispatch_entry": "hasType",
+            "result": "bool"
+          }
+        ],
+        "inventory::getItems": {
+          "args": [],
+          "cpp": "h.rule_inventory_items({recv})",
+          "emits_signals": [],
+          "ready_effect": "readonly_no_dispatch",
+          "result": "item_view"
+        },
+        "item::addSpeed": [
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_gem_item_add_speed({recv}, {arg0})",
+            "emits_signals": [],
+            "result": "void"
+          },
+          {
+            "args": [
+              "f64"
+            ],
+            "cpp": "h.rule_gem_item_add_speed({recv}, {arg0})",
+            "emits_signals": [],
+            "result": "void"
+          },
+          {
+            "args": [
+              "bool"
+            ],
+            "cpp": "h.rule_gem_item_add_speed({recv}, {arg0})",
+            "emits_signals": [],
+            "result": "void"
+          }
+        ],
+        "item::changeStaminaFactor": [
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_more_change_stamina_factor({recv}, {arg0})",
+            "dispatches": [
+              "character"
+            ],
+            "emits_signals": [],
+            "phase": "after_setup",
+            "result": "void"
+          },
+          {
+            "args": [
+              "f64"
+            ],
+            "cpp": "h.rule_more_change_stamina_factor({recv}, {arg0})",
+            "dispatches": [
+              "character"
+            ],
+            "emits_signals": [],
+            "phase": "after_setup",
+            "result": "void"
+          },
+          {
+            "args": [
+              "bool"
+            ],
+            "cpp": "h.rule_more_change_stamina_factor({recv}, {arg0})",
+            "dispatches": [
+              "character"
+            ],
+            "emits_signals": [],
+            "phase": "after_setup",
+            "result": "void"
+          }
+        ]
+      },
+      "fields": {
+        "gd_core/CoreItem.gd::inventory": {
+          "common_lifecycle_owned": true,
+          "cpp": "h.rule_item_inventory(self)",
+          "do_not_reinitialize_in_ready": true,
+          "field_id": "core_inventory",
+          "phase": "after_setup",
+          "readonly": true,
+          "ready_effect": "readonly_no_dispatch",
+          "storage": "base",
+          "type": "inventory"
+        },
+        "gd_core/CoreItem.gd::descriptor": {
+          "common_lifecycle_owned": true,
+          "cpp": "h.rule_item_descriptor(self)",
+          "do_not_reinitialize_in_ready": true,
+          "field_id": "core_descriptor",
+          "phase": "after_setup",
+          "readonly": true,
+          "storage": "base",
+          "type": "descriptor"
+        }
+      },
+      "attributes": {
+        "item::descriptor": {
+          "cpp": "h.rule_item_descriptor({recv})",
+          "phase": "after_setup",
+          "readonly": true,
+          "type": "descriptor"
+        },
+        "descriptor::staminaCost": {
+          "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::stamina_cost>({recv}, F64{{0.0}})",
+          "emits_signals": [],
+          "phase": "after_setup",
+          "readonly": true,
+          "ready_effect": "readonly_no_dispatch",
+          "type": "f64"
+        }
+      }
+    },
+    "descriptor_getter_cpp_sha256": "39e4da87fc9848e1df169d6b83d1cfd75ac6ed58ea7a60f1c2dd0b6d1634a094",
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+        "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+        "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+        "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+        "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+        "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc",
+        "sha256": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+        "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+        "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+        "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      }
+    ],
+    "boundary": "Only two original > comparisons,inside untouched lazyand. A true Source isWeapon/hasType antecedent excludes Nullitem;rawgetter Float annotation maps DescriptorNull toFloat0 and>Int0false,matching existingbase_capable. Finite rawdescriptor Float copy/comparison,noActor/RNG/FP arithmetic added. No virtualcanUseStamina/Hogus/no modifiedcost/publicnullableScalar. OriginalactiveBool/checkItems Intcount/equality2 andall speed/stamina/getter/loop/order remain Source. Existing674 component reused only forsamepredicate/descriptor exterior,not whole146 or lifecycle."
+  },
+  "dependency_source_bindings": {
+    "dual_stamina_truth::gd_core/CoreItem.gd::getBaseStaminaCost": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseStaminaCost",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "029b71c63bc7fe031e89911482417371cffc7cab7a68da63fb360d0054b90992",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+          "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+          "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc",
+          "sha256": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+          "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "dual_stamina_truth::gd_core/CoreItem.gd::isWeapon": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isWeapon",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "979b7ddca4f9f67d11d031d93fb1ec461d218c4e007c1b6004d96c62adc7e9f4",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+          "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+          "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc",
+          "sha256": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+          "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "dual_stamina_truth::gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+          "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+          "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc",
+          "sha256": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+          "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "dual_stamina_truth::gd_core/CoreItemData.gd::isWeapon": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "isWeapon",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "700b0e89303d554920e75e7e07d432aacb7bd84799b00213b317e6a8e603821f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+          "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+          "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc",
+          "sha256": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+          "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    }
+  },
+  "integration": {
+    "prehook": "SessionLowerer._expr:dual_stamina_policy.lower beforegeneric numeric/call path;keepoff/missing/rawcalls failclosed",
+    "Main": "mergepolicy anddependency_source_bindings into source_bindings. No calls/entry/field/view/Runtime/CPP include additions.",
+    "scope": "No target/whole146/Native byauthor. Existing674 primitive witness reused;Rootgenuine146 target afterhook. OrdinaryrawgetBase getter remainsblocked.",
+    "reuse674": "Same pinned stamina_capability_atoms.inc/base_capable,live descriptor getter andrawreadonlyFloat member,Int0 comparison. Old674/16CSR component covers predicate descriptorNull/placeholder/rawcost-vsmodifiedcost/noRNG;doesnot prove Dual active/count/lazy guards/business/lifecycle. Newpure tests cover exact Source/IR;no newatoms/CPP component orRuntime cost beyond generatedpredicate call."
+  }
+}

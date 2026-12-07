@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "status": "all11_current_prepared_original_align_leaves_equal_authenticated_receipts",
+  "scope": "Only11 paused cases;actual json_sha256 function extracted verbatim from frozen verifier for pure JSON hashes. No verifiermain/context/pack/DLL/Program/Native.",
+  "prior_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_paused_prefix.json",
+    "sha256": "81ea882110b32331c14b9e37a35479afca58457ac2e77c937205edf190055709"
+  },
+  "pause": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\phase1_user_pause_20261207_after_pgo.json",
+    "sha256": "3bc99b89e67aec10400e8b3bd814b41cfeb8e87b5c3849011b76ea297df004d5"
+  },
+  "inventory": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\attempt_case_inventory.json",
+    "sha256": "4036d8edd19b8989c621348689b3f8d2431d29314db25ccb40d5fbc85af5584c"
+  },
+  "verifier": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\tools\\_cpp_verify_events.py",
+    "sha256": "4da611c303ca01d1150f7c547404ac3abf323a0d9f15c42ea17f342530091268"
+  },
+  "json_sha256_AST_sha256": "aef5b566cd476251293c4bdf8f6c1e57820b32fc1f8dc1706989ed748460a820",
+  "case_count": 11,
+  "source_input_leaf_checks": 88,
+  "fixture_manifests_checked": 2,
+  "cases": [
+    {
+      "case_id": "run985_r12",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run985_r12.json",
+        "sha256": "013ed8ca1bcecc472d549e3dc75b0ab80b14830e5b19973a924fac751e01db30"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run985_r12--2edf7d7c4322c685abb59ece3c57d8aefe5e33b837dc57b0d6c35d7b6f81d1f8.json",
+        "sha256": "fce424b50bd88afb74b5c8326f6b9ad3dbfe32e0275991924d3e0619de584482"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "5cce0b0836b309982100eb2e83e9e8cbf90d7c1e471cb7f1a576e63a7147467d",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run985_r12\\events.json",
+          "sha256": "893409ae1fe1715062d3db6c4b04c403a62c941e73e5b50a09e9fcd0c4d3a62a"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run985_r12\\lineups.json",
+          "sha256": "80340f4ab9384d6e77743dc105181ba8d908e54080113d62c3c1427bbe8c43a4"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run985_r12\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run985_r12\\boundaries.json",
+          "sha256": "adae3f323e71536d1ebfec9ed1908ee506a2f847516b2c68836dd89ac76189f6"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run985_r12\\lineups.json",
+          "sha256": "ef3565cb244cc6e6b4e1e8a45ef1ec322666ee475edc6c94768d267b877db4e8"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run985_r12\\rng_state.txt",
+          "sha256": "065d5090d0fb8c740b53752461a0d12242553569d6239379c51afa7d85025617"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run985_r12_player.json",
+          "sha256": "ba21cd6779f3570f05fbc6d068d7c966b76b18d3adc29f8706d3d42ccfd6f57c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run985_r12_opponent.json",
+          "sha256": "0eb65142911b901336912bc50e63c014a7646aeadffb66e3ee9fbb793592ba19"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run986_r12",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run986_r12.json",
+        "sha256": "7e6a5f52fdea5548f7f89150c85b0a16dd6b57bd9277ff58109ec785001bad3f"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run986_r12--5190413cbdc4b5a75f68152d529a31b1197245583ad4cc37bb2395a894c43d8e.json",
+        "sha256": "b398d836fe963325d6adc3d659d9114651573cd11bb5baac002f43a184df5247"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "06db1a158ed20579654b829e0cab3e085333d89fe076e5ca93316f106e8e7eeb",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run986_r12\\events.json",
+          "sha256": "558d4527f4a0f0cf841a7946a2488ced88a1d4f010dd13bb109c4453f33e90fe"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run986_r12\\lineups.json",
+          "sha256": "42c61cf1a320f286af9359c77d264f7cb0e831a23a8a6977d7ea05959bcb96d6"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run986_r12\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run986_r12\\boundaries.json",
+          "sha256": "61065b5ac181958a1a95e8cac8097b0c29431b490337dfda087bba4cd439a9e5"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run986_r12\\lineups.json",
+          "sha256": "18be86d81d0655582e3866a20869199272b47794a4b66b381e41f4ae0638a264"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run986_r12\\rng_state.txt",
+          "sha256": "c425d15619309bda36cb145912408b04c74bac0381e779ab973353a8f7bf4c9b"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run986_r12_player.json",
+          "sha256": "bc91fed47e0e578017f1085c82f2ce12705adf7e0e5f2ab5074d89a2e3a6589b"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run986_r12_opponent.json",
+          "sha256": "2741f24a69366cf127b618d453b8ca080325aab969bc6936b358c219f2113aac"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run988_r15",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run988_r15.json",
+        "sha256": "629dd8ac33a2c6b32a1ed290eba36a512e811437b95da67bdb1dd485ea2eb26f"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run988_r15--bd30cd165409082236ae66218c10c53da261d5fd038800c31c0876e3338d9415.json",
+        "sha256": "4f456c96cd384adbf2852d216ab6f28ec11708961a95583ffb5a73ef0cf5977b"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "9b8d73561dc62295265edc125ebcc75525be9a8ac28f4fc976a7898db54bf582",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run988_r15\\events.json",
+          "sha256": "b175c261c48b6a32f1b6399cd04360875abd4b0defbd0cb7834bad4e28d6590e"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run988_r15\\lineups.json",
+          "sha256": "c09a29640cc1f06d0c25b9fa88b9c443655949007012c7a6adf2266f800bf44f"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run988_r15\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run988_r15\\boundaries.json",
+          "sha256": "b3542bb96d3d91ccb3a9596e48b6df3ca78ea57a09b12b1ae2c9f2187f03c6bb"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run988_r15\\lineups.json",
+          "sha256": "0b6f65345dd00d7a4fae95389161bf2ae4a30ab358fabc8b5dcf63de01c55d13"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run988_r15\\rng_state.txt",
+          "sha256": "451ece9d7889d206c88ac76cc4ebd6b5dc596ae1a2f9ab23288d1cb0d384be3b"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run988_r15_player.json",
+          "sha256": "f7481541be775de0c4788b37c23c14b69dc6608f4a276a57c345521de8714bb2"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run988_r15_opponent.json",
+          "sha256": "3b7ea09654dc01dacbe803b006e75ec851cbbe9ab8b878c1bcc688290ee36dba"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run989_r18",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run989_r18.json",
+        "sha256": "55d0c2b8e2bbf75a34a4fed08695364d974d538a90b668a57f90420b617f5d66"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run989_r18--37bb6331fa5a529a062f55818952d954df9d20910689d04fd89353c1a2d136d1.json",
+        "sha256": "c353beeaccece70a314063e33d55fb858aeb3d55f4e1becf7360739b0e61185f"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "03b04fb7c7e19e68632beabcc3ac6d6ca9c59095ffb7fd27a10892e3002e511d",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run989_r18\\events.json",
+          "sha256": "e8ed07a48a1c1b5375270429853255a0516d73feb50262e48048dcc73d2c761e"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run989_r18\\lineups.json",
+          "sha256": "aa070e689a653fd7639770af9b0496b502a81a1cca52a19545ffde16302a3c15"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run989_r18\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run989_r18\\boundaries.json",
+          "sha256": "dcd6408b7c415f47bd1cd9f19d4eaf3d141ac317095629693e7efd4b1ee4f4f4"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run989_r18\\lineups.json",
+          "sha256": "86b1079bdd4dcf4c4e4350dc8b8c7d291b6559df9dacc9414be7c337f1adbee8"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run989_r18\\rng_state.txt",
+          "sha256": "74608b309e4d88c417c84f3da0a214e4715c1394b64a4647a72f36740a26aa37"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run989_r18_player.json",
+          "sha256": "588511e84cbe61e3b8edab0cb1d60630ec40db2d52500c70a4a4b9ce40e0afd7"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run989_r18_opponent.json",
+          "sha256": "1f7f348fef3df7a66531f5b0807002df49afeb0c3029821167bf8fec57786420"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run991_r18",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run991_r18.json",
+        "sha256": "ddd1a39fb02481e0ef596a9fc72145b2c39c7b3fed1281ec815ede29e3b833c8"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run991_r18--dc730eeac57525f2bad2a8de068ec6134d1e8b1b1e0b64dad72e03d02e9e8324.json",
+        "sha256": "e4cf11112c360a7cb4d83cb92e31f0791526986b023d08e05cf9f26ffed5e803"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "98f8af4194214e3412b0069e20131fff533ae5ee4119adcbaa1fb23e69e64783",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run991_r18\\events.json",
+          "sha256": "6e6339f0b6bb44fcb8a5d33ea9c489266ce4e3d2a1f5b9d94ff643e7affc56ce"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run991_r18\\lineups.json",
+          "sha256": "5ab949f41d247451596605b45aa44b3263978a732201a0b1c712724585844be1"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run991_r18\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run991_r18\\boundaries.json",
+          "sha256": "a8cb16bbecb457918b91dcc45d242e2e4826c23eb67397454eb0eb5f330c3fa4"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run991_r18\\lineups.json",
+          "sha256": "1e516f42eb43eef8812647e50d128e25d61fb34df65d140ea90a651b3ff8a0f1"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run991_r18\\rng_state.txt",
+          "sha256": "d7b0e6233c336ec82980357466533ccfdad4fa55c2c750e0b399e98fa351c633"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run991_r18_player.json",
+          "sha256": "519b84b388ea0a7840d5c9157487a3fca88b2bbfa7591b106f1951ad7da30913"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run991_r18_opponent.json",
+          "sha256": "88268512425a8567bae27bac2acbee122135d7762fbce4f2dc1f9c51f92b3162"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run995_r18",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run995_r18.json",
+        "sha256": "25b7d67cb422dee602ec3080edd3dd97b3553701c64fc2f5dffbbea4c39cf473"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run995_r18--8b0645dbd7642bf9dee3df1903fa700467e1156919eb8e055c45c02fdb52794d.json",
+        "sha256": "d9d2752e1c1209e22b8d2e69810afe68640606e092accf820c93e2ce4067855b"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "ccd65626e36d47610dcd32f3357c7fb9196dda9f87499e586c34af31d06976ce",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run995_r18\\events.json",
+          "sha256": "331028772bbc489620da3537dfc5a616e90a004e9802daab973633c22f460581"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run995_r18\\lineups.json",
+          "sha256": "f38b68958f5ca79397d9d2edf2291a856078054449699a64526c287e2f52e284"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run995_r18\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run995_r18\\boundaries.json",
+          "sha256": "7ea9fffbd37a4c3a6984dc71187228e19aa67f710d4fcca007f482942f85fb54"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run995_r18\\lineups.json",
+          "sha256": "8558fef8531ef6ec842b9348fe61d686ba23a318241eeeab63028a61195ee858"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run995_r18\\rng_state.txt",
+          "sha256": "5172e1678fa366d45bcc5f8efb3b9a2cc309dfa94ac04b59b2adff6714c41cf2"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run995_r18_player.json",
+          "sha256": "f2463dfad94ffaf3f82ca8e12079b9e57a01dddc52d030711d360d5def1a633f"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run995_r18_opponent.json",
+          "sha256": "b64705f054d15dffb1537270cfd8f62acca080cccbbcc62a8fe53095790b0c8b"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run996_r18",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run996_r18.json",
+        "sha256": "5be0220ed1a1551c74252008950bdc11a7babf29dab01a61fd3cf5730883ad6c"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run996_r18--4983ad9040d637f0401bd727a0633a02be25b668c414de40bc2891446f1ac194.json",
+        "sha256": "2e15ea106e590917e8ba61e8c3abe074cef77dec05b3e9ff2c507b2f45d6e824"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "d47d490ab346919333242703d999180b71c175062a6bd397bdcc3c95e83fa9f6",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run996_r18\\events.json",
+          "sha256": "1c585c07ff9b08e8b0e01dc19c324d9eea96c3d0635ef1ffac20dfdaf49a5107"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run996_r18\\lineups.json",
+          "sha256": "4a94e2423135fdfd98927e21e2ef7d49b444d2161b4ef032293cdea29845f96f"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run996_r18\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run996_r18\\boundaries.json",
+          "sha256": "351137f07687951f83c5cfa9d477290c8fb58ae014bc19d437534e1a84748104"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run996_r18\\lineups.json",
+          "sha256": "8081982575ce2b0bfe0ec1f5a9a0924ea2958a02459a68488b8fe7fc7bc2e52d"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run996_r18\\rng_state.txt",
+          "sha256": "acb30209722ae8e0575fe59cff4f00d385eeadae1e426f58db235db2650607f0"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run996_r18_player.json",
+          "sha256": "864ae187c05a3b1b4eaba42f91fe866f1de05a2c390a2c1832b185afd56160ca"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run996_r18_opponent.json",
+          "sha256": "5906133424e10820398458cee77c9bf3ee4019caf064e8c3edc822f58e420853"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run997_r11",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run997_r11.json",
+        "sha256": "9b7beae44e73bfe646d1b65ef3046d57583895bc5c65ba0758d4babcbffb4fdb"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run997_r11--523f8fe2561bb13b4406915da999ed0b0316cf23fc6e6cb8abc48479cfea23be.json",
+        "sha256": "53365b4ed47f3db9578e67fefcd2d1c4d664cbfe1d390a78e9530032ff11fd84"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fixtures.json",
+        "sha256": "c2907b21bc752522203da0ed7df1ca59d91f27944a5a670df7420963ab9c5e16"
+      },
+      "fixture_json_sha256": "d9dc891febf2f5fd0ff2e9da03dbd26f5bbaf77260771aab6a65bcd73e197f12",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run997_r11\\events.json",
+          "sha256": "3fd210e17a9f66dd5de5ff742e65bf4bf4183aa120e073d2fdc74fa56d3bbd4b"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run997_r11\\lineups.json",
+          "sha256": "79669658ccf3855b02cd5834ac785614e8d7b4c02552ede7b9d50a9bb3b963e9"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run997_r11\\reference_manifest.json",
+          "sha256": "56af3b7199f1d855b9b45cb4afa2a1e2e2f87fe191f4d79dd716f4d8cda0cb4c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_observed_base\\base\\run997_r11\\boundaries.json",
+          "sha256": "f12aeacf024fc4e35e4ebb45376e41e6bcd1f4297c012ae151490fbd9a2507e3"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run997_r11\\lineups.json",
+          "sha256": "8c8b6e1ad6454d349a3dce60897b5f23103313ae08424d0c4ce0ebffcae9c018"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\fights\\run997_r11\\rng_state.txt",
+          "sha256": "0e130ce757ff06c9dc1a71079980816e7707b458fbf5d169f9fdc6914289ff3d"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run997_r11_player.json",
+          "sha256": "6ea929d6cb5d781dff14d719d4b14af9dd20b68e6d3049ec8e03297c01276d44"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_observed_base_last_cpp\\align\\lineups\\oracle_run997_r11_opponent.json",
+          "sha256": "0543334de7ef1d78d20d3ecb92a2e242c58ae2da7cb6acfe1ea3a6ad853734f2"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run100786_r10_o604537_r10",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run100786_r10_o604537_r10.json",
+        "sha256": "407895e9008a51439d9a390a154a60500da91d179afb78854c82858e077e3a4d"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run100786_r10_o604537_r10--73d3533eaf65a4fe8e1de3c1a82fef015c098807754ee8009c2fbaac1f14b06f.json",
+        "sha256": "97c3f22dbeb2ce0c6149e26521ce1c17fe51b9547d54ab9e31309796c041e1f5"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fixtures.json",
+        "sha256": "78abba7d988b20ccb48eaf159cc1a03a0b304d2a87be29a4b8fa0d9fd3f45a0c"
+      },
+      "fixture_json_sha256": "9384b2c9a29115a3f719ee8932689cb5fb6c3b1f0e403a65c698d598a16b5470",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r10_o604537_r10\\events.json",
+          "sha256": "3785ba550e9ab7b59a6e1b5efdac1446f63d5f08c90bca3701eefd080f7088a5"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r10_o604537_r10\\lineups.json",
+          "sha256": "93d157b579006e26e8b9287df4b9123d7843ac0bea8aedfd07d1f71304d460c2"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r10_o604537_r10\\reference_manifest.json",
+          "sha256": "02aa3e7aa49bd2b778667b90487529a07d1577972d271e2317afa8606fd151ac"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r10_o604537_r10\\boundaries.json",
+          "sha256": "8023515bed592e335a9570f0ad6446dc90565920b5dbbe4b8c89a86df3e0a1d7"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fights\\run100786_r10_o604537_r10\\lineups.json",
+          "sha256": "0226eb74888be3d77f2afdab2cc6f3dcc5ca0032441ddc8a7c95f8be22b934b7"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fights\\run100786_r10_o604537_r10\\rng_state.txt",
+          "sha256": "8d40c91b97a0bf3a47bcb77eef6a791d83b67b63dca526ddb45cc2402072d26e"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\align\\lineups\\oracle_run100786_r10_o604537_r10_player.json",
+          "sha256": "ed085c70bdd2abbc6b71046759f56a763b4040c0be282391c7b998f65b933fab"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\align\\lineups\\oracle_run100786_r10_o604537_r10_opponent.json",
+          "sha256": "90404686b0f8eb6dae873707acf8299dd2210f671a5d427c1ad838ff5afee95c"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run100786_r15_o101593_r15",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run100786_r15_o101593_r15.json",
+        "sha256": "961e978f62b594faa9fa45307abdaa71126899ab78cdc0cb5951bb537886d4b9"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run100786_r15_o101593_r15--16ed0d514e1eb1a709d3caa06e30419114bc61154bab775960388c8f3c3162a5.json",
+        "sha256": "44d84adc1cf40e0583be54148c4a4b5adb24b0478898047ef400e265c374d55f"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fixtures.json",
+        "sha256": "78abba7d988b20ccb48eaf159cc1a03a0b304d2a87be29a4b8fa0d9fd3f45a0c"
+      },
+      "fixture_json_sha256": "5529a5fb6703f302a71f49217a1ecf056cc88ebd828dec724639ef1b92da4d47",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r15_o101593_r15\\events.json",
+          "sha256": "53dd6ae3ff62803c087e1f0d24b171f7c92aa3601e472beaf7f25020c7a272d2"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r15_o101593_r15\\lineups.json",
+          "sha256": "bb8549d01733938495e1d16b64fee06348d917a6e60b02eae3fda5ebb1c6e1f3"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r15_o101593_r15\\reference_manifest.json",
+          "sha256": "02aa3e7aa49bd2b778667b90487529a07d1577972d271e2317afa8606fd151ac"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100786_r15_o101593_r15\\boundaries.json",
+          "sha256": "4dcdc6d480f98699ca74aefcc95fb7c67e808e27565ce45348ee8d9f434f3090"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fights\\run100786_r15_o101593_r15\\lineups.json",
+          "sha256": "8ec70fd22fa4f9b8628d482621e21e2fa8c3bc2fb1c823ffab24b4b431449ad3"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fights\\run100786_r15_o101593_r15\\rng_state.txt",
+          "sha256": "cf30ded469e591462a35bcfb0a42d23c814c886ee5448e08b2830550c75e709d"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\align\\lineups\\oracle_run100786_r15_o101593_r15_player.json",
+          "sha256": "d4a54497e42d35285f334eeca0c54c66da9b6aa645fb5382d7951e74cdcb7b7d"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\align\\lineups\\oracle_run100786_r15_o101593_r15_opponent.json",
+          "sha256": "733f16ca90d32b7e5ab6ef85b91a3b6d9f7da46fbd9e749f5eaa346a330debc6"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    },
+    {
+      "case_id": "run100793_r14_o604554_r14",
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\canonical\\run100793_r14_o604554_r14.json",
+        "sha256": "439d62be3dbbc9f839967ccf3ee6f82fa5ca486d6f971fd1dd0853a8bb9efbf1"
+      },
+      "reference_cache": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references\\run100793_r14_o604554_r14--8c8d44fbc7d1a915a3e058bf11fc83b9c0eea3ea95c533131388d4bde71d77a5.json",
+        "sha256": "3c803df14af2955506c8652127e5ee8a0e8363dd86c849c29f702fd3435dff68"
+      },
+      "fixture_manifest": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fixtures.json",
+        "sha256": "78abba7d988b20ccb48eaf159cc1a03a0b304d2a87be29a4b8fa0d9fd3f45a0c"
+      },
+      "fixture_json_sha256": "97b3380582bbf4b5f192337f6634adc7cc535e251d0077d2f3cca1d22818cff7",
+      "leaf_checks": [
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100793_r14_o604554_r14\\events.json",
+          "sha256": "4b712cbddd5965f14067c344dd13616ea8290b6f815629c47abba4344425778c"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100793_r14_o604554_r14\\lineups.json",
+          "sha256": "b5084c81128d6928b709e062abd88b56f4229d8e396b3fbbb6b6a6380a381582"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100793_r14_o604554_r14\\reference_manifest.json",
+          "sha256": "02aa3e7aa49bd2b778667b90487529a07d1577972d271e2317afa8606fd151ac"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_shipping_expand_live\\expand\\run100793_r14_o604554_r14\\boundaries.json",
+          "sha256": "b0b4d0d1a07a1460a3cbcee49416ddcc18fe97baae5d3fc586780002786f51b2"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fights\\run100793_r14_o604554_r14\\lineups.json",
+          "sha256": "6d188ec7fd272822f38e2204618501fb262b4e1a9b81a95a392effba2e5ab368"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\fights\\run100793_r14_o604554_r14\\rng_state.txt",
+          "sha256": "2463f10d89115d9ffbd3b0841854a661bcfbab957edd3b9d098fe391f7e15ec6"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\align\\lineups\\oracle_run100793_r14_o604554_r14_player.json",
+          "sha256": "7ec147429413977fdaa5240e432e4f5fab2a6b6539409bd9aacf1809de1b3bae"
+        },
+        {
+          "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_host_phases_reuse_0_cpp\\align\\lineups\\oracle_run100793_r14_o604554_r14_opponent.json",
+          "sha256": "114505ae35873a290fc97782f3c820255a9e34602df5deb3d7f0183efc3fe20e"
+        }
+      ],
+      "packed_options_replay_certificate": "Original cache binding and raw hashes verified;no repack. Unchanged selected fixture+all8 source input leaves retain original exact producer inputs."
+    }
+  ],
+  "source_anchors": {
+    "compare_native_case": "tools/_cpp_verify_events.py:1116-1173 constructs exact8 source_paths and passes fx,packed/options/replay to reference.",
+    "ReferenceCache.reference": "tools/_cpp_verify_events.py:1008-1066 authenticates selected fixtureJSON and every source path hash under raw reference cache.",
+    "assembly_binding": "tools/_cpp_verify_events.py:866-880 rechecks same actual source/packed/options/replay binding before assembly."
+  },
+  "boundary": "Ordinary records have no actual_input_sha256 field;the equivalent input closure is record.reference_cache SHA -> cache.binding.fixture_sha256/source_inputs/packed/options/replay. All current selected fixtures and8 leaves match;this adds explicit leaf-content verification missing from prior top-level review,without repacking. No other2604 inputs checked and no remaining case certified."
+}

@@ -205,3 +205,6 @@ assets/_audit/
 /oracle/**/.godot/
 /oracle/**/.autoconverted/
 /oracle/**/output/
+
+# Local million-row deletion ledger; compact historical summaries remain in Git.
+/docs/validation/workspace_cleanup_delete_files_20261202.jsonl.gz

@@ -6,8 +6,9 @@
 
 | 目的 | 入口 |
 |---|---|
-| 当前稳定C++源码 | `native_sim_cpp/versions/1.1.10/`，逐文件校验使用`docs/validation/native_1_1_10_source.json` |
-| 普通源码构建 | `python tools/build_native_runtime.py --cxx D:/mingw64/bin/g++.exe`；输出到`dist/native_unverified/`，不覆盖稳定版、不冒充PGO发布 |
+| 当前静态C++源码 | `native_sim_cpp/static_v1/`；191文件清单与发布证据见`docs/validation/native_static519_release.json` |
+| 历史动态Oracle源码 | `native_sim_cpp/versions/1.1.10/`与`docs/validation/native_1_1_10_source.json`保持原身份 |
+| 历史动态普通构建 | `python tools/build_native_runtime.py --cxx D:/mingw64/bin/g++.exe`；输出到`dist/native_unverified/`，不覆盖稳定版、不冒充PGO发布 |
 | 打包、发布包校验 | `tools/build_native_release.py`、`tools/verify_native_release.py`；打包从已暂存Git树导出 |
 | 当前发布依赖 | 稳定DLL/绑定/runtime/manifest，以及经过验证的v0.6.1 wheel和对应验证JSON；旧wheel为继承旧扩展的输入，不能按版本号当废物删除 |
 | 本机语料/剖析支持 | `output/_v1110`保留的支持模块与`native_storage_hook/`；清单见`tools/README.md` |
@@ -25,6 +26,14 @@
 6. **最终发布候选。** 普通结果可信才进入新正式PGO；最终DLL执行一次启用优化的完整2604逐事件验收、必要定向/确定性检查及正式真实负载对照。未通过不替换生产。
 
 每轮一个计划、一个结果目录；已有来源/输入/夹具/DLL/选项哈希证据在适用范围内复用。不要机械重复A/B前后全套、安装后同DLL全套，也不要把旧DLL收据转写成新DLL通过。
+
+生成器接线采用分级门禁：作者先从实际 effective Source 的解析结果冻结库存（包括 `static func` 和已有 effective helper），主代理复用同一 Program 做 JSON 往返、真实 Compiler 构造和必要有限目标，再集中全类生成及原生编译。`F.walk` 的分支 tuple 路径与 Compiler 的 `.condition`/`.body` 路径分开固定；测试须使用独立写出的真实 Compiler 路径。`frozen_cpp` 填整文件 SHA，函数片段另用带 marker 的函数证据。只复跑变更项和原失败目标，未运行项保留 pending。
+
+并行作者冻结各自草稿后再串行提交共享合同；未启用、未被 Main 引用的独立草稿从本轮批量刷新和序列化计划中排除，保留原字节。提交前核全部前像，冲突时先停止写入。若只是不相关草稿变化、活跃源码和已验证合同均未变，可保留既有验证结果，重新确认并排除该草稿后仅完成提交，不重放源码补丁或整套工厂。字段守卫分别接受冻结原始行和由该冻结行推导的唯一标准 `cpp` 展开形式；不得从待检实际行提取 `cpp` 来放行。
+
+持久 Program 会话只用于节省重复加载，不是证据存储。中断后若会话失效，先核 exclusive 产物和共享源码是否已改，再仅重载一次；Source universe、registry 与适用输入身份相同的旧成功检查继续复用。测试结果和失败前像及时落盘，不把终端回显当已保存文件。策略源码变化后须显式 reload 对应模块，磁盘新 SHA 不代表进程里的旧 `_STATIC` 已更新；缓存误拒时只恢复未完成的工厂后缀，不重放源码补丁、行追加或已完成前缀。
+
+静态组件构建必须显式传 `--scope output/_v1110/static_v1/<wave>`；`--output` 不选择收据 wave。调用后先核实际 gate、源码归档、二进制和结果，再引用通过结论。若已在默认 wave 完成真实运行，保留原收据并明确引用，不能为了改收据位置重复运行或转写成另一轮实验。
 
 ## 测量合同
 
@@ -63,6 +72,18 @@ python tools/repository_check.py show "docs/C++模拟器纯tick免检机制核�
 python tools/repository_check.py hash "output/_v1110/time_callback_watch.py"
 ```
 
-无复用价值的旧工具和文档已直接删除，临时归档ZIP也已移除；清单只留路径、SHA与删除依据。保留的40份原生Python支持/测量/验证代码和4份直接C++夹具在原路径；18篇独立报告在历史索引下。新克隆没有本地证据/工具时，verify返回partial，`--require-local`拒绝完整通过。原始录制、冻结bundle、DLL、绑定与runtime目录均原位保留。
+无复用价值的旧工具和文档已直接删除，临时归档ZIP也已移除；清单只留路径、SHA与删除依据。保留的原生Python支持/测量/验证代码与直接C++夹具在原路径；本轮精确清理与保留范围见`docs/validation/static519_cleanup.json`；18篇独立报告在历史索引下。新克隆没有本地证据/工具时，verify返回partial，`--require-local`拒绝完整通过。原始录制、冻结bundle、DLL、绑定与runtime目录均原位保留。
 
 保留的代码中有些是测量/验证实现的审计依据，旧main仍可能受历史boundary约束，不是当前任务入口。新工作建立新的明确范围；不改写旧收据或放宽旧边界。已删除的包装器不再提供恢复功能，后续复查使用保留实现及原bundle中的完整源码/数据。历史文档内部路径按当时位置解释，统一查询入口只解析仍保留的记录。
+
+## v0.7.0 发布边界（2026-12-07）
+
+当前静态候选已完成最终2604严格验证。原A/A门槛失败后，用户明确授权继续A/B；发布保留此例外及全部样本，不能把描述性A/B改称校准通过。20%背景负载吞吐为模型外推。来源详见`docs/validation/native_static519_release.json`。
+
+新克隆可用已生成静态源码做普通未验收构建：
+
+```powershell
+python output/_v1110/run_native_managed.py tools/build_native_runtime.py --static-library --scope output/_v1110/static_v1/new_candidate --cxx D:/mingw64/bin/g++.exe
+```
+
+此命令不重建已发布PGO二进制。PGO重放和完整原生验收还需清单标识的本机语料、Oracle和profiles；缺失时不得声称可复现完整验收。发布包直接使用已验证DLL，通过已暂存Git树打包，再做隔离wheel/EXE/ZIP校验。

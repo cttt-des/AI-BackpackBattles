@@ -1,0 +1,2073 @@
+{
+  "schema_version": 1,
+  "scope": "Optional readonly CoreItemData scalar attributes;closed immutable registry and named placeholders only",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/descriptor_atoms.inc"
+  ],
+  "attributes": {
+    "descriptor::minDam": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::min_damage>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::maxDam": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::max_damage>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::staminaCost": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::stamina_cost>({recv}, F64{{0.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::block": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::block>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::cd": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::cooldown>({recv}, F64{{0.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::accuracy": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::accuracy>({recv}, F64{{100.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::canActivate": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::can_activate>({recv}, true)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::chance": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::chance>({recv}, F64{{0.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::chance2": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::chance2>({recv}, F64{{0.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::shopChance": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::shop_chance>({recv}, F64{{0.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::tags": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::tags>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::physics": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::physics>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::rarity": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::rarity>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::price": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::price>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::classes": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::classes>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::randomUniquePool": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::random_unique_pool>({recv}, false)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::hasBattleRageEffect": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::has_battle_rage_effect>({recv}, false)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::animationScene": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::animation_scene>({recv}, false)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::flickerAni": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::flicker_ani>({recv}, false)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::flickerMinDist": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::flicker_min_dist>({recv}, F64{{0.1}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::flickerMaxDist": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::flicker_max_dist>({recv}, F64{{3.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::flickerMinSpeed": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::flicker_min_speed>({recv}, F64{{0.3}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::flickerMaxSpeed": {
+      "type": "f64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::flicker_max_speed>({recv}, F64{{1.0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::connectorReadyRoll": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::connector_ready_roll>({recv}, false)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::gemRoll": {
+      "type": "bool",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::gem_roll>({recv}, false)",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::sceneDepth": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::scene_depth>({recv}, I64{{2}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::releaseState": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::release_state>({recv}, I64{{1}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::gainedStacks": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::gained_stacks>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::removedStacks": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::removed_stacks>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::usedStacks": {
+      "type": "i64",
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::used_stacks>({recv}, I64{{0}})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attribute_source_bindings": {
+    "descriptor::minDam": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "minDam",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "minDam",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "e2b999ebd751723f7a4fc9438de9853665a776ac59b67e588056006197cefd7d",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4853,
+        "text": "this->f_minDam = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "637e6b9cc4b5b91506423b9141f9ee7bd8e35fe3fcf84447033f1f694f1f6e83"
+      },
+      "get_prop": {
+        "line": 4921,
+        "text": "case SYM_GEN_minDam_1675: out = this->f_minDam; return true;",
+        "line_sha256": "8f23cb58a50df91529b36e2dbcc34e5255650b035a70eec87676b67e551dccd2"
+      },
+      "set_prop_annotation": {
+        "line": 4978,
+        "text": "case SYM_GEN_minDam_1675: this->f_minDam = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "8fd7d59139972760e2aa530818e94266efddf2b2655de807d3bae8a005960f94"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 464,
+        "text": "d->f_minDam = gd::GdVal::from_int(p.minDam);",
+        "line_sha256": "e6c027982f01e56fb75bd1ab5ae6d9c18482ffa4aefff02d7005018bb758787c"
+      }
+    },
+    "descriptor::maxDam": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "maxDam",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "maxDam",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "c51a1305bd7177194669d7e99e3463c9843c46b1faa6dea9b97f4d5ffc926eb7",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4854,
+        "text": "this->f_maxDam = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "402e258018856fdc6d6d5e3db45c3acc837259bf27c40c73046e6f16170f2dfa"
+      },
+      "get_prop": {
+        "line": 4922,
+        "text": "case SYM_GEN_maxDam_1676: out = this->f_maxDam; return true;",
+        "line_sha256": "b33c2282996dac39918a692f84a4b7c315b59486fde08f7ac1536215406a23c4"
+      },
+      "set_prop_annotation": {
+        "line": 4979,
+        "text": "case SYM_GEN_maxDam_1676: this->f_maxDam = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "2efc798b0ad3eaafb8b903947b7b0d12639c45cbd0bd2282090457beb721d488"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 465,
+        "text": "d->f_maxDam = gd::GdVal::from_int(p.maxDam);",
+        "line_sha256": "6708f3a35a0c520fd85965d6eb9f4ef9e95df02babacfa790cf7b0db01e04c05"
+      }
+    },
+    "descriptor::staminaCost": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "staminaCost",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "staminaCost",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "80e76ef89841921a9666c3220d735aeb3177b4788df349fce14e0616b32f6512",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4855,
+        "text": "this->f_staminaCost = gd::gd_coerce_float(gd::GdVal::from_float(0.0));",
+        "line_sha256": "1c2a85cd5e67dd54dc408f7c5e365df89e647067766afd7d480a36f9728451eb"
+      },
+      "get_prop": {
+        "line": 4923,
+        "text": "case SYM_GEN_staminaCost_1677: out = this->f_staminaCost; return true;",
+        "line_sha256": "382a125033933f95dde92a7b8570e72c50472bc7936ae28b3bf44e8ee4d8d127"
+      },
+      "set_prop_annotation": {
+        "line": 4980,
+        "text": "case SYM_GEN_staminaCost_1677: this->f_staminaCost = gd::gd_coerce_float(val); return true;",
+        "line_sha256": "42e25f0465f1276259b3d09bc7b925dcfb1aea68db6d61047088c1c62a61d1fe"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 466,
+        "text": "d->f_staminaCost = gd::GdVal::from_float(p.staminaCost);",
+        "line_sha256": "23602890128e47652a316d2beef53a181116505a23a0e79a95c2a8a3658fc5b9"
+      }
+    },
+    "descriptor::block": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "block",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "block",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "fc4d83c14c4c14c0a609cbcf3b50673ef2c6ba25d6f22a76874a6bd87ce18068",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4856,
+        "text": "this->f_block = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "886e81a12143c0f156dfb2e2c2436e91da6b5722d63c02462a2387302e32acd5"
+      },
+      "get_prop": {
+        "line": 4924,
+        "text": "case SYM_GEN_block_1678: out = this->f_block; return true;",
+        "line_sha256": "51494876942543881ef8de6e388cc219049d2b5bea88701b0464d81181b95abe"
+      },
+      "set_prop_annotation": {
+        "line": 4981,
+        "text": "case SYM_GEN_block_1678: this->f_block = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "313a2cd629e3835f649744f5cf759ffd02a1dd22203ff37e73ca9f224e0633eb"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 467,
+        "text": "d->f_block = gd::GdVal::from_int(p.block);",
+        "line_sha256": "0c7c37b1ba6c3723e35ef174ab3b9bb5bdccfac3a9f7599b3ab1e58318fa0774"
+      }
+    },
+    "descriptor::cd": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "cd",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "cd",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "4b401ce845b9e9df6161f62e50b14da5e13c6e072a39fb61299dfb6af9924d05",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4857,
+        "text": "this->f_cd = gd::gd_coerce_float(gd::GdVal::from_float(0.0));",
+        "line_sha256": "cbad98caf443dc69af046486326e3e2c696f4103239cb2c62ee730226c78eecb"
+      },
+      "get_prop": {
+        "line": 4925,
+        "text": "case SYM_GEN_cd_1679: out = this->f_cd; return true;",
+        "line_sha256": "3dbfb9e8711bf8a65ec568a472af2c6e3e1a0e8ec9973095768d5284a5414e0d"
+      },
+      "set_prop_annotation": {
+        "line": 4982,
+        "text": "case SYM_GEN_cd_1679: this->f_cd = gd::gd_coerce_float(val); return true;",
+        "line_sha256": "daeb0b5217e66ced4da0e1e1a10ed2853f12ace4f868a84dde7970cba6ae9980"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 468,
+        "text": "d->f_cd = gd::GdVal::from_float(p.cd);",
+        "line_sha256": "4d31ff67b82a393b2c3d35fe2850108a9c2a9e429f2e75593e316ba18628ec97"
+      }
+    },
+    "descriptor::accuracy": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "accuracy",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "accuracy",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 100.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "2683eedf02b7b0963c1413cb4fe72751776accdf61b5a9d22ec205ad772f16ce",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4859,
+        "text": "this->f_accuracy = gd::gd_coerce_float(gd::GdVal::from_float(100.0));",
+        "line_sha256": "560f32aa648375ae4fff047651ace10a9c2803f9c01f86f04f8c957bed1978ce"
+      },
+      "get_prop": {
+        "line": 4927,
+        "text": "case SYM_GEN_accuracy_1545: out = this->f_accuracy; return true;",
+        "line_sha256": "776085a7689e3851adea36d643e0ed95bc9394d2bb09d2d2e441ad2382bcb110"
+      },
+      "set_prop_annotation": {
+        "line": 4984,
+        "text": "case SYM_GEN_accuracy_1545: this->f_accuracy = gd::gd_coerce_float(val); return true;",
+        "line_sha256": "090fd4cbea1f461d45dcedf145d615108bac1e7b2070f67294cd13df39937d03"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 469,
+        "text": "d->f_accuracy = gd::GdVal::from_float(p.accuracy);",
+        "line_sha256": "fe86b6b5faf9b344757166bd94e285deeb9b0556b5b7ae7a8f399fe02e62c95d"
+      }
+    },
+    "descriptor::canActivate": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "canActivate",
+      "annotation": "bool",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "canActivate",
+        "type_ann": "bool",
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": true
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "cea3a1580364804148869f862d14856e6db22406a65c91ec84fd424cead82eee",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4860,
+        "text": "this->f_canActivate = gd::gd_coerce_bool(gd::GdVal::from_bool(true));",
+        "line_sha256": "178eb6ea1f62c2a0eea50549fcce43d672198feb3eeaf7ca96c8b634a93376c8"
+      },
+      "get_prop": {
+        "line": 4928,
+        "text": "case SYM_GEN_canActivate_91: out = this->f_canActivate; return true;",
+        "line_sha256": "fb55095a7234a8fd86ec19560ec356046d6a39a5dd55714e502a59f976b66238"
+      },
+      "set_prop_annotation": {
+        "line": 4985,
+        "text": "case SYM_GEN_canActivate_91: this->f_canActivate = gd::gd_coerce_bool(val); return true;",
+        "line_sha256": "9da476df28dd6fd88296cb07fdd955985c55f60ebe4dc98229074f731c7e6c13"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 470,
+        "text": "d->f_canActivate = gd::GdVal::from_bool(p.canActivate);",
+        "line_sha256": "33f7582f292705173c1fd1353861af9d692432f8de86b0692d28f90640dfd67d"
+      }
+    },
+    "descriptor::chance": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "chance",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "chance",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "1119b33ef54d3329160336c2a1cf3cbe405f8bf34b3a2d21ba8eaa379a19a355",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4861,
+        "text": "this->f_chance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));",
+        "line_sha256": "07c8dd21a0a03b47646c76c05f227fcb11ef6636c4999d5dc5afdafc5632fa1b"
+      },
+      "get_prop": {
+        "line": 4929,
+        "text": "case SYM_GEN_chance_1681: out = this->f_chance; return true;",
+        "line_sha256": "707006ee98c802b39f68a13dd48f193b8c584dea091f2ee8d2b03f1162cc1f50"
+      },
+      "set_prop_annotation": {
+        "line": 4986,
+        "text": "case SYM_GEN_chance_1681: this->f_chance = gd::gd_coerce_float(val); return true;",
+        "line_sha256": "cfb1bf4d64179f48af064a5594bae0ff8ec1e95802c93bdf0ee27e371586ad50"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 471,
+        "text": "d->f_chance = gd::GdVal::from_float(p.chance);",
+        "line_sha256": "2feef7a8efc747c4301bc21e7f23baceaecb7311935005b62683341760c442e1"
+      }
+    },
+    "descriptor::chance2": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "chance2",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "chance2",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "5de9e2f59e1513d99b5e7600e216a1c015468a9a6559a48d3885523d3cc381c8",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4862,
+        "text": "this->f_chance2 = gd::gd_coerce_float(gd::GdVal::from_float(0.0));",
+        "line_sha256": "5244fd337e0633fd05f45d3764ae8b76e58fcdf1bac729d2aeef25f0526ee2b3"
+      },
+      "get_prop": {
+        "line": 4930,
+        "text": "case SYM_GEN_chance2_1682: out = this->f_chance2; return true;",
+        "line_sha256": "c9981fba27c7b37e665c8566ed17e64eb90da86b956c8d2a4c986f824090dc0d"
+      },
+      "set_prop_annotation": {
+        "line": 4987,
+        "text": "case SYM_GEN_chance2_1682: this->f_chance2 = gd::gd_coerce_float(val); return true;",
+        "line_sha256": "471752b2b2f2fb2c8fa0da1fecf30e72b70038204e2c1df2ccb6845c111d157e"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 472,
+        "text": "d->f_chance2 = gd::GdVal::from_float(p.chance2);",
+        "line_sha256": "fa0a5d30e8c5ba900cdb145527f98b2227dfa14db4238b34e5b7a79a9e1178b2"
+      }
+    },
+    "descriptor::shopChance": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "shopChance",
+      "annotation": "float",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "shopChance",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "0edee3ebfdb982fb0dad437aff3be7ed506515b89880e2fbc62e95f03e0d0c87",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4863,
+        "text": "this->f_shopChance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));",
+        "line_sha256": "84f6080f74bcaea95624d57821aa1d7bcf05a56789cca62deae10dcf8329b545"
+      },
+      "get_prop": {
+        "line": 4931,
+        "text": "case SYM_GEN_shopChance_1683: out = this->f_shopChance; return true;",
+        "line_sha256": "942b2626efa8599d3fc057459f4b5eed8e4405bc1e13143e70efb41827fb0901"
+      },
+      "set_prop_annotation": {
+        "line": 4988,
+        "text": "case SYM_GEN_shopChance_1683: this->f_shopChance = gd::gd_coerce_float(val); return true;",
+        "line_sha256": "a8896e200f6935808997a05a47b458abf75e48fec31f4050d61143a5427dc3d4"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 473,
+        "text": "d->f_shopChance = gd::GdVal::from_float(p.shopChance);",
+        "line_sha256": "72b57a267a5a1faa5d46edcf59384dc6a66a46f6faafee2abcd7018f376430a1"
+      }
+    },
+    "descriptor::tags": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "tags",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "tags",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "73cef7bf1aee6d91593c7e74426497d1444217c12bef57617cf6c65c76b74c69",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4865,
+        "text": "this->f_tags = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "e19606534054c7fa5c377ececdc75800dd50ab7fa5e8325629ea336b4ef0b2e9"
+      },
+      "get_prop": {
+        "line": 4933,
+        "text": "case SYM_GEN_tags_1684: out = this->f_tags; return true;",
+        "line_sha256": "897500420329ae5b7c65a6c87f9cbdef4f13cb2b4bb3e406def3ba41af7f78b5"
+      },
+      "set_prop_annotation": {
+        "line": 4990,
+        "text": "case SYM_GEN_tags_1684: this->f_tags = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "52dce5976f2d54fbb8786ff085ede919cb85e0113df9d5bd50f19e6cecbd1b5d"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 474,
+        "text": "d->f_tags = gd::GdVal::from_int(p.tags);",
+        "line_sha256": "8422af99f21ae3609889f83989bb879ab51cfedf5fdf64cc2885b58b6a3405e6"
+      }
+    },
+    "descriptor::physics": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "physics",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "physics",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "1af664559e9c86f0a813cd8db05d467890c3c22be2a3e125836424cbf0751dd0",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4866,
+        "text": "this->f_physics = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "19e315300d430a88f482bacfb2eb6e1648c011bb0bed5520f6decea06d3cd31d"
+      },
+      "get_prop": {
+        "line": 4934,
+        "text": "case SYM_GEN_physics_1685: out = this->f_physics; return true;",
+        "line_sha256": "b25bbebe99db18b4d6f9046e72b2d387108bb5a7b14e7509768d936d5b2356d5"
+      },
+      "set_prop_annotation": {
+        "line": 4991,
+        "text": "case SYM_GEN_physics_1685: this->f_physics = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "9e42fec7c9d4c1117770d3b04ea167229eb7193c8a55634e4665442066e43c3b"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 475,
+        "text": "d->f_physics = gd::GdVal::from_int(p.physics);",
+        "line_sha256": "1602e5fef1f6db49a9b07f31e0133c2e813e96a71a72a49e0dbd35bbfa77129e"
+      }
+    },
+    "descriptor::rarity": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "rarity",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "rarity",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "bf592476f769118c68bc72aee656858d2ebdb703f669dc40f44c35a6b8e88a04",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4867,
+        "text": "this->f_rarity = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "1e5276b52693d7d2b4903701b01b80db7d872f63081dca7b3e6131035b52d8c4"
+      },
+      "get_prop": {
+        "line": 4935,
+        "text": "case SYM_GEN_rarity_1686: out = this->f_rarity; return true;",
+        "line_sha256": "60da2fa8b37bcce8561c5c2b15a5e094e6529c9e2d362ccaa337f8941650ddd6"
+      },
+      "set_prop_annotation": {
+        "line": 4992,
+        "text": "case SYM_GEN_rarity_1686: this->f_rarity = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "6bdc8eea02f55474e680f82c95b2cc9bca4996c04abfbf4a1c97c65ec84d1f02"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 476,
+        "text": "d->f_rarity = gd::GdVal::from_int(p.rarity);",
+        "line_sha256": "0f08c8349e2f91ccdfa4938ac19a3acda2bbd4043bccb08cbc58981d93d6ad52"
+      }
+    },
+    "descriptor::price": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "price",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "price",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "68b1edc9e9840e4353b8e804ed99db23ee08929a95494954c547c2387b50f353",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4868,
+        "text": "this->f_price = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "6b08014e410b91a6444db2d8c9bae74de8fa8418abab1d108c12aa7b0532d4a3"
+      },
+      "get_prop": {
+        "line": 4936,
+        "text": "case SYM_GEN_price_1687: out = this->f_price; return true;",
+        "line_sha256": "14ba032438a88834ae9806cd93efb738fa86822c0d16f5844b706199075122bf"
+      },
+      "set_prop_annotation": {
+        "line": 4993,
+        "text": "case SYM_GEN_price_1687: this->f_price = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "5582d03ffa473c09668af1faf4b8dbe61d4e44b75f65b6c25b7fc89bf465b99a"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 477,
+        "text": "d->f_price = gd::GdVal::from_int(p.price);",
+        "line_sha256": "db58bebbaff2cc23ad2edab54a81fcc7a36b1dc9037c9a1c926101c7cbf834ca"
+      }
+    },
+    "descriptor::classes": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "classes",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "classes",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "eb9dadd96ca6479123481f427e05514a5042c2cc80c60f99a2719cd34774d2e8",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4869,
+        "text": "this->f_classes = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "0af1565862691e02d5aeaf3ea753610450510d6dc5bd401861b70ec6327e618c"
+      },
+      "get_prop": {
+        "line": 4937,
+        "text": "case SYM_GEN_classes_1688: out = this->f_classes; return true;",
+        "line_sha256": "0231006b4a5c7855e72b22c1926082307aefa5cd2ecef2a295de5236eb28888f"
+      },
+      "set_prop_annotation": {
+        "line": 4994,
+        "text": "case SYM_GEN_classes_1688: this->f_classes = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "3478522090a6c8f00c0ef2050106ce76beba07406d8a94c5105382a5bfffb15d"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 478,
+        "text": "d->f_classes = gd::GdVal::from_int(p.classes);",
+        "line_sha256": "ce80db0d4165215bb62765ae216ce5b192ef97c7feb514bb63d0db8ea1b7d5f3"
+      }
+    },
+    "descriptor::randomUniquePool": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "randomUniquePool",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "randomUniquePool",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "43c5d2faf8db759d19903d1dbaec1c782f10b4db4c07adb7e37d8e1f16da34fc",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4870,
+        "text": "this->f_randomUniquePool = gd::GdVal::from_bool(false);",
+        "line_sha256": "c34b1c4307cea5918c967912ec4b9d4e29d49cc38847ba71a2de5ab80c30dafb"
+      },
+      "get_prop": {
+        "line": 4938,
+        "text": "case SYM_GEN_randomUniquePool_1689: out = this->f_randomUniquePool; return true;",
+        "line_sha256": "0e1ead441d3366cf34320defe4404693482373dbdb2640c4ab7b6ae63254a39f"
+      },
+      "set_prop_annotation": {
+        "line": 4995,
+        "text": "case SYM_GEN_randomUniquePool_1689: this->f_randomUniquePool = val; return true;",
+        "line_sha256": "ce3fa24988d485032407620b9e74499fb0549009686627e58e95afe3c7f3620b"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 479,
+        "text": "d->f_randomUniquePool = gd::GdVal::from_bool(p.randomUniquePool);",
+        "line_sha256": "2e530b047f56a07ad2bb6e6bf2aab3ba9a6f02b0d922b13c3aa3d3e1889612e0"
+      }
+    },
+    "descriptor::hasBattleRageEffect": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "hasBattleRageEffect",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "hasBattleRageEffect",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "d834192376e7a3bd546fe0092f28418c703004b847375e66bbcf9494566afb42",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4871,
+        "text": "this->f_hasBattleRageEffect = gd::GdVal::from_bool(false);",
+        "line_sha256": "dfa9fec63795d45951274f93b6a76566e48035bf221adc946cec9209283d1fdb"
+      },
+      "get_prop": {
+        "line": 4939,
+        "text": "case SYM_GEN_hasBattleRageEffect_1690: out = this->f_hasBattleRageEffect; return true;",
+        "line_sha256": "955ed36aa03350e06fb72d24896bda739e8ceb26a02a3fe010bbba61ba30ac25"
+      },
+      "set_prop_annotation": {
+        "line": 4996,
+        "text": "case SYM_GEN_hasBattleRageEffect_1690: this->f_hasBattleRageEffect = val; return true;",
+        "line_sha256": "dafc5a57578009c4b5a1fedcf28589761d072b9d3e53f674652c964cf1c44536"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 480,
+        "text": "d->f_hasBattleRageEffect = gd::GdVal::from_bool(p.hasBattleRageEffect);",
+        "line_sha256": "b4f8da1147a6e834af61230318ecbcee70b10aec5bd8e0e2251959b4c5bfd388"
+      }
+    },
+    "descriptor::animationScene": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "animationScene",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "animationScene",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "238a6c978d240b0844654072628f048d06dfe345a3c10609a77a3d0bcb9adac3",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4876,
+        "text": "this->f_animationScene = gd::GdVal::from_bool(false);",
+        "line_sha256": "5bdf2d73c279bcac3d13f0d5e58f9b3e64b11eb88931e6a9010d827791a0aab4"
+      },
+      "get_prop": {
+        "line": 4944,
+        "text": "case SYM_GEN_animationScene_1695: out = this->f_animationScene; return true;",
+        "line_sha256": "c53729e84b9590d44568a0df2a7536f76fc7ae4d092ca9d688f3a8c1c3c7a08b"
+      },
+      "set_prop_annotation": {
+        "line": 5001,
+        "text": "case SYM_GEN_animationScene_1695: this->f_animationScene = val; return true;",
+        "line_sha256": "fef957e75e9ca5740ba8ac00b4604b5500ba00c0b8e9132105aee4d837f74adc"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 483,
+        "text": "d->f_animationScene = gd::GdVal::from_bool(p.animationScene);",
+        "line_sha256": "033a3cf981113521b2392bae7907ede4ecdadc40b9bd2b54c506dbfd7ec48aef"
+      }
+    },
+    "descriptor::flickerAni": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "flickerAni",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "flickerAni",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "8d5f066614cd3b9b0128cbd1e6784cf632c7ec2959390322b842507adfee29c1",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4877,
+        "text": "this->f_flickerAni = gd::GdVal::from_bool(false);",
+        "line_sha256": "a2e14f2d73286385ba72687b879c61e86c61bd708eb6e178bc8d8a69cbe98c06"
+      },
+      "get_prop": {
+        "line": 4945,
+        "text": "case SYM_GEN_flickerAni_1696: out = this->f_flickerAni; return true;",
+        "line_sha256": "ccee5b7425f7cc73dca223134bc4160a826191c779d28b831d86bae1916e10f8"
+      },
+      "set_prop_annotation": {
+        "line": 5002,
+        "text": "case SYM_GEN_flickerAni_1696: this->f_flickerAni = val; return true;",
+        "line_sha256": "2a30b497a17a1dccbd348b35fe20fcaca706cdab249628a699eb67a4f7469964"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 484,
+        "text": "d->f_flickerAni = gd::GdVal::from_bool(p.flickerAni);",
+        "line_sha256": "2295743810798935ef012588d300b5cf89adf3c30b72f4556dd407f2b26dd060"
+      }
+    },
+    "descriptor::flickerMinDist": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "flickerMinDist",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "flickerMinDist",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.1
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "7c9565e190b2c19b23a1914de433720bb427b1d1200a9b04b2c524e607f35ad6",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4878,
+        "text": "this->f_flickerMinDist = gd::GdVal::from_float(0.1);",
+        "line_sha256": "4d40dff3e83cc56475632bb5526abf4a8cddbd2912b65218e5181e0772459a5a"
+      },
+      "get_prop": {
+        "line": 4946,
+        "text": "case SYM_GEN_flickerMinDist_1697: out = this->f_flickerMinDist; return true;",
+        "line_sha256": "28f3816e4f17fa2aee9c8a5fa27aaa718e3bad2b7ff8955fccc348a1ba65690b"
+      },
+      "set_prop_annotation": {
+        "line": 5003,
+        "text": "case SYM_GEN_flickerMinDist_1697: this->f_flickerMinDist = val; return true;",
+        "line_sha256": "aa0017aa97e22a0c363a7798c7789354cbe9845900a72c6b9f7578ea797e735b"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 485,
+        "text": "d->f_flickerMinDist = gd::GdVal::from_float(p.flickerMinDist);",
+        "line_sha256": "7db9ef70035d49e61447d73b18e94ac4dce1c458a183addc2109a8460cd53221"
+      }
+    },
+    "descriptor::flickerMaxDist": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "flickerMaxDist",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "flickerMaxDist",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 3.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "c83b4fcd3f4970fe06d1835b0c277c19b501b8c103a94a7be4aa0ea51ab4d79c",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4879,
+        "text": "this->f_flickerMaxDist = gd::GdVal::from_float(3.0);",
+        "line_sha256": "95922f416c4e0075217aafbe96334eb26fd5e5f609201bd346a7f806131f8c6b"
+      },
+      "get_prop": {
+        "line": 4947,
+        "text": "case SYM_GEN_flickerMaxDist_1698: out = this->f_flickerMaxDist; return true;",
+        "line_sha256": "6acef97573df3082de252e57b9a093c00d914fc29b4c42bf672b23bf2c6390ea"
+      },
+      "set_prop_annotation": {
+        "line": 5004,
+        "text": "case SYM_GEN_flickerMaxDist_1698: this->f_flickerMaxDist = val; return true;",
+        "line_sha256": "7ddf8e6bcc653a43a9d5864b0c581580c3db3efcc2e525b2231c863f7e7d73e1"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 486,
+        "text": "d->f_flickerMaxDist = gd::GdVal::from_float(p.flickerMaxDist);",
+        "line_sha256": "b8a9e65c9649c0e465c34f0a3c694ec315d15213e8cd6a794e59e312ef3f243f"
+      }
+    },
+    "descriptor::flickerMinSpeed": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "flickerMinSpeed",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "flickerMinSpeed",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.3
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "2f345e1b446a206fdd18254bf1994bfea180845d3c7183a4d16d41170bab0b88",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4880,
+        "text": "this->f_flickerMinSpeed = gd::GdVal::from_float(0.3);",
+        "line_sha256": "666048cb2b3853a2f4933d17679e7b9ad1b505dbef4f0099ae444cd4d8802a46"
+      },
+      "get_prop": {
+        "line": 4948,
+        "text": "case SYM_GEN_flickerMinSpeed_1699: out = this->f_flickerMinSpeed; return true;",
+        "line_sha256": "b65317eb94f7253ea511de5dc582b77c8db8771841cea9e5bf2743c7da9e64a2"
+      },
+      "set_prop_annotation": {
+        "line": 5005,
+        "text": "case SYM_GEN_flickerMinSpeed_1699: this->f_flickerMinSpeed = val; return true;",
+        "line_sha256": "2bf70c3e2154b48dccb1fe6769ce10e39a3fafe78536526347abe193d9bd867a"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 487,
+        "text": "d->f_flickerMinSpeed = gd::GdVal::from_float(p.flickerMinSpeed);",
+        "line_sha256": "0279057a64543fbdaa29a99a975b787447879661853710fe469e8a22dae5ffb4"
+      }
+    },
+    "descriptor::flickerMaxSpeed": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "flickerMaxSpeed",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "flickerMaxSpeed",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 1.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "af3ed7161f11cf3572cfe2dfb81e675ea72c2a4224db025e27e206b66a66a8b4",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4881,
+        "text": "this->f_flickerMaxSpeed = gd::GdVal::from_float(1.0);",
+        "line_sha256": "dfb956edafd7e02259318f41e53b14c3278dce2153c5c49d7c5b743b24dc8e36"
+      },
+      "get_prop": {
+        "line": 4949,
+        "text": "case SYM_GEN_flickerMaxSpeed_1700: out = this->f_flickerMaxSpeed; return true;",
+        "line_sha256": "5f886aa8a228e333491f61d213687e6bde03bdca772615835c1104a05283afcd"
+      },
+      "set_prop_annotation": {
+        "line": 5006,
+        "text": "case SYM_GEN_flickerMaxSpeed_1700: this->f_flickerMaxSpeed = val; return true;",
+        "line_sha256": "df5ecfff185b6511517852c4c2f1e4cf509c36bb141397cc96a2865de821e443"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 488,
+        "text": "d->f_flickerMaxSpeed = gd::GdVal::from_float(p.flickerMaxSpeed);",
+        "line_sha256": "7884db6a54f6d10bfe790352e67d778eb2f66fc43fda5db36ab7c87320ec68ab"
+      }
+    },
+    "descriptor::connectorReadyRoll": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "connectorReadyRoll",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "connectorReadyRoll",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "1219bdfa5783a0522a1a6ea295eb294a828e9021f650708adddb4ecf90c858f3",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4882,
+        "text": "this->f_connectorReadyRoll = gd::GdVal::from_bool(false);",
+        "line_sha256": "2730e7e0713200c1a48f6f45fef55427addea1915329cf0e14788df1767ba702"
+      },
+      "get_prop": {
+        "line": 4950,
+        "text": "case SYM_GEN_connectorReadyRoll_1701: out = this->f_connectorReadyRoll; return true;",
+        "line_sha256": "0466d1bb48ad00b26c012646300bd3f424fc10198f40f2792ec679bc89bca5a1"
+      },
+      "set_prop_annotation": {
+        "line": 5007,
+        "text": "case SYM_GEN_connectorReadyRoll_1701: this->f_connectorReadyRoll = val; return true;",
+        "line_sha256": "ec0dce62d6c4587ca4cd92e8fb46a1eab12393c0168064e9cb4d4af53823b5db"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 489,
+        "text": "d->f_connectorReadyRoll = gd::GdVal::from_bool(p.connectorReadyRoll);",
+        "line_sha256": "0f73ae64700f56d762066b5f9549f6906ceada19ae33059e8f353d93f6b0c6d5"
+      }
+    },
+    "descriptor::gemRoll": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "gemRoll",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "gemRoll",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": false
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "378fa4712511ed20f340df74d069d1cbaca8d6dde71a10b0d84ad64d5e71523a",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4883,
+        "text": "this->f_gemRoll = gd::GdVal::from_bool(false);",
+        "line_sha256": "1a9988b8ce55d735af71853c57167d6b15fa1d3624d6f42fab79b129f8fc5472"
+      },
+      "get_prop": {
+        "line": 4951,
+        "text": "case SYM_GEN_gemRoll_1702: out = this->f_gemRoll; return true;",
+        "line_sha256": "7a6c31241398522daeca1d418fa35eb4ba99fd21f0e53def947839f0ffc9008f"
+      },
+      "set_prop_annotation": {
+        "line": 5008,
+        "text": "case SYM_GEN_gemRoll_1702: this->f_gemRoll = val; return true;",
+        "line_sha256": "dee4f1e56c32290dd2c7f522ebdea41c2edafbf3b2ab1245985e1dcfd0cf8f34"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 490,
+        "text": "d->f_gemRoll = gd::GdVal::from_bool(p.gemRoll);",
+        "line_sha256": "9bceef0ff7971505e1360d6e5903cbb6e125943815b60fc918275388b558ef40"
+      }
+    },
+    "descriptor::sceneDepth": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "sceneDepth",
+      "annotation": null,
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "sceneDepth",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 2
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "4b6844af996bed2e3d0f51d0c5a8a832845d886216258ce0340ddfc76dd038ad",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4884,
+        "text": "this->f_sceneDepth = gd::GdVal::from_int(2LL);",
+        "line_sha256": "43f0de6a78c218b5d3e1e59659bf9dd82db1aa06b12ea703d9891243efc47686"
+      },
+      "get_prop": {
+        "line": 4952,
+        "text": "case SYM_GEN_sceneDepth_1703: out = this->f_sceneDepth; return true;",
+        "line_sha256": "e2bc5ed4b06e4ea6837df6516d863b794fc7942f8e701e2b295ef91a863ebd0e"
+      },
+      "set_prop_annotation": {
+        "line": 5009,
+        "text": "case SYM_GEN_sceneDepth_1703: this->f_sceneDepth = val; return true;",
+        "line_sha256": "4b35c5aa4c6460faa272865ee8447f072478546329bea174d0fd266d8ab67eb8"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 491,
+        "text": "d->f_sceneDepth = gd::GdVal::from_int(p.sceneDepth);",
+        "line_sha256": "6779b87801897e6c1b494f47d92b1407d8fcf05b07ff92406f68f1e92c3fdab9"
+      }
+    },
+    "descriptor::releaseState": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "releaseState",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "releaseState",
+        "type_ann": "int",
+        "init": {
+          "node": "AttrExpr",
+          "recv": {
+            "node": "IdentExpr",
+            "name": "ReleaseState"
+          },
+          "attr": "Full"
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "97db2e4d84b6dd9463477f7596ca74c86cdee404ee981b0c013eb59c447e3c6d",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4885,
+        "text": "this->f_releaseState = gd::gd_coerce_int(gd::GdVal::from_int(1LL));",
+        "line_sha256": "6ebeb319c776b6509d4d5a992e0836bc9f5bd7a12420116247fcc3ef43e0cb6b"
+      },
+      "get_prop": {
+        "line": 4953,
+        "text": "case SYM_GEN_releaseState_1704: out = this->f_releaseState; return true;",
+        "line_sha256": "74b5fbb5a5f484e568ae3ecc36920a52612e729a94129782a9c36e2e15d283d3"
+      },
+      "set_prop_annotation": {
+        "line": 5010,
+        "text": "case SYM_GEN_releaseState_1704: this->f_releaseState = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "4d2c7c57a6901d809c8019b039044b06778be4eba77ca45d305daf61ee8df49a"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 492,
+        "text": "d->f_releaseState = gd::GdVal::from_int(p.releaseState);",
+        "line_sha256": "bcda1e0af8672e46f6fcb186faa7dbcb2f019b959ae5f1f7dfaead2be339899c"
+      }
+    },
+    "descriptor::gainedStacks": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "gainedStacks",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "gainedStacks",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "2445ac8dfa275e68eae7ad70d9c83cef1c72d76a1bc1ba53a8f6470f6d739bd7",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4895,
+        "text": "this->f_gainedStacks = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "a0001fb7e3dfe9506f6b401db85b6da7899460eac8b75f4c4a70968e9e36ef83"
+      },
+      "get_prop": {
+        "line": 4963,
+        "text": "case SYM_GEN_gainedStacks_1714: out = this->f_gainedStacks; return true;",
+        "line_sha256": "312d4ab03c899e4a55bc46886ad869debbfed3b074da2c69bf99f787bd2f97d2"
+      },
+      "set_prop_annotation": {
+        "line": 5020,
+        "text": "case SYM_GEN_gainedStacks_1714: this->f_gainedStacks = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "1d12cbe8c3e05df2851dadf9758c8436a2afeeebac132b1e9183d0198cc0a171"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 493,
+        "text": "d->f_gainedStacks = gd::GdVal::from_int(p.gainedStacks);",
+        "line_sha256": "8f1a25fef44be97883a4d3e86753502389323a1156d811b727ed03da570b3a9d"
+      }
+    },
+    "descriptor::removedStacks": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "removedStacks",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "removedStacks",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "1874308c33e7d28b16c372ba033e286abf3a25bef3cfa1a98269b0da4bcf7dc8",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4896,
+        "text": "this->f_removedStacks = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "03b6643184a779a6b998c3a30b44ea163fa93dfacd19c09a308e0d2dc4ac8876"
+      },
+      "get_prop": {
+        "line": 4964,
+        "text": "case SYM_GEN_removedStacks_1715: out = this->f_removedStacks; return true;",
+        "line_sha256": "35e28cb9b08635e895a6e82831c37c19f82e9bb1bcd5a91d881fbb1d2066be74"
+      },
+      "set_prop_annotation": {
+        "line": 5021,
+        "text": "case SYM_GEN_removedStacks_1715: this->f_removedStacks = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "05bd8a931e89e9e849f68c9d951b6a9343a790c71f2efba3b8695a3554b92126"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 494,
+        "text": "d->f_removedStacks = gd::GdVal::from_int(p.removedStacks);",
+        "line_sha256": "b1d8f4c136f919eb1a6e4c4735e752271dabead268d51b44b5c2fc86ee9877db"
+      }
+    },
+    "descriptor::usedStacks": {
+      "source": "gd_core/CoreItemData.gd",
+      "field": "usedStacks",
+      "annotation": "int",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "usedStacks",
+        "type_ann": "int",
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "932594074297445a6235af8e774683eab4d3fe26f56a67ba0f28ad0cf07f6ec3",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "init_fields": {
+        "line": 4897,
+        "text": "this->f_usedStacks = gd::gd_coerce_int(gd::GdVal::from_int(0LL));",
+        "line_sha256": "7a178bb9aebf4068a4fe829d6f984071eb57c905d20e4d23b5ec821c4902ede4"
+      },
+      "get_prop": {
+        "line": 4965,
+        "text": "case SYM_GEN_usedStacks_1716: out = this->f_usedStacks; return true;",
+        "line_sha256": "373687f587ce35caadbedbf120a313c936d8a9fb9c8a6c8af53b78c866a4243f"
+      },
+      "set_prop_annotation": {
+        "line": 5022,
+        "text": "case SYM_GEN_usedStacks_1716: this->f_usedStacks = gd::gd_coerce_int(val); return true;",
+        "line_sha256": "582d85559b5dc1b4e8775395120e2e9faf4ff7b187e8941f03cc6384ca671630"
+      },
+      "wrapper_materialization": {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "line": 495,
+        "text": "d->f_usedStacks = gd::GdVal::from_int(p.usedStacks);",
+        "line_sha256": "9f75afc8a5470f7b3bb169c4d295761e916881ae3f007a034873cddb931fe2df"
+      }
+    }
+  },
+  "calls": {
+    "descriptor::getPrice": {
+      "args": [],
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::price>({recv}, I64{{0}})",
+      "result": "i64",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::getRarity": {
+      "args": [],
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::rarity>({recv}, I64{{0}})",
+      "result": "i64",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "descriptor::getShopChance": {
+      "args": [],
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::shop_chance>({recv}, F64{{0.0}})",
+      "result": "f64",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "descriptor::getPrice": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "getPrice",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "0830d381bf15a218ec19a32e626b300bb8aee56ca1663bbe8cae8d7d093b94fd",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+        "first_line": 5226,
+        "last_line": 5229,
+        "body_sha256": "d4631f969d743690cc63337b1aa0049b1c72bfa592b8562c645baca93a435459"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "descriptor::getRarity": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "getRarity",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "0fd3f50193d59b54ce407bac5fa8f2f0fcc9898e8fe38ce6abd4e28422581e07",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+        "first_line": 5151,
+        "last_line": 5154,
+        "body_sha256": "cafbfe9fa316ecb7708dcdebff05f378b6c0d8f4b8f8e9675f820f85b2954a84"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "descriptor::getShopChance": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "getShopChance",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "2421616c0418caa2a368f37e01901b2fcbc9c24b39480c4bb74b13e3ebe1843f",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+        "first_line": 5156,
+        "last_line": 5159,
+        "body_sha256": "8f68c485f7b7a680f558d9cfbbd2f7db65e074c660e3fa01532bf4258f6720c6"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItemData.gd::fromDict": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "fromDict",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "bb055d1b3dcf5d3e0ae9cd7c5d4dec4ec3c697a7c9f2a0b0af73325c00d56ff2",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+        "first_line": 5246,
+        "last_line": 5309,
+        "body_sha256": "4f5ede5ec856f8af5cb2553771ad52d4629cca6e935c62a1f6d423e6acfaf770"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "gd_core/CoreItemBook.gd::getDescriptor": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "getDescriptor",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "e1de67eddfc22d8e2e7674068d0899d7f2d816d6f12b13ada824d8814011bf27",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e",
+        "first_line": 3106,
+        "last_line": 3113,
+        "body_sha256": "0eb5dd797b0d9b2cf18777a8c297519b3fc9d17af8d733e66ab51407c85b941a"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/CoreItemBook.gd::register": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "register",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "95698c03bb71705b439e6b08c6573c2e6612c9bbdecf4e8dfbd4c1e445833761",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e",
+        "first_line": 3121,
+        "last_line": 3131,
+        "body_sha256": "9ef85ae472449f3891355f09279e08661a51e2cb74677c5d42fdb45aa43a3ff1"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    }
+  },
+  "metadata_mapping": {
+    "minDam": {
+      "catalog_member": "min_damage",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "exact Int32 stored in Double -> I64"
+    },
+    "maxDam": {
+      "catalog_member": "max_damage",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "exact Int32 stored in Double -> I64"
+    },
+    "staminaCost": {
+      "catalog_member": "stamina_cost",
+      "source_tag": "f64",
+      "placeholder_default": 0.0,
+      "placeholder_default_f64_le": "0000000000000000",
+      "full_conversion": "same source scalar tag"
+    },
+    "block": {
+      "catalog_member": "block",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "exact Int32 stored in Double -> I64"
+    },
+    "cd": {
+      "catalog_member": "cooldown",
+      "source_tag": "f64",
+      "placeholder_default": 0.0,
+      "placeholder_default_f64_le": "0000000000000000",
+      "full_conversion": "same source scalar tag"
+    },
+    "accuracy": {
+      "catalog_member": "accuracy",
+      "source_tag": "f64",
+      "placeholder_default": 100.0,
+      "placeholder_default_f64_le": "0000000000005940",
+      "full_conversion": "same source scalar tag"
+    },
+    "canActivate": {
+      "catalog_member": "can_activate",
+      "source_tag": "bool",
+      "placeholder_default": true,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "chance": {
+      "catalog_member": "chance",
+      "source_tag": "f64",
+      "placeholder_default": 0.0,
+      "placeholder_default_f64_le": "0000000000000000",
+      "full_conversion": "same source scalar tag"
+    },
+    "chance2": {
+      "catalog_member": "chance2",
+      "source_tag": "f64",
+      "placeholder_default": 0.0,
+      "placeholder_default_f64_le": "0000000000000000",
+      "full_conversion": "same source scalar tag"
+    },
+    "shopChance": {
+      "catalog_member": "shop_chance",
+      "source_tag": "f64",
+      "placeholder_default": 0.0,
+      "placeholder_default_f64_le": "0000000000000000",
+      "full_conversion": "same source scalar tag"
+    },
+    "tags": {
+      "catalog_member": "tags",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "physics": {
+      "catalog_member": "physics",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "rarity": {
+      "catalog_member": "rarity",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "price": {
+      "catalog_member": "price",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "classes": {
+      "catalog_member": "classes",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "randomUniquePool": {
+      "catalog_member": "random_unique_pool",
+      "source_tag": "bool",
+      "placeholder_default": false,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "hasBattleRageEffect": {
+      "catalog_member": "has_battle_rage_effect",
+      "source_tag": "bool",
+      "placeholder_default": false,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "animationScene": {
+      "catalog_member": "animation_scene",
+      "source_tag": "bool",
+      "placeholder_default": false,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "flickerAni": {
+      "catalog_member": "flicker_ani",
+      "source_tag": "bool",
+      "placeholder_default": false,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "flickerMinDist": {
+      "catalog_member": "flicker_min_dist",
+      "source_tag": "f64",
+      "placeholder_default": 0.1,
+      "placeholder_default_f64_le": "9a9999999999b93f",
+      "full_conversion": "same source scalar tag"
+    },
+    "flickerMaxDist": {
+      "catalog_member": "flicker_max_dist",
+      "source_tag": "f64",
+      "placeholder_default": 3.0,
+      "placeholder_default_f64_le": "0000000000000840",
+      "full_conversion": "same source scalar tag"
+    },
+    "flickerMinSpeed": {
+      "catalog_member": "flicker_min_speed",
+      "source_tag": "f64",
+      "placeholder_default": 0.3,
+      "placeholder_default_f64_le": "333333333333d33f",
+      "full_conversion": "same source scalar tag"
+    },
+    "flickerMaxSpeed": {
+      "catalog_member": "flicker_max_speed",
+      "source_tag": "f64",
+      "placeholder_default": 1.0,
+      "placeholder_default_f64_le": "000000000000f03f",
+      "full_conversion": "same source scalar tag"
+    },
+    "connectorReadyRoll": {
+      "catalog_member": "connector_ready_roll",
+      "source_tag": "bool",
+      "placeholder_default": false,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "gemRoll": {
+      "catalog_member": "gem_roll",
+      "source_tag": "bool",
+      "placeholder_default": false,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "sceneDepth": {
+      "catalog_member": "scene_depth",
+      "source_tag": "i64",
+      "placeholder_default": 2,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "releaseState": {
+      "catalog_member": "release_state",
+      "source_tag": "i64",
+      "placeholder_default": 1,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "gainedStacks": {
+      "catalog_member": "gained_stacks",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "removedStacks": {
+      "catalog_member": "removed_stacks",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    },
+    "usedStacks": {
+      "catalog_member": "used_stacks",
+      "source_tag": "i64",
+      "placeholder_default": 0,
+      "placeholder_default_f64_le": null,
+      "full_conversion": "same source scalar tag"
+    }
+  },
+  "input_identity": {
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "effective_gd_count": 663,
+    "effective_sources": {
+      "gd_core/CoreItemData.gd": {
+        "repository_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "effective_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "adapted": false
+      },
+      "gd_core/CoreItemBook.gd": {
+        "repository_sha256": "e14b0cfe98b3fa735c2e8e8326259d4a80db1c74fe09130b993ff281d5ad4c55",
+        "effective_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+        "adapted": true
+      }
+    },
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "catalog_json_sha256": "2e70d285995b25daee284f3c986177a737405304435a99809e872096396cd93d",
+    "catalog_header_sha256": "8610fcbb79de7f15058028990041d59ace330573dc1b1c2418ce779a2550c638",
+    "catalog_generator_sha256": "92bfea7b5f8df75dd06c271f706f400fc9d88660d790dff4cb2dbc229d665b91",
+    "descriptor_ref_sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32",
+    "engine_wrapper_sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+    "sim_py_sha256": "6fa822d05c75aa04da7269c349e0d257857fb786f7c6f3e82aa9fa58f407e5ca",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+    "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162",
+    "include_scope": "inside Runtime after host_methods.inc;reuse existing DescriptorRef",
+    "requires": [
+      "DescriptorRef.key/full/is_null;sealed registered full keys",
+      "immutable catalog::ItemMetadata/item_meta(ItemKind)",
+      "numeric::is_scalar;stop(Domain::unsupported,...)"
+    ]
+  },
+  "source_domain": {
+    "null": "key65535 is Null;fixed scalar access rejects current run,not successful zero/false",
+    "placeholder": "full=false is a distinct real CoreItemData from new().fromDict({name,identifier});each selected scalar has matching init_fields/fromDict default for this two-key input",
+    "full": "full=true key is registered wire kind;both sides preregistered;fixed850d public register_item values immutable;existing alias identity retained",
+    "mutation": "Only readonly typed attributes. set_prop/fromDict/new/registry mutation remain unbound;instance mutable types/tags are distinct."
+  },
+  "explicitly_unsupported": [
+    "String/Array/Dictionary members,types/params/recipes/gatedItems/paramBases/general iteration and reflective get/set.",
+    "itemIndex/getIndex:full CABI leaves Int0;catalog.item_index is runtime raw index metadata and must not be exposed as equivalent.",
+    "activationAni:Pumpkin writes descriptor.activationAni;not immutable.",
+    "Any descriptor write,fromDict/new/register after install,external/mutated registry or names outside existing literal identity domain.",
+    "sockets/criticalChance/blockChance/scene metadata not actually declared as CoreItemData fields.",
+    "Actual Null scalar result;failure placeholder is not an accepted numeric zero/Boolfalse.",
+    "_editor/_playtest/_full_version/_engineer_test feature flags and release-policy methods."
+  ],
+  "merge_obligations": [
+    "Keep existing source setup phase and full/placeholder/Null identity domain.",
+    "Property assignment for every DescriptorRef alias must remain rejected,not just literal descriptor variable names.",
+    "For full=false never use real kind metadata;accuracy100/canActivatetrue/flicker defaults/sceneDepth2/releaseState1 are real defaults.",
+    "Return I64 for minDam/maxDam/block Int32 stored exactly as Double;integral-valued Float cd/chance stays F64.",
+    "Keep exact850d cold registry/source order certification and count entrance validation in final AB.",
+    "These scalar proofs do not certify leaf/lifecycle/listener/wholefight admission."
+  ],
+  "readonly_source_audit": {
+    "direct_descriptor_selected_field_writes": [],
+    "scope": "663 effective source direct descriptor selected-field writes;alias/general writes separately blocked by readonly typed view/unbound mutators",
+    "not_claimed": "Not whole-program alias proof or Native execution."
+  },
+  "pure_validation": {
+    "attribute_count": 30,
+    "getter_count": 3,
+    "source_schema_checks": 60,
+    "registered_metadata_rows": 519,
+    "metadata_cells_compared": 15570,
+    "native_calls": 0,
+    "compiled": false,
+    "battle_tests": 0,
+    "claim": "fixed source/AST/default/registration metadata checks only",
+    "compiler_source_binding_validation": true,
+    "attribute_cpp_formats_validated": 30
+  }
+}

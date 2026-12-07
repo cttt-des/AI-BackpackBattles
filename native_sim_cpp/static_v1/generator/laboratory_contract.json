@@ -1,0 +1,1094 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "laboratory_source": {
+    "enabled": true,
+    "owner": "gd_core_items/Exclusive/Laboratory.gd",
+    "allowed_leaves": [
+      "gd_core_items/Exclusive/Laboratory.gd"
+    ],
+    "registered_kinds": [
+      248
+    ],
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+    "methods": {
+      "onShopEntered": "1f1740e1db48adcd967c3008f28608e5e3525a03e32ec13b7e65b551e0d08aba",
+      "getDescription": "13651ab2864f7e6637d0bbd18cd5ab81f11df363243a739e9a6c9f603dc7ab05",
+      "onPreCombatStart": "7d2f07e8a306c1c8cf9030834bb31c8649273d7ad1d295657b97dc53c83132b1",
+      "trigger": "2fd60edbe9b6bd0276cf778c31a4287b8b6b348b6ec107dbcdb9a0733670c778",
+      "canAffect": "28c09ebb1f0ead4a6875e5ce0b04d28010feff633acda2c6819e62edefe1343f",
+      "doCooldownEffect": "9120dc12fb1f0fc2b9830b00d2c49062769e39c51221bcba23a7ffa6976c28cb",
+      "onStateChanged": "00244f877627ab2ffb4c463650576a2caacf7392380a139e4a672b9d2adac6f1",
+      "switchGradient": "70917a0b34497c0f54e700411ee43f205811490c110bf8b4975675e42f097652",
+      "_readyInit": "a6ec98917459acb1184fc7739560a91079b63d13ec1f35ad8e760cadad3cf306"
+    },
+    "classes": {
+      "gd_core_items/Exclusive/Laboratory.gd": "59c2bf95b7bb34755de8d5291e29dd0766b9a58d9fa9dedc7fb4eb97ccca1771",
+      "gd_core_items/Item.gd": "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972",
+      "gd_core/CoreItem.gd": "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23",
+      "gd_core/CoreConst.gd": "dfd5ae7bfcccdd77cdc4de8013902d3aab81bc40608ca8d641ddd9a21cf77bc2",
+      "gd_core/CoreCharacter.gd": "3812f22d04ed8f95cfdd85cb9c1357c63dde523a459f1737533394ed30845d91",
+      "gd_core/CoreItemData.gd": "6e766210e580b3543e1f7d5e9d7cd38256d729d4609ff20e5e745e5d753f9899",
+      "gd_core/CoreCombatLog.gd": "668a2ce97900d2d85eb92a831b2ea45ca17098ca2e4e55e7626cb7466996ccbb",
+      "gd_core/CoreHooks.gd": "18eef3727852f59b2cc362d411bf41c5504e067fd31b73a035950e6a370d0b1f",
+      "gd_core/CoreContext.gd": "b75fb73dd2b515eaa781d2d5f32465d8918cf79dfa9a69fd6ac6a0d13fdeb142",
+      "gd_core/CoreCombat.gd": "3cae49daf90ad3aed3fb4fd9f8acc730f11ad14dc88f9a195171a979cfffddae",
+      "gd_core/CoreEventBus.gd": "1470cd4ecca67ffed200667b1146d5368a267010b9d52fa2a07574805ccb6bcc",
+      "gd_core_items/Exclusive/MagicRing.gd": "157791cece2464363bb4aab8ff29e106b50048813615fbaced4661e25d3c1b16",
+      "gd_core_items/Exclusive/AmuletoftheWild.gd": "2c627add92aba6b23f27029c7658f9cf22859c354044aa39d6c6ce11c561ae9d",
+      "gd_core_items/Exclusive/Cthulhu.gd": "c7c89897135eb2be503eac7fdc6b3450060128967daec6cf225d415da9a610d4",
+      "gd_core_items/Eggscalibur.gd": "2d6708156754fe23812c03318e0f3c6008b6258c860ace66e67e1fd85e934c76",
+      "gd_core/Eggscalibur.gd": "b111600074fe2b389cd39b94792d1396f1cd59d99e0303fefc063b352d2afaf8"
+    },
+    "nodes": {
+      "onPreCombatStart:$.body[1].val": {
+        "method": "onPreCombatStart",
+        "path": "$.body[1].val",
+        "lower_path": "$.body[1].val",
+        "kind": "publish",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      "canAffect:$.body[0].expr.right": {
+        "method": "canAffect",
+        "path": "$.body[0].expr.right",
+        "lower_path": "$.body[0].expr.right",
+        "kind": "engineer",
+        "ast_sha256": "2984ec15bc9e7948969639ea83638522718f5a807c758380c3e39541a9ba3479"
+      },
+      "doCooldownEffect:$.body[0].branches[0][1][0].branches[0][0].right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].branches[0][0].right",
+        "lower_path": "$.body[0].branches[0].body[0].branches[0].condition.right",
+        "kind": "param",
+        "ast_sha256": "f24e757d9d4a45c8a25c9744e66dbe34359766c3c3c113305de8571ffe106d91"
+      },
+      "doCooldownEffect:$.body[0].branches[0][1][0].branches[0][1][0].init.args[0]": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].branches[0][1][0].init.args[0]",
+        "lower_path": "$.body[0].branches[0].body[0].branches[0].body[0].init.args[0]",
+        "kind": "param",
+        "ast_sha256": "f24e757d9d4a45c8a25c9744e66dbe34359766c3c3c113305de8571ffe106d91"
+      },
+      "doCooldownEffect:$.body[0].branches[0][1][0].branches[0][1][1].init": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].branches[0][1][1].init",
+        "lower_path": "$.body[0].branches[0].body[0].branches[0].body[1].init",
+        "kind": "count",
+        "ast_sha256": "43da54de3a2cc3a3ae3b98c1a7636e0975f782680adb3b6b802754b6727e9680"
+      },
+      "doCooldownEffect:$.body[0].branches[0][1][0].branches[0][1][2].expr.args[0].left": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].branches[0][1][2].expr.args[0].left",
+        "lower_path": "$.body[0].branches[0].body[0].branches[0].body[2].expr.args[0].left",
+        "kind": "param",
+        "ast_sha256": "ca37501c19e362359815f0866e5a98de4f72a1226a86741f5e445b3af38e2658"
+      },
+      "doCooldownEffect:$.body[0].branches[0][1][0].branches[0][1][2].expr.args[0].right.right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].branches[0][1][2].expr.args[0].right.right",
+        "lower_path": "$.body[0].branches[0].body[0].branches[0].body[2].expr.args[0].right.right",
+        "kind": "param",
+        "ast_sha256": "8b3b6af6f4308db65034ad343ffa00b89f7dfbbfb9c9b6faa5664a544003d333"
+      },
+      "doCooldownEffect:$.body[0].branches[1][1][0].branches[0][0].right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[1][1][0].branches[0][0].right",
+        "lower_path": "$.body[0].branches[1].body[0].branches[0].condition.right",
+        "kind": "param",
+        "ast_sha256": "ceb4cb33fa9783fa4d51d97fcceec540b8b803e2b79540c7b3e2b0a56263061d"
+      },
+      "doCooldownEffect:$.body[0].branches[1][1][0].branches[0][1][0].init.args[0]": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[1][1][0].branches[0][1][0].init.args[0]",
+        "lower_path": "$.body[0].branches[1].body[0].branches[0].body[0].init.args[0]",
+        "kind": "param",
+        "ast_sha256": "ceb4cb33fa9783fa4d51d97fcceec540b8b803e2b79540c7b3e2b0a56263061d"
+      },
+      "doCooldownEffect:$.body[0].branches[1][1][0].branches[0][1][1].init": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[1][1][0].branches[0][1][1].init",
+        "lower_path": "$.body[0].branches[1].body[0].branches[0].body[1].init",
+        "kind": "count",
+        "ast_sha256": "07a3ddda48318c243c873c9c02a3e5b06de1cb67f978fc2d05fdfeab40dc2b8f"
+      },
+      "doCooldownEffect:$.body[0].branches[1][1][0].branches[0][1][2].expr.args[0].left": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[1][1][0].branches[0][1][2].expr.args[0].left",
+        "lower_path": "$.body[0].branches[1].body[0].branches[0].body[2].expr.args[0].left",
+        "kind": "param",
+        "ast_sha256": "2b04b1acbb4f03c0248efe8c4904334766d4f0f443149d88cb6fc0e0c49ae635"
+      },
+      "doCooldownEffect:$.body[0].branches[1][1][0].branches[0][1][2].expr.args[0].right.right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[1][1][0].branches[0][1][2].expr.args[0].right.right",
+        "lower_path": "$.body[0].branches[1].body[0].branches[0].body[2].expr.args[0].right.right",
+        "kind": "param",
+        "ast_sha256": "95bded06c5ddadb6a667fa8acf02a70fe40a3c0f3314625171128f46abd16954"
+      },
+      "doCooldownEffect:$.body[0].branches[2][1][0].branches[0][0].right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[2][1][0].branches[0][0].right",
+        "lower_path": "$.body[0].branches[2].body[0].branches[0].condition.right",
+        "kind": "param",
+        "ast_sha256": "b1e28631731cf06fa4aedbac01bc6e08c6fc4e43d4403a4fa27b42673f167849"
+      },
+      "doCooldownEffect:$.body[0].branches[2][1][0].branches[0][1][0].init.args[0]": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[2][1][0].branches[0][1][0].init.args[0]",
+        "lower_path": "$.body[0].branches[2].body[0].branches[0].body[0].init.args[0]",
+        "kind": "param",
+        "ast_sha256": "b1e28631731cf06fa4aedbac01bc6e08c6fc4e43d4403a4fa27b42673f167849"
+      },
+      "doCooldownEffect:$.body[0].branches[2][1][0].branches[0][1][1].init": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[2][1][0].branches[0][1][1].init",
+        "lower_path": "$.body[0].branches[2].body[0].branches[0].body[1].init",
+        "kind": "count",
+        "ast_sha256": "86f2ba69c3dad4cd4ae2bf20c41bbb4b84ef537d50dbacc4f7a786b8dda10fe1"
+      },
+      "doCooldownEffect:$.body[0].branches[2][1][0].branches[0][1][2].expr.args[0].left": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[2][1][0].branches[0][1][2].expr.args[0].left",
+        "lower_path": "$.body[0].branches[2].body[0].branches[0].body[2].expr.args[0].left",
+        "kind": "param",
+        "ast_sha256": "f41cd80dcd9e6a4e7f87a18b1ac0ef4ff4456c5936ee939f2d0a0c6d8715d9c5"
+      },
+      "doCooldownEffect:$.body[0].branches[2][1][0].branches[0][1][2].expr.args[0].right.right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[2][1][0].branches[0][1][2].expr.args[0].right.right",
+        "lower_path": "$.body[0].branches[2].body[0].branches[0].body[2].expr.args[0].right.right",
+        "kind": "param",
+        "ast_sha256": "70fcf589bc419b656da0b06a707a79621538a3780e97a0bb412576d39c1236f6"
+      },
+      "doCooldownEffect:$.body[0].branches[3][1][0].branches[0][0].right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[3][1][0].branches[0][0].right",
+        "lower_path": "$.body[0].branches[3].body[0].branches[0].condition.right",
+        "kind": "param",
+        "ast_sha256": "63e2810f258af7d8d0d06d4a64c37b7fca98e3476d4f64d54cd629e60e482386"
+      },
+      "doCooldownEffect:$.body[0].branches[3][1][0].branches[0][1][0].init.args[0]": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[3][1][0].branches[0][1][0].init.args[0]",
+        "lower_path": "$.body[0].branches[3].body[0].branches[0].body[0].init.args[0]",
+        "kind": "param",
+        "ast_sha256": "63e2810f258af7d8d0d06d4a64c37b7fca98e3476d4f64d54cd629e60e482386"
+      },
+      "doCooldownEffect:$.body[0].branches[3][1][0].branches[0][1][1].init": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[3][1][0].branches[0][1][1].init",
+        "lower_path": "$.body[0].branches[3].body[0].branches[0].body[1].init",
+        "kind": "count",
+        "ast_sha256": "d845ad4a2bf8b4423d98e3d1e8a5c2d6d5625e660254f3503d7d908d9c53a3eb"
+      },
+      "doCooldownEffect:$.body[0].branches[3][1][0].branches[0][1][2].expr.args[0].left": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[3][1][0].branches[0][1][2].expr.args[0].left",
+        "lower_path": "$.body[0].branches[3].body[0].branches[0].body[2].expr.args[0].left",
+        "kind": "param",
+        "ast_sha256": "92a7635cce6546e6211d1d0b9652956905dfa9f41c4d300bc27bac131b8b6df1"
+      },
+      "doCooldownEffect:$.body[0].branches[3][1][0].branches[0][1][2].expr.args[0].right.right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[3][1][0].branches[0][1][2].expr.args[0].right.right",
+        "lower_path": "$.body[0].branches[3].body[0].branches[0].body[2].expr.args[0].right.right",
+        "kind": "param",
+        "ast_sha256": "fbb69a79fd79fb9561369c29b64aa1a41e59d471eb910e546133034118a2e610"
+      },
+      "doCooldownEffect:$.body[0].branches[4][1][0].branches[0][0].right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[4][1][0].branches[0][0].right",
+        "lower_path": "$.body[0].branches[4].body[0].branches[0].condition.right",
+        "kind": "param",
+        "ast_sha256": "3918f7df76482181d86f7eb50735746e7f405cd510b8394a7dd7e24415d2face"
+      },
+      "doCooldownEffect:$.body[0].branches[4][1][0].branches[0][1][0].init.args[0]": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[4][1][0].branches[0][1][0].init.args[0]",
+        "lower_path": "$.body[0].branches[4].body[0].branches[0].body[0].init.args[0]",
+        "kind": "param",
+        "ast_sha256": "3918f7df76482181d86f7eb50735746e7f405cd510b8394a7dd7e24415d2face"
+      },
+      "doCooldownEffect:$.body[0].branches[4][1][0].branches[0][1][2].body[0].branches[0][0]": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[4][1][0].branches[0][1][2].body[0].branches[0][0]",
+        "lower_path": "$.body[0].branches[4].body[0].branches[0].body[2].body[0].branches[0].condition",
+        "kind": "engineer",
+        "ast_sha256": "2984ec15bc9e7948969639ea83638522718f5a807c758380c3e39541a9ba3479"
+      },
+      "doCooldownEffect:$.body[0].branches[4][1][0].branches[0][1][3].expr.args[0].left": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[4][1][0].branches[0][1][3].expr.args[0].left",
+        "lower_path": "$.body[0].branches[4].body[0].branches[0].body[3].expr.args[0].left",
+        "kind": "param",
+        "ast_sha256": "2c03d5e3bf7f8558a1f58ee44492b021b60d3996b80a09e34474699b7c0abf01"
+      },
+      "doCooldownEffect:$.body[0].branches[4][1][0].branches[0][1][3].expr.args[0].right.right": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[4][1][0].branches[0][1][3].expr.args[0].right.right",
+        "lower_path": "$.body[0].branches[4].body[0].branches[0].body[3].expr.args[0].right.right",
+        "kind": "param",
+        "ast_sha256": "2fcc21317de797f478802eb060a88d6113340965dd6cae2db193be1239dd06bb"
+      }
+    },
+    "field": "gd_core_items/Exclusive/Laboratory.gd::typesDict",
+    "family": "type_counts_snapshot",
+    "initial_kind": "FreshEmptyDictionaryUnobservableUntilPublished",
+    "field_ast_sha256": "a2c0924a3bd1c634385e0fb77f969abf8c84eadad8d3f682e7e86d95a9ff962a",
+    "source_initial": "fresh EMPTY Dictionary;NOT Null and NOT30 initialized keys",
+    "physical_initial": "type_counts::Snapshot{} is unobservable backing until original publication,not Source zero Dict",
+    "publication_proof": {
+      "ready": "Source Intphase0 then exact parent ready and ownphase-1;no external trigger before ready",
+      "only_positive_phase_writer": "original trigger increments phase before original parent;frame tick and cooldown advance require active",
+      "activation_gap": "CorepreCombatStart activates before Labpub;intermediate tooltip/state snapshots and Corecharacter have no signal/dispatch/RNG. Actual functions/empty Hooks sealed;no phase shortcut.",
+      "publisher": "onPreCombatStart first setState0 (snapshotted current char),then countTypes fresh affected result. RepeatCombatStart same publication;no callbacks in gap.",
+      "readers": "four count reads occur only phase1..4 after synchronous use;use callbacks may mutate phase but cannot unpublish dictionary. Original reads/arithmetic/tail untouched.",
+      "excess": "fresh excess only ready;inactive and isolated from inventory/gem traversal. Attached real socket child is prestarted recursively;Null inventory still countTypes publishes30Intzero.",
+      "observers": "no Source foreign attribute/return/alias;no admitted coldDescription or general getState. Kernel ABI/assembly/private field interfaces pinned in files;Snapshot gets no public iterable identity."
+    },
+    "readonly_query_bindings": [
+      [
+        "entry_points",
+        "canAffect",
+        {
+          "args": [
+            "item"
+          ],
+          "native_truth_projection": "numeric_or_null",
+          "result": "bool"
+        }
+      ],
+      [
+        "calls",
+        "gd_core/CoreItem.gd::getAffectedItems",
+        [
+          {
+            "args": [],
+            "cpp": "h.rule_base_affected_items({self})",
+            "result": "item_array"
+          },
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_base_affected_items({self}, {arg0})",
+            "result": "item_array"
+          }
+        ]
+      ],
+      [
+        "calls",
+        "gd_core/CoreItem.gd::hasType",
+        {
+          "args": [
+            "i64"
+          ],
+          "result": "bool",
+          "cpp": "h.rule_dynamic_base_has_type({self}, {arg0})",
+          "phase": "after_setup",
+          "ready_effect": "readonly_no_dispatch",
+          "emits_signals": []
+        }
+      ],
+      [
+        "calls",
+        "item::hasType",
+        [
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_has_type({recv}, numeric::as_int({arg0}))",
+            "dispatch_entry": "hasType",
+            "result": "bool"
+          },
+          {
+            "args": [
+              "f64"
+            ],
+            "cpp": "h.rule_has_type({recv}, numeric::as_int({arg0}))",
+            "dispatch_entry": "hasType",
+            "result": "bool"
+          },
+          {
+            "args": [
+              "bool"
+            ],
+            "cpp": "h.rule_has_type({recv}, numeric::as_int({arg0}))",
+            "dispatch_entry": "hasType",
+            "result": "bool"
+          }
+        ]
+      ],
+      [
+        "calls",
+        "gd_core/CoreItem.gd::getTypes",
+        {
+          "args": [],
+          "result": "i64_array",
+          "cpp": "h.rule_dynamic_base_get_types({self})",
+          "phase": "after_setup",
+          "ready_effect": "readonly_no_dispatch",
+          "emits_signals": []
+        }
+      ],
+      [
+        "calls",
+        "item::getTypes",
+        {
+          "args": [],
+          "result": "i64_array",
+          "cpp": "h.rule_dynamic_get_types({recv})",
+          "phase": "after_setup",
+          "dispatches": [
+            "getTypes"
+          ]
+        }
+      ],
+      [
+        "calls",
+        "item::getAffectedItems",
+        {
+          "args": [],
+          "result": "item_array",
+          "cpp": "h.rule_item_affected_items_default({recv})",
+          "phase": "after_setup",
+          "dispatches": [
+            "getAffectedItems"
+          ],
+          "external_entry_required": [
+            "getAffectedItems"
+          ]
+        }
+      ],
+      [
+        "calls",
+        "gd_core/CoreItem.gd::getItemsInAffectedCells_cached",
+        {
+          "args": [],
+          "result": "item_array",
+          "cpp": "h.rule_items_in_affected_cells_cached({self})",
+          "phase": "after_setup",
+          "ready_effect": "readonly_no_dispatch",
+          "emits_signals": []
+        }
+      ],
+      [
+        "entry_points",
+        "getAffectedItems",
+        {
+          "args": [
+            "i64"
+          ],
+          "result": "item_array"
+        }
+      ],
+      [
+        "entry_points",
+        "hasType",
+        {
+          "args": [
+            "i64"
+          ],
+          "result": "bool"
+        }
+      ],
+      [
+        "entry_points",
+        "getTypes",
+        {
+          "args": [],
+          "result": "i64_array"
+        }
+      ],
+      [
+        "calls",
+        "damage_source::hasType",
+        [
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_source_has_type({recv}, {arg0})",
+            "emits_signals": [],
+            "ready_effect": "readonly_no_dispatch",
+            "result": "bool"
+          },
+          {
+            "args": [
+              "f64"
+            ],
+            "cpp": "h.rule_source_has_type({recv}, {arg0})",
+            "emits_signals": [],
+            "ready_effect": "readonly_no_dispatch",
+            "result": "bool"
+          },
+          {
+            "args": [
+              "bool"
+            ],
+            "cpp": "h.rule_source_has_type({recv}, {arg0})",
+            "emits_signals": [],
+            "ready_effect": "readonly_no_dispatch",
+            "result": "bool"
+          }
+        ]
+      ],
+      [
+        "calls",
+        "gd_core/CoreItem.gd::canAffect",
+        {
+          "args": [
+            "item"
+          ],
+          "cpp": "false",
+          "result": "bool"
+        }
+      ]
+    ],
+    "getTypes_hasType_declarations": {
+      "getTypes": [
+        [
+          "gd_core/CoreItem.gd",
+          "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3"
+        ],
+        [
+          "gd_core_items/Exclusive/MagicRing.gd",
+          "15771e77b55a640d23213253964b76813c0c5b84e0bc6aef9f03f3f59806e548"
+        ]
+      ],
+      "hasType": [
+        [
+          "gd_core/CoreItem.gd",
+          "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+        ],
+        [
+          "gd_core_items/Exclusive/MagicRing.gd",
+          "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e"
+        ]
+      ]
+    },
+    "nullable_scope": "Engineer whole-Bool projection alone handles Null. The complete canAffect prefix4 hasType is admitted only on actual nonnull geometry/cached/changed-item producers;do not claim canAffect(Null) supported. CountTypes outer/element Null retains existing Null0 iteration,not fabricated Item.",
+    "writers": [
+      [
+        "gd_core_items/Exclusive/Laboratory.gd",
+        "onPreCombatStart",
+        "$[1]",
+        "typesDict",
+        "18691e7c670081b78626ba9b54b79d7bd532aaf4383c09505716d1f66175d7cd"
+      ],
+      [
+        "gd_core_items/Exclusive/Laboratory.gd",
+        "onStateChanged",
+        "$[0]",
+        "phase",
+        "450315d96067e32d32bd3848e985f4fb7009f11fc7dd73a1fda9943affbc5277"
+      ],
+      [
+        "gd_core_items/Exclusive/Laboratory.gd",
+        "_readyInit",
+        "$[1]",
+        "phase",
+        "0b0924437ae9615b775b2e0b36e35b4ee58c701c17687c382a1229307cd4d8ee"
+      ]
+    ],
+    "incoming": [
+      [
+        "gd_core/Eggscalibur.gd",
+        "onDealtDamage",
+        "$[1].branches[0][1][2].body[0].expr",
+        "doCooldownEffect",
+        "bf9a6f232d7e407d54729dcf60b20a164121d9bf74e6f94f521f80f25c91ff66"
+      ],
+      [
+        "gd_core_items/Eggscalibur.gd",
+        "onDealtDamage",
+        "$[1].branches[0][1][5].body[0].expr",
+        "doCooldownEffect",
+        "bf9a6f232d7e407d54729dcf60b20a164121d9bf74e6f94f521f80f25c91ff66"
+      ],
+      [
+        "gd_core_items/Exclusive/AmuletoftheWild.gd",
+        "doCooldownEffect",
+        "$[1].body[0].expr",
+        "doCooldownEffect",
+        "e15c9f0b4085558a7efbdf801ff29131f632792077a18b3d2cef086782e033d7"
+      ],
+      [
+        "gd_core_items/Exclusive/Cthulhu.gd",
+        "doCooldownEffect",
+        "$[2].branches[0][1][0].expr",
+        "doCooldownEffect",
+        "6341375e7f34ba17b742883c92cd48b5c0a7a24241dcf829fc0a308be51823b0"
+      ]
+    ],
+    "cooldown_writers": [
+      [
+        "gd_core/CoreItem.gd",
+        "setCooldownActive",
+        "$[1]",
+        "2f96d8cde8dbbc082c639c4a37e7b9e9cc3c8ed64d9c1636fe58776f9cf59c91"
+      ],
+      [
+        "gd_core/CoreItem.gd",
+        "resetCombatState",
+        "$[29]",
+        "5033b00ba8ab1384f31597a0237440d0c333c47bd4169fd6b022e1ef9d878737"
+      ]
+    ],
+    "params": [
+      [
+        "luckt",
+        1
+      ],
+      [
+        "heatt",
+        4
+      ],
+      [
+        "heat_bonus",
+        1
+      ],
+      [
+        "heat",
+        4
+      ],
+      [
+        "spikest",
+        6
+      ],
+      [
+        "spikes_bonus",
+        1
+      ],
+      [
+        "spikes",
+        8
+      ],
+      [
+        "regent",
+        8
+      ],
+      [
+        "regen_bonus",
+        1
+      ],
+      [
+        "regen",
+        10
+      ],
+      [
+        "vampirism",
+        12
+      ],
+      [
+        "vamp_bonus",
+        1
+      ],
+      [
+        "vampt",
+        10
+      ],
+      [
+        "empower_bonus",
+        1
+      ],
+      [
+        "empower",
+        14
+      ]
+    ],
+    "functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_base_pre_combat_start(",
+        "sha256": "d197523ad60bce109206a055e57d03f55efd9224b9e3afe47be98a722de87099"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "template<class N> void rule_set_state(",
+        "sha256": "09ebac60ced1287c3e98b2fbe65561e15b1da8d31f2c61dd66aea3ae1b829b60"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/perpetuum_atoms.inc",
+        "marker": "bool rule_perpetuum_engineer_truth(",
+        "sha256": "8d49cec8c1ead891e486e46b337ebfd28bd71ea38c11209cc3b376f4f7f77660"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_atoms.inc",
+        "marker": "type_counts::Snapshot rule_count_types_snapshot(",
+        "sha256": "30274f153c1656f5a37f8c35cbfdf4866531cdec0263ee29707abbe604b1e0c0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp",
+        "marker": "template<class GetTypes> Snapshot collect(",
+        "sha256": "2833a8048c264a9c4e6c5ca8eaaf924d597b43ed4ad3dcfd7db210bbe2dba56f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+        "marker": "template<class Host> void activate(",
+        "sha256": "a9c6d315be308e2ac70bb2932f96f5679b2f551db132833407815b2c5ba6242c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void item_tick(",
+        "sha256": "8d599e70750be5bc394fa55183484c635ecc39aa2865710c815f9392313e3ecf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+        "marker": "void rule_cooldown_more_advance(",
+        "sha256": "48007ccef93028d6be15f14c59ceb7c662df2586311bf7c307ae60c2f6d11621"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+        "marker": "void item_pre_start(",
+        "sha256": "251a33ea6d3234ac60ea563076774f39fef54725a303795ccc7af211fc0b495f"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "void Gd__gd_core_items__Exclusive__Laboratory::init_fields(",
+        "sha256": "abb326eb723a14275509ea1dd03521529f253960100569e86cca18d0b0bde9a5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Laboratory::get_static_const_or_enum(",
+        "sha256": "2ba28388d83b0f9cfec739c5ebddc59829e577bb4375503ba68729677a14812e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Laboratory::fn_onPreCombatStart(",
+        "sha256": "370f6f8e33936689e7d80e422b31d22914bd47dd28a50f34b92b78e04a236835"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Laboratory::fn_trigger(",
+        "sha256": "f45797b58b130fdeb4d0f77131194c9c17a3118cbfff7ccf2fdff78ffcbb4e9c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Laboratory::fn_onStateChanged(",
+        "sha256": "a02e77224f633244134063b5c56c32a74b69ee61e5a047e219f1625a73f33efa"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Laboratory::fn_doCooldownEffect(",
+        "sha256": "0f3cf3a18dbd1fc20191204096a41cf9ea0cba8322117003224d9263e7a42f36"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Laboratory::fn__readyInit(",
+        "sha256": "b2d5a35eda8baf5b2132ff22343c7afc3f0e65a5d5b7f9dfce61e5592fa79d55"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreCombatLog::fn_snapshotItemState(",
+        "sha256": "6760e94d148a0aa7bd351ed1e5d8432ae676a6432eb7c3fc7f9dcb48a35ceb79"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreCombatLog::fn_snapshotItemTooltipStat(",
+        "sha256": "8ec536507ecb4908e613884571cae8fd50ee84ba6eb7e9db709fe1b7c259da65"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreHooks::fn_snapshotItemState(",
+        "sha256": "d36892bd5baa93d1adf623596354d13be1c8d0b1c326cf9b326eacde04485d11"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreHooks::fn_snapshotItemTooltipStat(",
+        "sha256": "f9663b3d37bb1cce67353cea1a5b52d84ed21d741bd03ddc276a2c8e1bbdd2bb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_base_character(",
+        "sha256": "ff2e67b3d97609f1e47da8ea47ca6bd89febd4a2ac34b0421d166048b187e459"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_character(",
+        "sha256": "5f07470b14510797e8120c2cf8af5358e705faaad8ace1ba0440d35d660e6c5c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/construction.hpp",
+        "marker": "    int char_side(EntityId id) const {",
+        "sha256": "f6b6b3996576e22a3ff65eefc056d3a81f215e677b85db338ddefc08f0395c98"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "arrays::ItemArray rule_base_affected_items(",
+        "sha256": "7cc7892a0e94022dce22e4bc630f39818e93b167ed9993fe6c9b9da0194c5bda"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "arrays::Result<arrays::ItemArray> rule_fresh_affected_items(",
+        "sha256": "265975059663f2423be6382974d3029a1f9db34009ce83ef2518a6fcd22d405a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "bool rule_can_affect(",
+        "sha256": "25c062248cde81ae56ba17b0970fd085ca255b4a6a11073af82fc6d31be4d756"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "bool rule_has_type(",
+        "sha256": "6cffb8e505a4937888f2c229c22d1224f46bc30d5b57fb6741d129c1d301d1a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "DescriptorRef rule_item_descriptor(",
+        "sha256": "39e4da87fc9848e1df169d6b83d1cfd75ac6ed58ea7a60f1c2dd0b6d1634a094"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "marker": "const catalog::ItemMetadata* rule_dynamic_descriptor(",
+        "sha256": "b9089f1b9121f79207459803fde81c3054d00e19d64758fd12bf0d5f35b699d2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "marker": "bool rule_dynamic_base_has_type(",
+        "sha256": "4df4d6514c2722516f817b0e5b4e7a7e14e4e0464ec88d45054e2551e4edc405"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "marker": "arrays::IntArray rule_dynamic_base_get_types(",
+        "sha256": "be0ead674a0b71181540b5b3833d82b3719bb3fbd5f031b15e59344a8097a1db"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "marker": "arrays::IntArray rule_dynamic_get_types(",
+        "sha256": "ff0e354379e7e39740171f848f91bd10507fe87c257ee358f0b73634ead9eef8"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/ring_bridge_atoms.inc",
+        "marker": "arrays::IntArray rule_ring_int_concat(",
+        "sha256": "e6fde78943f5eb386df90630ae9c5b0b3bd7b01ac79a6c6b64383745277198bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/array_atoms.inc",
+        "marker": "template<arrays::Element T> bool rule_array_contains(",
+        "sha256": "130612f012a86abed8b2334cb9e5b90a3ea4cbeb4d9109bc88c2097b91d9e3e4"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+        "marker": "Scalar rule_descriptor_scalar(",
+        "sha256": "082a5c0396b9265897ea22263a1d9982e68dc20c545fb1f360ffc8a41f825b3f"
+      }
+    ],
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+        "sha256": "e6f794d79c3a1e72052a92671f9686cea83fddcfbf0fe2c8fd43b566dd736ffb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/state_layout.py",
+        "sha256": "77a90d52bbc93b91fbeb6cebd26c236486bb3ec991d9f7f9c32b5202e1539c1c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp",
+        "sha256": "9f869591f837d0ce8b045bbd3209eaa6df1991549d4e4d4a1e46277a4c964bb3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_atoms.inc",
+        "sha256": "07b26bfd17060008b132c7862902056dd4fd138db83dfbef2e56c61234e1df55"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/perpetuum_atoms.inc",
+        "sha256": "5d1c7b04ba581924694f3c492375a4337823715e49cc5259eea15a04174f37ff"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+        "sha256": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+        "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "sha256": "f768a2b9f26e6709e80ef0dff6dd7ecd3cf759aea914ded1754de6ef41c9f0f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+        "sha256": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_observation.hpp",
+        "sha256": "27b1f31bc936ef32fc107a1fc9c732c6c546e81000baa7773009359152d72b8d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_schema.hpp",
+        "sha256": "62b49fb3566f506eb3348fc2eedef4c6fb913f5c8bc198029cca44be9189b020"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_oracle.hpp",
+        "sha256": "e53b1493222d4b778aff620e31840c8c542b69226db97e91cf522d84a71127f7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/abi.hpp",
+        "sha256": "17fb9186e849add3f00b8ac17c7dc93d4c96bdbf5522a130d498dca98df2505e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/dynamic_type_ledger.hpp",
+        "sha256": "d2b66560d4c56c48df39923ac704fa7c2b3f906703438a19f76b9552b84e35f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/ring_bridge_atoms.inc",
+        "sha256": "22698a01337aeb6c6093e7a88abd4dc7a8250aec72efa54a6eaa4b42fd35e5ba"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp",
+        "sha256": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp",
+        "sha256": "7a0a34ca33ad2678f3e145f7ed27e88c579ebf96e33c1b031e0441bff24bbb28"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      }
+    ],
+    "scope": "only exact three seams;5phase tree/use-parent/livephase tail/FP remain Source. No general family,NullableMath,recipe,timer or Dictionary identity.",
+    "pending": "Root must install exact stored Snapshot/initializer marker and prehook before312 rejection;finite248 and component/battle acceptance not claimed."
+  },
+  "source_bindings": {
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::onShopEntered": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "onShopEntered",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "1f1740e1db48adcd967c3008f28608e5e3525a03e32ec13b7e65b551e0d08aba"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::getDescription": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "getDescription",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "13651ab2864f7e6637d0bbd18cd5ab81f11df363243a739e9a6c9f603dc7ab05"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::onPreCombatStart": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "onPreCombatStart",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "7d2f07e8a306c1c8cf9030834bb31c8649273d7ad1d295657b97dc53c83132b1"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::trigger": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "trigger",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "2fd60edbe9b6bd0276cf778c31a4287b8b6b348b6ec107dbcdb9a0733670c778"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "28c09ebb1f0ead4a6875e5ce0b04d28010feff633acda2c6819e62edefe1343f"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "9120dc12fb1f0fc2b9830b00d2c49062769e39c51221bcba23a7ffa6976c28cb"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::onStateChanged": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "onStateChanged",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "00244f877627ab2ffb4c463650576a2caacf7392380a139e4a672b9d2adac6f1"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::switchGradient": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "switchGradient",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "70917a0b34497c0f54e700411ee43f205811490c110bf8b4975675e42f097652"
+    },
+    "laboratory_source::gd_core_items/Exclusive/Laboratory.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/Laboratory.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "b5c4af9cf2643a92d56aadc0bb6689fa01ddb693ba6a87999257ee1c956d39ff",
+      "method_ast_sha256": "a6ec98917459acb1184fc7739560a91079b63d13ec1f35ad8e760cadad3cf306"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::preCombatStart": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "preCombatStart",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d633e40c5656a533b011de49f40499fe6dc4fb6222428ec251cd4109102b0f32"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::repeatCombatStart": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "repeatCombatStart",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "97467640e8a581a99ce243f8c25b40edf69b4bb2a741ee9d5bff56eae21417eb"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::getItemsInAffectedCells_cached": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getItemsInAffectedCells_cached",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::canAffect_color": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_color",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7ff50836f1825aa99f90e96ccb1dee0bf0a769eaa3ae732ef9f1062f463ccf28"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::trigger": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "trigger",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ce1026a63373684d1ddaf1d2b97a8a676a7310fdddfb04af865ca6c7d0bfda02"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::advanceCooldownPercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownPercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "54681a9a861f67c4c3ccad6d2bf8148d1e51e177fefb8fb17ca0ba5f1c492346"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::advanceCooldownSeconds": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownSeconds",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2a4fa62a4f009a2706913bb98b0c0d0ae201b91b8ce6ba31aa245b82ef0d300a"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::activateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c0e10d9b6d329271adfccba058baf49156f83c509643b2aae69bacbee92f9114"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::setCooldownActive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setCooldownActive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6aa91fc06da557034bd87c489803091c4d89855979d6db962ea53c96092d1b63"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::setState": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setState",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e6f7fe092ab795240874b04e01eadbf6700d0cb255e494d525992ba3973eeca4"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::countTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "countTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "68e9fa68d9cffd022e734ac148565ef2698008d7d50b97eee31cf0067f35baf2"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "laboratory_source::gd_core/CoreItem.gd::isClassItem": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isClassItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2df4d8a23946277852484c1935434959e00908dd6a1904d1246e3e25d43cb600"
+    },
+    "laboratory_source::gd_core_items/Exclusive/MagicRing.gd::getTypes": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "15771e77b55a640d23213253964b76813c0c5b84e0bc6aef9f03f3f59806e548"
+    },
+    "laboratory_source::gd_core_items/Exclusive/MagicRing.gd::hasType": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "hasType",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e"
+    },
+    "laboratory_source::gd_core/CoreCombatLog.gd::snapshotItemState": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotItemState",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "a925d832efc55600c0bd7671c9675d1a4e1ddb60da47f13212865dd84d2d1171"
+    },
+    "laboratory_source::gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065"
+    },
+    "laboratory_source::gd_core/CoreHooks.gd::snapshotItemState": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemState",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "80aef03575e9a7f9efccbd91b33b5be198b16111c34a786cab61aa32ba744116"
+    },
+    "laboratory_source::gd_core/CoreHooks.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154"
+    }
+  },
+  "root_seams": [
+    "existing Snapshot stored only through field_candidate(FIELD);reject every other Snapshot stored candidate",
+    "initializer physical Snapshot{} plus INITIAL_KIND marker retains proof of Source freshEMPTY rather than30zeros",
+    "S scalar header includes existing type_count_snapshot.hpp iff stored Snapshot field exists;not a new family/header",
+    "T prelower before Perpetuum owner rejection;ordinary publisher assignment and5phase logic unchanged",
+    "C unconditional guard/validate/report;no new Main calls,views,typesDict family or Host/runtime helper"
+  ],
+  "work": {
+    "Program_created": 0,
+    "Native": 0,
+    "target": 0,
+    "whole": 0
+  }
+}

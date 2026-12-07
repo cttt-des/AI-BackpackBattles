@@ -1,0 +1,171 @@
+{
+  "FP": "Preserve raw MXCSR before/after and all native clocks;do not reset FP environment. Control bits must match frozen actual gate and remain unchanged;sticky status bits are recorded,not forced equal across policies.",
+  "aa_gate": {
+    "abs_pooled_median_pct": {
+      "cpu_s": 1.0,
+      "wall_s": 1.0
+    },
+    "abs_session_median_pct": {
+      "cpu_s": 1.5,
+      "wall_s": 2.0
+    },
+    "bootstrap_blocks": [
+      2,
+      3
+    ],
+    "bootstrap_order_indices": [
+      250,
+      9749
+    ],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 2026120302,
+    "max_block95_halfwidth_pct": {
+      "cpu_s": 2.0,
+      "wall_s": 2.5
+    },
+    "method": "Same original circular moving-block bootstrap separately in each6-pair session;both block intervals contain0 andhalfwidth limits for everyvariant/CPU/wall cell. No relaxed threshold or AA-point subtraction;cycles auxiliary."
+  },
+  "attempt_ledger_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_native32x128_a741_v1_attempt.json",
+  "control": {
+    "AA_mode": 3,
+    "AB_modes": {
+      "A": 0,
+      "B": 3
+    },
+    "both_workers_same_DLL_mode_emit": true,
+    "emit_events": 0,
+    "rationale": "Preselected shorter deleted-visual-work path,from source mechanism,not correctness CPU ratio;4096 window conservatively exposes quantization. AA3 controls this mode/common observer only;does not prove noise monotonicity for mode0. No extra mode0 calibration,old AA reuse or outcome-dependent switch."
+  },
+  "correctness": "Actual24576 gate plus six complete4096raw/report files re-read bytewise versus actual512rawx8,each mode own authority;mode0 additionally equals97e reference. Runtime rechecks all400B/32returns/indices/nullgetters/natural/finite/padding/input immutable/actualhealth. No correctness CPU selected loop or thresholds.",
+  "dependencies": {
+    "native_sim_cpp/stage0/native_timing_aggregate.cpp": "a428d373da2f3b1e1f3bd7246973af697bb6f2542715a861cdd3da5bca0baaa8",
+    "native_sim_cpp/stage0/native_timing_aggregate.hpp": "ffa8f5cb3ceae26f7fe3da82e2539d6dcbfdeead67771338f260e1f4fef62632",
+    "tools/stage0_aggregate_runtime.py": "33c0a299fd94c9ed725c64af4e05e0ea3c1386d29c6d561ca098a7973e97cfc4",
+    "tools/stage0_benchmark_native_timer.py": "f5b61a0810b141c2862b2a59e0309c37aca5c665f367e9d66b7422ae99fd351a",
+    "tools/stage0_observer_runtime.py": "ea47018a88aecb110fce3fdcd9f6299ec408aa9c4796ae7e02382ee9a9f54100",
+    "tools/stage0_visual_aggregate_check.py": "bfe9d39e2cee9bbe44917669ad8bae5cf150786c64d8210bee3df55ee7ec8ba8"
+  },
+  "descriptive_interval": {
+    "cells": 6,
+    "coverage_lower_bound": 0.99951171875,
+    "cycles_auxiliary": true,
+    "family_alpha": 0.05,
+    "independent_pairs": 12,
+    "no_gain_threshold": true,
+    "order_rank": 1,
+    "ratio": "retained0/stripped3 total native cost",
+    "route_admission_evaluated": false
+  },
+  "diagnostic_sha256": "a741b5d5a5f7ab17e87df56ab6f7fd19db1cad050e724a4555d814b7a0e9db08",
+  "evidence": {
+    "actual24576_gate": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_aggregate_correctness/receipt.json",
+      "sha256": "9a707872b7e619987a44b54c223dfcc173c8f24a2abd9e1fac13c0d3dbe12930"
+    },
+    "actual24576_plan": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_aggregate_correctness/plan.json",
+      "sha256": "32be1faf77b2c81fcd54b9de8df5846fcfbb8f2081f2f76dad89df4ccfe1feee"
+    },
+    "diagnostic_build_plan": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_probe_v1/plan.json",
+      "sha256": "efd06da84c2f29f98cac0efc9c6c2a1d9620c5291e5317eb9c741f3ad3449101"
+    },
+    "diagnostic_build_receipt": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_probe_v1/receipt.json",
+      "sha256": "989b995420d2462756e5fee6be3b8166043cc35c4333824d6f65d790b9b7997f"
+    },
+    "helper_build_receipt": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/native_aggregate_v1/receipt.json",
+      "sha256": "56c5e330878b1c53d699e8a591ef5febc925a2d3ead43c31d46b3bd84a88a514"
+    },
+    "observer_mechanism": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/observer_mechanism_v1/receipt.json",
+      "sha256": "bceb2c52f075f3be3ce1ff4073790ef6e16bbd0f4ee0fe072384b94402dc2105"
+    },
+    "prior512_gate": {
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_probe_correctness/receipt.json",
+      "sha256": "05aa252bcd85208968dd595663fbd5498eb5446d3df3638399b14623f2aa7751"
+    },
+    "source_audit": {
+      "path": "docs/validation/native_stage0_visual_probe_source_20261203.json",
+      "sha256": "4a30980caa346c6088caae9769ae26fe6a061d3bbed08fe2ffeff07a8cd88ec3"
+    }
+  },
+  "helper_sha256": "a3478cccd828ae466f9a9dfa1be41e098b76a1ed5f0f6b78654f6e34bf3bfac7",
+  "input": {
+    "formal_loop_count": 32,
+    "formal_results_per_arm": 4096,
+    "n_per_public_call": 128,
+    "output_capacity_per_arm": 1638400,
+    "repetitions_per_formal_arm": 16,
+    "result_bytes": 400,
+    "seed_order": "Alternate the first128 andsecond128 halves32 times=the frozen256seed prefix repeated16. No new seeds or item/geometry reduction;actual PackedSide.health must be170/170,136/204,204/136.",
+    "transport": "Exact source-owned128 ctypes batches;all32 public calls write disjoint128*400B segments. Cache immutable inputs/reference bytes for verification only;never reuse assembly/results instead of simulation.",
+    "unique_seeds": 256,
+    "variants": [
+      "mirror_170_170",
+      "player136_opponent204",
+      "player204_opponent136"
+    ]
+  },
+  "materialization_ledger_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/visual_native32x128_a741_v1_materialization.json",
+  "old_samples": "No old visual512 or any A timing rows enter this scope. They supply only source/input/correctness authority where exact identity applies.",
+  "one_attempt": "One new independent AA3/3 then conditional descriptive0/3 per this native-loop/a741 protocol;no retries,batch/loop changes or sample reuse. Operational incomplete versus complete AA failure remain distinct. Materially different future candidates are not prohibited.",
+  "plan_id": "stage0_visual_native32x128_20261203_v1",
+  "protocol": {
+    "arms_per_window": 4,
+    "blocks_per_variant": 1,
+    "clocks": "Frozen a347 native CPU/QPC/threadcycle32x128 interval;no correction,subtraction or Python inside32 real calls.",
+    "estimate": "Unchanged original pair_cost: outer log-linear cost interpolation at actual inner midpoints,average inner and interpolated outer,then sum2windows per label/variant/pair.12fresh process pairs in2sessions6 are independent statistical units. No old rows,within-worker fights or seed repeats counted as independent process-pair estimates.",
+    "fixed_battles_both_stages": 2433024,
+    "formal_loop_count": 32,
+    "global_warmup_max_calls_both_stages": 1024,
+    "global_warmup_max_calls_per_session": 256,
+    "global_warmup_seconds_both_stages": 480,
+    "global_warmup_seconds_per_session": 120,
+    "measured_battles_per_stage": 1179648,
+    "measured_calls_per_pair": 24,
+    "measured_calls_per_stage": 288,
+    "n_per_public_call": 128,
+    "normalization": "Each label/variant/pair16384 actual fights;interpolated sum8192 battle-equivalent. No inherited A ratio or ROI subtraction.",
+    "one_new_calibration_only": "One visual a741 native32x128 AA3 control then conditional descriptive AB0/3;no retry or inherited A calibration.",
+    "ordering": "Same seeded2passes/3variant ABBA+BAAB,12fresh processpairs/two sessions6,balanced3AB/3BA creation. Same source schedule_seed2026120305;only native aggregation/actual work quantity changes.",
+    "pairs_per_session": 6,
+    "passes_per_pair": 2,
+    "public_calls_per_measured_arm": 32,
+    "public_calls_per_stage": 9216,
+    "schedule_seed": 2026120305,
+    "sessions": 2,
+    "stages": [
+      "aa",
+      "ab"
+    ],
+    "warmup": "Each worker3 helper calls(loop_count4) x128x4=1536 fights,unchanged;global120s/session uses full loop32,max256 aggregates/session preserves prior1048576fight cap.",
+    "warmup_loop_count": 4,
+    "worker_processes_per_stage": 24,
+    "worker_warmup_battles": 1536,
+    "worker_warmup_battles_per_stage": 36864,
+    "worker_warmup_calls": 3,
+    "worker_warmup_public_calls": 12
+  },
+  "resources": {
+    "logical_cpu": 6,
+    "managed_temp_root": "D:/CodexNativeBuilds/work",
+    "maximum_worker_private_bytes": 1073741824,
+    "minimum_available_memory_bytes": 2147483648,
+    "native_compute_workers": 1,
+    "persistent_workers_at_once": 2,
+    "policy": "Same native-loop4500stage/9000total hard caps,1compute/2resident CPU6 BelowNormal,coordinator/readers0/1 with cached live-only/retired constants;2GiB reserve/1GiB worker/256MiB evidence/2s margin. Independent descriptive visual scope only.",
+    "priority": "BelowNormal",
+    "smt_sibling": 7,
+    "stage_cpu_seconds_hard_cap": 4500,
+    "stage_wall_seconds_hard_cap": 4500,
+    "stop_margin_seconds": 2,
+    "total_cpu_seconds_hard_cap": 9000,
+    "total_new_evidence_max_bytes": 268435456,
+    "total_wall_seconds_hard_cap": 9000
+  },
+  "schema_version": 1,
+  "scope": "Independent descriptive retain/strip diagnostic. Same a741 DLL mode0 retained versus mode3 stripped,emit0. No strict-A/B admission,2.5/3 target or Phase0 acceptance. Fixedseed business trajectories/fight lengths differ;ratio is complete policy-workload cost,not pure visual CPU.",
+  "status": "frozen_template_not_materialized"
+}

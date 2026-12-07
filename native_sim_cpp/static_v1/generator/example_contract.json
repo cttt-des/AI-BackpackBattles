@@ -1,0 +1,56 @@
+{
+  "scope": "Generator exercise for two real rules;Host implementation/lifecycle are not certified by this file",
+  "includes": [
+    "../runtime/types.hpp",
+    "../runtime/numeric.hpp"
+  ],
+  "param_pos": "h.template param_index<{index}>({self})",
+  "fields": {
+    "gd_core_items/Whetstone.gd::dam": {
+      "type": "f64",
+      "storage": "rule",
+      "state": "State_Whetstone",
+      "member": "dam",
+      "initialization_obligation": "Original untyped field is null until subclass _readyInit writes getP('dam');verify that exact phase before admitting this item"
+    }
+  },
+  "views": {
+    "item_view": {
+      "cpp": "ItemView",
+      "element": "item",
+      "iteration": "snapshot_length",
+      "immutable_elements": true
+    }
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::giveRegeneration": {
+      "args": [
+        "f64"
+      ],
+      "result": "event",
+      "cpp": "h.giveRegeneration({self}, {arg0})"
+    },
+    "gd_core/CoreItem.gd::consume": {
+      "args": [],
+      "result": "void",
+      "cpp": "h.consume({self})"
+    },
+    "gd_core/CoreItem.gd::getAffectedItems": {
+      "args": [],
+      "result": "item_view",
+      "cpp": "h.affectedItems({self})"
+    },
+    "item::addBonusDamage": {
+      "args": [
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.addBonusDamage({recv}, {arg0})"
+    },
+    "gd_core/CoreItem.gd::activate": {
+      "args": [],
+      "result": "event",
+      "cpp": "h.activate({self})"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "scope": "ItemArray Item/Null identity in and external zero-arg getAffectedItems,actual receiver dispatch;no general Array/Dict/String",
+  "fragment_only": true,
+  "automatic_admission": false,
+  "native_passed": false,
+  "cpp_member_includes": [
+    "../generator/item_array_membership_atoms.inc"
+  ],
+  "member_include_hashes": {
+    "native_sim_cpp/static_v1/generator/item_array_membership_atoms.inc": "fd61eb94289656e9240950582293b7c48a528a6a11d10b0106873ae89bc0b122"
+  },
+  "item_array_membership": {
+    "enabled": true,
+    "domain": "typed_item_array_identity_membership"
+  },
+  "calls": {
+    "item::getAffectedItems": {
+      "args": [],
+      "result": "item_array",
+      "cpp": "h.rule_item_affected_items_default({recv})",
+      "phase": "after_setup",
+      "dispatches": [
+        "getAffectedItems"
+      ],
+      "external_entry_required": [
+        "getAffectedItems"
+      ]
+    }
+  },
+  "source_bindings": {
+    "item::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getAffectedItems",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "color",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "AttrExpr",
+                "recv": {
+                  "node": "IdentExpr",
+                  "name": "CoreConst"
+                },
+                "attr": "Affected"
+              },
+              "attr": "Primary"
+            }
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 5102,
+        "last_line": 5122,
+        "body_sha256": "7e047bc3086138303753141e914ef684598e914fc4bf980c597d5ed533f6677a"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getAffectedItems",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "color",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "AttrExpr",
+                "recv": {
+                  "node": "IdentExpr",
+                  "name": "CoreConst"
+                },
+                "attr": "Affected"
+              },
+              "attr": "Primary"
+            }
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 5102,
+        "last_line": 5122,
+        "body_sha256": "7e047bc3086138303753141e914ef684598e914fc4bf980c597d5ed533f6677a"
+      }
+    },
+    "gd_core_items/StrongPestilenceFlask.gd::getAffectedItems": {
+      "source": "gd_core_items/StrongPestilenceFlask.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "f7b5e9d63aa75acdca4ef5f6fcc1a853dfe55c5010abe24c8d37fa9d3f2d9736",
+      "method_ast_sha256": "617bfcafbd1d0f7240bf04f7b13e4850ada4018d43a265043187f5003c513ac7",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getAffectedItems",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "color",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "AttrExpr",
+                "recv": {
+                  "node": "IdentExpr",
+                  "name": "CoreConst"
+                },
+                "attr": "Affected"
+              },
+              "attr": "Primary"
+            }
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 9535,
+        "last_line": 9557,
+        "body_sha256": "092170a1d0282288e012777926049e73f179fd6af87853a6de3ca5d93018ab54"
+      }
+    }
+  },
+  "default_argument_audit": {
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "all_declarations": [
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0",
+        "default_ast": {
+          "node": "AttrExpr",
+          "recv": {
+            "node": "AttrExpr",
+            "recv": {
+              "node": "IdentExpr",
+              "name": "CoreConst"
+            },
+            "attr": "Affected"
+          },
+          "attr": "Primary"
+        },
+        "default_int": 0
+      },
+      {
+        "owner": "gd_core_items/StrongPestilenceFlask.gd",
+        "method_ast_sha256": "617bfcafbd1d0f7240bf04f7b13e4850ada4018d43a265043187f5003c513ac7",
+        "default_ast": {
+          "node": "AttrExpr",
+          "recv": {
+            "node": "AttrExpr",
+            "recv": {
+              "node": "IdentExpr",
+              "name": "CoreConst"
+            },
+            "attr": "Affected"
+          },
+          "attr": "Primary"
+        },
+        "default_int": 0
+      }
+    ],
+    "enum_source": "gd_core/CoreConst.gd",
+    "enum_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+    "enum": "Affected.Primary"
+  },
+  "proof": {
+    "gd_in": {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "source_lines": [
+        778,
+        794
+      ]
+    },
+    "arrays_header_sha256": "e9936ec508cd832cd408738e6c4f0b967fa8b3e3f2caedaf56939565260b19da",
+    "membership": "Live header current length/exact EntityId. NullArray in=false;nonnull Array NoEntity matches Null. No clone/dedup/callback;existing NullArray.has failures unchanged.",
+    "getter": "Null receiver returns RefNull;all Source declarations default Primary Int0. Nonnull calls rule_affected_items(receiver,0),actual receiver-kind dispatch;no Base-cache shortcut or readonly/emits suppression."
+  }
+}

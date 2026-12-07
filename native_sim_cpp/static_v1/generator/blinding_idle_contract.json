@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "automatic_admission": false,
+  "native_passed": false,
+  "blinding_idle_consumers": {
+    "enabled": true,
+    "domain": "exact259385_nonnull_character_literal_idle_end",
+    "leaves": {
+      "259": "gd_core_items/Lightsaber.gd",
+      "385": "gd_core_items/Exclusive/Scissorswords.gd"
+    },
+    "sources": {
+      "gd_core_items/Lightsaber.gd": "7ddfdf3134c16097e0bb24e4139cdefc6b4479820769dd38980feee00a731de0",
+      "gd_core_items/Exclusive/Scissorswords.gd": "e2cc7239292481345a2072e234530dfb1a44d62cd5e1821631fc1cd3e6a8e4eb"
+    },
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "methods": {
+      "gd_core/CoreCharacter.gd::startBlindingLight": "f554a8b2fce0ea632998ae5748ecc586fa11965c8e0bd9edb6e19197a808cdf4",
+      "gd_core/CoreCharacter.gd::endBlindingLight": "c65bf62bda7ec86f39e57a3c325adbbe394891072b59bab10a25ab754eb86d5e",
+      "gd_core/CoreCharacter.gd::cleanse": "30e9ee04770b1ef9c23a1489a1cf13094bf8b0c1c868a28491515da4d6768031",
+      "gd_core/CoreContext.gd::_init": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "gd_core/CoreContext.gd::connectIdleFrameOnce": "8977fee6bf4838ffc8a166de441607d78b5b868567fed5a3a8901a36a953cab8",
+      "gd_core/CoreContext.gd::flushIdleFrameCalls": "8f2b9835e1e460b9654a2e83ae659d79b1ae66e20e76e440b040aed75bfeff72",
+      "gd_core/CoreUtil.gd::callNextFrame": "4617832511d392d51a9f4f59fac2eaf336bb667243bcd77af553fc9ca9391715",
+      "gd_core/CoreItem.gd::setup": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "gd_core/CoreItem.gd::character": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+      "gd_core/CoreItem.gd::newItemTimer": "280b30b067b810c8c371c34dc00c05f10957b4cf7bdd50199b6f7ca004295979",
+      "gd_core/CoreItem.gd::_readyInit": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "nodes": {
+      "onRegenChanged::read": "cc867e11fb4cb50460db44143f96e24afd2dd47fa9a52c36693fb45854f57ab3",
+      "onRegenChanged::start": "708f46b25cae7d5cf762c1ee83a64919c6ede1046ed9b5e83843d7c89e71af5a",
+      "onBlindingLightTimeout::queue": "a9a2c19fd9f39e99750dffcf4c650026d5508f1e74fb5c96fa758c3ad921c8db"
+    },
+    "inventory": {
+      "gd_core/CoreCharacter.gd::_init": [
+        [
+          "$[0].val",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCharacter.gd::cleanse": [
+        [
+          "$[25].target",
+          "c3a38fb886f5d6be7fb484da6a1a42ed45e973220f5d46cf0d4be6d674503227"
+        ]
+      ],
+      "gd_core/CoreCharacter.gd::startBlindingLight": [
+        [
+          "$[0].target",
+          "c3a38fb886f5d6be7fb484da6a1a42ed45e973220f5d46cf0d4be6d674503227"
+        ]
+      ],
+      "gd_core/CoreCharacter.gd::endBlindingLight": [
+        [
+          "$[0].target",
+          "c3a38fb886f5d6be7fb484da6a1a42ed45e973220f5d46cf0d4be6d674503227"
+        ],
+        [
+          "$[1].expr.args[1]",
+          "266bb9179ca44a8fa0b0460c78098a6a750385c2f9fa97a784bd20a70ded61c5"
+        ]
+      ],
+      "gd_core/CoreCombat.gd::_init": [
+        [
+          "$[0].val",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombat.gd::physicsTick": [
+        [
+          "$[2].branches[0][1][2].expr.callee",
+          "e4ddf74bb5e461150e67d3ea293ceee27904e3c9d7ff1cb82b729ffadfac6f9c"
+        ],
+        [
+          "$[23].expr.callee",
+          "e4ddf74bb5e461150e67d3ea293ceee27904e3c9d7ff1cb82b729ffadfac6f9c"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::getTimeStamp": [
+        [
+          "$[0].expr.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent": [
+        [
+          "$[2].seq.elems[0].recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[2].seq.elems[1].recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[2].body[0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::replayHiddenLogEvent": [
+        [
+          "$[0].branches[0][1][1].branches[0][1][1].branches[0][0].callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].branches[0][1][1].branches[0][1][1].branches[0][1][0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::logEvent": [
+        [
+          "$[1].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_Attack": [
+        [
+          "$[3].branches[0][1][4].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][5].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][6].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][7].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_Damage": [
+        [
+          "$[4].init.callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[6].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[7].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[8].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[9].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_Heal": [
+        [
+          "$[3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].expr.args[0].callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_LoseHealth": [
+        [
+          "$[3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].expr.args[0].callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_Stack": [
+        [
+          "$[5].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[5].expr.args[0].callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[6].branches[0][1][0].seq.recv.callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[6].branches[0][1][0].body[0].branches[0][1][0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[6].branches[0][1][0].body[0].branches[0][1][1].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[7].branches[0][1][0].seq.recv.callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[7].branches[0][1][0].body[0].branches[0][1][0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_TemporaryMaxHealth": [
+        [
+          "$[2].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_TemporaryMaxStamina": [
+        [
+          "$[2].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::createEvent_Reincarnate": [
+        [
+          "$[2].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotMetric": [
+        [
+          "$[0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotItemMetric": [
+        [
+          "$[3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": [
+        [
+          "$[3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotItemState": [
+        [
+          "$[1].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotGlobalStat": [
+        [
+          "$[0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotCharacterStat": [
+        [
+          "$[0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreCombatLog.gd::snapshotStack": [
+        [
+          "$[0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreContext.gd::_init": [
+        [
+          "$[2].target",
+          "72e548125399b8772d4ce25038cb2af75c9f08abc41232462ce7e9d2812dcda4"
+        ],
+        [
+          "$[6].target",
+          "05b50b5937e756f8c224c0512565a63f6c0110ac87f7dc6b448fe50583428025"
+        ],
+        [
+          "$[8].target",
+          "e11edd06a60fb0beb0a44246b331b40044df1ba5bff13b7d24305f0dcd917857"
+        ],
+        [
+          "$[10].target",
+          "96c3d6a521e65cd081deec002812b4fa2080621f5c0f2ab7306df28b30c987f0"
+        ]
+      ],
+      "gd_core/CoreContext.gd::flushDeferred": [
+        [
+          "$[0].branches[0][0].expr",
+          "51431075a31c9e9b3678a765c510c4cd24a9fe1f85bd244a1f7dbeb2d4330f6f"
+        ]
+      ],
+      "gd_core/CoreContext.gd::connectIdleFrameOnce": [
+        [
+          "$[0].init.callee.recv",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ],
+        [
+          "$[1].seq.args[0].callee.recv",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ],
+        [
+          "$[1].body[0].init.recv",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ],
+        [
+          "$[1].body[2].branches[0][0].left.right.callee.recv",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ],
+        [
+          "$[2].expr.callee.recv",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ]
+      ],
+      "gd_core/CoreContext.gd::flushIdleFrameCalls": [
+        [
+          "$[0].branches[0][0].expr",
+          "51431075a31c9e9b3678a765c510c4cd24a9fe1f85bd244a1f7dbeb2d4330f6f"
+        ],
+        [
+          "$[1].init",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ],
+        [
+          "$[2].target",
+          "57620c8149a0bca850354b33a2cff45dcd82e24c6af7d7ae388ff8d1d4b67dec"
+        ]
+      ],
+      "gd_core/CoreEventBus.gd::emitAndLog": [
+        [
+          "$[0].branches[0][1][0].branches[0][0].expr.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].branches[0][1][0].branches[0][1][0].branches[0][0].recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].branches[0][1][0].branches[0][1][0].branches[0][1][0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].branches[0][1][0].branches[0][1][1].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[5].branches[0][0].left.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[5].branches[0][0].right.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[5].branches[0][1][2].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[9].body[0].branches[0][0].recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[9].body[1].branches[0][0].left.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[9].body[1].branches[0][0].right.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[9].body[1].branches[0][1][3].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[10].branches[0][0].left.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[10].branches[0][0].right.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[10].branches[0][1][0].expr.callee.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreItem.gd::_init": [
+        [
+          "$[1].expr.args[0]",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreItem.gd::setup": [
+        [
+          "$[0].val",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreItemBook.gd::_sideItems": [
+        [
+          "$[0].branches[0][1][0].branches[0][0].left.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].branches[0][1][1].expr.callee.recv.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[1].branches[0][0].left.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[2].expr.callee.recv.recv.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreTimer.gd::_init": [
+        [
+          "$[0].target",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreTimer.gd::start": [
+        [
+          "$[3].branches[0][1][0].val.then_e.left.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][0].val.cond_e.left",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][1].branches[0][0].left.left.left",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][1].branches[0][0].left.right.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][1].branches[0][0].right.right.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[3].branches[0][1][1].branches[0][1][0].val.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreTimer.gd::stopCountdownForTimeout": [
+        [
+          "$[1].branches[0][0].left.left.left.left",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[1].branches[0][0].left.left.right.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[1].branches[0][0].right.right.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[1].branches[0][1][0].val.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreTimer.gd::tick": [
+        [
+          "$[0].branches[0][0].right.left.left",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].branches[0][0].right.right.left.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreTimer.gd::_utilTime": [
+        [
+          "$[0].expr.then_e.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ],
+        [
+          "$[0].expr.cond_e.left",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreUtil.gd::callNextFrame": [
+        [
+          "$[0].expr.callee",
+          "3cc50b879afc07eac533bbbe27074e4aaa60c80d9ba5197afeef0b43d0c8ea49"
+        ],
+        [
+          "$[0].expr.callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreUtil.gd::callDelayed": [
+        [
+          "$[0].expr.callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/CoreUtil.gd::callDelayed_process": [
+        [
+          "$[0].expr.callee.recv",
+          "2d297e33b69c4785d28930cfc29a4f2f5adda69119f7848aa56a9f4777b07899"
+        ]
+      ],
+      "gd_core/Item.gd::checkIfOutofStorageBounds": [
+        [
+          "$[0].expr.callee",
+          "45442100581e3030185ae54a9fc379cb03f0f74b70730388f506f1c0a1b00487"
+        ]
+      ],
+      "gd_core/Item.gd::checkIfOutofStorageBounds2": [
+        [
+          "$[0].expr.callee",
+          "45442100581e3030185ae54a9fc379cb03f0f74b70730388f506f1c0a1b00487"
+        ]
+      ],
+      "gd_core/Lightsaber.gd::onPrepare": [
+        [
+          "$[1].expr.args[1]",
+          "266bb9179ca44a8fa0b0460c78098a6a750385c2f9fa97a784bd20a70ded61c5"
+        ]
+      ],
+      "gd_core/Lightsaber.gd::onRegenChanged": [
+        [
+          "$[1].branches[0][0].left.expr",
+          "cc867e11fb4cb50460db44143f96e24afd2dd47fa9a52c36693fb45854f57ab3"
+        ],
+        [
+          "$[1].branches[0][1][1].expr.callee",
+          "5618359d414d060f11de03685857c080f2202de00c6e733273040692514894dc"
+        ]
+      ],
+      "gd_core/Lightsaber.gd::onBlindingLightTimeout": [
+        [
+          "$[1].expr.callee",
+          "45442100581e3030185ae54a9fc379cb03f0f74b70730388f506f1c0a1b00487"
+        ],
+        [
+          "$[1].expr.args[1]",
+          "860b5b010240d537a47f9f247c3c22b7a93411f616ea270b862d1d008cb7fbb5"
+        ]
+      ],
+      "gd_core_items/Item.gd::checkIfOutofStorageBounds": [
+        [
+          "$[0].expr.callee",
+          "45442100581e3030185ae54a9fc379cb03f0f74b70730388f506f1c0a1b00487"
+        ]
+      ],
+      "gd_core_items/Item.gd::checkIfOutofStorageBounds2": [
+        [
+          "$[0].expr.callee",
+          "45442100581e3030185ae54a9fc379cb03f0f74b70730388f506f1c0a1b00487"
+        ]
+      ],
+      "gd_core_items/Lightsaber.gd::onPrepare": [
+        [
+          "$[1].expr.args[1]",
+          "266bb9179ca44a8fa0b0460c78098a6a750385c2f9fa97a784bd20a70ded61c5"
+        ]
+      ],
+      "gd_core_items/Lightsaber.gd::onRegenChanged": [
+        [
+          "$[1].branches[0][0].left.expr",
+          "cc867e11fb4cb50460db44143f96e24afd2dd47fa9a52c36693fb45854f57ab3"
+        ],
+        [
+          "$[1].branches[0][1][1].expr.callee",
+          "5618359d414d060f11de03685857c080f2202de00c6e733273040692514894dc"
+        ]
+      ],
+      "gd_core_items/Lightsaber.gd::onBlindingLightTimeout": [
+        [
+          "$[1].expr.callee",
+          "45442100581e3030185ae54a9fc379cb03f0f74b70730388f506f1c0a1b00487"
+        ],
+        [
+          "$[1].expr.args[1]",
+          "860b5b010240d537a47f9f247c3c22b7a93411f616ea270b862d1d008cb7fbb5"
+        ]
+      ]
+    },
+    "bindings": {
+      "calls": {
+        "gd_core/CoreItem.gd::character": {
+          "args": [],
+          "cpp": "h.rule_base_character({self})",
+          "result": "character"
+        },
+        "timer::start": [
+          {
+            "args": [],
+            "cpp": "h.rule_timer_start({recv})",
+            "emits_signals": [],
+            "result": "void"
+          },
+          {
+            "args": [
+              "f64"
+            ],
+            "cpp": "h.rule_timer_start({recv}, {arg0})",
+            "emits_signals": [],
+            "result": "void"
+          },
+          {
+            "args": [
+              "i64"
+            ],
+            "cpp": "h.rule_timer_start({recv}, {arg0})",
+            "emits_signals": [],
+            "result": "void"
+          },
+          {
+            "args": [
+              "bool"
+            ],
+            "cpp": "h.rule_timer_start({recv}, {arg0})",
+            "emits_signals": [],
+            "result": "void"
+          },
+          {
+            "args": [
+              "null"
+            ],
+            "cpp": "h.rule_timer_start_null({recv})",
+            "emits_signals": [],
+            "result": "void"
+          }
+        ],
+        "timer::stop": {
+          "args": [],
+          "cpp": "h.rule_timer_stop({recv})",
+          "emits_signals": [],
+          "result": "void"
+        }
+      },
+      "fields": {
+        "gd_core/CoreItem.gd::ctx": {
+          "common_lifecycle_owned": true,
+          "cpp": "h.rule_item_context(self)",
+          "do_not_reinitialize_in_ready": true,
+          "emits_signals": [],
+          "field_id": "core_ctx",
+          "phase": "after_setup",
+          "readonly": true,
+          "source_annotation": "",
+          "source_initializer_ast": null,
+          "storage": "base",
+          "type": "context"
+        }
+      },
+      "attributes": {
+        "context::util": {
+          "cpp": "h.rule_context_util({recv})",
+          "emits_signals": [],
+          "phase": "after_setup",
+          "readonly": true,
+          "ready_effect": "readonly_no_dispatch",
+          "type": "core_util"
+        }
+      },
+      "timer_factories": {
+        "gd_core/CoreItem.gd::newItemTimer": {
+          "cpp": "h.rule_new_item_timer({self}, rule_timers::NameKey{{{name_key}}}, MethodId{{{callback_id}}}, {arg0})",
+          "emits_signals": [],
+          "operation": "create",
+          "phase": "after_setup",
+          "result": "timer",
+          "timer_dispatch": "phase_only"
+        }
+      },
+      "callback_connect": {
+        "binds": "not forwarded in frozenCPP;provided effects evaluated in source order then discarded",
+        "cpp": "h.rule_connect_for_combat({self}, {arg0}, SignalKey{{{signal_key}}}, MethodId{{{callback_id}}})",
+        "emits_signals": [],
+        "emitters": {
+          "combat_cpp": "h.rule_combat_emitter()",
+          "context_cpp": "h.rule_context_emitter()",
+          "entity_cpp": "h.rule_entity_emitter({entity})"
+        },
+        "phase": "after_setup",
+        "receiver": "self,never emitter;literal leaf method closure mandatory",
+        "receiver_field": "gd_core/CoreItem.gd::ctx",
+        "source_method": "gd_core/CoreItem.gd::connectForCombat"
+      }
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/blinding_idle_atoms.inc",
+        "sha256": "d84c84041f043a8fc417cc310ad8e41784464cab8bfb31313278697da51b2f23"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/rule_timers.hpp",
+        "sha256": "1ba00d9d4a84bb4626bb2547b75a078a697b7d0307d32a036c4eb406aeea4a8d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+        "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_schema.hpp",
+        "sha256": "62b49fb3566f506eb3348fc2eedef4c6fb913f5c8bc198029cca44be9189b020"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      }
+    ]
+  },
+  "cpp_member_includes": [
+    "../generator/blinding_idle_atoms.inc"
+  ],
+  "integration": {
+    "prelower": "Root invokes blinding_idle_policy.lower(self,node,path) before generic lowering;return nonNone. Do not add generic Char attribute or CoreUtil.callNextFrame binding.",
+    "merge": "After shared include/reset/flush hooks and their old proof re-seal,merge blinding_idle_consumers=make_policy(actual_program,mergedMain).",
+    "Runtime_include": "Atoms declares exactly one std::uint8_t rule_blinding_idle_pending_mask=0 INSIDE Runtime;do not duplicate declaration.",
+    "begin_reset": "Call rule_blinding_idle_reset() at battle begin;resets pending only. Existing battle Character init/Source cleanse supplies Bool false.",
+    "frame_flush": "Replace existing empty flush_idle_calls with rule_flush_blinding_idle_calls();existing frame locations already match frozen order.",
+    "private_API": {
+      "read": "bool rule_blinding_light_active(EntityId)",
+      "start": "void rule_start_blinding_light(EntityId)",
+      "end": "void rule_end_blinding_light(EntityId)",
+      "queue": "void rule_queue_blinding_idle(EntityId)",
+      "reset": "void rule_blinding_idle_reset()",
+      "flush": "void rule_flush_blinding_idle_calls()"
+    }
+  },
+  "domain": {
+    "nonnull": "Canonical CoreItem.character() after setup/readonly base-character binding produces exactly actual Character EntityId0/1 for registered259/385 MRO. Private ABI does not accept arbitrary integer/Item IDs;no repeated range guards on trusted internal refs.",
+    "Bool_Null": "Null getter stops Runtime unsupported;returned false is failure-only payload,never successful Source Bool default. Only proven nonnull producer reaches generated reader.",
+    "void_Null": "start/end methods on Null are void no-ops;Null idle target is skipped,as Source flush would skip it.",
+    "scheduler": "Only literal endBlindingLight with implicit fresh empty args;actual Source default event=Null. Other enqueue methods/args/targets have no new public binding. Source observer/alias closure proves private queue is unobservable.",
+    "deferred": "Frozen Context declaration true and engine_wrapper.cpp:1153 explicitly true;not old harness false-comment behavior."
+  },
+  "semantics": {
+    "source_preserved": "Original leaf/control/timer bodies remain generated. Source whole bytes fix early negative guard,short circuit,flag-before-use,snapshot ordering,FP multiply/round,loss/gain parents and dynamic385 inflict base-opponent BEFORE own Blind.",
+    "mutex": "Same-side leaves share Character Bool;start true before useStacks callback prevents nested loss takeover. End false before synchronous signal110 arguments(no_event) permits first qualifying listener to reclaim.",
+    "snapshot": "Flush captures uint8 mask then clears pending BEFORE entry check. Alreadyterminal drops captured batch without changing Char flags. Otherwise Player0 then Opponent1,even if Player callback sets terminal. New enqueues stay in live mask for later flush. Dedupe is target+sole method;no overwrite args issue. Both original end primitives execute even if first sets terminal;the real Bus independently checks s.fight_ended/!good and may suppress later Opp listeners after its Bool clear.",
+    "cleanup": "Lightsaber combatEnd stops timer only;does not clear CharBool. No extra terminal Bool reset. Battle reset expires pending;cleanse may reset Bool but does not clear pending.",
+    "RNG_FP": "Bool/queue/empty dispatch has no direct draws/FP math. Business callbacks still execute real shared Math/RNG/event paths at exact Source frame position. No leaf call deletion or immediate timeout->end substitution."
+  },
+  "proof_obligations": [
+    "Actual registry259/385,MRO,canonical declaring fields,11 shared Source methods,two leaf byte hashes,queue/singleton declarations and51 named observer methods must match. No alias/reflection/public generic queue surface.",
+    "Core base Character getter/Context util/readonly ctx/timer factory+start/stop/self receiver callback bindings are exact. Source ready tag initialization must pass ordinary generated state/prove_ready,not special ready exemptions.",
+    "Two actual target bodies must close with Root-installed real prelower hook;no stub/temporary fake calls. Other downstream blockers are not assumed absent.",
+    "Complete real combat directed/original strict validation still required;pure node lower or isolated component is not wholecase acceptance.",
+    "All four Scissorswords-owned fields luckNeeded,bonusDam,luck,regen and inherited blinding fields require canonical generated storage;remaking policy cannot authorize a Host field replacement."
+  ],
+  "verification": {
+    "pure_checks": 6,
+    "pure_passed_after_necessary_retry": 6,
+    "initial_retry": "The first real-nodes test passed SessionLowerer constructor leaf/owner arguments in wrong order;corrected test and reran only that failed item. Four negative tests were not repeated.",
+    "actual_node_compiler": "Real production Main JSON roundtrip and Compiler SessionLowerer lowered read/start/queue for both actual leaves;not a two-target body build.",
+    "target_probe": "Pending Root hooks/re-sealed Main,only one real two-target generation authorized.",
+    "component_path": "native_sim_cpp/static_v1/tests/blinding_idle_tests.cpp",
+    "component_run_by_child": false,
+    "component_scope": "Actual atoms,CharacterState,EventBus and epoch one-shot ItemTimer;minimal frame phase hook and mock threshold debit/snapshot exterior. Not full frame::tick/generated leaf/damage/temporary Blind/geometry.",
+    "component_cases": [
+      "Player/Opp order,dedupe,Null Event payload,real existing Bool",
+      "snapshot-clear-before-listener,new enqueue waits until later flush",
+      "terminal-before drops batch but preserves Bool;terminal-mid still dispatches Opp",
+      "same-side ordered Bus listeners with synchronous negative loss reentry",
+      "strict timer expiry and timeout-to-idle shared active interval",
+      "private Null getter failure,Null void no-op;arbitrary nonnull integers explicitly outside private ABI",
+      "16MXCSR scheduler passthrough and both RNG states unchanged"
+    ],
+    "budget": "Root managed serial component180s build/30s run;no concurrent Native.",
+    "component_bus_endpoint": "Host fight_ended()=s.fight_ended||failed,independent of frames.context_fight_ended;both context-only and real dual-terminal cases covered. Initial missing Host endpoint was caught by independent read review and fixed before any Native attempt.",
+    "component_source_sha256": "2a17caab4e1798240e00630b61fe2c6dc4d5ad016579da0bfe2e56da0c6aea5c",
+    "derived_field_repair": "Expanded canonical generated-state denylist to all four Scissorswords-owned fields luckNeeded/bonusDam/luck/regen as well as inherited fields. Only new derived regen Host-injection/remake negative rerun:1/1 passed;no full-suite/Native repetition."
+  },
+  "machine_work": {
+    "cold": "One private uint8_t pending mask in Runtime;existing Character Bool,signal schema and timer storage reused. No arrays/default-args allocation or generic Variant/deferred heap. Final Runtime padding/sizeof not claimed.",
+    "hot": "At each existing idle flush:load+clear mask,entry terminal check,two bit tests;actual pending callback performs Bool clear+real Bus emit. Getter/start are existing Bool access;get retains only Null failure check. queue Null skip+bit set;no nonnull range guard. Account for per-frame cost even in battles without259/385.",
+    "claim": "No performance/wholecase gain claimed.39 ranking for259 is prioritization only;385 marginal gain unknown."
+  }
+}

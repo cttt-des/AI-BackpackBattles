@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "scope": "Whole literal name equality plus optional Ruby-only fresh-ready placement proof view;no runtime branch pruning/general String",
+  "automatic_admission": false,
+  "cpp_member_includes": [
+    "../generator/source_identifier_atoms.inc"
+  ],
+  "member_include_hashes": {
+    "native_sim_cpp/static_v1/generator/source_identifier_atoms.inc": "0765fd6fa05f3afe04e6e78c4c499bc5857858184a7cca4424db990f3988cc7a"
+  },
+  "source_identifier_projection": {
+    "enabled": true,
+    "domain": "source_locked_dragon_nest_identifier_equality",
+    "literal": "Dragon Nest",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "consumer": {
+      "owner": "gd_core_items/DragonEgg.gd",
+      "method": "isNextToNest",
+      "effective_source_sha256": "6529edf3d33028661bda869b30ea48ca4150c3f796cc01b989f0a4260f84ba88",
+      "method_ast_sha256": "543d4eb103a97556618d827c9defefb6d86d18be3e77f2de917373c80f29b9cf",
+      "comparison_ast_sha256": "ec8f8d4ba5809343a62343c25530a871cac6ef14c933662e2b50c20745596deb"
+    },
+    "get_name_declarations": {
+      "gd_core/CoreCharacter.gd::getName": "5dab1116817264e7bdc111a871008cf818a62950b775e17e083a9f9b8cb9936c",
+      "gd_core/CoreItem.gd::getName": "b80f3e8652d8514280b79c472af9acd2b36f1a59d041169d278a877dfa1fad15",
+      "gd_core/CoreItemData.gd::getName": "81a98527c186bc1afd28760f87141f44128bbc68e685ab563dcdcd133edc0b6c"
+    },
+    "cpp_refs": [
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+        "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+        "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/source_identifier_atoms.inc",
+        "sha256": "0765fd6fa05f3afe04e6e78c4c499bc5857858184a7cca4424db990f3988cc7a"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+        "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+      }
+    ],
+    "descriptor_getter_cpp_sha256": "39e4da87fc9848e1df169d6b83d1cfd75ac6ed58ea7a60f1c2dd0b6d1634a094",
+    "immutable_registry_cpp_sha256": "da983463d4792d895388a7e5f696fd3e062b5ffbd3699e9061633b32175b38e2",
+    "literal_keys_sha256": "014b42f5cbf07fc9af9322c3e8a7832435922cb5e99fef4de1ea0c07b4aa6d98",
+    "literal_ids_sha256": "2b2bf57faa68fcb60cdc926a41c784928f1d06cc5604cf63a09001b7d149c5a9",
+    "proof": "Only the complete DragonEgg isNextToNest equality is projected. Item.getName has no Item override and delegates to CoreItemData.identifier. Full descriptor identity comes from the actual descriptor_kind cell;catalog identifiers are immutable under exact-source cold registration. Named placeholders retain their independent literal-name token (Dragon Nest=164),not wire kind(142);CoreItemBook creates them from {name,identifier}. No descriptor/identifier reflective writes or raw fromDict path is admitted.",
+    "ruby_ready_placement": {
+      "enabled": true,
+      "domain": "sealed_fresh_cabi_ready_before_placement",
+      "field": "gd_core/CoreItem.gd::placed",
+      "field_ast_sha256": "2b2f01d3e4f1360a5ca87e9486a91ee804d0f565ca9ee2e7d35c175d851d8ef3",
+      "method_ast_sha256": {
+        "gd_core/CoreItem.gd::setup": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+        "gd_core/CoreItem.gd::_readyInit": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+        "gd_core_items/Item.gd::_readyInit": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "gd_core_items/DragonEgg.gd::_readyInit": "402ac1014836128268784fe9185c9f95023f1d52cd68119b6625294ec824b99d",
+        "gd_core_items/RubyEgg.gd::_readyInit": "30159502a182ae442f9d4c4263d8772a69d2e1aece146a007feb74e8bf9aa4f2",
+        "gd_core_items/DragonEgg.gd::updateEgg": "0586f5ccee97509f067018b4e4a63aca2e88e5ae5cb1e343efb8255244deee1b",
+        "gd_core_items/DragonEgg.gd::canHatch": "9b47c01458c513e40e45e1ddd96c8e71d79449065aad26219f40adecdaa5111f",
+        "gd_core_items/DragonEgg.gd::isNextToNest": "543d4eb103a97556618d827c9defefb6d86d18be3e77f2de917373c80f29b9cf"
+      },
+      "cpp_segments": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "marker": "static gd::GdVal build_single_item_obj(",
+          "sha256": "70b2737c907b8e246da8cfceede88bb6bb49f4dede3d73b47da37b1210314182"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "marker": "static void build_side_items(",
+          "sha256": "d88ec01ee5447c07838cbd61e3f867b08d10bb7eee7dddb1531df7e23db7935e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "marker": "void Gd__gd_core__CoreItem::init_fields(",
+          "sha256": "e5a09919863331969991816b817e5f127b63a528d6cda805419c5d817864288b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "marker": "gd::GdVal Gd__gd_core_items__RubyEgg::fn__readyInit(",
+          "sha256": "6c03dd00c16d0343d743d26e78535269249e23c0f487513f7274dc34e16a5fe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "marker": "gd::GdVal Gd__gd_core_items__DragonEgg::fn__readyInit(",
+          "sha256": "15691e9236cde3ce8d59427f90e5609371fe218bb36c29fa8b66ae84c3bc084d"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+          "marker": "struct ItemState {",
+          "sha256": "fddefc7f23f24838a40fbf67cd5467f4f5d89f495871686e34a1093cb828461e"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+          "marker": "bool reset(std::size_t actual_items)",
+          "sha256": "4a2687c88e45566b63748b996213e0294b72be7700edfd931fef6d4120712b33"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/active_storage.hpp",
+          "marker": "template<class T> class OwnedActiveStorage {",
+          "sha256": "983004b518af0ff3c3a63eddfeda3ca7002e9ca2ac859c46211e036062ebaa8a"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/growing_list.hpp",
+          "marker": "template<class T> struct GrowingList {",
+          "sha256": "5966756c47ce0161229954af6a093e2e50ea80d4e312e9a519d5caf25975896f"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+          "marker": "inline Result begin(",
+          "sha256": "b9c8745315d8cbfb8bff7a818964607ca8c564d8bebe5d2bc40d9c480386d3d5"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+          "marker": "template<class Hooks> Result create_item(",
+          "sha256": "782f1584ba9ad67edf30d60ec8793c45c686e37ab342bed41bed5a9935dcc22f"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+          "marker": "template<class Hooks> Result place_item(",
+          "sha256": "ea9ac6248f5cda161aad9dd44cee3165f3280d09f55604b19cf1dcbed655c0e4"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+          "marker": "template<class Hooks> Result assemble(",
+          "sha256": "e05f902c78774279ce5c5f31f122461d3396c2b96f4596058e61c4b7d0f68cb1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+          "marker": "battle::Result ready(battle::BattleState& state,EntityId id)",
+          "sha256": "68b9dd16b023721fb1d491a2137df26c67b2c5236ffba524ddc3c595ad932725"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+          "marker": "void rule_base_ready(EntityId self)",
+          "sha256": "2430ad62bfd0578c982d9cddbc0d651c55541fee60eab1163e84fc88a389e0c9"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+          "marker": "void rule_ready(EntityId self)",
+          "sha256": "fcd0f401c5600aa57b0bd92b33f22c491c637c8bc4497fb06171833c792e46c5"
+        }
+      ],
+      "proof": "Source placed is actual Boolfalse. Both frozen build_single_item_obj/build_side_items and typed begin/reset/create_item/ready/assemble/place_item prove fresh construction and _readyInit before addItem writes true. Core/Item/Dragon/Ruby ready Sources plus candidate base-ready contain no placement write before updateEgg. Only the proof copy of Ruby leaf DragonEgg.isNextToNest drops its first if placed and retains its original return false. Runtime IR remains complete for later setData/placement. This is not a general constant-field or numeric-Null default."
+    }
+  }
+}

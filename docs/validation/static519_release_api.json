@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "workers_compatibility": [
+    1,
+    2,
+    8
+  ],
+  "default_vs_explicit": "same runtime and full400B results",
+  "trainer_runtime": "same manifest and full400B results",
+  "multithreading_speedup_claimed": false,
+  "dll_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+  "binding_sha256": "725039482d7da42a742b7febc934e6f6fd73607718a17f63e4ddfa0654f92e4a"
+}

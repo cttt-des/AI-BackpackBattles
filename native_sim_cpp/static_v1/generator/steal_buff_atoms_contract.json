@@ -1,0 +1,671 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "gd_core/CoreItem.gd::stealRandomBuff": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "null",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_steal_random_buff_default({self}, nullptr, no_event)",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "cpp_member_includes": [
+    "../generator/steal_buff_atoms.inc"
+  ],
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::gainStacks": {
+      "cpp_method_range": {
+        "first_line": 3798,
+        "last_line": 3809,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "gainStacks",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::getStacks": {
+      "cpp_method_range": {
+        "first_line": 3714,
+        "last_line": 3730,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::loseStacks": {
+      "cpp_method_range": {
+        "first_line": 3823,
+        "last_line": 3832,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "loseStacks",
+      "method_ast_sha256": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreConst.gd::getBuffs": {
+      "cpp_method_range": {
+        "first_line": 3061,
+        "last_line": 3064,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "method": "getBuffs",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreItem.gd::giveStacks": {
+      "cpp_method_range": {
+        "first_line": 2818,
+        "last_line": 2830,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "giveStacks",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::pickRandomStacks": {
+      "cpp_method_range": {
+        "first_line": 4245,
+        "last_line": 4288,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "pickRandomStacks",
+      "method_ast_sha256": "fe6a89b19e86c878a4d9e7563d8042853a9dff3b1f6d52b24f4b8dc9a85012b5",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::stealStack": {
+      "cpp_method_range": {
+        "first_line": 2897,
+        "last_line": 2907,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "stealStack",
+      "method_ast_sha256": "3a32d645ab8c9735373bc8697089178fd2ad8a73f99358304d7ec5288dd75d78",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreRng.gd::pickRandomElement": {
+      "cpp_method_range": {
+        "first_line": 1360,
+        "last_line": 1365,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp"
+      },
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "method": "pickRandomElement",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "source": "gd_core/CoreRng.gd"
+    },
+    "gd_core/CoreUtil.gd::dictAdd": {
+      "cpp_method_range": {
+        "first_line": 1936,
+        "last_line": 1945,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "dictAdd",
+      "method_ast_sha256": "064b28c4c83858dc430ca16d77a934880377f478c1cd05f2c1533f4d1c41329c",
+      "source": "gd_core/CoreUtil.gd"
+    },
+    "gd_core/CoreUtil.gd::dictSub": {
+      "cpp_method_range": {
+        "first_line": 1946,
+        "last_line": 1959,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "dictSub",
+      "method_ast_sha256": "494b650fc3f930095334393677302d36d07a04aecb586795f46612c2a80e240c",
+      "source": "gd_core/CoreUtil.gd"
+    },
+    "gd_core_items/Exclusive/Coil.gd::_readyInit": {
+      "cpp_method_range": {
+        "first_line": 4782,
+        "last_line": 4788,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "53c23d5b1b2aa7023942c55a829c4bac0617c9420e2e40ca154bcfe5f6c3f777",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "method": "_readyInit",
+      "method_ast_sha256": "528e13ab3f6adbb435f57205aa313fce9c12c41633883d7028f1ce883799ad3e",
+      "source": "gd_core_items/Exclusive/Coil.gd"
+    },
+    "gd_core_items/Exclusive/Coil.gd::onChargeReceived": {
+      "cpp_method_range": {
+        "first_line": 4769,
+        "last_line": 4781,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "53c23d5b1b2aa7023942c55a829c4bac0617c9420e2e40ca154bcfe5f6c3f777",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "method": "onChargeReceived",
+      "method_ast_sha256": "d8711003756339cff582216d591fb650ecf9fbdbd415a831f2b08aeea89144e4",
+      "source": "gd_core_items/Exclusive/Coil.gd"
+    }
+  },
+  "existing_fragment_sha256": {
+    "random_stack_atoms.inc": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "implementation": {
+    "path": "native_sim_cpp/static_v1/generator/steal_buff_atoms.inc",
+    "sha256": "86fd1ffda1a6c68ec32e7f6bdfec1c41c4e0c0247b123cca3b2822020bca4c79"
+  },
+  "minimum_native_checks": [
+    "ActualBattery->Coil,opponentrealpositiveBuffs,andemptyopponent(nochoicedrawsbutstillcounter/miniActivate).",
+    "Coilmax10consumedboundarywithreentrantcharges;nativecaseacceptanceisnotimpliedbythisfragment.",
+    "Protected/resistedlossstillfullselectedgain,bothparentsoriginaltrigger,notremoveEvent.",
+    "Independent400B/raw/RNG/FP/assembly;customlist/priorityremainblocked."
+  ],
+  "native_passed": false,
+  "override_audit": {
+    "giveStacks": [
+      "gd_core/CoreItem.gd"
+    ],
+    "pickRandomStacks": [
+      "gd_core/CoreItem.gd"
+    ],
+    "stealRandomBuff": [
+      "gd_core/CoreItem.gd"
+    ]
+  },
+  "requires_existing_fragments": [
+    "random_stack_atoms.inc"
+  ],
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "CoreItem.stealRandomBuff default-list/Null-priority common body for actual Coil;leaf remains AST.",
+  "semantics": {
+    "Null_keys": "Defaultlist hasonlyvalidI64101..107;pickRandomStacks keepspositivecounts andchecksnonempty beforedraw. Empty/exhaustion producesNO Nullkey andNO draw. Do notfakeNullasInt0;custommissing-keydomain isnotadmitted.",
+    "amount": "Unannotated numBuffs retains I64/F64/Bool/Null through snapshot;range Intcast is afterward. Null gives rangeInt0 only. ActualCoil caches int(getP(buffs))I64. F64 rangecast reads a volatile F64 value aftersnapshot to retain runtime conversion/FP work;Coil I64 path gets no extra F64 operation.",
+    "list_priority": "Only omitted/explicitNull list andpriority. List defaults101..107 inSourceorder;priorityNull skipsprioritypreallocation. CustomArray/nonnulllist/priority absentbindings remainunsupported.",
+    "logging": "SourceDelayedmode2,flushafterallrows,includingnochoices/nonpositivecounts. No manualpreviousmoderestore. No narrowedemits_signals declaration:flushcanpublisholderqueuedsignals.",
+    "not_opened": "ReflectiveIDs,custom/mixedArray,nonNullpriority,arbitraryDict,stealStackcallbinding,usedremoval,orleafhandimplementation.",
+    "parent_return": "ReturnNull/void;ignoreslose/givereturns. NotstealStack:that otherhelperusesremoveEventasgainparent,whichwouldbewronghere.",
+    "receivers": "Nullsnapshotopponent givesno positivecounts butstillrangecast/Delayedflush. Nullapplicationopponent onlyskipslosecallee;doesnotsuppressgive. Sourcevirtualcharacter/opponentcalls retainedpersourcerow.",
+    "selection": "Snapshot opponentonce,getStacks101..107 before rangeIntcast. Private pickedmap fullyfinished beforefirsttransition. Firstpickedorder governsapplication;remainingerase shiftskeys. Singletondraws,empty/exhaustionsuppresses. ExistingCoreRNG only.",
+    "transition": "SetDelayed evenempty. Perrow:re-resolveopponent,loseStacks(selectedcount,self,ORIGINALparent,usedfalse),thenre-resolvecharacter AFTERsynchronouslosscallbacks,giveStacks(FULLselectedcount,ORIGINALparent). Protection/resistance/reentrantstackchanges doNOTadjustorcancelgain. SharedBuffhandlesallbusiness;gainkeepsbuffPower/round beforeNulltargetskip."
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::stealRandomBuff": {
+      "cpp_method_range": {
+        "first_line": 4691,
+        "last_line": 4714,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "stealRandomBuff",
+      "method_ast_sha256": "550d30527a1153c1486a66718b036b0664dfe9c7f8ad76f125a79dfcdb843a7c",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "validation": {
+    "compilations": 0,
+    "directed_pure_checks": 12,
+    "fixed_call_forms": 28,
+    "full_item_codegen_scans": 0,
+    "native_calls": 0,
+    "source_bindings": 13
+  }
+}

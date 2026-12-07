@@ -1,0 +1,280 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "character::takeFatigueDamage": [
+      {
+        "args": [],
+        "cpp": "h.rule_character_take_fatigue({recv})",
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "item"
+        ],
+        "cpp": "h.rule_character_take_fatigue({recv}, {arg0})",
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_character_take_fatigue({recv})",
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "cpp_member_includes": [
+    "../generator/fatigue_atoms.inc"
+  ],
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::takeDamage": {
+      "cpp_method_range": {
+        "first_line": 2053,
+        "last_line": 2418,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "takeDamage",
+      "method_ast_sha256": "7d1dddd50300419a285f68e58e92789e591868694d19a938f574a3643737bac9",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCombatLog.gd::createEvent_Damage": {
+      "cpp_method_range": {
+        "first_line": 654,
+        "last_line": 700,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp"
+      },
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "createEvent_Damage",
+      "method_ast_sha256": "bf25aaa1d4f968c68ebd560916fdcdedd73ac17c331c00676df60b0cfd66aaf6",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "gd_core/CoreConst.gd::getDebuffs": {
+      "cpp_method_range": {
+        "first_line": 3065,
+        "last_line": 3068,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getDebuffs",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreContext.gd::_init": {
+      "cpp_method_range": {
+        "first_line": 826,
+        "last_line": 847,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "_init",
+      "method_ast_sha256": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "source": "gd_core/CoreContext.gd"
+    },
+    "gd_core/CoreContext.gd::_newDamageSource": {
+      "cpp_method_range": {
+        "first_line": 861,
+        "last_line": 887,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "_newDamageSource",
+      "method_ast_sha256": "d827dac4d6828b2362657791895376d6e2fcd9d53a5231a3979420dec38a2131",
+      "source": "gd_core/CoreContext.gd"
+    },
+    "gd_core/CoreDamageSource.gd::fromDamageSource": {
+      "cpp_method_range": {
+        "first_line": 1376,
+        "last_line": 1388,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp"
+      },
+      "effective_source_sha256": "2c7f0258e0abeacccbe33887c3f3e06c1d3693cbb301e54b5bcb14188812f8d0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "fromDamageSource",
+      "method_ast_sha256": "2bd60eebba59f4022c9bda5a7237eae3df3ddbe3a7d2101675062fafca99150f",
+      "source": "gd_core/CoreDamageSource.gd"
+    },
+    "gd_core/CoreDamageSource.gd::init": {
+      "cpp_method_range": {
+        "first_line": 1460,
+        "last_line": 1496,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp"
+      },
+      "effective_source_sha256": "2c7f0258e0abeacccbe33887c3f3e06c1d3693cbb301e54b5bcb14188812f8d0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "init",
+      "method_ast_sha256": "7d272010edbb68ec3d038451efaed5bfbd1829bdafc9f0df2312ab95c40e03d5",
+      "source": "gd_core/CoreDamageSource.gd"
+    },
+    "gd_core/CoreDamageSource.gd::randDamage": {
+      "cpp_method_range": {
+        "first_line": 1640,
+        "last_line": 1666,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp"
+      },
+      "effective_source_sha256": "2c7f0258e0abeacccbe33887c3f3e06c1d3693cbb301e54b5bcb14188812f8d0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "randDamage",
+      "method_ast_sha256": "cc7d60aedbd44626a1771f45e1947c146bc6bb16775e829641098a7f7fba73ad",
+      "source": "gd_core/CoreDamageSource.gd"
+    },
+    "gd_core/CoreItem.gd::connectToOpponentDebuffs": {
+      "cpp_method_range": {
+        "first_line": 4743,
+        "last_line": 4756,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "connectToOpponentDebuffs",
+      "method_ast_sha256": "03372429ae4645abff9c67652d4deaf879e0ae8c0fb871084fd9cf408cab5658",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "implementation": {
+    "path": "native_sim_cpp/static_v1/generator/fatigue_atoms.inc",
+    "sha256": "73364191ffb39d5a4c20a82968d1eb563e75938a505169a802afc1c54401997d"
+  },
+  "literal_callback_fanout_proposal": {
+    "actual_consumer": "gd_core_items/Gems/CorruptedCrystal.gd::prepareArmor literal onOpponentDebuffsChanged",
+    "callback": "Resolve literalname onactual selfleaf;compileentire callback/defaults and existingready/listenerdataflow.",
+    "evaluation": "Periteration:opponent()emitter,thenopponent()Buff.signalNamereceiver,thenconnectForCombat;2virtualcalls,duplicateconnections andfirstSignalIDorder preserved. Registration isnot invocation.",
+    "implemented": false,
+    "limit": "OneStrliteralmethodname plus fullhelperAST/effectiveCPP. DynamicString/otherhelper shapes blocked.",
+    "mechanism": "Source-bound literalcallback expansion to existing connectForCombat/leaf MethodId dispatch,not Stringrepresentation/reflection.",
+    "nonnull_phase": "Only actualprepare afterbothcharacters/opponentlinks exist. Nullopponent yieldsNullsignalName;do notreplacewith3fixednames. Ready/otherNullshapes stayblocked pending distinct SourceNullsignal-domain.",
+    "ordered_signals": [
+      "character_poison_changed",
+      "character_blind_changed",
+      "character_cold_changed"
+    ],
+    "ordered_types": [
+      108,
+      109,
+      110
+    ],
+    "payload": [
+      "i64",
+      "event"
+    ],
+    "source_method": "gd_core/CoreItem.gd::connectToOpponentDebuffs"
+  },
+  "minimum_native_checks": [
+    "EarlyCorruptedCrystal inventorycooldown beforeordinaryfatigue:base0+bonus1 stilldamage.",
+    "ArmorattachedCrystal positiveown Item-origin debuffs count;wrongside/Int99 fatigue-origin failItempredicate.",
+    "OptionalitemNull vsCrystalself leavesorigin99/parentNull identical;targetNull skipsbody.",
+    "Existing400B/raw/RNG/FP/assembly oracle contracts;ordinaryfatigue evidence only atmatching commonSourceidentity."
+  ],
+  "native_passed": false,
+  "override_audit": {
+    "definitions": [
+      "gd_core/CoreCharacter.gd"
+    ],
+    "domain": "Only CABI CoreCharacter instances;foreign Character subclasses not admitted.",
+    "method": "takeFatigueDamage"
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "CoreCharacter.takeFatigueDamage over existing shared Source/typed damage pipeline;CorruptedCrystal leaf remains AST.",
+  "semantics": {
+    "Source_origin": "CoreContext._init sh07:844 constructs _newDamageSource(Context self,Int99,Int1). RaworiginisContext,neitherCharacter norItem. Existing no_entity isonlya non-Item projection;Source.origin getter/identity not admitted.",
+    "event": "CreateEvent_Damage sh05:654 uses types[0]=Int99 asEvent.origin;target=defender.opponent.playerId,parent=Null(defaulttakeDamage). Existing damage_event reproduces this;no Item/Activateevent added.",
+    "flags_RNG": "Initialtype99/Blockable1/accuracy100/crit0;notCanMiss/CanCrit/TriggerItems. Reuse fulltake_damage Corevisualdraws,integerdamage roll evenequalbounds,resistance/round/Block,event/log/character-callback/deathorder. No newRNG/mathstream.",
+    "not_opened": "Source.origin Context=Null equivalence,foreignSource mutations/factories/reflection,ignored numeric/String itemarguments,or genericString values.",
+    "optional_item": "Unannotated defaultNull is unused. Caller ANF evaluates suppliedexpression. Item doesnotbecomeorigin,parent,target ormetricproducer.",
+    "receiver": "Character0/1 orNull;Null suppressesbody. Deadnonnull receiver stillenters take_damage/allocatesresult before deadreturn.",
+    "return": "Source void annotation/actualNull return maps onlyvoid;no inventedDamageResult/Event.",
+    "shared_source": "Use currentfatigue_source bounds,includinginitial0 before ordinaryfatigue starts. Do not increment/reset/relabelhere. CorruptedCrystal AST calls opponent.addFatigueDamage(1) and emitsfatigue_damage_changed BEFORE thiscall. take_damage adds live defenderbonusFatigueDamage.",
+    "sync_effects": "PreTake/PreTakeLate/Blockchange/character_attacked/character_damaged and nestedlisteners use existingpipeline. No narrowed emits_signals declaration:ready proof remains conservative for reentrantcache reads."
+  },
+  "source_bindings": {
+    "character::takeFatigueDamage": {
+      "cpp_method_range": {
+        "first_line": 3302,
+        "last_line": 3312,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "takeFatigueDamage",
+      "method_ast_sha256": "873983bd746c6f74709fff7f3ac1144fb8852f50c2eed9f1dcb75088c17c9c08",
+      "source": "gd_core/CoreCharacter.gd"
+    }
+  },
+  "validation": {
+    "call_forms": 3,
+    "compilations": 0,
+    "full_item_codegen_scans": 0,
+    "native_calls": 0,
+    "scope": "Source/AST/CPP and schema only;not native/itemacceptance",
+    "source_bindings": 10
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "status": "frozen_input_candidates_with_open_coverage_gates",
+  "source_cache": "output/_v1110/native_perf50/step2_2_20261202/pgo_final/calib_vs_v3_pgo/cached_real200_jobs.json",
+  "source_cache_sha256": "a28563936c5f912c1d375843457362568941cd91d8c42020d785dd9dc19f1539",
+  "source_jobs_count": 200,
+  "assets_path": "assets/battle_items.json",
+  "assets_sha256": "65174187414d89c88d69a773357f7094266e545d5881b5d638ef49cdf60b8731",
+  "selection_method": "Scan complete real200 jobs by item plus socket-gem union. Freeze the smallest single complete job whose script eligibility includes Heat, Cold, Poison, cooldown/stamina, trigger chains and an actually occupied socket. Keep all side_calls and options; no lineup trimming or geometry/order/RNG reconstruction. Observed runtime hit gates remain pending.",
+  "selected": [
+    {
+      "case_id": "run1519_r11",
+      "source_job_sha256": "8fa786ae6321076ff7231813bac3795d1757813804fdecfe57218c2fbcc97cd8",
+      "source_job_hash_encoding": "UTF-8 json.dumps(ensure_ascii=True, sort_keys=True, separators=(comma, colon))",
+      "canonical_fixture_index": "output/_v1110/native_host_phases_reuse_3_cpp/fixtures.json",
+      "canonical_fixture_index_sha256": "680f08405bec7a3d377502330128622c2324933fe2faa385e6435abbe9565dac",
+      "raw_dependencies": [
+        {
+          "path": "output/_v1110/native_host_phases_reuse_3_cpp/align/lineups/oracle_run1519_r11_player.json",
+          "sha256": "5e52296baf617568c66bc84ee45517e34a4d221a775366e69e684bb9159d3d10"
+        },
+        {
+          "path": "output/_v1110/native_host_phases_reuse_3_cpp/align/lineups/oracle_run1519_r11_opponent.json",
+          "sha256": "438dbe2b6c65735e2cec5fa8e26cff4d46461d921755be795f8821cb419becb2"
+        },
+        {
+          "path": "output/_v1110/native_host_phases_reuse_3_cpp/fights/run1519_r11/rng_state.txt",
+          "sha256": "1d615c0d24155d78fbb8e00998e2fdc9b4e244aa480eee39ac38c9abf6343cd5"
+        }
+      ],
+      "top_level_instances": 54,
+      "unique_item_and_gem_count": 19,
+      "unique_items": [
+        "Amulet of Fortune",
+        "Amulet of the Wild",
+        "Blueberries",
+        "Chipped Sapphire",
+        "Customer Card",
+        "Death Scythe",
+        "Djinn Lamp",
+        "Fanny Pack",
+        "Fly Agaric",
+        "Gold Armor",
+        "King Goobert",
+        "Leather Bag",
+        "Piggybank",
+        "Snake",
+        "Stamina Sack",
+        "Storage Coffin",
+        "Time Melting",
+        "Toad",
+        "Whetstone"
+      ],
+      "characters": [
+        "Reaper",
+        "Reaper"
+      ],
+      "gem_placements": [
+        {
+          "side": "player",
+          "item_index": 19,
+          "host": "Death Scythe",
+          "gems": [
+            null,
+            {
+              "id": "Chipped Sapphire"
+            },
+            null
+          ]
+        },
+        {
+          "side": "opponent",
+          "item_index": 19,
+          "host": "Death Scythe",
+          "gems": [
+            null,
+            {
+              "id": "Chipped Sapphire"
+            },
+            null
+          ]
+        }
+      ],
+      "rng_options": {
+        "seed": 12028974,
+        "native_activation_order": false,
+        "reseed_after_player_character": true,
+        "rng_state": 14818986684720253967,
+        "custom_health_multiplier": 100.0,
+        "label_rng_enabled": true
+      },
+      "preserve_full_job": true,
+      "mechanisms": {
+        "cooldown_and_stamina": {
+          "item": "Death Scythe",
+          "evidence": [
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp:3113",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp:727",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp:1812"
+          ],
+          "rule": "Metadata stamina_cost=0.8 and cd=1.4; inherits Weapon cooldown, insufficient stamina branch requires runtime hit assertion."
+        },
+        "heat_haste": {
+          "item": "Time Melting",
+          "evidence": [
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp:4796"
+          ],
+          "rule": "onCombatStart gives Heat stacks; CoreItem.getStackSpeedMods uses (Heat-Cold)*0.02."
+        },
+        "cold_slow_and_socket": {
+          "item": "Both Death Scythes socket slot 1 = Chipped Sapphire, slots 0/2 remain null",
+          "evidence": [
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp:5666",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp:5682"
+          ],
+          "rule": "prepareWeapon subscribes pre_deal_damage_late and attacked; preAttack rolls spectral; onAttack inflicts Cold only if spectral and hasHit. This fixture uses socket path, not Sapphire standalone cooldown."
+        },
+        "periodic_poison": {
+          "item": "Snake, Fly Agaric, Storage Coffin",
+          "evidence": [
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp:6033",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp:4182",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp:1724"
+          ],
+          "rule": "Snake cooldown inflicts poison; Storage Coffin callbacks may poison; CoreCharacter.onTick applies poison on odd ticks."
+        },
+        "trigger_chain": {
+          "item": "Storage Coffin and King Goobert",
+          "evidence": [
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp:4169",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp:1516",
+            "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp:3057"
+          ],
+          "rule": "Coffin listens to items-inside activated; King Goobert inherits Goobert activation-count callback and overrides cooldown effects."
+        },
+        "additional_required_rules": [
+          "Snake and Toad pet/luck-related behavior",
+          "King Goobert mana/invulnerability/protected-buff behavior and Goobert activation chain",
+          "Djinn Lamp threshold checks from multiple character stat/damage/heal signals",
+          "Death Scythe opponent poison state changes and buff-power propagation",
+          "Time Melting start Heat; Fanny Pack/Gold Armor geometry/stat behavior",
+          "Full visual RNG, event/log identity and two-stream replay initialization remain required for Stage0-A"
+        ]
+      }
+    }
+  ],
+  "constraints": {
+    "target_unique_mechanism_items": [
+      10,
+      15
+    ],
+    "actual_unique_item_and_gem_count": 19,
+    "actual_unique_items": [
+      "Amulet of Fortune",
+      "Amulet of the Wild",
+      "Blueberries",
+      "Chipped Sapphire",
+      "Customer Card",
+      "Death Scythe",
+      "Djinn Lamp",
+      "Fanny Pack",
+      "Fly Agaric",
+      "Gold Armor",
+      "King Goobert",
+      "Leather Bag",
+      "Piggybank",
+      "Snake",
+      "Stamina Sack",
+      "Storage Coffin",
+      "Time Melting",
+      "Toad",
+      "Whetstone"
+    ],
+    "top_level_instances": 54,
+    "direct_generated_item_class_count": 19,
+    "inheritance_only_closure_count": 25,
+    "inheritance_only_closure_classes": [
+      "Gd__gd_core__CoreItem",
+      "Gd__gd_core_items__Bag",
+      "Gd__gd_core_items__Blueberries",
+      "Gd__gd_core_items__CustomerCard",
+      "Gd__gd_core_items__DeathScythe",
+      "Gd__gd_core_items__DjinnLamp",
+      "Gd__gd_core_items__Exclusive__AmuletofFortune",
+      "Gd__gd_core_items__Exclusive__AmuletoftheWild",
+      "Gd__gd_core_items__Exclusive__GoldArmor",
+      "Gd__gd_core_items__Exclusive__KingGoobert",
+      "Gd__gd_core_items__Exclusive__Snake",
+      "Gd__gd_core_items__Exclusive__TimeMelting",
+      "Gd__gd_core_items__Exclusive__Toad",
+      "Gd__gd_core_items__FannyPack",
+      "Gd__gd_core_items__FlyAgaric",
+      "Gd__gd_core_items__Food",
+      "Gd__gd_core_items__Gems__Gem",
+      "Gd__gd_core_items__Gems__Sapphire",
+      "Gd__gd_core_items__Goobert",
+      "Gd__gd_core_items__Item",
+      "Gd__gd_core_items__Piggybank",
+      "Gd__gd_core_items__StaminaSack",
+      "Gd__gd_core_items__StorageCoffin",
+      "Gd__gd_core_items__Weapon",
+      "Gd__gd_core_items__Whetstone"
+    ],
+    "added_inheritance_classes": [
+      "Gd__gd_core__CoreItem",
+      "Gd__gd_core_items__Food",
+      "Gd__gd_core_items__Gems__Gem",
+      "Gd__gd_core_items__Goobert",
+      "Gd__gd_core_items__Item",
+      "Gd__gd_core_items__Weapon"
+    ],
+    "target_10_to_15_satisfied": false,
+    "call_graph_closure_complete": false,
+    "runtime_mechanism_hits_verified": false,
+    "heat_buff_gain_covered": true,
+    "heat_buff_gain_covered_scope": "Static eligible script path only; runtime Heat gain and dynamic Cold gain must be observed."
+  },
+  "rejected_smaller_gem_candidate": {
+    "case_id": "run101386_r1_o500238_r1",
+    "unique_count": 13,
+    "reason": "Smallest real200 complete job with a socket gem (Chipped Topaz). It lacks standalone Sapphire/cold in the checked item set, so combining with run1407_r1 does not cover Cold slow. It remains a possible lower-complexity alternate if scope explicitly changes."
+  },
+  "limitations": [
+    "19 item/gem kinds and 25 inheritance classes exceed approximate 10–15 target. Freeze the wider true scope explicitly before prototype investment; do not remove items to hide cost.",
+    "Static script eligibility is not observed execution. Actual attack, insufficient stamina, poison ticks, Heat gain, Sapphire spectral-hit Cold gain, trigger-chain recursion and socket effects require baseline trace/counter assertions before prototype timing.",
+    "Both sides share the same 27-instance item multiset and Reaper character. Geometry and activation order are retained, but this mirror matchup does not establish broad matchup or training-distribution coverage.",
+    "More than half the kind-count budget hides substantial inherited behavior: pet/luck interactions, King Goobert, Djinn Lamp threshold callbacks, event identity, visual RNG and timers. Complete call/write/observe closure is still open.",
+    "No bleed/bleeding mechanism was found by independent semantic review; periodic poison is the existing mechanic selected.",
+    "One round-11 complete real200 mirror job is not representative of terminal-round corpus, training300 distribution or 519-item all-conjunctive coverage. No whole-corpus speedup extrapolation.",
+    "Inheritance closure excludes non-item call targets such as character, timers, buffs, charge/damage/event machinery, animation/RNG and logs; close them separately.",
+    "Preserve custom_health_multiplier=100.0, replay initialization, both RNG streams, activation orders, all three Scythe gem slots and exact geometry. No default substitutions."
+  ],
+  "read_only_review": "No compilation, native diagnostics, timing or runtime modification performed by fixture reviewer.",
+  "training_workload_scope_check": {
+    "path": "output/_v1110/native_perf50/bottleneck_reassessment_20261128/training_inputs.json",
+    "sha256": "3abf1333c78d5e655dd08276ebad04a3bb9bd253cd45317d10c93ee0793c916c",
+    "players": 3,
+    "opponents": 100,
+    "complete_pair_combinations": 300,
+    "seed_count_per_pair": 2,
+    "minimum_unique_items_and_gems_per_complete_pair": 38,
+    "maximum_unique_items_and_gems_per_complete_pair": 72,
+    "count_method": "Unique ids from both complete compact items arrays plus every non-null gems entry; no item elimination.",
+    "not_selected_reason": "All 300 complete training pairs exceed the approximate 10–15 unique-item Stage0 budget; early-round real200 candidates minimize initial closure cost but are not training workload representatives."
+  },
+  "alternate_candidates": [
+    {
+      "case_ids": [
+        "run1407_r1",
+        "run101710_r1_o100915_r1"
+      ],
+      "union_unique_items_and_gems": 20,
+      "top_level_instances": 37,
+      "rejection_reason": "Former initial candidate set is lower instance count but lacks Heat buff gain; Wolf Badge speedScale increase/rollback is not Heat. Single run1519 closes all named static mechanism categories with 19 distinct item/gem kinds."
+    },
+    {
+      "case_ids": [
+        "run623_r6",
+        "run101710_r1_o100915_r1"
+      ],
+      "union_unique_items_and_gems": 23,
+      "top_level_instances": 67,
+      "rejection_reason": "Oil Lamp Heat plus Critical Poison/Goobert and Sapphire/socket cover categories, but broader than run1519 single complete job."
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "scope": "Explicit F64 CoreItem.useStamina only;readonly CoreCharacter.baseStaminaRegen projection;no replicated stamina chain",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/stamina_explicit_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::useStamina": [
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_use_stamina_explicit({self}, {arg0})",
+        "result": "i64",
+        "phase": "after_setup",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_pre_use_stamina",
+          "character_used_stamina",
+          "used_stamina"
+        ],
+        "source_tag": "amount is unannotated in both Item/Character;this overload accepts already-Float only,no numeric coercion"
+      }
+    ]
+  },
+  "attributes": {
+    "character::baseStaminaRegen": {
+      "type": "f64",
+      "cpp": "h.rule_character_base_stamina_regen({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": [],
+      "requires_nonnull_numeric_result": true
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::useStamina": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useStamina",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bbf2a820b244a94d996b0797b0ea15314521ffa5d80c49053075d9ba00bd4b6e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "useStamina",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1812,
+        "last_line": 1832,
+        "body_sha256": "704c9cc76aeae11969873ba5ab8ec6536f98b2a42d9f020528a2f768d26856cd"
+      }
+    }
+  },
+  "attribute_source_bindings": {
+    "character::baseStaminaRegen": {
+      "source": "gd_core/CoreCharacter.gd",
+      "field": "baseStaminaRegen",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "field_ast_sha256": "313a5b03ecbe87bc63567011a2992a7c7e653142c85eccc62bcade5bc75efd32",
+      "declaration": {
+        "node": "VarDecl",
+        "name": "baseStaminaRegen",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 1.0
+        },
+        "is_const": false
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::getStaminaCost": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getStaminaCost",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "4c86253095276e134adc54ce10c30d68b8b0fd72724523489e6db94a78ef114e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getStaminaCost",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1775,
+        "last_line": 1783,
+        "body_sha256": "19c166546dc0550ec58e94477901cfa6222f84f0f1a9f27db130036d2e355a09"
+      }
+    },
+    "gd_core/CoreItem.gd::getBaseStaminaCost": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseStaminaCost",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "029b71c63bc7fe031e89911482417371cffc7cab7a68da63fb360d0054b90992",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getBaseStaminaCost",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1770,
+        "last_line": 1774,
+        "body_sha256": "edafeef6694e3ba2f3eef6d9a233d81109fc5739573150a25abcc7aa299ba975"
+      }
+    },
+    "gd_core/CoreItem.gd::staminaChanged": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "staminaChanged",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5c8adae0e47416ffd9b3af49219b564e5105c599e6db23dd30abd995a2ab4011",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "staminaChanged",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "float",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "changeType",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3116,
+        "last_line": 3127,
+        "body_sha256": "26f6a733ea7fb3bb40972b3655c2994c598fa11256738dd88f5a32f0f73e44d5"
+      }
+    },
+    "gd_core/CoreItem.gd::playOutOfStaminaAnimation": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "playOutOfStaminaAnimation",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "12250da3134e185afdde330297b9b8157b084ac674fb09cf92fa2c966b9c33c0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playOutOfStaminaAnimation",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1840,
+        "last_line": 1847,
+        "body_sha256": "4b1651b7c60b06f486e24411d536f9cb08ee531a5d2f58a48c10b095d0ef1476"
+      }
+    },
+    "gd_core/CoreItem.gd::addMetric": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addMetric",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addMetric",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "metricsIndex",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "int",
+              "val": 1
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3061,
+        "last_line": 3079,
+        "body_sha256": "15db2c5e3fcab85b1a2ac4b97ac8144b1f2f59b88a8d62898065249d3424a584"
+      }
+    },
+    "gd_core/CoreCharacter.gd::useStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "useStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e1339a5dba4726ba3b7c7abe5e5660fd508392c39debefed38351191ef5e2c58",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "useStamina",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2872,
+        "last_line": 2912,
+        "body_sha256": "d1963679fd7c465c7b137488bd22bd7a89f19e8ac42a1e4733bb864a3e03b83f"
+      }
+    },
+    "gd_core/CoreCharacter.gd::clampStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "clampStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "08a2f0784a1713cdde0fb51512474cd8bbe98c399a96fb523ef124f2fa240c5c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "clampStamina",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2862,
+        "last_line": 2866,
+        "body_sha256": "e9cfe989472a1079bac0fb274d84333c13474d57ed8db80326f3bdaf88159c6d"
+      }
+    },
+    "gd_core/CoreCharacter.gd::getMaxStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getMaxStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "b88446cc6829670bc73a5062db0ff66814e0ec75174602b32060b6ab44e990e9",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getMaxStamina",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2807,
+        "last_line": 2811,
+        "body_sha256": "2d099b888b7730e9826671fc011400e8bd4e50d3110d2fecaa0a896d04280d6e"
+      }
+    },
+    "gd_core_items/Greatsword.gd::getStaminaCost": {
+      "source": "gd_core_items/Greatsword.gd",
+      "method": "getStaminaCost",
+      "effective_source_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+      "method_ast_sha256": "1f5037ae43581ca7a6a30f0d50d2f4d36d58bac13ec73808b6b4d3925742e234",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getStaminaCost",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 4531,
+        "last_line": 4544,
+        "body_sha256": "fd7dd2c6d8a94ce50a625862923c887775c629fbffda592081096cbd19ec8e83"
+      }
+    },
+    "gd_core/Greatsword.gd::getStaminaCost": {
+      "source": "gd_core/Greatsword.gd",
+      "method": "getStaminaCost",
+      "effective_source_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+      "method_ast_sha256": "1f5037ae43581ca7a6a30f0d50d2f4d36d58bac13ec73808b6b4d3925742e234",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getStaminaCost",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 3497,
+        "last_line": 3510,
+        "body_sha256": "0dfaa8f0f6de1dd86035e1bf0341071d9b91bd0402219474d75c6a0999a0292a"
+      }
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      },
+      "gd_core_items/Exclusive/BionicArmor.gd": {
+        "repository_sha256": "037dca46e64fd5b34d03358cd9c5af72b418d559e4ecae687ba3dab55b21d024",
+        "effective_sha256": "037dca46e64fd5b34d03358cd9c5af72b418d559e4ecae687ba3dab55b21d024",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/HogusBogus.gd": {
+        "repository_sha256": "f2f022b696e1c64902dd50be8eaea5dd121a144368db10bff09fdd0c3deb1bb5",
+        "effective_sha256": "f2f022b696e1c64902dd50be8eaea5dd121a144368db10bff09fdd0c3deb1bb5",
+        "adapted": false
+      },
+      "gd_core_items/Greatsword.gd": {
+        "repository_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+        "effective_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+        "adapted": false
+      },
+      "gd_core/Greatsword.gd": {
+        "repository_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+        "effective_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+        "adapted": false
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/stamina_explicit_atoms.inc",
+    "sha256": "295e6c48faed0f7fa178289323be06caf3ad1cab0c21365b67c16135bab407a2",
+    "requires": [
+      "Root-provided I64 rule_use_stamina_cost(EntityId,F64) preserving existing complete chain",
+      "Existing rule_character_require_scalar_result(EntityId) and CharacterState.base_stamina_regen"
+    ]
+  },
+  "required_root_refactor": {
+    "modify_shared_files_here": false,
+    "minimum_diff": [
+      "Extract existing rule_use_stamina after cost-read into I64 rule_use_stamina_cost(EntityId,F64). Do not copy or fork the chain.",
+      "For generated backend default/noargs only,read cost once through generated::dispatch_getStaminaCost before calling the cost helper;legacy19 keeps its separately source-bound path.",
+      "Add getStaminaCost entry {args:[],result:f64};Core lexical atom retains override-slot2 truth read then getBaseStaminaCost()*staminaFactor. Actual leaf overrides stay generated,including Greatsword/MoltenGreatsword.",
+      "Merge this calls list by overload,retaining the existing args[] binding and its required virtual default dependencies. Do not replace the existing zero-argument row with this F64-only list."
+    ],
+    "sequence": [
+      "caller evaluates explicit amount expression completely;no default getter for F64",
+      "Character allowStaminaOverflow=true",
+      "emit character_pre_use_stamina([same F64 amount]) synchronously",
+      "allowStaminaOverflow=false after callbacks (no save/restore change)",
+      "read live curStamina;compare >= same original amount",
+      "sufficient:curStamina=Float(max(curStamina-amount,Int0));clampStamina",
+      "emit character_used_stamina([same original F64]);return Int0",
+      "Item sufficient branch:emit used_stamina([original F64]);staminaChanged performs its own Float annotation then live character/playerId metric attribution",
+      "insufficient:clampStamina;return Int1;Item OutOfStamina metric7,event15,log,snapshotCooldown,OOS animation/player counter in original order"
+    ],
+    "guards": "No positive-amount or finite/range guard is added;retain actual Source comparisons/clamps. Signal callbacks may change stamina/max/related state before live reads. Any RNG comes from the shared synchronous callbacks/log path,not this wrapper."
+  },
+  "deferred_literal_null_default": {
+    "args": [
+      "null"
+    ],
+    "cpp": "h.rule_use_stamina({self})",
+    "result": "i64",
+    "not_merged": true,
+    "reason": "Only after generated default path dispatches the live getStaminaCost entry once before character pre-use;never hardcode metadata cost for Greatsword."
+  },
+  "source_domain": {
+    "tags": "Item.useStamina amount and Character.useStamina amount are unannotated;I64/Bool would remain original tags in pre/used signal payloads until Item.staminaChanged Float coercion. Therefore no I64/Bool overload or Character.useStamina external API is supplied.",
+    "explicit_float": "BionicArmor.staminaUsed from getP(staminat2) Float1.0;HogusBogus staminaToUse from F64 currentStamina/min arithmetic;Source caller body remains AST.",
+    "base_regen": "CoreCharacter Float default1.0 is replaced by wrapper setup_character_stats reg before item ready;typed lifecycle initializes base_stamina_regen from actual side.regen or class defaults at the same point. Getter must not read mutable stamina_regen or multiply by a percent.",
+    "null_getter": "Null.baseStaminaRegen is Source Null;fixed F64 view rejects run through the existing scalar-result failure helper,never successful zero.",
+    "null_cost": "LiteralNull means live default getStaminaCost,not Float0.0;deferred proposal is not an active calls row."
+  },
+  "caller_evidence": [
+    {
+      "source": "gd_core_items/Exclusive/BionicArmor.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "037dca46e64fd5b34d03358cd9c5af72b418d559e4ecae687ba3dab55b21d024",
+      "method_ast_sha256": "397a2270691020c699f5e9b252c4282ca60ecb07451c59584edfa1f0ce64c693",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      }
+    },
+    {
+      "source": "gd_core_items/Exclusive/HogusBogus.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "f2f022b696e1c64902dd50be8eaea5dd121a144368db10bff09fdd0c3deb1bb5",
+      "method_ast_sha256": "7126b0510a10fc2b16f609d32020016553ce1e6aaf040488c778d57ea544677a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      }
+    }
+  ],
+  "default_override_audit": {
+    "scan_path": "output/_v1110/static_v1/wave2/artifacts/scan_charge_invul_fatigue_fanout.json",
+    "scan_sha256": "e547c53ee1b59a9167483fc505aa573c51e9f6d2725627ea214c55cf95fbc431",
+    "body_closed_count": 266,
+    "Greatsword208_body_closed": false,
+    "MoltenGreatsword289_body_closed": false,
+    "current_blocker": "Both prepare/onPrepare blocked on CoreItem.setBaseCooldown;no current266 Native coverage claim for them.",
+    "source_getter": "Greatsword read override2 first,then isBuffed?buffedStamina*staminaFactor:super.getStaminaCost;both source bodies/proofs above.",
+    "override_writes": "663 fixed source only setup resize/fillNull,reset fillNull,and CoreItem.setStat writes statDisplayOverrides. No actual setStat call exists in fixed663,wrapper/replay has no override setter transport;typed setter remains unbound. Future display override writes require live slot reads/tag proof,not an eternal-zero assumption."
+  },
+  "base_regen_evidence": {
+    "wrapper": {
+      "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+      "first_line": 861,
+      "last_line": 879,
+      "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+    },
+    "typed_lifecycle": {
+      "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+      "line": 113,
+      "mapping": "base_stamina_regen=stamina_regen=input.regen>=0?input.regen:classDefault.regen"
+    },
+    "frozen_cpp_getter_line": 784,
+    "frozen_cpp_init_line": 671
+  },
+  "explicitly_unsupported": [
+    "I64/Bool/Num/nonliteral Null cost transport",
+    "External Character.useStamina and arbitrary item receiver method dispatch",
+    "Activating literalNull default overload before virtual cost entry closure",
+    "Arbitrary statDisplayOverrides writes/mixed-tag injection/reflective Character mutation",
+    "Claiming the no-op wrapper proves full item/listener/lifecycle/Native closure"
+  ],
+  "pure_validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_scan": false,
+    "selected_ast_sources": 6,
+    "source_binding_and_overload_checks": 27,
+    "compiler_source_binding_validation": true
+  }
+}

@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "host_effects_closed": false,
+  "scope": "Common canonical dynamic type getter/mutator/synchronous notification only. Actual derived rules remain AST and must close every mandatory table. No MagicRing shortcut.",
+  "cpp_includes": [
+    "../runtime/dynamic_type_ledger.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/dynamic_type_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::getTypes": {
+      "args": [],
+      "result": "i64_array",
+      "cpp": "h.rule_dynamic_base_get_types({self})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "item::getTypes": {
+      "args": [],
+      "result": "i64_array",
+      "cpp": "h.rule_dynamic_get_types({recv})",
+      "phase": "after_setup",
+      "dispatches": [
+        "getTypes"
+      ]
+    },
+    "gd_core/CoreItem.gd::hasType": {
+      "args": [
+        "i64"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_dynamic_base_has_type({self}, {arg0})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::hasDynamicType": {
+      "args": [
+        "i64",
+        "item"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_dynamic_has_type_from({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::addDynamicType": {
+      "args": [
+        "i64",
+        "item"
+      ],
+      "result": "void",
+      "cpp": "h.rule_dynamic_add_type({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "onItemTypeChanged"
+      ]
+    },
+    "gd_core/CoreItem.gd::removeDynamicType": {
+      "args": [
+        "i64",
+        "item"
+      ],
+      "result": "void",
+      "cpp": "h.rule_dynamic_remove_type({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "onItemTypeChanged"
+      ]
+    },
+    "gd_core/CoreItem.gd::clearDynamicTypes": {
+      "args": [],
+      "result": "void",
+      "cpp": "h.rule_dynamic_clear_types({self})",
+      "phase": "after_setup"
+    },
+    "item::hasDynamicType": {
+      "args": [
+        "i64",
+        "item"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_dynamic_has_type_from({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "item::addDynamicType": {
+      "args": [
+        "i64",
+        "item"
+      ],
+      "result": "void",
+      "cpp": "h.rule_dynamic_add_type({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "onItemTypeChanged"
+      ]
+    },
+    "item::removeDynamicType": {
+      "args": [
+        "i64",
+        "item"
+      ],
+      "result": "void",
+      "cpp": "h.rule_dynamic_remove_type({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "dispatches": [
+        "onItemTypeChanged"
+      ]
+    },
+    "item::clearDynamicTypes": {
+      "args": [],
+      "result": "void",
+      "cpp": "h.rule_dynamic_clear_types({recv})",
+      "phase": "after_setup"
+    },
+    "gd_core/CoreItem.gd::reactToItemTypeChange": {
+      "args": [
+        "item"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_dynamic_base_react({self}, {arg0})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::onItemTypeChanged": {
+      "args": [
+        "item"
+      ],
+      "result": "void",
+      "cpp": "h.rule_dynamic_base_on_item_type_changed({self}, {arg0})",
+      "phase": "after_setup",
+      "dispatches": [
+        "reactToItemTypeChange",
+        "canAffect",
+        "canAffect_secondary",
+        "canAffect_tertiary",
+        "canAffect_lightning",
+        "getAffectedItems",
+        "onAffectedItemAdded",
+        "onAffectedItemRemoved"
+      ]
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::hasDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3ca2a48ed7eb603d63ed0cedc33d1439bdb81806541d72c32a5686dad5854380",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::addDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c70b17e4b53f38cd8a6833d662cea201d7bcfb83510f8fde6982b44d70e9c94c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::removeDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "72eafefe4546566db4dd3edc5c3fce9331b5e416314a877473df6617c3d67857",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::clearDynamicTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "clearDynamicTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ef5bcb1fe0e1d5763157e0da7d019a5457e822f6fedc4a9d2652c2cf7e70c285",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item::hasDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3ca2a48ed7eb603d63ed0cedc33d1439bdb81806541d72c32a5686dad5854380",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item::addDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c70b17e4b53f38cd8a6833d662cea201d7bcfb83510f8fde6982b44d70e9c94c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item::removeDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "72eafefe4546566db4dd3edc5c3fce9331b5e416314a877473df6617c3d67857",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item::clearDynamicTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "clearDynamicTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ef5bcb1fe0e1d5763157e0da7d019a5457e822f6fedc4a9d2652c2cf7e70c285",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::reactToItemTypeChange": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "reactToItemTypeChange",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "865b266a379941e5ea60e735221273371f61b007e101af46dfb51985d904963b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::onItemTypeChanged": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onItemTypeChanged",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e45a93a1abfbe0f0cd1d84764221acc8b177076aecd1466575baf2cb194da9fd",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "dynamic_types::gd_core/CoreItem.gd::_hasBehaviorMethod": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_hasBehaviorMethod",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "dfc6c11079b5be3bc6681f868ac337c05cd7d57d4ef2b19e46358a92f90d4ee9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "dynamic_types::gd_core/CoreItem.gd::_behavior_call": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_behavior_call",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6fe65b6b6ebd922d4ed922deab5b8c91bff3a171fa711e95f599a5127f40bf2e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "dynamic_types::gd_core/CoreGrid.gd::onItemTypeChanged": {
+      "source": "gd_core/CoreGrid.gd",
+      "method": "onItemTypeChanged",
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "method_ast_sha256": "5a25f2c963664e946d2c9eb603d5135690dcccde3ee19a94761112a185e14089",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ]
+    },
+    "dynamic_types::gd_core/CoreUtil.gd::dictAppend": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "dictAppend",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "5fce9e14f72e803a8605b1aa5aa19469f08f98a406ce71f0e9085631844c8297",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "dynamic_types::gd_core/CoreUtil.gd::dictErase": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "dictErase",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "8f11fe7b4fc779386803d1a289c8767665fd32b113de38fbab8fe4b40d9383ef",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "dynamic_types::gd_core/CoreHooks.gd::playAffectedPlacedAnimation": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "playAffectedPlacedAnimation",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "b1ae4a05e0efa717489cedc984885adbb5994b13909ef95534e527b7819755d7",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "dynamic_types::gd_core_items/CorruptedArmor.gd::reactToItemTypeChange": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "reactToItemTypeChange",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "34501f7899d48d2a7571d3a4b20b4b9cb8cad66c82e22a689c66d9a97c1f0096",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "dynamic_types::gd_core_items/Exclusive/SunArmor.gd::reactToItemTypeChange": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "reactToItemTypeChange",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "4a157a9d78da032874e67fef41a912ed2b099bca89e4bcc974e0211247d3103d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "dynamic_types::gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "dynamic_types::gd_core_items/Exclusive/MagicRing.gd::getTypes": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "15771e77b55a640d23213253964b76813c0c5b84e0bc6aef9f03f3f59806e548",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ]
+    }
+  },
+  "entry_points": {
+    "getTypes": {
+      "args": [],
+      "result": "i64_array"
+    },
+    "reactToItemTypeChange": {
+      "args": [
+        "item"
+      ],
+      "result": "bool"
+    },
+    "onItemTypeChanged": {
+      "args": [
+        "item"
+      ],
+      "result": "void"
+    }
+  },
+  "runtime_table_dependencies": {
+    "gd_core/CoreItem.gd::addDynamicType": {
+      "dispatch_mode": "source_owned_synchronous_runtime_tables",
+      "entries": [
+        "onItemTypeChanged"
+      ],
+      "source_method": "gd_core/CoreItem.gd::addDynamicType",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+          "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::removeDynamicType": {
+      "dispatch_mode": "source_owned_synchronous_runtime_tables",
+      "entries": [
+        "onItemTypeChanged"
+      ],
+      "source_method": "gd_core/CoreItem.gd::removeDynamicType",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+          "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+        }
+      ]
+    },
+    "item::addDynamicType": {
+      "dispatch_mode": "source_owned_synchronous_runtime_tables",
+      "entries": [
+        "onItemTypeChanged"
+      ],
+      "source_method": "gd_core/CoreItem.gd::addDynamicType",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+          "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+        }
+      ]
+    },
+    "item::removeDynamicType": {
+      "dispatch_mode": "source_owned_synchronous_runtime_tables",
+      "entries": [
+        "onItemTypeChanged"
+      ],
+      "source_method": "gd_core/CoreItem.gd::removeDynamicType",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+          "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::onItemTypeChanged": {
+      "dispatch_mode": "source_owned_synchronous_runtime_tables",
+      "entries": [
+        "reactToItemTypeChange",
+        "canAffect",
+        "canAffect_secondary",
+        "canAffect_tertiary",
+        "canAffect_lightning",
+        "getAffectedItems",
+        "onAffectedItemAdded",
+        "onAffectedItemRemoved"
+      ],
+      "source_method": "gd_core/CoreItem.gd::onItemTypeChanged",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+          "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+        }
+      ]
+    }
+  },
+  "required_replacements": [
+    "gd_core/CoreItem.gd::hasType"
+  ],
+  "implementation_dependencies": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+      "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/dynamic_type_ledger.hpp",
+      "sha256": "d2b66560d4c56c48df39923ac704fa7c2b3f906703438a19f76b9552b84e35f3"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+      "sha256": "9d30a181430679fce51430f188b879e9cf966a901f9631df34917228696a8247"
+    }
+  ],
+  "integration_obligations": [
+    "Root merges main/source/table policies and includes member fragment only after regenerated complete tables exist.",
+    "C must authenticate all five runtime-table seams and handle external item::add/remove before runtime dependencies finalize;ordinary AST recursion stays closed.",
+    "The three new entries are mandatory,not optional/dependency_only. Derived getTypes/react bodies must be generated;unsupported MagicRing or Armor bodies still cold reject.",
+    "Root Source-bound two-Armor currentAffected membership/erase projection must bind the actual Source nodes;this fragment is not general Dictionary field support.",
+    "Canonical dynamic ledger is the only mutable truth;ItemState.types is descriptor|dynamic derived cache. Ring extras remain separate real Array state/AST.",
+    "No invalidate/rewrite of generated_affected_arrays. Current sets change synchronously before paired callbacks;inventory iteration captures length then reads live slots.",
+    "After-setup readonly registered descriptor and nonnull current-fight self/changedItem only. Changed Null is unsupported;Null grantor is a legitimate exact identity,not any-grant query.",
+    "Annotated type input domain in this package is I64 only;literalNull grantor lowers to item no_entity. No Float/Bool/Num type overloads.",
+    "No injected _behavior or CoreHooks object/native callbacks under the frozen public CABI. Base react is true only in that domain;real derived overrides remain AST."
+  ],
+  "current_affected_projection_api": {
+    "contains": "h.rule_dynamic_current_affected_contains({self}, {arg0}, I64{{0}})",
+    "erase": "h.rule_dynamic_current_affected_erase({self}, {arg0}, I64{{0}})",
+    "source_domain": "Only exact Source Primary0 statements in actual SunArmor/CorruptedArmor methods;erase Booltrue even absent;current set only,old cache unchanged."
+  },
+  "runtime_integration": {
+    "member": "dynamic_types::Runtime generated_dynamic_types;",
+    "reset": "reset(generated?s.items.size():0) clears old touched high owners before shrink;resources stop Domain::capacity. No per-frame/prepare/end reset.",
+    "include": "core_runtime.hpp includes dynamic_type_ledger.hpp;main Host member include remains Root integration."
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+  },
+  "validation": {
+    "cpp_component": "native_sim_cpp/static_v1/tests/dynamic_type_atoms_tests.cpp",
+    "native_calls": 0,
+    "cpp_compiled": false,
+    "whole_rule_scan": false
+  },
+  "source_override_audit": {
+    "getTypes": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Exclusive/MagicRing.gd"
+    ],
+    "reactToItemTypeChange": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/CorruptedArmor.gd",
+      "gd_core_items/Exclusive/SunArmor.gd"
+    ],
+    "hasDynamicType_add_remove_clear": "Only CoreItem definitions in the closed item hierarchy. No Cthulhu reaction override.",
+    "mirror": "gd_core/CorruptedArmor.gd is not the registered103 owner and is not admitted as that override proof."
+  }
+}

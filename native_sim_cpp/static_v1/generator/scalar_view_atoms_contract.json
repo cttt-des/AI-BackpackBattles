@@ -1,0 +1,615 @@
+{
+  "activation_requires": "authenticated_static_class_receiver_v1 compiler guard before merging/enabling these static_calls",
+  "automatic_admission": false,
+  "builtin_source_bindings": {
+    "i64_enum_view::empty": {
+      "kind": "builtin Array method,not an invented GD function",
+      "line": 1717,
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "source_line": "case SYM_empty: return GdVal::from_bool(a->len == 0);",
+      "source_line_sha256": "45d4b4eb4b94dab5edef25aa48a9206f09fc76bcef84bdeb0dc8ddedd85dac0f"
+    },
+    "i64_enum_view::size": {
+      "kind": "builtin Array method,not an invented GD function",
+      "line": 1716,
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "source_line": "case SYM_size: return GdVal::from_int(a->len);",
+      "source_line_sha256": "bea052d7cc1b92ed0224d53a5148709ac16732217362e2ecdbfeabca8ca36d80"
+    }
+  },
+  "calls": {
+    "core_rng::pickRandomElement": {
+      "args": [
+        "i64_enum_view"
+      ],
+      "cpp": "h.rule_scalar_view_core_pick({recv}, {arg0})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "result": "i64",
+      "source_annotation": "Array parameter;only the certified readonly I64 enum-list representation is admitted"
+    },
+    "core_util::pickRandomElement": {
+      "args": [
+        "i64_enum_view"
+      ],
+      "cpp": "h.rule_scalar_view_util_pick({recv}, {arg0})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "result": "i64",
+      "source_annotation": "Array parameter;only the certified readonly I64 enum-list representation is admitted"
+    },
+    "i64_enum_view::empty": {
+      "args": [],
+      "cpp": "({recv}).empty()",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "i64_enum_view::size": {
+      "args": [],
+      "cpp": "({recv}).size()",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "i64"
+    }
+  },
+  "closed_domain": {
+    "class_receiver": "Static class identity proof is mandatory. Same textual CoreConst from a local/parameter/field is not certified.",
+    "consumers": "Immutable local aliases,readonly size/empty,for-view and bound pick only. Array identity/comparison/reflection/mutation/index/general truth are not opened. Unknown nonreadonly calls remain unbound and must fail.",
+    "null": "No NullableNumber representation. Null/mixed lists and empty fixed-number results are explicitly unsupported. Empty helper payload0 follows sticky failure,not source coercion.",
+    "producers": "Only three fixed nonempty CoreConst lists;no dynamic numeric Array construction,fields,mutable slices or foreign view data accepted from C ABI."
+  },
+  "compiler_protocol_requirements": {
+    "binding_fields": [
+      "receiver_symbol",
+      "receiver_class"
+    ],
+    "feature": "authenticated_static_class_receiver_v1",
+    "pre_guard_status": "Current Source-binding validation does not itself prove the new static receiver guard. Root/Types must validate their implementation before activation.",
+    "required_checks": [
+      "Static callee receiver is exactly a single IdentExpr matching receiver_symbol.",
+      "Receiver symbol is not a local/parameter/field/constant shadow in this lexical context.",
+      "The actual unique class_name resolved by the program is receiver_class,not an unrelated same-named string or filename alias.",
+      "Source class and static method are hash-bound. Missing/incorrect proof rejects before lowering.",
+      "Do not modify historical plans or relax older factory ownership checks."
+    ]
+  },
+  "cpp_includes": [
+    "scalar_views.hpp"
+  ],
+  "cpp_member_includes": [
+    "scalar_view_atoms.inc"
+  ],
+  "dependency_source_bindings": {
+    "gd_core/CoreContext.gd::_init": {
+      "cpp_method_range": {
+        "first_line": 826,
+        "last_line": 847,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "_init",
+      "method_ast_sha256": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "source": "gd_core/CoreContext.gd"
+    },
+    "gd_core/CoreRng.gd::randi_range": {
+      "cpp_method_range": {
+        "first_line": 1345,
+        "last_line": 1359,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp"
+      },
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "randi_range",
+      "method_ast_sha256": "fca1de58bdf965302fbf2770c7102deb35eebc07318dd0931d1d10fc5cce6ad5",
+      "source": "gd_core/CoreRng.gd"
+    },
+    "gd_core/CoreUtil.gd::_init": {
+      "cpp_method_range": {
+        "first_line": 1907,
+        "last_line": 1912,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "_init",
+      "method_ast_sha256": "2a2e4744da8d2ba64919eea4362e18d6ae105c2cfc4ac2eea1d68eca1f5dbf7f",
+      "source": "gd_core/CoreUtil.gd"
+    }
+  },
+  "explicitly_unsupported": [
+    "general Array/Dict literals,fields,mutations,reflection,identity or numeric mixed/Null elements",
+    "view index bindings,Array shuffle/weighted selection/engine RNG",
+    "numeric Null return accepted as0 or successful empty Array fusion",
+    "shadowed/unproven class receiver or class aliases",
+    "custom traces/RNG/hook observers outside public frozen domain"
+  ],
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "header": {
+      "path": "native_sim_cpp/static_v1/generator/scalar_views.hpp",
+      "sha256": "9932e97fb9d6f09a55ce61a3b9a3fdf21a2994190385544c7e5b3f27432ad76c"
+    },
+    "include_scope": "header globally before generated rules;member fragment inside Runtime after CoreRngRef/CoreUtilRef",
+    "path": "native_sim_cpp/static_v1/generator/scalar_view_atoms.inc",
+    "requires": [
+      "I64,F64 canonical types;CoreRngRef/CoreUtilRef;numeric::sub",
+      "same installed CoreRNG integer(lo,hi) primitive",
+      "stop(Domain::unsupported,..) for actual Null fixed-number result"
+    ],
+    "sha256": "acc0e50f4e30586630f2e0130b2b465c9b82de55ad2804e6e9285df38716dc8a"
+  },
+  "input_identity": {
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreConst.gd": {
+        "adapted": false,
+        "effective_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+        "repository_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606"
+      },
+      "gd_core/CoreContext.gd": {
+        "adapted": true,
+        "effective_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+        "repository_sha256": "02cf79c85ba5d4e50dbc4796e70c968ae96c51162b44c117da40b48aa8a46118"
+      },
+      "gd_core/CoreRng.gd": {
+        "adapted": true,
+        "effective_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+        "repository_sha256": "110661a3ac8b4a233624a144365340e763d818c7c986cf9e99b25931365c5d80"
+      },
+      "gd_core/CoreUtil.gd": {
+        "adapted": false,
+        "effective_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+        "repository_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e"
+      }
+    },
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "merge_obligations": [
+    "Do not enable the static_calls until Types/Root explicit class-receiver guard and negative shadow tests pass.",
+    "Merge only these four static calls and readonly I64 view/call bindings. Generic Array/Dict/identity/truth/index/mutation mechanisms are not prerequisites or permissions.",
+    "Keep global constexpr storage and return view by value;no initializer_list/span to a temporary.",
+    "Keep CoreRNG one-draw selection for singleton and empty-before-failure semantics. Do not optimize known singleton into no draw.",
+    "Root managed fixtures must verify element order/tags,loops,size/empty,CoreRng/CoreUtil draw state,singleton and actual-empty error;reuse old RNG primitives under same identity. No method/body/corpus acceptance from this fragment alone."
+  ],
+  "native_passed": false,
+  "pure_validation": {
+    "builtin_bindings": 2,
+    "compilation": false,
+    "consumer_forms": 4,
+    "dependency_bindings": 3,
+    "directed_checks": 17,
+    "directed_examples": [
+      {
+        "case": "Buff list exact source enum order",
+        "expected": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ]
+      },
+      {
+        "case": "Debuff list exact source enum order",
+        "expected": [
+          108,
+          109,
+          110
+        ]
+      },
+      {
+        "case": "Stacks concatenation exact Block/Buff/Debuff",
+        "expected": [
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110
+        ]
+      },
+      {
+        "case": "numStackTypes raw Int count",
+        "expected": 11
+      },
+      {
+        "case": "CoreConst actual class_name",
+        "expected": "CoreConst"
+      },
+      {
+        "case": "CoreConst unique class_name",
+        "expected": 1
+      },
+      {
+        "case": "only four static readonly calls",
+        "expected": [
+          "CoreConst.getBuffs",
+          "CoreConst.getDebuffs",
+          "CoreConst.getStacks",
+          "CoreConst.numStackTypes"
+        ]
+      },
+      {
+        "case": "no mutable append binding",
+        "expected": false
+      },
+      {
+        "case": "no numeric view index binding",
+        "expected": false
+      },
+      {
+        "case": "size rawI64 and empty Bool",
+        "expected": [
+          "i64",
+          "bool"
+        ]
+      },
+      {
+        "case": "helper singleton still one Core draw",
+        "expected": {
+          "requests": [
+            [
+              0,
+              0
+            ]
+          ],
+          "result": 101
+        }
+      },
+      {
+        "case": "seven entries retain modulo and source order",
+        "expected": {
+          "requests": [
+            [
+              0,
+              6
+            ]
+          ],
+          "result": 103
+        }
+      },
+      {
+        "case": "empty reversed draw then reject raw0",
+        "expected": {
+          "requests": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "result": "actualNull_domain_rejected"
+        }
+      },
+      {
+        "case": "empty reversed draw then reject raw1",
+        "expected": {
+          "requests": [
+            [
+              0,
+              -1
+            ]
+          ],
+          "result": "actualNull_domain_rejected"
+        }
+      },
+      {
+        "case": "readonly local alias loop integer sum",
+        "expected": 728
+      },
+      {
+        "case": "actual pick AST calls randi_range",
+        "expected": true
+      },
+      {
+        "case": "actual util AST forwards same rng method",
+        "expected": true
+      }
+    ],
+    "limitations": "Pure list/domain/Source AST checks only;static receiver guard still requires Types/Root verification. No C++ compile/Native RNG/state/FP proof or whole-kind/corpus admission.",
+    "native_calls": 0,
+    "source_bindings": 6,
+    "static_calls": 4,
+    "whole_catalog_scan": false
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Three immutable fixed I64 CoreConst enum Arrays,Int count and readonly enum-list consumers only.",
+  "source_bindings": {
+    "core_rng::pickRandomElement": {
+      "cpp_method_range": {
+        "first_line": 1360,
+        "last_line": 1365,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp"
+      },
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "pickRandomElement",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "source": "gd_core/CoreRng.gd"
+    },
+    "core_util::pickRandomElement": {
+      "cpp_method_range": {
+        "first_line": 2041,
+        "last_line": 2046,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "pickRandomElement",
+      "method_ast_sha256": "00d479f24b3096c4d3874073066964c8fb7e7572dc6a639d32886829e00cd417",
+      "source": "gd_core/CoreUtil.gd"
+    },
+    "static::CoreConst.getBuffs": {
+      "cpp_method_range": {
+        "first_line": 3061,
+        "last_line": 3064,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBuffs",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "static::CoreConst.getDebuffs": {
+      "cpp_method_range": {
+        "first_line": 3065,
+        "last_line": 3068,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getDebuffs",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "static::CoreConst.getStacks": {
+      "cpp_method_range": {
+        "first_line": 3057,
+        "last_line": 3060,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "4efa5bb5b7a42da799c28dac25a963320c05e7aacec957e9ae8a73852b1155c1",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "static::CoreConst.numStackTypes": {
+      "cpp_method_range": {
+        "first_line": 3085,
+        "last_line": 3089,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "numStackTypes",
+      "method_ast_sha256": "f4c46441ecf9b968037b73108be144e0e07103a165aa7d619a8fed6adefe4d42",
+      "source": "gd_core/CoreConst.gd"
+    }
+  },
+  "source_semantics": {
+    "iteration": "For-view uses captured length and exact source element order;no sort/dedup/shuffle. Element is immutable I64.",
+    "lifetime": "Each returned Source Array is fresh. Its identity/allocation/mutation are unobservable ONLY in the admitted readonly consumption domain. The replacement view points to inline constexpr global arrays with static lifetime,never temporary initializer_list storage.",
+    "observers": "Public frozen Native trace/draw-sequence/custom-RNG observers remain disabled,as in existing authenticated Context/RNG package.",
+    "pick": "CoreRng Array annotation does not perform extra runtime numeric conversion. Evaluate actual argument/receiver in frozen generic-call order. Call same Core integer(0,size-1) once even size1. Empty still consumes the reversed0..-1 draw,then actual Null result is rejected as unclosed fixed-I64 domain. No fake0 accepted.",
+    "tags": "All list elements and size/numStackTypes are raw Int/I64;empty is Bool. No Float/Bool element inference by value.",
+    "util": "CoreUtil.pickRandomElement forwards to its installed CoreRng,which CoreContext._init gives the same RNG. No Math/Engine/Balanced stream,extra draw/seed or event.",
+    "values": {
+      "getBuffs": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "getDebuffs": [
+        108,
+        109,
+        110
+      ],
+      "getStacks": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "numStackTypes": 11
+    }
+  },
+  "static_calls": {
+    "CoreConst.getBuffs": {
+      "args": [],
+      "cpp": "h.rule_core_const_buffs()",
+      "emits_signals": [],
+      "producer_nonempty": true,
+      "ready_effect": "readonly_no_dispatch",
+      "receiver_class": "gd_core/CoreConst.gd",
+      "receiver_symbol": "CoreConst",
+      "result": "i64_enum_view"
+    },
+    "CoreConst.getDebuffs": {
+      "args": [],
+      "cpp": "h.rule_core_const_debuffs()",
+      "emits_signals": [],
+      "producer_nonempty": true,
+      "ready_effect": "readonly_no_dispatch",
+      "receiver_class": "gd_core/CoreConst.gd",
+      "receiver_symbol": "CoreConst",
+      "result": "i64_enum_view"
+    },
+    "CoreConst.getStacks": {
+      "args": [],
+      "cpp": "h.rule_core_const_stacks()",
+      "emits_signals": [],
+      "producer_nonempty": true,
+      "ready_effect": "readonly_no_dispatch",
+      "receiver_class": "gd_core/CoreConst.gd",
+      "receiver_symbol": "CoreConst",
+      "result": "i64_enum_view"
+    },
+    "CoreConst.numStackTypes": {
+      "args": [],
+      "cpp": "h.rule_core_const_num_stack_types()",
+      "emits_signals": [],
+      "producer_nonempty": false,
+      "ready_effect": "readonly_no_dispatch",
+      "receiver_class": "gd_core/CoreConst.gd",
+      "receiver_symbol": "CoreConst",
+      "result": "i64"
+    }
+  },
+  "views": {
+    "i64_enum_view": {
+      "borrowed_static_storage": true,
+      "cpp": "static_v1::I64EnumView",
+      "element": "i64",
+      "immutable_elements": true,
+      "iteration": "snapshot_length"
+    }
+  }
+}

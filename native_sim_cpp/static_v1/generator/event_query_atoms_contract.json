@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "scope": "Closed Event.getType and fixed getParam(used,literalfalse),nonnull current-battle Event scalar domain",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "cpp_member_includes": [
+    "../generator/event_query_atoms.inc"
+  ],
+  "calls": {
+    "event::getType": {
+      "args": [],
+      "cpp": "h.rule_event_type({recv})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "event::getType": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getType",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "2a6ffda66d9711dd521b139cb72fc1b22ad40ca164d0f5d9573357dd79a3b86a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "event_query::getParam": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getParam",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    }
+  },
+  "event_used_param": {
+    "source": "gd_core/CoreEvent.gd",
+    "method": "getParam",
+    "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+    "method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13",
+    "enabled": true,
+    "cpp": "h.rule_event_used_param({recv})"
+  },
+  "implementation": {
+    "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+    "sha256": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b",
+    "closed_event_record": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+    "closed_event_record_sha256": "150148e1409e9dfb3f9515b68b6c471dd33991fac0a144bd253801d5e7b797ac"
+  },
+  "semantics": {
+    "used": "For a real Event record,used param presence selects was_used Bool;absence selects literalfalse. Null Event is rejected for fixed Bool result,not mapped to false.",
+    "type": "Sign-extend closed factory int32 Event.type to Source Int;Null Event rejected rather than successful0.",
+    "domain": "Only existing shared EventStore,closed native factory schemas and readonly params. No arbitrary EventId transport,escaped mutable params,other keys/defaults or general String getParam.",
+    "callbacks": "Agility actual admission additionally requires its seven Buff producers,post-prepare initialized dictionary and no foreign direct handler calls. This fragment alone does not prove that lifecycle."
+  },
+  "validation": {
+    "native_passed": false,
+    "timing_samples": 0
+  }
+}

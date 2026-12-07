@@ -1,0 +1,70 @@
+{
+  "status": "Root inspected all2604 final PGO DLL raw receipts and unchanged stamina1",
+  "candidate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "validation_result": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\result.json",
+    "sha256": "bf4fcd981185a4e7fc087dba00148ba2feb00200d88e58e143c478265546461d"
+  },
+  "admission": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\admission.json",
+    "sha256": "30a01673eacb0a957ed1d75b38a64d640d6f936d36ff50c2708421da3ad8a5dd"
+  },
+  "canonical_summary": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\canonical\\summary.json",
+    "sha256": "873d60f8a2c753d950ac6f1957094bdb20cd8b405c6f33532052740762c7c15f"
+  },
+  "new_canonical_receipts": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\canonical_records.json",
+    "sha256": "ab535502845698f7bccb14d2ba957ebcdbeaff60d283c06fdf2c13a25cd25edc"
+  },
+  "canonical_receipts": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\original2604_union_records.json",
+    "sha256": "1de433bf77dc231a6375db7fcf68990503bf4edaecd7aee7f0d6c26dc38e789a"
+  },
+  "segmented_resume": true,
+  "new_originals_checked": 2593,
+  "reused_originals_checked": 11,
+  "paused_prefix_input_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_paused_prefix_input_delta.json",
+    "sha256": "85cbf19975924823e9016fc6e57b0cc34bc5e92b2ca4afba82303af1e62b156f"
+  },
+  "passed_originals": 2604,
+  "raw_event_rows": 3076132,
+  "directed_stamina": {
+    "name": "stamina",
+    "count": 1,
+    "summary": {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\stamina\\summary.json",
+      "sha256": "8331dcef0eac98fa9e109bd54003a8572a80bbdc6b7f45b0d773acb2ee7dbce2"
+    },
+    "record": {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\stamina\\rainbow360_opponent36_book37_existing_geometry.json",
+      "sha256": "83133b6c21dab3794fb593fb3c2a124365b1801af9cf04360c51258d2df7f3d5"
+    }
+  },
+  "source_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_source_root_review.json",
+    "sha256": "2005d6a9aafe2dba8147e94d3b312765689882e96da00a4e99cfa1d6a972f64b"
+  },
+  "independent_source_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_source.json",
+    "sha256": "1efbc14fa68be8a59ed9cff91bb36c71a6ebe09b7a3d1fda32f78878d85d540f"
+  },
+  "independent_validation_driver_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_resume_driver.json",
+    "sha256": "690087e101f23d7d041c1ac3a0131841078ed0ad773fc2741e7f98c52a2d912d"
+  },
+  "final_pgo_build": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\build_receipt.json",
+    "sha256": "7f3373a27ca016897b3bab45066d9b515fe44ea9982fd5f5dcf22b5804b12d27"
+  },
+  "all_400B_raw_origins_sixphase_assembly_passed": true,
+  "full2604": true,
+  "final_pgo_lto": true,
+  "performance_acceptance": false,
+  "timing_samples": 0,
+  "scope": "Exact frozen2604 originals and directed stamina only;not all unknown inputs or all mutable private state. Chess pieces cannot carry gems."
+}

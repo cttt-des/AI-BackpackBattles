@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "scope": "CoreCharacter I64 Buff-key lookup and CoreBuff.changeResistStacks with original I64/F64 amount;no new Buff lifecycle",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/resist_stack_atoms.inc"
+  ],
+  "calls": {
+    "character::changeResistStacks": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_character_change_resist_stacks({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_character_change_resist_stacks({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ]
+  },
+  "source_bindings": {
+    "character::changeResistStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "changeResistStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "1a6d0189c96549fe184bfab5b29f5d820d8f1d692abc2cd74b65b338c3d7f0b9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "resist_stacks::CoreBuff.changeResistStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "changeResistStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "cccd44ac8ca7f763f3ee8389e3b7620fd26fd781ee1dd1ade237f559314b20fb",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ]
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/resist_stack_atoms.inc",
+    "sha256": "3ced1c2e4463e598e3279225955d05be30b8107b5b0800fe49ab3257111d9e13"
+  },
+  "source_semantics": {
+    "lookup": "NoEntity Character or missing I64 buff dictionary key yields a void no-op,after caller operands were evaluated. Only100..110 have installed Buff objects.",
+    "update": "resistStacks is annotated Int. Preserve original amount promotion in add,then max(Int0,sum),then Int assignment;no eager truncation,finite check,upper cap,snapshot,signals or RNG.",
+    "state": "Existing battle_state Buff.resist_stacks and shared Buff consumers/reset are reused;no second mutable value.",
+    "key_domain": "I64 dictionary keys only;Float/Null/non-numeric keys and amount types are not admitted."
+  },
+  "native_validation": {
+    "compiled": false,
+    "battle_acceptance": false,
+    "timing_samples": 0
+  }
+}

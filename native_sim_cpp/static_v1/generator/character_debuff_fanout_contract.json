@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "scope": "Exact shared CoreItem.connectToCharacterDebuffs literal callback fanout108..110. Initial actual consumers DivinePotion134/StrongDivinePotion450;no genericString/Event/Runtime or handwrittenleaf.",
+  "literal_callback_fanouts": {
+    "gd_core/CoreItem.gd::connectToCharacterDebuffs": {
+      "source_method": "gd_core/CoreItem.gd::connectToCharacterDebuffs",
+      "ordered_types": [
+        108,
+        109,
+        110
+      ],
+      "ordered_signals": [
+        "character_poison_changed",
+        "character_blind_changed",
+        "character_cold_changed"
+      ],
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "getter_entry": "character",
+      "execution_domain": "prepare_nonnull_signal_owner",
+      "phase": "after_setup",
+      "forbidden_during_ready": true,
+      "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+          "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+        }
+      ]
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::connectToCharacterDebuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToCharacterDebuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "155cbd82bf902e611f83b808ff970cc10f0521d3f38860fc87cdafe9b6068e9e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    },
+    "character_debuff_fanout_dependency::gd_core/CoreConst.gd::getDebuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getDebuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    },
+    "character_debuff_fanout_dependency::gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    },
+    "gd_core_items/Potion.gd::consumePotion": {
+      "source": "gd_core_items/Potion.gd",
+      "method": "consumePotion",
+      "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+      "method_ast_sha256": "8c14c69096d68b3ccd7fed48762ebdb9236026a8185a6832c8ea4c607eb1b716",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "consumePotion",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withActivate",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": true
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ],
+      "cpp_function": {
+        "marker": "gd::GdVal Gd__gd_core_items__Potion::fn_consumePotion(",
+        "function_sha256": "df54018c078a7116f42c7e47465d384ea1baaeef81c18542d14e1e5bd3aa9bfb"
+      },
+      "scope": "Full real Potion.consumePotion Body remains generated. Event parameter is genuinely forwarded to triggerPotion;defaultNull typed as no_event by existing parameter_prologue,not unused_literal_null_formals. Bool annotation and defaulttrue retain original coercion/order."
+    }
+  },
+  "helper_signatures": {
+    "gd_core_items/Potion.gd::consumePotion": {
+      "args": [
+        "event",
+        "bool"
+      ],
+      "result": "void"
+    }
+  }
+}

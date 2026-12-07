@@ -1,0 +1,16 @@
+{
+  "status": "Root and independent raw-window recomputation agree;requested AB complete",
+  "result": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_AB_user_result.json",
+    "sha256": "ba658a18e50dae9eb0ae403103914d604629d8d98d9312bfda403a4123bafbd1"
+  },
+  "independent_result_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_ab_full200_result.json",
+    "sha256": "6924a164a5f58b23d383d3243aa717b1b079c6612a11efa0672e26eb21cb772f"
+  },
+  "AA_calibrated": false,
+  "user_authorized_gate_override": true,
+  "all_samples_retained": true,
+  "production_replaced": false,
+  "native_work_remaining": false
+}

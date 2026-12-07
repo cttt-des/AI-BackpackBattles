@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "scope": "Actual IntArray pick result I64|Null and exact I64 equality/first erase only",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_includes": [
+    "../generator/nullable_i64.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/array_choice_atoms.inc"
+  ],
+  "nullable_i64_choice": {
+    "enabled": true,
+    "scope": "int_array_pick_i64_equality_erase_only",
+    "header": {
+      "path": "native_sim_cpp/static_v1/generator/nullable_i64.hpp",
+      "sha256": "3a8bf8dbafb71c10c4187090b9040155a70f65b8152650e06c611a235cd6ae4e"
+    },
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      }
+    ]
+  },
+  "calls": {
+    "core_rng::pickRandomElement": {
+      "args": [
+        "i64_array"
+      ],
+      "result": "i64_choice",
+      "cpp": "h.rule_core_random_i64_choice({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "core_util::pickRandomElement": {
+      "args": [
+        "i64_array"
+      ],
+      "result": "i64_choice",
+      "cpp": "h.rule_util_random_i64_choice({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "core_rng::pickRandomElement": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "pickRandomElement",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "array",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1360,
+        "last_line": 1365,
+        "body_sha256": "5ea71ad8d74d2932498a50be9983544a8f1c34a4cc4a92f02328f7fd8a04b1c2"
+      }
+    },
+    "core_util::pickRandomElement": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "00d479f24b3096c4d3874073066964c8fb7e7572dc6a639d32886829e00cd417",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "pickRandomElement",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "array",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 2041,
+        "last_line": 2046,
+        "body_sha256": "d79e3cea4f1a0d3078670d52abae6da2ddee7e7f6ad4c8395a7fcb20063606f7"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreRng.gd::randi_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "randi_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "fca1de58bdf965302fbf2770c7102deb35eebc07318dd0931d1d10fc5cce6ad5",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "randi_range",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "from",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "to",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "tag",
+            "type_ann": "String",
+            "default": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "randi_range"
+            }
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1345,
+        "last_line": 1359,
+        "body_sha256": "f1dff568df761717cc45b5438f825fb7a21d0e3502b17ab1249f339d0d54b3bf"
+      }
+    },
+    "gd_core/CoreUtil.gd::_init": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "_init",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "2a2e4744da8d2ba64919eea4362e18d6ae105c2cfc4ac2eea1d68eca1f5dbf7f",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_init",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_rng",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 1907,
+        "last_line": 1912,
+        "body_sha256": "3f3fd315bd6293603e121b2c2ed26902e705eacecbda09ca3b2d2472dd85320b"
+      }
+    },
+    "gd_core/CoreContext.gd::_init": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "_init",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_init",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_seed",
+            "type_ann": "int",
+            "default": {
+              "node": "LitExpr",
+              "kind": "int",
+              "val": 0
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "_hooks",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 826,
+        "last_line": 847,
+        "body_sha256": "76e4fef526d7eea9c4aa408eedcaec7b9cf46521022471dd436576721ba38143"
+      }
+    }
+  },
+  "builtin_source_bindings": {
+    "i64_choice::equal_i64": {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "source": "gd_eq Int/Int exact;Null/Int unequal. No as_float projection."
+    },
+    "i64_array::erase(i64_choice)": {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "source": "GdArr::erase_val905 -> find_val/gd_eq -> remove_at;Null never equals an Int. Preserve first erase/live tail."
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/array_choice_atoms.inc",
+    "sha256": "9cebd8f424407324210d068c691c974f3f154f2e3eb1efbcf77060822dd5c2a2",
+    "requires": [
+      "existing rule_core_rng_randi_range exact Core stream",
+      "existing IntArray at/erase and rule_array_status",
+      "typed_arrays enabled and Source/header-authenticated nullable_i64_choice feature"
+    ]
+  },
+  "source_semantics": {
+    "producer": "Unconditional exact Core randi_range(Int0,Array.size-Int1) then live Array index. Empty nonnull Array calls0..-1 once;Null IntArray calls0..0 once after source Null arithmetic/Int annotation. Singleton also draws once. Full I64 element bits never cross F64.",
+    "util": "Actual CoreUtil forwards to the CoreRng installed by CoreContext._init;not an independent modulo or RNG stream.",
+    "representation": "I64Choice{I64 value,bool present}. Present0 is distinct from Null. Numeric domain contains no Float/Bool elements;the only missing Array result is real Null.",
+    "comparison": "Only choice==I64 / I64==choice and !=,exact signed64 equality. Absent choice compares unequal to EVERY Int,including0. Choice-vs-Float/Bool/choice/Null,truth,ordering,casts,arithmetic and scalar-field storage are not opened.",
+    "erase": "IntArray.erase(choice) ignores absent Null after evaluating actual arguments/receiver in original order. Present forwards to existing erase_first;no replacement array,clear,tail clearing or alias break. Existing erase(I64) remains unchanged.",
+    "literal_null_overload": "Do not add another pickRandomElement[null] overload:the existing nullable Item family owns that syntactic selector. This package accepts an IntArray handle whose real node may beNull;there is no return-type-only overload selection.",
+    "evaluation": "Existing nonempty AttrCall ANF keeps arguments before receiver;no helper result cache or source class nonempty invariant is used. RNG/array methods do not emit Bus signals in the authenticated trace-off domain."
+  },
+  "merge_obligations": [
+    "Merge nullable_i64_choice policy and global/member includes,then append one i64_array result-choice form to each existing pick family without replacing enum/Item forms.",
+    "Typed_pass carries the fixed choice/I64 equality and choice erase builtin. Keep ordinary i64_array erase[I64] contract. No compile_rules.py or field/NUMERIC union change is required.",
+    "Header and frozen CPP source authentication is mandatory at normalize_contract;Root source snapshot must include new header/fragment/typed_pass.",
+    "Any additional consumer domain must stay Unsupported. This is a general empty-safe chain,not a Flute/PowerPuppy nonempty special case."
+  ],
+  "actual_method_probes_planned": [
+    "gd_core_items/Flute.gd::doCooldownEffect",
+    "gd_core_items/Exclusive/ArmoredPowerPuppy.gd -> PowerPuppy.doCooldownEffect"
+  ],
+  "validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_codegen_scan": false,
+    "status": "pure_checks_passed",
+    "python_unittests": 23,
+    "python_unittests_seconds": 1.044,
+    "actual_method_probes": [
+      {
+        "leaf": "gd_core_items/Flute.gd",
+        "owner": "gd_core_items/Flute.gd",
+        "method": "doCooldownEffect",
+        "result": "void",
+        "source_method_ast_sha256": "05ef2b7f2cfbe6937f2de184451192a0b178f21fc960fd13517affdd775d75b2"
+      },
+      {
+        "leaf": "gd_core_items/Exclusive/ArmoredPowerPuppy.gd",
+        "owner": "gd_core_items/Exclusive/PowerPuppy.gd",
+        "method": "doCooldownEffect",
+        "result": "void",
+        "source_method_ast_sha256": "8281ef5ab6f110566ad079813d4083f370b2e74c067ffeffe4cbc89b6904d82e"
+      }
+    ],
+    "CXX_component_tests": "native_sim_cpp/static_v1/tests/nullable_i64_tests.cpp (written,not executed)"
+  },
+  "compiler_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+    "sha256": "b582c3c26bace23dc6210b63e41dec00b712be7d514b1ba3cbcf97712776ae63",
+    "changes": [
+      "gated i64_choice CPP type with header/DLL/emitter/frozen source authentication",
+      "choice vs I64 exact ==/!= only",
+      "fixed i64_array.erase(choice) preserving existing I64 erase",
+      "NUMERIC/IDENTITIES/field storage unchanged"
+    ]
+  }
+}

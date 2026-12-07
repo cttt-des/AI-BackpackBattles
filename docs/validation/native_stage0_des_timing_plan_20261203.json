@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "plan_id": "stage0_DES_timing_20261203_v1",
+  "status": "frozen_specification_not_run",
+  "scope": "Independent B-conditions calibration followed by the frozen five performance comparisons. Not an inherited A calibration, statistics replacement, publication or Phase0 acceptance.",
+  "helper_path": "tools/stage0_benchmark.py",
+  "helper_sha256": "49b4f458bbb81aca495339aaa0a3457f2c3fe862f5a421d41b671a2032cbe883",
+  "helper_dependencies_plan_sha256": "79c8ea341bf697eeafa41d0dbbbfb2b6d64e44e248fa2b41878ed15c5cb25468",
+  "statistics_path": "tools/stage0_statistics.py",
+  "statistics_sha256": "988c4da1cd2ab116f3ae97415fb73e6cd1d79f4a53e7e6fa02e7b32d5b8322c0",
+  "statistical_plan_path": "docs/validation/native_stage0_statistical_plan_20261203.json",
+  "statistical_plan_sha256": "8bc2746d33e775fb06ff01c8eaf498015de77905a545f15a93f60dc4169e1bbd",
+  "input": {
+    "fixture_path": "output/_v1110/track3_stage0/run1519_r11.json",
+    "fixture_sha256": "0378b8b248abb5751f6052e6b42859ea4e50a1fe9fca90a4b76254dbdee67f48",
+    "abi_path": "output/_v1110/track3_stage0/abi.json",
+    "abi_sha256": "65fe3095cddd791d3d5b2b28be1e421315a8a9238b2f6f08d0e7de67fcca72e8",
+    "batch_size": 256,
+    "seed_source": "First256 seeds of the hash-bound statistical plan, one complete256 block. Same exact native packed buffers/options as A, including training dummy order backing[0] with logical count0. Only health scalars/seed differ; no replay injection or geometry/item changes.",
+    "variants": ["mirror_170_170", "player136_opponent204", "player204_opponent136"],
+    "fresh_work": "Every input calls fresh copy_scene+assemble+complete natural combat+400B extract. Reuse allocation only; no assembled-state/result caching. Required logical counters and all enabled compact encoding/buffer growth/whole-batch native digest sink are inside native intervals. Input preparation, result/sink validation and disk outside native interval; export disk cost separately."
+  },
+  "conditions": {
+    "A_off": {"mode": 0, "emit_events": 0},
+    "B1_on": {"mode": 1, "emit_events": 1},
+    "B1_off": {"mode": 1, "emit_events": 0},
+    "B2_on": {"mode": 2, "emit_events": 1},
+    "B2_off": {"mode": 2, "emit_events": 0}
+  },
+  "comparisons": {
+    "A_over_B1_events_on": ["A_off", "B1_on"],
+    "A_over_B2_events_on": ["A_off", "B2_on"],
+    "B1_on_over_off": ["B1_on", "B1_off"],
+    "B2_on_over_off": ["B2_on", "B2_off"],
+    "B2_over_B1_events_on": ["B2_on", "B1_on"]
+  },
+  "abi": {
+    "call": "int32 stage0_run_batch(const PackedSide*,const PackedSide*,const BattleOptions*,BattleResult*,int32 n,int32 mode,int32 emit_events),cdecl ctypes.CDLL,x64LE",
+    "success": "Exactly256; negative/other result is failure, never a loss.",
+    "sink": "uint64 stage0_batch_log_digest(),stage0_batch_log_bytes(),stage0_batch_log_events(). CRC32C noncryptographic native whole-batch sink consumes every battle's complete encoded bytes; batch reset, ordered boundaries included; events off has no encoded bytes/byte scan. Getters outside timing; whole sink work inside run_batch. Sink is consumption evidence, not event fidelity proof.",
+    "identity": "One final candidate DLL per worker, mapped filename+SHA checked before/after; explicit ctypes signatures; no baseline DLL load. Pointer ABI/layout/padding copied from unchanged A pure helpers. Hash-bound strict gate separately validates full event semantics/business state/RNG/FP on/off, not inferred from400B."
+  },
+  "prerequisites": {
+    "before_any_native_timing": ["strict_A", "B_deterministic", "B_log_fidelity", "source_audit", "full_statistics"],
+    "statistics": "Complete393216 rows=32768x3variantsx4modes, actual stage0_statistics.evaluate report bound by path/SHA and candidate identity. Strict A/v063 bytes and all metrics required by reader; both B1/B2 statistical_gate_passed, all intervals equivalent and positive mechanism coverage. No partial/short batch substitutes.",
+    "B_log_fidelity": "First256x3variantsx2B modes,1536 on/off pairs: canonical400B result, complete business state, core/math RNG, MXCSR flags/control exactly equal; every compact event decode/reencode logical fields and numeric bits exact. Real selected dispatcher/reentry/threshold deterministic fixtures pass separately.",
+    "route_stop": "Incomplete/malformed prerequisites block execution. Valid rejected statistics produce route_stop_statistics with zero AA/AB timing. B1 rejection stops DES; B2-only rejection stops this full-five-comparison timing scope and continuous comparator without claiming B1 was statistically rejected. No performance sample collected before all prerequisites and full AA pass."
+  },
+  "protocol": {
+    "stages": ["aa", "ab"],
+    "sessions": 2,
+    "pairs_per_session": 6,
+    "passes_per_pair": 2,
+    "arms_per_window": 4,
+    "schedule_seed": 2026120303,
+    "worker_warmup_full_rounds": 1,
+    "global_warmup_seconds_per_session": 120,
+    "global_warmup_max_calls_per_session": 4096,
+    "ordering": "Each session creation order3 AB/3 BA, seeded shuffle. Each pass seeded shuffle of all15 cells; each cell exactly onceABBA and onceBAAB across2 passes. Two fresh persistent processes per pair, each can execute all5 conditions; only one native call at a time. Separate12fresh pairs in AA and AB.",
+    "AA": "For each five-condition/three-variant cell, both workers execute identical mode/emit. All30 CPU/wall AA cells must pass workflow envelope. Do not inherit prior A samples or subtract AA point.",
+    "sessions_and_heat": "AA group0:120s shared whole-condition heat then6pairs; AA group1:120s shared heat then6pairs; analyze complete AA. If passed, immediately AB group0 six new pairs thenAB group1 six new pairs, continuing same serial scope. Each AB worker still receives full fixed condition/variant warmup. The two120s periods heat the common final binary/machine and are shared across stages; no extra120s or idle session restart.",
+    "estimate": "Unchanged A pair_cost: actual midpoint log-linear outer interpolation for each4arm window; average inner/outer, sum per-label costs over2passes for each cell/pair. Ratio numerator/denominator as comparisons map. Twelve process-pair estimates, not seed/block pseudo-replication; no trimming, retries, top-up or favorable interval selection.",
+    "normalization": "Per label/cell/pair executes1024 battles; summed interpolated cost is512 battle-equivalent. Ratios unchanged; throughput must divide by512 equivalent, not1024.",
+    "clocks": "Process CPU time_ns,perf_counter_ns around run_batch only,QueryThreadCycleTime auxiliary. Every individual256-battle interval positive or freeze-stop; no batch retuning. Whole-scope CPU budget also counts coordinator and worker preparation/analysis CPU.",
+    "measured_calls_per_stage": 1440,
+    "measured_battles_both_stages": 737280,
+    "worker_processes_both_stages": 48,
+    "worker_warmup_calls_per_worker": 15,
+    "worker_warmup_battles_both_stages": 184320,
+    "fixed_battles_both_stages": 921600,
+    "global_warmup_seconds_total": 240,
+    "global_warmup_max_calls_total": 8192
+  },
+  "aa_gate": {
+    "abs_pooled_median_pct": {"cpu_s": 1.0, "wall_s": 1.0},
+    "abs_session_median_pct": {"cpu_s": 1.5, "wall_s": 2.0},
+    "max_block95_halfwidth_pct": {"cpu_s": 2.0, "wall_s": 2.5},
+    "bootstrap_blocks": [2, 3],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 2026120304,
+    "bootstrap_order_indices": [250, 9749],
+    "method": "Same A pure circular moving-block bootstrap helper, independently within two6-pair sessions; both block2/3 intervals contain0 and halfwidth bounds, all five mode/emit conditions x3variants CPU/wall. Cycles auxiliary."
+  },
+  "performance": {
+    "delegate": "Unchanged stage0_statistics.performance_gate and frozen statistical performance definition",
+    "minimum_des_increment": 1.2,
+    "maximum_logging_overhead": 0.1,
+    "family_alpha": 0.05,
+    "cells": 30,
+    "independent_pairs": 12,
+    "median_ci": "Exact binomial-order at alpha=.05/30 per cell gives min/max rank1,coverage>=.99951171875; process-pair independence/common-median assumptions. No intervals over within-worker fights.",
+    "thresholds": "Every variant CPU/wall A/B1on andA/B2on lowerCI>=1.2; B1on/off andB2on/off upperCI<=1.1; B2on/B1on descriptive with no direction threshold. No pooled rescue; B1 fail stops DES route,B2-only fail rejects continuous comparator while preserving separately passing B1. Phase0 accepted remainsfalse."
+  },
+  "resources": {
+    "managed_temp_root": "D:/CodexNativeBuilds/work",
+    "logical_cpu": 6,
+    "smt_sibling": 7,
+    "priority": "BelowNormal",
+    "native_compute_workers": 1,
+    "maximum_resident_workers": 2,
+    "total_wall_seconds_hard_cap": 1800,
+    "total_cpu_seconds_hard_cap": 1800,
+    "stop_margin_seconds": 2,
+    "maximum_worker_private_bytes": 1073741824,
+    "minimum_available_memory_bytes": 2147483648,
+    "total_new_evidence_max_bytes": 268435456,
+    "policy": "Authenticated existing managed launcher only; ROOT serializes experiments, no compilation/other native work. CheckCPU6/SMT7 topology,affinity/priority and RAM/disk. Monitor whole-scope CPU/wall with fixed2s cleanup reserve; any cap/worker/identity/input/result/sink/nonnatural/quantization failure aborts and retains all raw rows. No adaptive batch/pass/warmup, recalibration, resume or selective backend sampling."
+  }
+}

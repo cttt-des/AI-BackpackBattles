@@ -1,0 +1,164 @@
+{
+  "views": {
+    "ring_param_key": {
+      "cpp": "static_v1::ring_params::Key"
+    }
+  },
+  "helper_signatures": {
+    "gd_core_items/Exclusive/MagicRing.gd::getScaledParam": {
+      "args": [
+        "ring_param_key",
+        "f64"
+      ],
+      "result": "f64"
+    }
+  },
+  "cpp_includes": [
+    "ring_param_key.hpp"
+  ],
+  "cpp_member_includes": [
+    "ring_param_atoms.inc"
+  ],
+  "native_passed": false,
+  "automatic_admission": false,
+  "required_effect_attributes": {
+    "stackType": {
+      "type": "i64",
+      "source_field": "gd_core_items/Exclusive/MagicRing.gd::RingEffect::stackType"
+    },
+    "triggerType": {
+      "type": "i64",
+      "source_field": "gd_core_items/Exclusive/MagicRing.gd::RingEffect::triggerType"
+    }
+  },
+  "integration": "Root merges actual effect_ref attributes first,then recomputes ring_param_keys=ring_param_policy.make_policy(program,merged_contract). Current manifest records absent effect attributes and is deliberately invalid once real attributes are added until this explicit step. SessionLowerer._expr pre-super lower+post-super authorize;no calls binding for getScaledParam.",
+  "ring_param_keys": {
+    "enabled": true,
+    "domain": "exact_magic_ring_fourteen_raw_parameter_identities",
+    "actual_sources_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "nodes": {
+      "stack": "ed16d13ced5fc1d39a9bd2ab9a32cc9d36ffca91336505503c75be5dc8c6bb27",
+      "scale": "a74865b5653a0a472a7a36d7cc51982a9a9bb75d0994b1d3190e58ba8aa742e9",
+      "scale_get": "6935c41f93a95f076dfc1726d44c003dfbad4ea6f60e75fde2e5e15a08eb0f8f",
+      "helper_get": "478a9cfffead60686c3ccf8afee24ae34daccef4c3bb840dd05aa558e42635ae",
+      "consumer": "e678b46ca371b747468ecd7265e6479fd42bbad4fa577ff4f05f0a182151d7f2",
+      "stack_local": "febad268e45b171e382544ad0d13f2d62b67f17ae332f750a8c7ea86c77af169",
+      "helper_local": "febad268e45b171e382544ad0d13f2d62b67f17ae332f750a8c7ea86c77af169"
+    },
+    "methods": {
+      "gd_core_items/Exclusive/MagicRing.gd::giveStacksFromEffect": "85dd51cfa5fbd2c98d6a0bcaa7961b76fea8ea99c496830b8e436561c07b9ddd",
+      "gd_core_items/Exclusive/MagicRing.gd::getScaledParam": "0c1cc48e09005c554a04a2e0335cbfa2354076992e7d637caa23251aa83a8f39",
+      "gd_core_items/Exclusive/MagicRing.gd::randEffects": "e299c759d5a475f94a023f2cc3830653afceb4a5dd0eb345847880ae386fffd9",
+      "gd_core_items/Exclusive/MagicRing.gd::setCraftedEffects": "ddd6ac36ff2af19421789589a295c94df16edaecd5e090bb1fc5dff9016e3623",
+      "gd_core/CoreItem.gd::getP": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87",
+      "gd_core/CoreItemData.gd::getP": "3bb7252e9629c98b46b9d755d999e5c079723310cd8928ad9fb917d2e84fc8b1",
+      "gd_core/CoreContext.gd::_init": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "gd_core/CoreUtil.gd::invertDictionary": "4f397c091675f78eef3d1af4c2cd9295afaff7fbe19636efb0834feddb150095"
+    },
+    "inner_fields": {
+      "stackType": "af701a3c98c506d3efa5e0f43c5c4d727161e40819f01d35238bbfc59556d5dd",
+      "triggerType": "964a218e15b1e9ccfc43226ac221380c9462efefa4be83cb9c1e5c33b4c33315"
+    },
+    "stack_mappings": [
+      [
+        101,
+        "Lucky",
+        "lucky"
+      ],
+      [
+        102,
+        "Regeneration",
+        "regeneration"
+      ],
+      [
+        103,
+        "Vampirism",
+        "vampirism"
+      ],
+      [
+        104,
+        "Spikes",
+        "spikes"
+      ],
+      [
+        105,
+        "Mana",
+        "mana"
+      ],
+      [
+        106,
+        "Empower",
+        "empower"
+      ],
+      [
+        107,
+        "Heat",
+        "heat"
+      ],
+      [
+        108,
+        "Poison",
+        "poison"
+      ],
+      [
+        109,
+        "Blind",
+        "blind"
+      ],
+      [
+        110,
+        "Cold",
+        "cold"
+      ]
+    ],
+    "scale_suffixes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "helper_signature": {
+      "args": [
+        "ring_param_key",
+        "f64"
+      ],
+      "result": "f64"
+    },
+    "effect_attributes": {
+      "stackType": null,
+      "triggerType": null
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/ring_param_key.hpp",
+        "sha256": "785e6cb84d549ddc83cc7c4ba17be9a1aff40519c7adc1fcb60bad0f43b50be2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/ring_param_atoms.inc",
+        "sha256": "911c27a9f26766655ee80fb8cbd12e514305887957f374a61e7653e5e1bffa42"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+        "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      }
+    ],
+    "proof": "Only MagicRing kinds273/459 actual Source. Ten ASCII enum names101..110 map to their lowercase raw getP names;Block100 and all unknown values reject. Source triggerType+Int1 remains generated before the finite scale1..4 identity. Opaque keys pass only the exact String-annotated getScaledParam helper;its getP,Float multiply and round remain Source IR. No generic String,mutable params,Null key,numeric/identity coercion,container or handwritten leaf."
+  }
+}

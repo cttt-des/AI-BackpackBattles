@@ -1,6 +1,6 @@
 # Backpack Battles AI（背包乱斗 AI）
 
-面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.6.3**，战斗内核面向游戏 **1.1.10**。
+面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.0**，战斗内核面向游戏 **1.1.10**。
 
 ## 原版解包源码在哪里
 
@@ -13,7 +13,7 @@
 | `oracle/` | **1.1.9** 插桩工程；旧录制、资源提取与对照使用 |
 | `output/_v1110/decompiled/` | 本机兼容目录链接，指向 `decompiled_full/`；沿用旧路径的 1.1.10 工具仍可运行 |
 | `output/_v1110/oracle_project/` | 本机恢复的 1.1.10 录制工程，包含插桩；与解包快照分别维护 |
-| `output/_v1110/sim_native/native_sim_cpp/` | 本机历史实验树，不进入 Git；稳定源码见 `native_sim_cpp/versions/1.1.10/` |
+| `output/_v1110/sim_native/native_sim_cpp/` | 本机历史实验树，不进入 Git；当前静态源码见 `native_sim_cpp/static_v1/`，历史动态源码见 `native_sim_cpp/versions/1.1.10/` |
 
 **来源边界：**1.1.10 快照来自本机已安装、带用户插件的游戏，Steam build 为 `26640819`。来源清单记录 `steam_depot_match=false`，因此不能将它称作经过 Steam depot 哈希认证的无插件原包。原 EXE/PCK 哈希、脚本解密数量和插件说明见 [1.1.10 来源清单](docs/decompiled_source_manifest_1.1.10.json)。这里的“当前”指本项目已核实的本地版本。
 
@@ -44,7 +44,7 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 模块 | 入口 | 状态与适用范围 |
 |---|---|---|
-| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.6.3，1.1.10 C++ 内核；支持单场、固定种子、批量胜率与结果 JSON |
+| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.0，1.1.10 C++ 内核；支持单场、固定种子、批量胜率与结果 JSON |
 | 自动游玩 | `launcher.py`、`core/`、`gui/` | 游戏状态读取、启发式操作与桌面面板；升级游戏后需复核内存布局 |
 | 真实战报导出 | `combatlog_exporter.py` | 从运行中游戏读取事件和阵容，输出游戏格式战报与 JSON |
 | 对局操作记录 | `core/recorder.py`、`core/store.py`、`tools/corpus_*.py` | 记录并折叠买卖、刷新、锁定、合成与开战状态 |
@@ -52,24 +52,23 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 | 摆盘搜索与训练 | `trainer/` | 合法性检查、随机种子共用评估、搜索、学习预筛和分层实验，仍在研究阶段 |
 | 旧模拟器 | `simulator/`、`gd_core*`、`native_sim_cpp/` | 保留旧 Python/GDScript/Cython 管线；与新版原生运行时各有版本和输入 |
 
-当前 1.1.10 原生内核的既有验收为基准 **914/914**、扩展 **1690/1690**，共 **2604/2604** 场逐事件一致，涵盖顺序、数值、因果链接、物品与宝石来源、胜负和自然终局。
+当前静态内核覆盖全部 **519 种物品**的规则实现，最终 PGO+LTO DLL 完成 **2604/2604** 场严格逐事件验证（914 基线、1690 扩展），同时核对完整事件与归因、六阶段 RNG/FP 快照、400B 结果和自然终局。另通过 800 场 PGO 训练与 800 场最终差分及定向 stamina 检查。
 
-该结论针对冻结阵容、初态和已观测宿主 RNG 边界重放；参照主要来自恢复工程运行于复制的发行版 EXE，扩展中保留 785 场 Godot 3.6 录制。新增版本、机制和场景仍需对应语料验证。无录制批量模拟使用固定启动模型，已有单场、单线程和双线程确定性检查。**v0.6.3 重新验证全部 2,604 场逐事件门禁、real200（174,920 事件）、training600、714 文件生成重放及 EXE/wheel/运行时 ZIP 清单自测。**
+该结论针对冻结输入和已观测宿主边界，不是对任意未知输入的形式证明。棋子没有宝石槽；撤回的非法棋子镶宝石实验不计入覆盖。当前批量接口保留 `workers` 参数，但内核串行执行，不提供多线程加速承诺。
 
-[稳定内核逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [修复与验收记录](docs/战斗触发与时序四方对齐计划.md) · [优化经验与当前结论](docs/C++模拟器优化经验总结.md)
+[静态内核发布证据](docs/validation/native_static519_release.json) · [稳定内核逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [优化经验与当前结论](docs/C++模拟器优化经验总结.md)
 
-历史“1690 场三方对齐”指旧管线的 914 基线加 776 扩样；新版的 2604 场是 914 基线加 1690 扩展，阅读报告时请核对口径。
+历史“1690 场三方对齐”指旧管线的 914 基线加 776 扩样；新版的 2604 场是 914 基线加 1690 扩展。
 
-## v0.6.3 稳定版
+## v0.7.0 静态内核
 
-本版正式发布合入 **`v3_pgo` + Step 2.2** 优化的 1.1.10 PGO+LTO 内核，DLL SHA-256 为 `3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5`：
-- **核心改动**：在继承 `v3_pgo`（相对原 v0.6.2 CEA 12 对校准 CPU 降低 **+20.52%**）的基础上，完成 Step 2.2b 非 FP 降阶（去 TLS / 去 RTTI `meta()`、AST 非覆写 6,300 处自调用去虚化与 90 处静态枚举折叠、`CoreEvent` 按需参数物化与插入序保持、受逃逸保护的 `CoreEventBus` 信号缓存、`CoreCharacter` Buff 槽位直索引、`CoreItem::fn_getGemsNoNull` 直接扫描及无害 `CoreHooks` 早退剪枝），经 `codex-worker` 独立审查闭环全部 P1/P2 问题。
-- **校准收益**：12 对独立进程 ABBA/BAAB（固定真实 200 场）相对 `v3_pgo`（`d9dad837`）CPU 中位耗时再降 **+13.27%**（95% 区间 `[12.66%, 14.11%]`）、墙钟 **+12.58%**、周期 **+12.28%**（`credible_common_improvement=true`）；配对回放速率 CPU 中位 **263.73 场/秒**（极值 190.51 ~ 316.49，同批 `v3_pgo` 中位 231.07 场/秒）。
-- **源码可重放**：`native_sim_cpp/generation/1.1.10/` 已同步更新至 `v0.6.3` 配方并通过 714/714 逐字节重放与负向拒绝自检；另通过 `step2_2a_forward_port.py` 验证机械生成 pass 前移可将 `postgen/` 体积缩减约 75.4%。
+本版发布 Phase 1 全 519 物品静态内核，DLL SHA-256 为 `9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912`。类型化规则、状态存储、目录与运行时分别维护在 `native_sim_cpp/static_v1/`；191 个 C++ 构建输入按逐文件 SHA 冻结。生成器从版本固定的原始脚本生成规则，未知语义拒绝生成。
 
-详情见 [发布说明](docs/release_v0.6.3.md)、[统一优化总结](docs/C++模拟器优化经验总结.md) 和 [Step 2.2 与 v0.6.3 优化记录](docs/archive/simulator/C++模拟器Step2_2与v0.6.3优化记录_2026-12-02.md)。
+相对 v0.6.3，在固定真实 200 场、12 对独立进程的 A/B 中，CPU 中位加速 **2.85 倍**（耗时降低 **64.91%**），墙钟中位加速 **2.88 倍**。**此前 A/A 校准未通过；用户明确授权继续 A/B，因此这里是描述性观测，不宣称通过校准验收。** 全部原始样本和失败记录保留。
 
-主分支退出跟踪历史实验、重复 DLL、Godot 导入缓存与二进制游戏资源；本地冻结证据仍保留，未重写 Git 历史。只需当前代码时可用 `git clone --depth 1`。
+本机背景负载 20% 时约 **558 场/秒**是经验模型外推，来源为背景负载 45.07%–77.22% 的 24 个样本；不是 20% 实测，也不是进程 CPU 配额换算。
+
+详情见[发布说明](docs/release_v0.7.0.md)。源码、可复用构建与验证工具和紧凑证据进入 Git；本机原始录制、PGO profiles、原始日志与历史 DLL 保留在忽略目录中，不随源码克隆。旧动态内核与来源清单继续用于历史 Oracle，对应证据不改写为新内核通过。
 
 ## 下载与运行
 
@@ -77,17 +76,17 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 组件 | 下载与用途 |
 |---|---|
-| v0.6.3 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.6.3/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.6.3/backpack_battles_sim-0.6.3-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核 |
+| v0.7.0 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/backpack_battles_sim-0.7.0-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核 |
 | v0.5.4 旧模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.5.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.5.4/backpack_battles_sim-0.5.4-cp314-cp314-win_amd64.whl)；旧 Python/Cython 内核及游戏格式战报 |
 | v0.4.0 自动游玩 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.4.0/BackpackAI.exe)；历史 GUI 发布包 |
 | v0.3.1 战报导出器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.3.1/BackpackCombatLog_v0.3.1.exe)；真实战斗日志与阵容导出 |
 
-v0.6.3 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 i5-8265U 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
+v0.7.0 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 i5-8265U 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
 
 打开原生模拟器 EXE，选择双方 v3/v4 阵容 JSON、起始种子与场数，即可计算胜率并保存逐场结果。Python 调用方式：
 
 ```powershell
-pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.6.3/backpack_battles_sim-0.6.3-cp314-cp314-win_amd64.whl"
+pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/backpack_battles_sim-0.7.0-cp314-cp314-win_amd64.whl"
 ```
 
 ```python
@@ -117,7 +116,7 @@ python -m simulator.simulate player.json opponent.json --runs 100
 
 旧内核支持事件 JSON、中英文游戏格式战报、`run_mc_pool` 和 `run_mc_mem`；构建见 [Cython 用法](docs/build_cython_用法.md)。
 
-从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.6.3/native-runtime-1.1.10-v0.6.3.zip)，解压到 `dist/native_1_1_10/`，再将其中 `libgdcore.dll` 复制到 `backpack_native/`。训练后端默认从前一目录加载，原生 GUI 从后一目录加载；二者必须与清单哈希一致。DLL 不再作为 Git 源码提交。
+从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/native-runtime-1.1.10-v0.7.0.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。训练后端默认从前一目录加载，原生 GUI 从后一目录加载；二者必须与清单哈希一致。DLL 不再作为 Git 源码提交。
 
 ## 采集、记录与训练
 
@@ -160,26 +159,27 @@ oracle/                      1.1.9 插桩录制与旧资源提取工程
 backpack_native/             原生绑定、版本化数据、校验清单与 GUI
 core/、gui/                  游戏读取、操作、记录与自动游玩界面
 simulator/、gd_core*/         旧模拟器、转写与验证管线
-native_sim_cpp/              旧 C++ 构建链及比较工具输入
+native_sim_cpp/              当前静态内核、历史动态 Oracle 与生成链
 trainer/、gripper/            摆盘研究与历史采集
 assets/、lineups/             运行时资源与示例阵容
 tools/、docs/                 当前工具和文档入口分别见各自 README
 docs/archive/simulator/      必要原始证据报告与历史总台账
-output/_v1110/               仅本地保留的构建、冻结录制与历史实验（不入库）
-native_sim_cpp/versions/1.1.10/  已验收 v0.6.3 (1.1.10) 原生内核源码快照
+output/_v1110/               30份受版本控制的支持源码；大体积录制/实验仍仅本地
+native_sim_cpp/static_v1/     v0.7.0静态内核、生成器、契约与组件测试
+native_sim_cpp/versions/1.1.10/  v0.6.3动态参照源码快照
 dist/                        本机发布包及训练运行时
 _archive/20261119/           本机历史工程与旧包归档
 ```
 
 ## 构建与维护
 
-原生发布包需要版本匹配的 DLL、绑定和运行数据。构建前，从已验收的 `dist/native_1_1_10` 同步至 `backpack_native/` 并核对 `manifest.json` 的 SHA-256；稳定 C++ 源码保存在 `native_sim_cpp/versions/1.1.10/`，逐文件哈希见 [源码清单](docs/validation/native_1_1_10_source.json)。普通重建与正式 PGO 发布二进制的哈希不保证相同，新 DLL 需要重新验收。
+原生发布包需要版本匹配的 DLL、绑定和运行数据。构建前，从已验收的 `dist/native_1_1_10` 同步至 `backpack_native/` 并核对 `manifest.json` 的 SHA-256；当前 C++ 源码保存在 `native_sim_cpp/static_v1/`，逐文件哈希见[静态发布清单](docs/validation/native_static519_release.json)。普通重建与正式 PGO 发布二进制的哈希不保证相同，新 DLL 需要重新验收。
 
 ```powershell
 # 需要 setuptools、wheel、PyInstaller 和对应本地运行时
-python tools/build_native_release.py --legacy-wheel dist/backpack_battles_sim-0.6.1-cp314-cp314-win_amd64.whl
-python tools/verify_native_release.py
-.\dist\BackpackSimulator.exe --selftest selftest_report.json
+python output/_v1110/run_native_managed.py tools/build_native_release.py --legacy-wheel dist/backpack_battles_sim-0.6.1-cp314-cp314-win_amd64.whl
+python output/_v1110/run_native_managed.py tools/verify_native_release.py
+# 上述校验器已在隔离目录运行 EXE 与 wheel 自测
 ```
 
 其他组件历史入口为 `build_exe.py`、`build_combatlog_exporter_exe.py` 和 `build_simulator_exe.py`。其中旧模拟器构建也写入 `dist/BackpackSimulator.exe`，请按所需版本选择入口。
@@ -201,6 +201,6 @@ python tools/verify_native_release.py
 | 训练与样本 | [训练路径](docs/训练路径规划.md)、[初步报告](trainer/训练初步报告.md)、[标尺任务](docs/摆盘标尺样本采集_开发任务书.md) |
 | 格式与记录器 | [架构](docs/simulator_architecture.md)、[语料格式](docs/corpus_official_format.md)、[记录器](docs/recorder_design.md) |
 | 机制与历史验证 | [gd_core 真值](docs/gd_core_truth.md)、[机制真值](docs/engine_truth.md)、[RNG](docs/rng_truth.md)、[np24](docs/np24_fix.md) |
-| 构建与发布 | [v0.6.3](docs/release_v0.6.3.md)、[v0.6.3 验收](docs/release_v0.6.3_verification.json)、[v0.6.2](docs/release_v0.6.2.md)、[Cython](docs/build_cython_用法.md) |
+| 构建与发布 | [v0.7.0](docs/release_v0.7.0.md)、[v0.7.0 验收](docs/release_v0.7.0_verification.json)、[v0.6.2](docs/release_v0.6.2.md)、[Cython](docs/build_cython_用法.md) |
 
 历史文档保留当时的版本和结论。本项目用于学习研究。

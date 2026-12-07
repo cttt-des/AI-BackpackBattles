@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "scope": "Core addMaxDamage actual I64 callback + mandatory actual-kind hasAttackEffect Bool predicate;existing double-attack slot F64 chance external bridge",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "attack_effect_damage_atoms.inc"
+  ],
+  "entry_points": {
+    "hasAttackEffect": {
+      "args": [],
+      "result": "bool"
+    }
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::addMaxDamage": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_bound_add_max_damage({self}, {arg0})",
+      "phase": "after_setup",
+      "dispatches": [
+        "character"
+      ],
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::hasAttackEffect": {
+      "args": [],
+      "result": "bool",
+      "cpp": "h.rule_base_has_attack_effect({self})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "item::hasAttackEffect": {
+      "args": [],
+      "result": "bool",
+      "cpp": "h.rule_external_has_attack_effect({recv})",
+      "phase": "after_setup",
+      "external_entry_required": [
+        "hasAttackEffect"
+      ],
+      "emits_signals": []
+    },
+    "item::giveDoubleAttackEffectChance": {
+      "args": [
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_external_give_double_attack_effect_chance({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::addMaxDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addMaxDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "92b9e6452aec0e81683ed12d21c9e940a9ad2fb6ed9e0040b3139e959deacc00",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2533,
+        "last_line": 2538,
+        "body_sha256": "4615ff7659cd4d3f675777c94050a105c8d55f1162cdb2c0128c25cd30262347"
+      }
+    },
+    "gd_core/CoreItem.gd::hasAttackEffect": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasAttackEffect",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b289af45b2fd1fb6fdc11b6283c33b7a37f80c0bb07497bdeb5438c832ee7b72",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3605,
+        "last_line": 3608,
+        "body_sha256": "efc8010322a0a836b3f32eca7284ef58b846e1791e8c81123d78460ef6b0950e"
+      }
+    },
+    "item::hasAttackEffect": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasAttackEffect",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b289af45b2fd1fb6fdc11b6283c33b7a37f80c0bb07497bdeb5438c832ee7b72",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3605,
+        "last_line": 3608,
+        "body_sha256": "efc8010322a0a836b3f32eca7284ef58b846e1791e8c81123d78460ef6b0950e"
+      }
+    },
+    "item::giveDoubleAttackEffectChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveDoubleAttackEffectChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6aa9a3be0fcfaf8760410a6435d27d81dfa5535c3b4e87967d097df9481d3400",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3736,
+        "last_line": 3740,
+        "body_sha256": "4cf75ecd54ac4ff73fe7e4f0b72e991c18325447bff7588978c4945ef88382c2"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core_items/HungryBlade.gd::onPrepare": {
+      "source": "gd_core_items/HungryBlade.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "26f866ad6861afa42930b7f7eb4503a5ca60dceaf36248523e5abad211c0293c",
+      "method_ast_sha256": "c12343ca858a9db2fdde891caa1e065790599b7630dcd5753a9887dfec9300cc",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 6583,
+        "last_line": 6586,
+        "body_sha256": "f40a7a09674714084bc5c46452ab704d56faeb2102b58943ccd3bc4e00db35c6"
+      }
+    },
+    "gd_core_items/HungryBlade.gd::onVampirismChanged": {
+      "source": "gd_core_items/HungryBlade.gd",
+      "method": "onVampirismChanged",
+      "effective_source_sha256": "26f866ad6861afa42930b7f7eb4503a5ca60dceaf36248523e5abad211c0293c",
+      "method_ast_sha256": "a795650562d3fc9a89b0b74184f5866791fb6c49bce035d492d75ffcdfebc523",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 6594,
+        "last_line": 6599,
+        "body_sha256": "87291d04bbb6ae8a1da546d0b8fdf5949533f56697ca71f63124bc11a2c7d016"
+      }
+    },
+    "gd_core_items/Exclusive/EnchantedWeapons.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/EnchantedWeapons.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "403f59592a6d3c2a4452edbc2f9de55afe1566de32636c2b0bf2b618c85b8b69",
+      "method_ast_sha256": "f5f98b4fd32f685b63db2a2b19bb53d501398301e80afb8a40fc3967f04cbbef",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+          "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "first_line": 2396,
+        "last_line": 2400,
+        "body_sha256": "c3e585e7daedd54be642284bb87548f01f4eefa015d3a9c58f6f062be5352bcc"
+      }
+    },
+    "gd_core_items/BowandArrow.gd::hasAttackEffect": {
+      "source": "gd_core_items/BowandArrow.gd",
+      "method": "hasAttackEffect",
+      "effective_source_sha256": "16012402a163686ea41725dd2ce3adb87f81b48eaa1797184ecf1911635ca25b",
+      "method_ast_sha256": "7bd21f569d7ea29f421f291838a5e335ad399bdc3620142e4af6bdf9ada225f8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+          "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "first_line": 1516,
+        "last_line": 1519,
+        "body_sha256": "9093d841074e1826a0534dabe3d9c2576b6d415e1cba7555b44587a7681dc5f2"
+      }
+    },
+    "gd_core_items/PoisonBow.gd::hasAttackEffect": {
+      "source": "gd_core_items/PoisonBow.gd",
+      "method": "hasAttackEffect",
+      "effective_source_sha256": "73b4caf2914764f8003f20b9348e5ed9cac341576a7bdd43abfb2ce73f569fee",
+      "method_ast_sha256": "7bd21f569d7ea29f421f291838a5e335ad399bdc3620142e4af6bdf9ada225f8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "first_line": 5930,
+        "last_line": 5933,
+        "body_sha256": "6e74196716fedbc8c2e467e23165bbb40bd8d9635b6fe4209e97bb4053c2dcbe"
+      }
+    },
+    "gd_core_items/ThornBow.gd::hasAttackEffect": {
+      "source": "gd_core_items/ThornBow.gd",
+      "method": "hasAttackEffect",
+      "effective_source_sha256": "271a9260a1c73cf4ee7642bb1f48adccaeb2de8aebce7f8033e9051db0def533",
+      "method_ast_sha256": "7bd21f569d7ea29f421f291838a5e335ad399bdc3620142e4af6bdf9ada225f8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 6882,
+        "last_line": 6885,
+        "body_sha256": "21e2fedc722a9dfb0bd0da63230e5fe5cc15ee36716f1a171dc2b8d9f46d4d22"
+      }
+    },
+    "gd_core_items/Exclusive/EnchantedWeapons.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/EnchantedWeapons.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "403f59592a6d3c2a4452edbc2f9de55afe1566de32636c2b0bf2b618c85b8b69",
+      "method_ast_sha256": "8504c561b84de2ad39fc7a6b66e5c9b61b66e32e6be6ea758857d25128a9fe18"
+    },
+    "gd_core/CoreItem.gd::getChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b53936ed7277bd10d096923cd065b8d7f9e20192bce672ff6a4dd902802b93a1"
+    }
+  },
+  "actual_callers": [
+    {
+      "item_id": 155,
+      "name": "Enchanted Weapons",
+      "script": "gd_core_items/Exclusive/EnchantedWeapons.gd",
+      "report": "output/_v1110/static_v1/wave2/artifacts/scan_type_count_scalar.json",
+      "record_line": 14014,
+      "excerpt_sha256": "e51322778b16c93bddbeb9d0a65eeeaa723bd81d0fe64f51f1aea11d00f8856b"
+    },
+    {
+      "item_id": 231,
+      "name": "Hungry Blade",
+      "script": "gd_core_items/HungryBlade.gd",
+      "report": "output/_v1110/static_v1/wave2/artifacts/scan_type_count_scalar.json",
+      "record_line": 20594,
+      "excerpt_sha256": "667d245eda5a9a68e29fa36107bcf145edd510ed7b99165f1b5435ee11597ef6"
+    }
+  ],
+  "override_audit": {
+    "addMaxDamage_definitions": [
+      "gd_core/CoreItem.gd"
+    ],
+    "hasAttackEffect_definitions": [
+      "gd_core/BowandArrow.gd",
+      "gd_core/CoreItem.gd",
+      "gd_core/PoisonBow.gd",
+      "gd_core/ThornBow.gd",
+      "gd_core_items/BowandArrow.gd",
+      "gd_core_items/PoisonBow.gd",
+      "gd_core_items/ThornBow.gd"
+    ],
+    "actual_overrides": [
+      "gd_core_items/BowandArrow.gd",
+      "gd_core_items/PoisonBow.gd",
+      "gd_core_items/ThornBow.gd"
+    ],
+    "mirror_note": "three gd_core mirrors independently occur but actual registry uses gd_core_items lineage. Actual derived methods must remain AST,not metadata bool tags"
+  },
+  "flag_proof": {
+    "declarations": {
+      "hasPreDealDamageEarlyEffect": {
+        "declaring_owner": "gd_core/CoreItem.gd",
+        "field_ast": {
+          "node": "VarDecl",
+          "name": "hasPreDealDamageEarlyEffect",
+          "type_ann": null,
+          "init": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          },
+          "is_const": false
+        },
+        "field_ast_sha256": "179a70bcc1be9a678d3067704c42f18145861b9ead68b512b3bab8700195b7dd"
+      },
+      "hasPreDealDamageLateEffect": {
+        "declaring_owner": "gd_core/CoreItem.gd",
+        "field_ast": {
+          "node": "VarDecl",
+          "name": "hasPreDealDamageLateEffect",
+          "type_ann": null,
+          "init": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          },
+          "is_const": false
+        },
+        "field_ast_sha256": "c2452f97cb755bec684f7a4b0198ac548016673e62b673838ff6cfd5c877a6a5"
+      },
+      "hasDealtDamageEffect": {
+        "declaring_owner": "gd_core/CoreItem.gd",
+        "field_ast": {
+          "node": "VarDecl",
+          "name": "hasDealtDamageEffect",
+          "type_ann": null,
+          "init": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          },
+          "is_const": false
+        },
+        "field_ast_sha256": "66393f9d1deec1e9a909e8499b60c6368a5893e1c9fc005cd52d98f2c342be3d"
+      }
+    },
+    "all_source_writers": [
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[3]",
+        "assignment_ast_sha256": "c88f03cfb8773f1f88d533e44a1689b15b482677cf14542045b8017738feb748",
+        "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[4]",
+        "assignment_ast_sha256": "8a8d3ea4c8e3b6b3b2150f423b911459ca604ed3495c9b96a2979f1a169f4c75",
+        "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[5]",
+        "assignment_ast_sha256": "f8c98f9ae6dcdab52f8d232584f9f32b99746017155664e79877c0ee593bee73",
+        "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      {
+        "owner": "gd_core/Item.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[1]",
+        "assignment_ast_sha256": "c88f03cfb8773f1f88d533e44a1689b15b482677cf14542045b8017738feb748",
+        "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b"
+      },
+      {
+        "owner": "gd_core/Item.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[2]",
+        "assignment_ast_sha256": "8a8d3ea4c8e3b6b3b2150f423b911459ca604ed3495c9b96a2979f1a169f4c75",
+        "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b"
+      },
+      {
+        "owner": "gd_core/Item.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[3]",
+        "assignment_ast_sha256": "f8c98f9ae6dcdab52f8d232584f9f32b99746017155664e79877c0ee593bee73",
+        "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b"
+      },
+      {
+        "owner": "gd_core_items/Item.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[1]",
+        "assignment_ast_sha256": "c88f03cfb8773f1f88d533e44a1689b15b482677cf14542045b8017738feb748",
+        "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e"
+      },
+      {
+        "owner": "gd_core_items/Item.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[2]",
+        "assignment_ast_sha256": "8a8d3ea4c8e3b6b3b2150f423b911459ca604ed3495c9b96a2979f1a169f4c75",
+        "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e"
+      },
+      {
+        "owner": "gd_core_items/Item.gd",
+        "method": "_readyInit",
+        "node_path": "$.body[3]",
+        "assignment_ast_sha256": "f8c98f9ae6dcdab52f8d232584f9f32b99746017155664e79877c0ee593bee73",
+        "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+        "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e"
+      }
+    ],
+    "runtime_mapping": {
+      "hasPreDealDamageEarlyEffect": "pre_damage_early",
+      "hasPreDealDamageLateEffect": "pre_damage_late",
+      "hasDealtDamageEffect": "dealt_damage"
+    },
+    "phase": "Source starts allBoolfalse;Core/Item parentready assign actual has_method Bool. Current sole consumer EnchantedWeapons.canAffect sees nonnull fullyready geometry candidates. Do not admit arbitrary pre-parent-ready calls based on lifecycle prepopulation",
+    "runtime_writers": [
+      "runtime/lifecycle.hpp flags copied from actual metadata before Hooks.ready",
+      "generator/host_methods.inc rule_base_ready copies same actual meta flags at Source parentready seam"
+    ],
+    "no_other_mutator": "no item/Core script assignment outside the nine locked parentready statements;no external reflective field writes admitted"
+  },
+  "caller_amount_proof": {
+    "owner": "gd_core_items/HungryBlade.gd",
+    "method": "onVampirismChanged",
+    "source_unannotated_parameter": "amount",
+    "registered_by": "onPrepare.connectForCombat(character(),character_vampirism_changed,onVampirismChanged)",
+    "source_payload": [
+      "i64",
+      "event"
+    ],
+    "signal_schema": {
+      "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+      "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+    },
+    "only_i64_bound": true
+  },
+  "runtime_cpp": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/attack_effect_damage_atoms.inc",
+      "sha256": "c68d1878b2f423f0804c81c24f40761db6965b40921952fedbba265d90b445c4"
+    }
+  ],
+  "existing_runtime_refs": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/services_atoms.inc",
+      "sha256": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+    }
+  ],
+  "source_semantics": {
+    "damage": "Core Float bonusMaxDam +=unannotateddamage then Floatcoerce;actual bound I64 keeps mixedF64+I64 order. Always snapshot MaxDamage1 afterward including zero/negative;no negation/reduce/min update/removable change/label",
+    "snapshot": "Reuse existing rule_log_snapshot_tooltip defaultplayertrue,which evaluates actual virtual character;Nativehook itself is empty. Do not omit getter or reorder before write",
+    "flags": "Read the three current readybool Statefields and shortcircuitOR in original order. No canDamage/weapon/type/meta predicate substitution",
+    "virtual": "Core method exists for every Item so mandatory full-kind table,notoptional. BowandArrow/PoisonBow/ThornBow trueoverride bodies remainSourceAST foractualreceiver. Missing/unsupported tableentry is cold failure,never a basefallback",
+    "null": "Source Null method return isNull;fixedBool externaldomain explicitly fails Domainunsupported1071 andreturnsfalseonlyfailurepayload. Current Enchanted geometry target isSourceNonnull andready;no successfalse alias",
+    "effects": "Predicate no RNG/FP/event;actualScalaradd hasrequiredFP and Source tooltipgetter but no ownlog orcallback;the latter dispatch dependency stays explicit",
+    "unsupported": [
+      "Float/Bool/Null damage overloads",
+      "external arbitraryitem.addMaxDamage",
+      "pre-ready target observation",
+      "nullable predicate successfulBoolprojection",
+      "optional or missing hasAttackEffect table",
+      "handwrittenBow overrides",
+      "wholekind/Native/performanceadmission"
+    ],
+    "double_attack_effect_chance": "ExternalF64 only;Source uniqueCore method updates existingFloat slot after chance/100.0;exact existingdamage flip consumer,zero/negative unclamped,Nullreceiver no-opafterargumentevaluation,no other effects"
+  },
+  "merge_actions": [
+    "include Runtime fragment;merge CoreI64 addMaxDamage and CorehasAttackEffect basecall",
+    "add mandatoryglobal hasAttackEffect entry for every constructedkind;actualthreeoverride bodies generatedAST",
+    "merge external actualreceivercall withfulltable requirement;do not add caller-self dispatches for foreign predicate",
+    "retain common Stateflags lifecycle writers;no new bonus/flagstorage",
+    "Rootstrict battle/Sourcephase gates still required;this packet only supplies Source bound atoms",
+    "merge only external item::giveDoubleAttackEffectChance[F64];existing slot/reset/flip/assembly unchanged"
+  ],
+  "pure_validation": {
+    "status": "passed",
+    "tests": 5,
+    "elapsed_s": 3.095,
+    "native_calls": 0,
+    "compiled": false,
+    "full_item_codegen_scans": 0,
+    "actual_emission": [
+      "HungryBlade.onPrepare registered I64/Event onVampirismChanged callback -> new CoreaddMaxDamage helper",
+      "HungryBlade ready/initializer/scalar/runtime-dependency finalize passed",
+      "EnchantedWeapons.canAffect -> externalactualreceiver predicate",
+      "three actual Bow overrides emitted own literalBooltrue AST bodies",
+      "Core-inheriting Garlic entry -> liveflag Basehelper",
+      "EnchantedWeapons actualonPrepare -> new externalF64 chance helper;actualgetChance ownerCore;ready/initializer/scalar/runtime dependencies finalize passed"
+    ],
+    "registered_ready_chain_audit": "registered source effect-callback classes had no missing-parent-ready path detected;this is Source inventory evidence only,not general pre-ready admission",
+    "native_or_wholekind_admission": false
+  },
+  "double_attack_effect_chance_proof": {
+    "all_definitions": [
+      "gd_core/CoreItem.gd"
+    ],
+    "field": {
+      "source": "gd_core/CoreItem.gd",
+      "field_ast": {
+        "node": "VarDecl",
+        "name": "doubleAttackEffectChance",
+        "type_ann": "float",
+        "init": {
+          "node": "LitExpr",
+          "kind": "float",
+          "val": 0.0
+        },
+        "is_const": false
+      },
+      "field_ast_sha256": "3a97485b21dd824d685c1853355364eceee9d89430492a9e57d5b93334cc0c21"
+    },
+    "all_source_writers": [
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "resetCombatState",
+        "path": "$.body[16]",
+        "assignment_ast_sha256": "a83686593613d2887a6888f78294e79259d2ea8e20fa6301be5a37e2354c1a74",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "giveDoubleAttackEffectChance",
+        "path": "$.body[0]",
+        "assignment_ast_sha256": "1e4c99fe55a8f64219b8d801baa2f4e0640bb1ca192ae9dacfc424f8316df4ad",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+      },
+      {
+        "owner": "gd_core/Item.gd",
+        "method": "shopEntered",
+        "path": "$.body[16]",
+        "assignment_ast_sha256": "a83686593613d2887a6888f78294e79259d2ea8e20fa6301be5a37e2354c1a74",
+        "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b"
+      },
+      {
+        "owner": "gd_core_items/Item.gd",
+        "method": "shopEntered",
+        "path": "$.body[16]",
+        "assignment_ast_sha256": "a83686593613d2887a6888f78294e79259d2ea8e20fa6301be5a37e2354c1a74",
+        "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e"
+      }
+    ],
+    "runtime_slot": "ItemState.double_attack_effect_chance",
+    "existing_consumer": "damage_runtime.hpp effect_count += h.flip(slot) ?1:0",
+    "existing_observation": "assembly_schema.hpp ItemDoubleAttack",
+    "caller_argument": "actualEnchanted.onPrepare getChance() resolvesCoreItem,getChance existingHost returnsF64;no other shape opened",
+    "scalar_semantics": "nonnullreceiver delta=chance/F64(100.0),oldF64+delta thenFloatcoerce;no clamping/zero shortcut/multiplication-reciprocal/log/snapshot/RNG/event",
+    "null": "caller argument alreadyevaluated;Nullreceiver skipscallee division/write;not a fixedscalar0 result",
+    "no_new_state_or_engine": true,
+    "unsupported": [
+      "I64/Bool/Null chance overloads",
+      "new default/extra args",
+      "new consumption/RNG paths"
+    ]
+  }
+}

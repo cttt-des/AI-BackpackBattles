@@ -1,0 +1,71 @@
+{
+ "reference_mode": "prepared-corpus-native-only",
+ "total_requested": 2593,
+ "total": 2593,
+ "passed": 2593,
+ "status": "passed",
+ "category": {
+  "pass": 2593
+ },
+ "whole_corpus_cases": 2593,
+ "whole_corpus_cases_passed": 2593,
+ "coverage_scope": "subset",
+ "corpus_denominator": 2604,
+ "full_2604_certificate": false,
+ "coverage_note": "Only the explicit case IDs are checked. Complete requested-set success does not authenticate the canonical 2604 membership.",
+ "result_400B_checks_executed": 2593,
+ "result_400B_checks_passed": 2593,
+ "raw_event_checks_executed": 2593,
+ "raw_event_checks_passed": 2593,
+ "phase_checks_executed": 2593,
+ "phase_checks_passed": 2593,
+ "phase_checks_not_run": 0,
+ "candidate_completed_native_battles": 2593,
+ "strict_item_origins": true,
+ "strict_gem_origins": true,
+ "reference_cache": {
+  "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\references",
+  "hits": 2593,
+  "created": 0,
+  "new_reference_native_battles": 0,
+  "reference_initialization_attempts": {},
+  "reference_libraries_loaded": []
+ },
+ "candidate_loaded": {
+  "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+  "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+ },
+ "candidate_initializations": 1,
+ "candidate_initialization_attempts": 1,
+ "candidate_observation_available": true,
+ "native_call_count_basis": "Completed binding run_one calls; malformed inputs rejected before the DLL are not battles.",
+ "timing_samples": 0,
+ "performance_acceptance": false,
+ "assembly_observation": {
+  "reference": {
+   "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave1\\artifacts\\assembly-oracle-34a94869dcf57808-attempt1.dll",
+   "sha256": "e6b55540392fd85137e52e672a4940ecef3a9730996b2b56f7b6f1188e3e7856",
+   "gate_path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave1\\gate.json",
+   "gate_sha256": "2fe9b52633ad7bd7ae6cf537e1c882757e6728d3cc7cf78985b735325b74e6fc",
+   "build_record": "34a94869dcf578083abcf052b21357b5f7bd722e8b1c498f11b3a1734bc672c0/attempt1",
+   "build_record_sha256": "94f273b7288192fee384d832482ec06e0e9571c3cfe6edd78ce3f98343ea208b",
+   "diagnostic_only": true,
+   "build_record_is_semantic_proof": false
+  },
+  "new_reference_native_battles": 0,
+  "reference_initialization_attempts": 0,
+  "reference_cache_hits": 2593,
+  "reference_cache_created": 0,
+  "reference_cache_imported": 0,
+  "checks_executed": 2593,
+  "checks_passed": 2593,
+  "diagnostic_only": true,
+  "all_mutable_state_proved": false,
+  "timing_samples": 0
+ },
+ "initialized": true,
+ "runner_sha256": "4da611c303ca01d1150f7c547404ac3abf323a0d9f15c42ea17f342530091268",
+ "plan_sha256": "e64cc93dce59a144d6f8a66089266f84efda9cbaa882fc9ab8bcfbf39610b0d3",
+ "wall_total_s": 7423.357249200111,
+ "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e"
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "plan_id": "stage0_B1_aggregate_20261203_v2",
+  "status": "prospective_gate_and_formal_template",
+  "scope": "Three complete-health variants, old strictA/off and admitted startup-fixed B1/off/on; one identified helper32x real128 window, no B2 timing or mixed-source samples.",
+  "calls": 32,
+  "n_per_call": 128,
+  "helper_sha256": "a3478cccd828ae466f9a9dfa1be41e098b76a1ed5f0f6b78654f6e34bf3bfac7",
+  "backend_sha256": {
+    "A": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac",
+    "B1": "97dbaa2cb2ce844f7bcfd219df128ed46685fef472afe4150fb9bc8115e044ef"
+  },
+  "source_sha256": {
+    "tools/stage0_aggregate_runtime.py": "33c0a299fd94c9ed725c64af4e05e0ea3c1386d29c6d561ca098a7973e97cfc4",
+    "tools/stage0_observer_runtime.py": "ea47018a88aecb110fce3fdcd9f6299ec408aa9c4796ae7e02382ee9a9f54100",
+    "tools/stage0_des_benchmark.py": "419b913c52bb102cdf0ae4773b13c508eebc779ffe12b55789b1a7bd4537503a",
+    "tools/stage0_statistics.py": "988c4da1cd2ab116f3ae97415fb73e6cd1d79f4a53e7e6fa02e7b32d5b8322c0",
+    "tools/prepare_native_stage0.py": "aab6246e2e654db05118ee5ffddaff333641ef99469723524504ec4907b13cda",
+    "native_sim_cpp/stage0/native_timing_aggregate.cpp": "a428d373da2f3b1e1f3bd7246973af697bb6f2542715a861cdd3da5bca0baaa8",
+    "native_sim_cpp/stage0/native_timing_aggregate.hpp": "ffa8f5cb3ceae26f7fe3da82e2539d6dcbfdeead67771338f260e1f4fef62632",
+    "tools/stage0_transport_statistics_v2.py": "de50cdc3548e1a4aec606df9faa9bf4012365ef6aef8f5ce6bb5c688f17fda5e",
+    "docs/validation/native_stage0_statistical_plan_20261203.json": "8bc2746d33e775fb06ff01c8eaf498015de77905a545f15a93f60dc4169e1bbd"
+  },
+  "conditions": {
+    "A_off": {
+      "backend": "A",
+      "mode": 0,
+      "emit": 0,
+      "getters": false
+    },
+    "B1_off": {
+      "backend": "B1",
+      "mode": 1,
+      "emit": 0,
+      "getters": true
+    },
+    "B1_on": {
+      "backend": "B1",
+      "mode": 1,
+      "emit": 1,
+      "getters": true
+    }
+  },
+  "statistics_prerequisite": "Actual statistics_transport_v2 complete393216 main+1536 audit+384 repeats, all318 B1 intervals equivalent and mechanism coverage complete; B2 remains rejected. Preserve the full report and source identities; never use old150-frame B1 or invalid-health strata.",
+  "authority_contract": "Bounded prefix-only read: first256 MC off cells/variant, each actual400B B1 result from individually SHA-bound MC emit_audit JSON and its compact_hex. A actual400B prefix cross-checks the already authenticated512 raw reference. Assert physical PackedSide health/geometry/socket and exact options/seeds. Save all nine derived4096 authority hashes and two expected128 sink triples per variant; these are EXPECTATIONS until actual native gate executes.",
+  "CRC32C": "Reflected Castagnoli0x82f63b78, initial0, no final XOR, bytes in original compact stream order. Sum per128 bytes/events. Validate every helper LogSample in all32 alternating calls; off sinks zero after reset, Aoff has no getter. This is not a cryptographic equality proof; all actual400B outputs are also compared.",
+  "correctness_required": {
+    "conditions": 3,
+    "variants": 3,
+    "windows": 9,
+    "fights_per_window": 4096,
+    "total_actual_battles": 36864,
+    "total_public_calls": 288,
+    "all_results_persisted": true,
+    "all32_sink_samples_per_window": true,
+    "AA_AB_ROI_samples": 0
+  },
+  "correctness_resources": {
+    "stage_wall_seconds_hard_cap": 600,
+    "stage_cpu_seconds_hard_cap": 600,
+    "total_wall_seconds_hard_cap": 600,
+    "total_cpu_seconds_hard_cap": 600,
+    "stop_margin_seconds": 2,
+    "minimum_available_memory_bytes": 2147483648,
+    "maximum_worker_private_bytes": 1073741824,
+    "total_new_evidence_max_bytes": 134217728
+  },
+  "formal": {
+    "status": "must_freeze_new_runner_scope_after_actual_correctness",
+    "comparisons": {
+      "A_over_B1_events_on": [
+        "A_off",
+        "B1_on"
+      ],
+      "B1_on_over_off": [
+        "B1_on",
+        "B1_off"
+      ]
+    },
+    "variants": [
+      "mirror_170_170",
+      "player136_opponent204",
+      "player204_opponent136"
+    ],
+    "sessions": 2,
+    "pairs_per_session": 6,
+    "passes_per_pair": 2,
+    "worker_warmup_loops": 4,
+    "formal_loops": 32,
+    "warmup": "Per condition/comparison worker: one4x128 warmup for each of three variants. For each same-conditionAA condition, first pair of each session gets120s global heat using32x128 windows, cap256 calls. No adaptive repetitions.",
+    "AA": "Separate complete12-pair/2-session controls for A_off,B1_off,B1_on. B1 controls always new. No subtraction,partial-pair pooling,old failed-scope reuse or rank substitution.",
+    "Aoff_AA_reuse": "Only ROOT may select an ENTIRE future passed Aoff control from new A aggregate executor f5b61a0810b141c2862b2a59e0309c37aca5c665f367e9d66b7422ae99fd351a, matching a347 helper/97e provider0mode0emit0/no getters, every bound source/input identity(two real128 halves x16), CPU6/coordinator0/1, exact per-variant worker warm4/global32 at least120s+cap256/12freshpairs2sessions2passes, envelope/estimator and full raw+offline verification. Any mismatch means fresh Aoff control; no mixture of reused/new pairs or prior failed scopes.",
+    "aa_gate": {
+      "abs_pooled_median_pct": {
+        "cpu_s": 1,
+        "wall_s": 1
+      },
+      "abs_session_median_pct": {
+        "cpu_s": 1.5,
+        "wall_s": 2
+      },
+      "max_block95_halfwidth_pct": {
+        "cpu_s": 2,
+        "wall_s": 2.5
+      },
+      "bootstrap_blocks": [
+        2,
+        3
+      ],
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 2026120304,
+      "bootstrap_order_indices": [
+        250,
+        9749
+      ]
+    },
+    "performance": {
+      "minimum_des_increment": 1.2,
+      "maximum_logging_overhead": 0.1,
+      "family_alpha": 0.05,
+      "family_cells_retained": 30,
+      "independent_pairs": 12,
+      "threshold": "Per variant, CPU AND wall: Aoff/B1on lower interval>=1.20; B1on/B1off upper<=1.10. Keep exact original binomial-order median interval at alpha.05/30; cycles auxiliary only."
+    },
+    "resources": {
+      "stage_wall_seconds_hard_cap": 1800,
+      "stage_cpu_seconds_hard_cap": 1800,
+      "total_wall_seconds_hard_cap": 3600,
+      "total_cpu_seconds_hard_cap": 3600,
+      "stop_margin_seconds": 2,
+      "minimum_available_memory_bytes": 2147483648,
+      "maximum_worker_private_bytes": 1073741824,
+      "total_new_evidence_max_bytes": 268435456
+    },
+    "observer": "Frozen cached GetProcessTimes handles; retire final CPU once into constant. Coordinator/readers0/1, worker bootstrap original topology then pinCPU6, sibling7 recorded. Two resident workers maximum, only one Native compute arm at a time. BelowNormal. No simulation build/diagnostics/statistics/heavy load alongside timing.",
+    "raw": "Native Report clock values/32 sink samples per arm retained. Every4096 output compared to actual prefix authority outside native interval before reuse; no output/state cache. Save failed raw output on first error. No sleeps inside native windows or FP environment changes.",
+    "route": "B1 threshold failure stops DES; missing/failedAA/resource/identity/semantic evidence is incomplete, not a fabricated loss. No B2 speed/log-overhead/continuous-grid ratio from this scope. No publication or automatic Phase0 acceptance."
+  },
+  "run_status": {
+    "native_started": false,
+    "correctness_battles": 0,
+    "timing_samples": 0,
+    "phase0_accepted": false
+  },
+  "repair": "New scope only: actual transport schema validated directly; old v1 failed pre-native KeyError plan_sha256 is retained, never relabeled pass.",
+  "scientific_plan_sha256": "8bc2746d33e775fb06ff01c8eaf498015de77905a545f15a93f60dc4169e1bbd",
+  "statistics_metadata_sha256": {
+    "collection_plan.json": "4a2ea900ee5a6146beb719a74b0963d7f442f0b2fb326dc6c526875a2381749f",
+    "dataset_manifest.json": "091a8a4edaebbb16682e434345bcc97f1aaf4d88d74366ced2b2ff07d8ea790c",
+    "import_manifest.json": "3a56398ec40abb5651058f8daf0022c2849b2ba111da01af8d0c2b839b8553c1",
+    "final_audit.json": "af8e8559f2ed0626ae2fedd357f258f650d2f6404f434ce1fe14423c60578992",
+    "statistical_analysis.json": "cabb5623d3ca39aa74a9b17e3e39b67c740120a68fe759f2660cfbd8f2cfd468",
+    "seeds.json": "b18f424d35df07874a953e787758ed36940d0acfc45370bb46633e0a03779137",
+    "packed_inputs.json": "53ba61be57c86022ee726a76a59fa8b2006cdb8a627042d2ab37077c43525b2e"
+  }
+}

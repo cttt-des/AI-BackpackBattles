@@ -1,0 +1,3063 @@
+{
+  "schema_version": 1,
+  "scope": "CoreItem/CoreCharacter base scalar storage candidates; not an accepted Host contract or battle closure",
+  "status": "proposal_only",
+  "native_validated": false,
+  "runtime_fallback_allowed": false,
+  "host_contract_auto_admission": false,
+  "count": {
+    "total": 50,
+    "eligible": 44,
+    "blocked": 6
+  },
+  "input_identity": {
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "files_sha256": {
+      "native_sim_cpp/generation/1.1.10/recipe.json": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+      "native_sim_cpp/static_v1/generator/frontend.py": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+      "native_sim_cpp/static_v1/runtime/battle_state.hpp": "95eea192447414a6db3044b14f2a235d4e6cc19c82713260c414ccaa7379813c",
+      "native_sim_cpp/static_v1/runtime/lifecycle.hpp": "3f827fbe6add0a4ff8b2832cab1e28c99b31a2dac464d28bbf7088fefa3bf26b",
+      "native_sim_cpp/static_v1/runtime/active_storage.hpp": "a25c847d9bc04954baff6340b4d6590523c44d13db381d1176455e0a37529c69",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+    },
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      }
+    }
+  },
+  "interpretation": {
+    "qualified_key": "repository-relative owner + ::field, identical to typed_pass.field_candidates and host_contract.fields",
+    "cpp_ref": "template spelling; {self} must be a certified entity expression; h.state() is the existing Runtime accessor",
+    "eligible": "Candidate storage-kind/layout/default evidence only within stated domain. Does not certify all callers, generated methods, callbacks, signals or whole battles.",
+    "initialization": "source_initial_value is the declaration-stage value; never replace already-live resource/setup values with these defaults.",
+    "no_duplicate_storage": "Use the existing common mutable slot, never an independent generated copy.",
+    "no_null_zero_inference": "Typed annotations with no initializer use actual production CPP typed defaults. Unannotated Null/object fields are blocked, never treated as zero.",
+    "finite_contract": "Accepted finite F64 business domain only; no arbitrary NaN/Inf or unchecked float-to-I64 conversion.",
+    "bool_contract": "Literal Bool initialization establishes the Bool subset, not unrestricted dynamic assignments.",
+    "field_candidates_provenance": "Uses the same frozen parser on both effective source classes; mirrors annotation/initializer fields of typed_pass.field_candidates. Does not claim full 2293-field inference or native proof."
+  },
+  "shared_runtime_initialization_evidence": [
+    {
+      "path": "native_sim_cpp/static_v1/runtime/active_storage.hpp",
+      "line": 51,
+      "text": "std::construct_at(data_ + i); value-initializes only actual prefix"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+      "line": 135,
+      "text": "initialize_item_defaults sets factor1, severity2; remaining actual-prefix scalar fields start at zero"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+      "line": 90,
+      "text": "initialize_character then applies actual ABI/class resource health/stamina/regen and semantic defaults"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+      "line": 249,
+      "text": "Item entity maps id-2; character entities index0/1 separately"
+    }
+  ],
+  "fields": {
+    "gd_core/CoreItem.gd::speedScale": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "speedScale",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).speed_scale",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 160,
+        "member": "speed_scale",
+        "declaration": "double speed_scale, bonus_max_damage, bonus_min_damage, removable_damage;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 62,
+          "declaration": "var speedScale: float = 0.0",
+          "node_path": "$.vars[9]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 256,
+            "text": "this->f_speedScale = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 357,
+            "text": "case SYM_GEN_speedScale_9: out = this->f_speedScale; return true;"
+          },
+          "set_property": {
+            "line": 437,
+            "text": "case SYM_GEN_speedScale_9: this->f_speedScale = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusMaxDam": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusMaxDam",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_max_damage",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 160,
+        "member": "bonus_max_damage",
+        "declaration": "double speed_scale, bonus_max_damage, bonus_min_damage, removable_damage;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 63,
+          "declaration": "var bonusMaxDam: float = 0.0",
+          "node_path": "$.vars[10]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 257,
+            "text": "this->f_bonusMaxDam = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 358,
+            "text": "case SYM_GEN_bonusMaxDam_10: out = this->f_bonusMaxDam; return true;"
+          },
+          "set_property": {
+            "line": 438,
+            "text": "case SYM_GEN_bonusMaxDam_10: this->f_bonusMaxDam = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusMinDam": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusMinDam",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_min_damage",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 160,
+        "member": "bonus_min_damage",
+        "declaration": "double speed_scale, bonus_max_damage, bonus_min_damage, removable_damage;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 64,
+          "declaration": "var bonusMinDam: float = 0.0",
+          "node_path": "$.vars[11]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 258,
+            "text": "this->f_bonusMinDam = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 359,
+            "text": "case SYM_GEN_bonusMinDam_11: out = this->f_bonusMinDam; return true;"
+          },
+          "set_property": {
+            "line": 439,
+            "text": "case SYM_GEN_bonusMinDam_11: this->f_bonusMinDam = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::removableDam": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "removableDam",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).removable_damage",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 160,
+        "member": "removable_damage",
+        "declaration": "double speed_scale, bonus_max_damage, bonus_min_damage, removable_damage;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 65,
+          "declaration": "var removableDam: float = 0.0",
+          "node_path": "$.vars[12]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 259,
+            "text": "this->f_removableDam = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 360,
+            "text": "case SYM_GEN_removableDam_12: out = this->f_removableDam; return true;"
+          },
+          "set_property": {
+            "line": 440,
+            "text": "case SYM_GEN_removableDam_12: this->f_removableDam = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusDamageFactor": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusDamageFactor",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_damage_factor",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 161,
+        "member": "bonus_damage_factor",
+        "declaration": "double bonus_damage_factor, stamina_factor, crit_chance_percent, crit_severity;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 66,
+          "declaration": "var bonusDamageFactor: float = 1.0",
+          "node_path": "$.vars[13]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 1.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 260,
+            "text": "this->f_bonusDamageFactor = gd::gd_coerce_float(gd::GdVal::from_float(1.0));"
+          },
+          "get_property": {
+            "line": 361,
+            "text": "case SYM_GEN_bonusDamageFactor_13: out = this->f_bonusDamageFactor; return true;"
+          },
+          "set_property": {
+            "line": 441,
+            "text": "case SYM_GEN_bonusDamageFactor_13: this->f_bonusDamageFactor = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 1.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::staminaFactor": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "staminaFactor",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).stamina_factor",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 161,
+        "member": "stamina_factor",
+        "declaration": "double bonus_damage_factor, stamina_factor, crit_chance_percent, crit_severity;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 67,
+          "declaration": "var staminaFactor: float = 1.0",
+          "node_path": "$.vars[14]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 1.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 261,
+            "text": "this->f_staminaFactor = gd::gd_coerce_float(gd::GdVal::from_float(1.0));"
+          },
+          "get_property": {
+            "line": 362,
+            "text": "case SYM_GEN_staminaFactor_14: out = this->f_staminaFactor; return true;"
+          },
+          "set_property": {
+            "line": 442,
+            "text": "case SYM_GEN_staminaFactor_14: this->f_staminaFactor = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 1.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::critChancePercent": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "critChancePercent",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).crit_chance_percent",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 161,
+        "member": "crit_chance_percent",
+        "declaration": "double bonus_damage_factor, stamina_factor, crit_chance_percent, crit_severity;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 68,
+          "declaration": "var critChancePercent: float = 0.0",
+          "node_path": "$.vars[15]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 262,
+            "text": "this->f_critChancePercent = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 363,
+            "text": "case SYM_GEN_critChancePercent_15: out = this->f_critChancePercent; return true;"
+          },
+          "set_property": {
+            "line": 443,
+            "text": "case SYM_GEN_critChancePercent_15: this->f_critChancePercent = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::critTokens": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "critTokens",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).crit_tokens",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 162,
+        "member": "crit_tokens",
+        "declaration": "std::int64_t crit_tokens;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 69,
+          "declaration": "var critTokens: int = 0",
+          "node_path": "$.vars[16]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 263,
+            "text": "this->f_critTokens = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 364,
+            "text": "case SYM_GEN_critTokens_16: out = this->f_critTokens; return true;"
+          },
+          "set_property": {
+            "line": 444,
+            "text": "case SYM_GEN_critTokens_16: this->f_critTokens = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::critSeverity": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "critSeverity",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).crit_severity",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 161,
+        "member": "crit_severity",
+        "declaration": "double bonus_damage_factor, stamina_factor, crit_chance_percent, crit_severity;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 70,
+          "declaration": "var critSeverity: float = BASE_CRIT_SEVERITY",
+          "node_path": "$.vars[17]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "IdentExpr",
+            "name": "BASE_CRIT_SEVERITY"
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 264,
+            "text": "this->f_critSeverity = gd::gd_coerce_float(Gd__gd_core__CoreItem::get_static_const_or_enum(gd_ctx, SYM_GEN_BASE_CRIT_SEVERITY_0));"
+          },
+          "get_property": {
+            "line": 365,
+            "text": "case SYM_GEN_critSeverity_17: out = this->f_critSeverity; return true;"
+          },
+          "set_property": {
+            "line": 445,
+            "text": "case SYM_GEN_critSeverity_17: this->f_critSeverity = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 2.0,
+        "constant_evidence": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 44,
+          "text": "const BASE_CRIT_SEVERITY := 2.0"
+        }
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusChancePercent_mult": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusChancePercent_mult",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_chance_mult",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 163,
+        "member": "bonus_chance_mult",
+        "declaration": "double bonus_chance_mult, bonus_chance_additive1, bonus_chance_additive2;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 71,
+          "declaration": "var bonusChancePercent_mult: float = 0.0",
+          "node_path": "$.vars[18]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 265,
+            "text": "this->f_bonusChancePercent_mult = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 366,
+            "text": "case SYM_GEN_bonusChancePercent_mult_18: out = this->f_bonusChancePercent_mult; return true;"
+          },
+          "set_property": {
+            "line": 446,
+            "text": "case SYM_GEN_bonusChancePercent_mult_18: this->f_bonusChancePercent_mult = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusChancePercent_additive1": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusChancePercent_additive1",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_chance_additive1",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 163,
+        "member": "bonus_chance_additive1",
+        "declaration": "double bonus_chance_mult, bonus_chance_additive1, bonus_chance_additive2;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 72,
+          "declaration": "var bonusChancePercent_additive1: float = 0.0",
+          "node_path": "$.vars[19]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 266,
+            "text": "this->f_bonusChancePercent_additive1 = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 367,
+            "text": "case SYM_GEN_bonusChancePercent_additive1_19: out = this->f_bonusChancePercent_additive1; return true;"
+          },
+          "set_property": {
+            "line": 447,
+            "text": "case SYM_GEN_bonusChancePercent_additive1_19: this->f_bonusChancePercent_additive1 = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusChancePercent_additive2": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusChancePercent_additive2",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_chance_additive2",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 163,
+        "member": "bonus_chance_additive2",
+        "declaration": "double bonus_chance_mult, bonus_chance_additive1, bonus_chance_additive2;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 73,
+          "declaration": "var bonusChancePercent_additive2: float = 0.0",
+          "node_path": "$.vars[20]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 267,
+            "text": "this->f_bonusChancePercent_additive2 = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 368,
+            "text": "case SYM_GEN_bonusChancePercent_additive2_20: out = this->f_bonusChancePercent_additive2; return true;"
+          },
+          "set_property": {
+            "line": 448,
+            "text": "case SYM_GEN_bonusChancePercent_additive2_20: this->f_bonusChancePercent_additive2 = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::bonusAccuracy": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "bonusAccuracy",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).bonus_accuracy",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 164,
+        "member": "bonus_accuracy",
+        "declaration": "double bonus_accuracy, buff_power[kStackCount], buff_amplification[kStackCount];"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 74,
+          "declaration": "var bonusAccuracy: float = 0.0",
+          "node_path": "$.vars[21]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 268,
+            "text": "this->f_bonusAccuracy = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 369,
+            "text": "case SYM_GEN_bonusAccuracy_21: out = this->f_bonusAccuracy; return true;"
+          },
+          "set_property": {
+            "line": 449,
+            "text": "case SYM_GEN_bonusAccuracy_21: this->f_bonusAccuracy = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::doubleActivationChance": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "doubleActivationChance",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).double_activation_chance",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 165,
+        "member": "double_activation_chance",
+        "declaration": "double double_activation_chance, double_attack_effect_chance;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 78,
+          "declaration": "var doubleActivationChance: float = 0.0",
+          "node_path": "$.vars[25]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 272,
+            "text": "this->f_doubleActivationChance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 373,
+            "text": "case SYM_GEN_doubleActivationChance_25: out = this->f_doubleActivationChance; return true;"
+          },
+          "set_property": {
+            "line": 453,
+            "text": "case SYM_GEN_doubleActivationChance_25: this->f_doubleActivationChance = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::doubleAttackEffectChance": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "doubleAttackEffectChance",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).double_attack_effect_chance",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 165,
+        "member": "double_attack_effect_chance",
+        "declaration": "double double_activation_chance, double_attack_effect_chance;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 79,
+          "declaration": "var doubleAttackEffectChance: float = 0.0",
+          "node_path": "$.vars[26]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 273,
+            "text": "this->f_doubleAttackEffectChance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 374,
+            "text": "case SYM_GEN_doubleAttackEffectChance_26: out = this->f_doubleAttackEffectChance; return true;"
+          },
+          "set_property": {
+            "line": 454,
+            "text": "case SYM_GEN_doubleAttackEffectChance_26: this->f_doubleAttackEffectChance = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::numCharges": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "numCharges",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).num_charges",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 170,
+        "member": "num_charges",
+        "declaration": "std::int64_t num_charges;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 82,
+          "declaration": "var numCharges: int = 0",
+          "node_path": "$.vars[29]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 276,
+            "text": "this->f_numCharges = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 377,
+            "text": "case SYM_GEN_numCharges_29: out = this->f_numCharges; return true;"
+          },
+          "set_property": {
+            "line": 457,
+            "text": "case SYM_GEN_numCharges_29: this->f_numCharges = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::baseCooldownOverride": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "baseCooldownOverride",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).base_cooldown_override",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 171,
+        "member": "base_cooldown_override",
+        "declaration": "double base_cooldown_override, cooldown_progress, cooldown_duration, cooldown_speed;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 84,
+          "declaration": "var baseCooldownOverride: float = 0.0",
+          "node_path": "$.vars[30]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 277,
+            "text": "this->f_baseCooldownOverride = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 378,
+            "text": "case SYM_GEN_baseCooldownOverride_30: out = this->f_baseCooldownOverride; return true;"
+          },
+          "set_property": {
+            "line": 458,
+            "text": "case SYM_GEN_baseCooldownOverride_30: this->f_baseCooldownOverride = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate.",
+      "post_setup_value": {
+        "source_cpp_line": 1451,
+        "value": "descriptor.cd coerced to F64",
+        "runtime_path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+        "runtime_line": 201,
+        "runtime_expression": "i.base_cooldown_override = m.cooldown"
+      }
+    },
+    "gd_core/CoreItem.gd::lastActivationTime": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "lastActivationTime",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).last_activation_time",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 177,
+        "member": "last_activation_time",
+        "declaration": "double last_activation_time, last_trigger_time, trigger_time, iteration_cooldown;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 93,
+          "declaration": "var lastActivationTime: float = 0.0",
+          "node_path": "$.vars[34]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 281,
+            "text": "this->f_lastActivationTime = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 382,
+            "text": "case SYM_GEN_lastActivationTime_34: out = this->f_lastActivationTime; return true;"
+          },
+          "set_property": {
+            "line": 462,
+            "text": "case SYM_GEN_lastActivationTime_34: this->f_lastActivationTime = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::activationsThisFrame": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "activationsThisFrame",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).activations_this_frame",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 178,
+        "member": "activations_this_frame",
+        "declaration": "std::int64_t activations_this_frame, triggers_this_frame, trigger_count;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 94,
+          "declaration": "var activationsThisFrame: int = 0",
+          "node_path": "$.vars[35]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 282,
+            "text": "this->f_activationsThisFrame = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 383,
+            "text": "case SYM_GEN_activationsThisFrame_35: out = this->f_activationsThisFrame; return true;"
+          },
+          "set_property": {
+            "line": 463,
+            "text": "case SYM_GEN_activationsThisFrame_35: this->f_activationsThisFrame = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::lastTriggerTime": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "lastTriggerTime",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).last_trigger_time",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 177,
+        "member": "last_trigger_time",
+        "declaration": "double last_activation_time, last_trigger_time, trigger_time, iteration_cooldown;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 95,
+          "declaration": "var lastTriggerTime: float = 0.0",
+          "node_path": "$.vars[36]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 283,
+            "text": "this->f_lastTriggerTime = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 384,
+            "text": "case SYM_GEN_lastTriggerTime_36: out = this->f_lastTriggerTime; return true;"
+          },
+          "set_property": {
+            "line": 464,
+            "text": "case SYM_GEN_lastTriggerTime_36: this->f_lastTriggerTime = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::triggersThisFrame": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "triggersThisFrame",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).triggers_this_frame",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 178,
+        "member": "triggers_this_frame",
+        "declaration": "std::int64_t activations_this_frame, triggers_this_frame, trigger_count;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 96,
+          "declaration": "var triggersThisFrame: int = 0",
+          "node_path": "$.vars[37]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 284,
+            "text": "this->f_triggersThisFrame = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 385,
+            "text": "case SYM_GEN_triggersThisFrame_37: out = this->f_triggersThisFrame; return true;"
+          },
+          "set_property": {
+            "line": 465,
+            "text": "case SYM_GEN_triggersThisFrame_37: this->f_triggersThisFrame = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::triggerTime": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "triggerTime",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).trigger_time",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 177,
+        "member": "trigger_time",
+        "declaration": "double last_activation_time, last_trigger_time, trigger_time, iteration_cooldown;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 97,
+          "declaration": "var triggerTime: float = 0.0",
+          "node_path": "$.vars[38]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 285,
+            "text": "this->f_triggerTime = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 386,
+            "text": "case SYM_GEN_triggerTime_38: out = this->f_triggerTime; return true;"
+          },
+          "set_property": {
+            "line": 466,
+            "text": "case SYM_GEN_triggerTime_38: this->f_triggerTime = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::iterationCooldown": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "iterationCooldown",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).iteration_cooldown",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 177,
+        "member": "iteration_cooldown",
+        "declaration": "double last_activation_time, last_trigger_time, trigger_time, iteration_cooldown;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 98,
+          "declaration": "var iterationCooldown: float = 0.0",
+          "node_path": "$.vars[39]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 286,
+            "text": "this->f_iterationCooldown = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 387,
+            "text": "case SYM_GEN_iterationCooldown_39: out = this->f_iterationCooldown; return true;"
+          },
+          "set_property": {
+            "line": 467,
+            "text": "case SYM_GEN_iterationCooldown_39: this->f_iterationCooldown = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::placed": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "placed",
+      "type": "bool",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).placed",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 151,
+        "member": "placed",
+        "declaration": "bool placed, placed_by_player, consumed, cooldown_active, replacement_pending;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 51,
+          "declaration": "var placed := false",
+          "node_path": "$.vars[6]",
+          "type_annotation": null,
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 253,
+            "text": "this->f_placed = gd::GdVal::from_bool(false);"
+          },
+          "get_property": {
+            "line": 354,
+            "text": "case SYM_GEN_placed_6: out = this->f_placed; return true;"
+          },
+          "set_property": {
+            "line": 434,
+            "text": "case SYM_GEN_placed_6: this->f_placed = val; return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "bool",
+        "value": false
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "statically proven Bool only",
+        "coercion": "source setter uncoerced; do not normalize arbitrary scalar/Null truthiness",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate.",
+      "eligibility_scope": "Bool reads and Bool-only stores; inferred Bool initialization is not unrestricted Variant assignment semantics."
+    },
+    "gd_core/CoreItem.gd::placedByPlayer": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "placedByPlayer",
+      "type": "bool",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).placed_by_player",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 151,
+        "member": "placed_by_player",
+        "declaration": "bool placed, placed_by_player, consumed, cooldown_active, replacement_pending;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 116,
+          "declaration": "var placedByPlayer := false            # \u5bf9\u9f50 Item.gd:386 \u9644\u8fd1\uff08addToInventory \u5199\u5165\uff09",
+          "node_path": "$.vars[50]",
+          "type_annotation": null,
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 297,
+            "text": "this->f_placedByPlayer = gd::GdVal::from_bool(false);"
+          },
+          "get_property": {
+            "line": 398,
+            "text": "case SYM_GEN_placedByPlayer_50: out = this->f_placedByPlayer; return true;"
+          },
+          "set_property": {
+            "line": 478,
+            "text": "case SYM_GEN_placedByPlayer_50: this->f_placedByPlayer = val; return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "bool",
+        "value": false
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "statically proven Bool only",
+        "coercion": "source setter uncoerced; do not normalize arbitrary scalar/Null truthiness",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate.",
+      "eligibility_scope": "Bool reads and Bool-only stores; inferred Bool initialization is not unrestricted Variant assignment semantics."
+    },
+    "gd_core/CoreItem.gd::consumed": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "consumed",
+      "type": "bool",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().item({self}).consumed",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 151,
+        "member": "consumed",
+        "declaration": "bool placed, placed_by_player, consumed, cooldown_active, replacement_pending;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 141,
+          "declaration": "var consumed := false",
+          "node_path": "$.vars[60]",
+          "type_annotation": null,
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 307,
+            "text": "this->f_consumed = gd::GdVal::from_bool(false);"
+          },
+          "get_property": {
+            "line": 408,
+            "text": "case SYM_GEN_consumed_60: out = this->f_consumed; return true;"
+          },
+          "set_property": {
+            "line": 488,
+            "text": "case SYM_GEN_consumed_60: this->f_consumed = val; return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "bool",
+        "value": false
+      },
+      "read_safety": {
+        "receiver_domain": "valid constructed item/gem EntityId >=2",
+        "earliest_phase": "after initialize_item_defaults+setup and before real leaf ready",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "statically proven Bool only",
+        "coercion": "source setter uncoerced; do not normalize arbitrary scalar/Null truthiness",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "Bind the common slot once. Actual-prefix value initialization plus initialize_item_defaults supplies declaration-stage values; setup can then replace them.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate.",
+      "eligibility_scope": "Bool reads and Bool-only stores; inferred Bool initialization is not unrestricted Variant assignment semantics."
+    },
+    "gd_core/CoreCharacter.gd::maxHealth": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "maxHealth",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].max_health",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 122,
+        "member": "max_health",
+        "declaration": "double max_health, temp_max_health, cur_health, temp_max_health_gain;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 76,
+          "declaration": "var maxHealth: float = 30.0",
+          "node_path": "$.vars[7]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 30.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 663,
+            "text": "this->f_maxHealth = gd::gd_coerce_float(gd::GdVal::from_float(30.0));"
+          },
+          "get_property": {
+            "line": 776,
+            "text": "case SYM_GEN_maxHealth_1049: out = this->f_maxHealth; return true;"
+          },
+          "set_property": {
+            "line": 874,
+            "text": "case SYM_GEN_maxHealth_1049: this->f_maxHealth = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 30.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::curHealth": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "curHealth",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].cur_health",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 122,
+        "member": "cur_health",
+        "declaration": "double max_health, temp_max_health, cur_health, temp_max_health_gain;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 77,
+          "declaration": "var curHealth: float",
+          "node_path": "$.vars[8]",
+          "type_annotation": "float",
+          "initializer_ast": null
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 664,
+            "text": "this->f_curHealth = gd::GdVal::from_float(0.0);"
+          },
+          "get_property": {
+            "line": 777,
+            "text": "case SYM_GEN_curHealth_1050: out = this->f_curHealth; return true;"
+          },
+          "set_property": {
+            "line": 875,
+            "text": "case SYM_GEN_curHealth_1050: this->f_curHealth = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::temporaryMaxHealth": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "temporaryMaxHealth",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].temp_max_health",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 122,
+        "member": "temp_max_health",
+        "declaration": "double max_health, temp_max_health, cur_health, temp_max_health_gain;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 78,
+          "declaration": "var temporaryMaxHealth: float = 0.0",
+          "node_path": "$.vars[9]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 665,
+            "text": "this->f_temporaryMaxHealth = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 778,
+            "text": "case SYM_GEN_temporaryMaxHealth_1051: out = this->f_temporaryMaxHealth; return true;"
+          },
+          "set_property": {
+            "line": 876,
+            "text": "case SYM_GEN_temporaryMaxHealth_1051: this->f_temporaryMaxHealth = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::temporaryMaxHealthGain": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "temporaryMaxHealthGain",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].temp_max_health_gain",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 122,
+        "member": "temp_max_health_gain",
+        "declaration": "double max_health, temp_max_health, cur_health, temp_max_health_gain;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 79,
+          "declaration": "var temporaryMaxHealthGain: float = 1.0",
+          "node_path": "$.vars[10]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 1.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 666,
+            "text": "this->f_temporaryMaxHealthGain = gd::gd_coerce_float(gd::GdVal::from_float(1.0));"
+          },
+          "get_property": {
+            "line": 779,
+            "text": "case SYM_GEN_temporaryMaxHealthGain_1052: out = this->f_temporaryMaxHealthGain; return true;"
+          },
+          "set_property": {
+            "line": 877,
+            "text": "case SYM_GEN_temporaryMaxHealthGain_1052: this->f_temporaryMaxHealthGain = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 1.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::baseMaxStamina": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "baseMaxStamina",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].base_max_stamina",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 123,
+        "member": "base_max_stamina",
+        "declaration": "double base_max_stamina, max_stamina, cur_stamina, temp_max_stamina;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 81,
+          "declaration": "var baseMaxStamina: float",
+          "node_path": "$.vars[11]",
+          "type_annotation": "float",
+          "initializer_ast": null
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 667,
+            "text": "this->f_baseMaxStamina = gd::GdVal::from_float(0.0);"
+          },
+          "get_property": {
+            "line": 780,
+            "text": "case SYM_GEN_baseMaxStamina_1053: out = this->f_baseMaxStamina; return true;"
+          },
+          "set_property": {
+            "line": 878,
+            "text": "case SYM_GEN_baseMaxStamina_1053: this->f_baseMaxStamina = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::maxStamina": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "maxStamina",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].max_stamina",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 123,
+        "member": "max_stamina",
+        "declaration": "double base_max_stamina, max_stamina, cur_stamina, temp_max_stamina;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 82,
+          "declaration": "var maxStamina: float = 5.0",
+          "node_path": "$.vars[12]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 5.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 668,
+            "text": "this->f_maxStamina = gd::gd_coerce_float(gd::GdVal::from_float(5.0));"
+          },
+          "get_property": {
+            "line": 781,
+            "text": "case SYM_GEN_maxStamina_1054: out = this->f_maxStamina; return true;"
+          },
+          "set_property": {
+            "line": 879,
+            "text": "case SYM_GEN_maxStamina_1054: this->f_maxStamina = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 5.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::curStamina": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "curStamina",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].cur_stamina",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 123,
+        "member": "cur_stamina",
+        "declaration": "double base_max_stamina, max_stamina, cur_stamina, temp_max_stamina;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 83,
+          "declaration": "var curStamina: float",
+          "node_path": "$.vars[13]",
+          "type_annotation": "float",
+          "initializer_ast": null
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 669,
+            "text": "this->f_curStamina = gd::GdVal::from_float(0.0);"
+          },
+          "get_property": {
+            "line": 782,
+            "text": "case SYM_GEN_curStamina_1055: out = this->f_curStamina; return true;"
+          },
+          "set_property": {
+            "line": 880,
+            "text": "case SYM_GEN_curStamina_1055: this->f_curStamina = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::temporaryMaxStamina": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "temporaryMaxStamina",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].temp_max_stamina",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 123,
+        "member": "temp_max_stamina",
+        "declaration": "double base_max_stamina, max_stamina, cur_stamina, temp_max_stamina;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 84,
+          "declaration": "var temporaryMaxStamina: float = 0.0",
+          "node_path": "$.vars[14]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 670,
+            "text": "this->f_temporaryMaxStamina = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 783,
+            "text": "case SYM_GEN_temporaryMaxStamina_1056: out = this->f_temporaryMaxStamina; return true;"
+          },
+          "set_property": {
+            "line": 881,
+            "text": "case SYM_GEN_temporaryMaxStamina_1056: this->f_temporaryMaxStamina = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::baseStaminaRegen": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "baseStaminaRegen",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].base_stamina_regen",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 124,
+        "member": "base_stamina_regen",
+        "declaration": "double base_stamina_regen, stamina_regen;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 85,
+          "declaration": "var baseStaminaRegen: float = 1.0",
+          "node_path": "$.vars[15]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 1.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 671,
+            "text": "this->f_baseStaminaRegen = gd::gd_coerce_float(gd::GdVal::from_float(1.0));"
+          },
+          "get_property": {
+            "line": 784,
+            "text": "case SYM_GEN_baseStaminaRegen_1057: out = this->f_baseStaminaRegen; return true;"
+          },
+          "set_property": {
+            "line": 882,
+            "text": "case SYM_GEN_baseStaminaRegen_1057: this->f_baseStaminaRegen = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 1.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::staminaRegen": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "staminaRegen",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].stamina_regen",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 124,
+        "member": "stamina_regen",
+        "declaration": "double base_stamina_regen, stamina_regen;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 86,
+          "declaration": "var staminaRegen: float = 0.0",
+          "node_path": "$.vars[16]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 672,
+            "text": "this->f_staminaRegen = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 785,
+            "text": "case SYM_GEN_staminaRegen_1058: out = this->f_staminaRegen; return true;"
+          },
+          "set_property": {
+            "line": 883,
+            "text": "case SYM_GEN_staminaRegen_1058: this->f_staminaRegen = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::damageResistance": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "damageResistance",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].damage_resistance",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 125,
+        "member": "damage_resistance",
+        "declaration": "double damage_resistance, crit_resistance, stun_resistance;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 93,
+          "declaration": "var damageResistance: float = 0.0",
+          "node_path": "$.vars[20]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 676,
+            "text": "this->f_damageResistance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 789,
+            "text": "case SYM_GEN_damageResistance_1062: out = this->f_damageResistance; return true;"
+          },
+          "set_property": {
+            "line": 887,
+            "text": "case SYM_GEN_damageResistance_1062: this->f_damageResistance = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::damageReduction": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "damageReduction",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].damage_reduction",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 127,
+        "member": "damage_reduction",
+        "declaration": "std::int64_t damage_reduction, dodge_stacks, crit_resist_stacks, crit_tokens;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 94,
+          "declaration": "var damageReduction: int = 0",
+          "node_path": "$.vars[21]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 677,
+            "text": "this->f_damageReduction = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 790,
+            "text": "case SYM_GEN_damageReduction_1063: out = this->f_damageReduction; return true;"
+          },
+          "set_property": {
+            "line": 888,
+            "text": "case SYM_GEN_damageReduction_1063: this->f_damageReduction = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::critResistance": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "critResistance",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].crit_resistance",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 125,
+        "member": "crit_resistance",
+        "declaration": "double damage_resistance, crit_resistance, stun_resistance;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 97,
+          "declaration": "var critResistance: float = 0.0",
+          "node_path": "$.vars[24]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 680,
+            "text": "this->f_critResistance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 793,
+            "text": "case SYM_GEN_critResistance_1066: out = this->f_critResistance; return true;"
+          },
+          "set_property": {
+            "line": 891,
+            "text": "case SYM_GEN_critResistance_1066: this->f_critResistance = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::dodgeStacks": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "dodgeStacks",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].dodge_stacks",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 127,
+        "member": "dodge_stacks",
+        "declaration": "std::int64_t damage_reduction, dodge_stacks, crit_resist_stacks, crit_tokens;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 96,
+          "declaration": "var dodgeStacks: int = 0",
+          "node_path": "$.vars[23]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 679,
+            "text": "this->f_dodgeStacks = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 792,
+            "text": "case SYM_GEN_dodgeStacks_1065: out = this->f_dodgeStacks; return true;"
+          },
+          "set_property": {
+            "line": 890,
+            "text": "case SYM_GEN_dodgeStacks_1065: this->f_dodgeStacks = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::critTokens": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "critTokens",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].crit_tokens",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 127,
+        "member": "crit_tokens",
+        "declaration": "std::int64_t damage_reduction, dodge_stacks, crit_resist_stacks, crit_tokens;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 99,
+          "declaration": "var critTokens: int = 0",
+          "node_path": "$.vars[26]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 682,
+            "text": "this->f_critTokens = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 795,
+            "text": "case SYM_GEN_critTokens_16: out = this->f_critTokens; return true;"
+          },
+          "set_property": {
+            "line": 893,
+            "text": "case SYM_GEN_critTokens_16: this->f_critTokens = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::critResistStacks": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "critResistStacks",
+      "type": "i64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].crit_resist_stacks",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 127,
+        "member": "crit_resist_stacks",
+        "declaration": "std::int64_t damage_reduction, dodge_stacks, crit_resist_stacks, crit_tokens;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 98,
+          "declaration": "var critResistStacks: int = 0",
+          "node_path": "$.vars[25]",
+          "type_annotation": "int",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "int",
+            "val": 0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 681,
+            "text": "this->f_critResistStacks = gd::gd_coerce_int(gd::GdVal::from_int(0LL));"
+          },
+          "get_property": {
+            "line": 794,
+            "text": "case SYM_GEN_critResistStacks_1067: out = this->f_critResistStacks; return true;"
+          },
+          "set_property": {
+            "line": 892,
+            "text": "case SYM_GEN_critResistStacks_1067: this->f_critResistStacks = gd::gd_coerce_int(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "i64",
+        "value": 0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "I64 with independent arithmetic and coercion bounds",
+        "coercion": "gd_coerce_int -> certified numeric::as_int in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::stunResistance": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "stunResistance",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].stun_resistance",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 125,
+        "member": "stun_resistance",
+        "declaration": "double damage_resistance, crit_resistance, stun_resistance;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 100,
+          "declaration": "var stunResistance: float = 0.0",
+          "node_path": "$.vars[27]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 683,
+            "text": "this->f_stunResistance = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 796,
+            "text": "case SYM_GEN_stunResistance_1068: out = this->f_stunResistance; return true;"
+          },
+          "set_property": {
+            "line": 894,
+            "text": "case SYM_GEN_stunResistance_1068: this->f_stunResistance = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreCharacter.gd::battleRageBonusDur": {
+      "owner": "gd_core/CoreCharacter.gd",
+      "field": "battleRageBonusDur",
+      "type": "f64",
+      "eligible": true,
+      "proposal_only": true,
+      "storage": "existing_instance_scalar",
+      "cpp_ref": "h.state().characters[{self}].battle_rage_bonus_duration",
+      "runtime_layout": {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "line": 132,
+        "member": "battle_rage_bonus_duration",
+        "declaration": "double melee_vampirism_limit, ranged_vampirism_limit, battle_rage_bonus_duration;"
+      },
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreCharacter.gd",
+          "line": 124,
+          "declaration": "var battleRageBonusDur: float = 0.0",
+          "node_path": "$.vars[46]",
+          "type_annotation": "float",
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "float",
+            "val": 0.0
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "initialization": {
+            "line": 702,
+            "text": "this->f_battleRageBonusDur = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+          },
+          "get_property": {
+            "line": 815,
+            "text": "case SYM_GEN_battleRageBonusDur_1087: out = this->f_battleRageBonusDur; return true;"
+          },
+          "set_property": {
+            "line": 913,
+            "text": "case SYM_GEN_battleRageBonusDur_1087: this->f_battleRageBonusDur = gd::gd_coerce_float(val); return true;"
+          }
+        }
+      },
+      "source_initial_value": {
+        "type": "f64",
+        "value": 0.0
+      },
+      "read_safety": {
+        "receiver_domain": "CoreCharacter EntityId exactly 0 or1",
+        "earliest_phase": "after initialize_character applies actual ABI/class resource defaults",
+        "not_a_derived_getter": true,
+        "preserve_read_and_callback_order": true
+      },
+      "write_safety": {
+        "operation": "plain source-field assignment; never substitute for a method with signals/RNG/timer side effects",
+        "value_domain": "finite F64; preserve signed zero and original operation order",
+        "coercion": "gd_coerce_float -> typed numeric::as_float in original position",
+        "arbitrary_reflection_or_variant_writes": false
+      },
+      "lifecycle_initialization_obligation": "State reset zeroing is not the source constructor. initialize_character must assign resource/ABI health, stamina, regen and nonzero semantic defaults before any generated access.",
+      "reason": "Source scalar kind/default and existing mutable instance slot agree in the stated lifecycle domain. Callers, inherited rules and whole-battle closure remain separate."
+    },
+    "gd_core/CoreItem.gd::buffPowers": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "buffPowers",
+      "type": null,
+      "eligible": false,
+      "proposal_only": true,
+      "cpp_ref": null,
+      "existing_runtime_candidate": "buff_power",
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 75,
+          "declaration": "var buffPowers: Dictionary = {}",
+          "node_path": "$.vars[22]",
+          "type_annotation": "Dictionary",
+          "initializer_ast": {
+            "node": "DictExpr",
+            "pairs": []
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 269,
+            "text": "this->f_buffPowers = gd::GdVal::from_dict(gd::GdDict::create(gd_ctx.arena));"
+          },
+          "get_property": {
+            "line": 370,
+            "text": "case SYM_GEN_buffPowers_22: out = this->f_buffPowers; return true;"
+          },
+          "set_property": {
+            "line": 450,
+            "text": "case SYM_GEN_buffPowers_22: this->f_buffPowers = val; return true;"
+          }
+        }
+      },
+      "reason": "Dictionary identity/replacement, arbitrary keys, insertion order and escaping are not represented by a fixed stack array. A separately certified literal-key accessor may use type100..110 slots, never a whole-field scalar alias.",
+      "read_safety": {
+        "whole_field_binding_allowed": false
+      },
+      "write_safety": {
+        "whole_field_binding_allowed": false
+      }
+    },
+    "gd_core/CoreItem.gd::buffAmplificationChances": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "buffAmplificationChances",
+      "type": null,
+      "eligible": false,
+      "proposal_only": true,
+      "cpp_ref": null,
+      "existing_runtime_candidate": "buff_amplification",
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 76,
+          "declaration": "var buffAmplificationChances: Dictionary = {}",
+          "node_path": "$.vars[23]",
+          "type_annotation": "Dictionary",
+          "initializer_ast": {
+            "node": "DictExpr",
+            "pairs": []
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 270,
+            "text": "this->f_buffAmplificationChances = gd::GdVal::from_dict(gd::GdDict::create(gd_ctx.arena));"
+          },
+          "get_property": {
+            "line": 371,
+            "text": "case SYM_GEN_buffAmplificationChances_23: out = this->f_buffAmplificationChances; return true;"
+          },
+          "set_property": {
+            "line": 451,
+            "text": "case SYM_GEN_buffAmplificationChances_23: this->f_buffAmplificationChances = val; return true;"
+          }
+        }
+      },
+      "reason": "Dictionary, not scalar. Fixed-array literal-key access requires independent key/range/current-type/alias closure; the whole dictionary is not eligible.",
+      "read_safety": {
+        "whole_field_binding_allowed": false
+      },
+      "write_safety": {
+        "whole_field_binding_allowed": false
+      }
+    },
+    "gd_core/CoreItem.gd::damageSource": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "damageSource",
+      "type": "identity",
+      "eligible": false,
+      "proposal_only": true,
+      "cpp_ref": null,
+      "existing_runtime_candidate": "damage_source",
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 77,
+          "declaration": "var damageSource = null",
+          "node_path": "$.vars[24]",
+          "type_annotation": null,
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 271,
+            "text": "this->f_damageSource = gd::GdVal::null();"
+          },
+          "get_property": {
+            "line": 372,
+            "text": "case SYM_GEN_damageSource_24: out = this->f_damageSource; return true;"
+          },
+          "set_property": {
+            "line": 452,
+            "text": "case SYM_GEN_damageSource_24: this->f_damageSource = val; return true;"
+          }
+        }
+      },
+      "reason": "Source initializes unannotated Null and later stores object identity. ItemState.damage_source is embedded, but generated Source operations use pooled DamageId handles. No direct alias or zero-default inference is valid.",
+      "read_safety": {
+        "whole_field_binding_allowed": false
+      },
+      "write_safety": {
+        "whole_field_binding_allowed": false
+      }
+    },
+    "gd_core/CoreItem.gd::descriptor": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "descriptor",
+      "type": "identity",
+      "eligible": false,
+      "proposal_only": true,
+      "cpp_ref": null,
+      "existing_runtime_candidate": "meta_index",
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 47,
+          "declaration": "var descriptor: CoreItemData",
+          "node_path": "$.vars[2]",
+          "type_annotation": "CoreItemData",
+          "initializer_ast": null
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 249,
+            "text": "this->f_descriptor = gd::GdVal::null();"
+          },
+          "get_property": {
+            "line": 350,
+            "text": "case SYM_GEN_descriptor_2: out = this->f_descriptor; return true;"
+          },
+          "set_property": {
+            "line": 430,
+            "text": "case SYM_GEN_descriptor_2: this->f_descriptor = val; return true;"
+          }
+        }
+      },
+      "reason": "Source CoreItemData object is shared per registered kind with descriptor/dynamic-type semantics. Readonly global metadata + kind index is not a mutable instance scalar/object identity substitute.",
+      "read_safety": {
+        "whole_field_binding_allowed": false
+      },
+      "write_safety": {
+        "whole_field_binding_allowed": false
+      }
+    },
+    "gd_core/CoreItem.gd::character_": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "character_",
+      "type": "identity",
+      "eligible": false,
+      "proposal_only": true,
+      "cpp_ref": null,
+      "existing_runtime_candidate": "side",
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 49,
+          "declaration": "var character_                  # CoreCharacter\uff08\u539f `character()`\uff0c\u6ce8\u610f `character` \u662f\u65b9\u6cd5\u540d\uff09",
+          "node_path": "$.vars[4]",
+          "type_annotation": null,
+          "initializer_ast": null
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 251,
+            "text": "this->f_character_ = gd::GdVal::null();"
+          },
+          "get_property": {
+            "line": 352,
+            "text": "case SYM_GEN_character__4: out = this->f_character_; return true;"
+          },
+          "set_property": {
+            "line": 432,
+            "text": "case SYM_GEN_character__4: this->f_character_ = val; return true;"
+          }
+        }
+      },
+      "reason": "Source initializes unannotated Null; character() resolves placement/owner-dependent identity. A side integer cannot represent Null/object distinction or replace this before setup.",
+      "read_safety": {
+        "whole_field_binding_allowed": false
+      },
+      "write_safety": {
+        "whole_field_binding_allowed": false
+      }
+    },
+    "gd_core/CoreItem.gd::_cooldown_active": {
+      "owner": "gd_core/CoreItem.gd",
+      "field": "_cooldown_active",
+      "type": "bool",
+      "eligible": false,
+      "proposal_only": true,
+      "cpp_ref": null,
+      "existing_runtime_candidate": "cooldown_active",
+      "source": {
+        "effective_gd": {
+          "path": "native_sim_cpp/gd_core/CoreItem.gd",
+          "line": 108,
+          "declaration": "var _cooldown_active := false",
+          "node_path": "$.vars[44]",
+          "type_annotation": null,
+          "initializer_ast": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "initialization": {
+            "line": 291,
+            "text": "gd::native_active_cooldown_store(this->rt_ctx_,this->f__cooldown_active,gd::GdVal::from_bool(false));"
+          },
+          "get_property": {
+            "line": 392,
+            "text": "case SYM_GEN__cooldown_active_44: out = this->f__cooldown_active; return true;"
+          },
+          "set_property": {
+            "line": 472,
+            "text": "case SYM_GEN__cooldown_active_44: gd::native_active_cooldown_store(this->rt_ctx_,this->f__cooldown_active,val); return true;"
+          }
+        }
+      },
+      "reason": "Production property stores notify active-cooldown tracking; setCooldownActive also maintains changed/blocked epochs. A direct generated store bypasses Runtime::set_cooldown_active and is ineligible.",
+      "read_safety": {
+        "whole_field_binding_allowed": false
+      },
+      "write_safety": {
+        "whole_field_binding_allowed": false
+      }
+    }
+  }
+}

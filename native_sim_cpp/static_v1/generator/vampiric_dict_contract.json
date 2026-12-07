@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "Explicit optional488 ItemIndexDict extension;four default fields/five targets remain unchanged when absent",
+  "source_item_dict_policy": {
+    "enabled": true,
+    "domain": "source_item_index_and_literal_bool_dicts",
+    "fields": {
+      "gd_core_items/Exclusive/BurningSpikes.gd::affectedItemsDict": {
+        "family": "item_index_dict",
+        "allowed_leaves": [
+          "gd_core_items/Exclusive/BurningSpikes.gd"
+        ],
+        "effective_source_sha256": "7e11c22a27ae418704c24f5a08c76aa8e70fd19c4d4659aa70ad472c6f8bff43",
+        "field_ast_sha256": "b20eb0a35de1b238543fd44195d52baf0053f59ca5f1c01e1d2a33bdcfab2260",
+        "uses": {
+          "gd_core_items/Exclusive/BurningSpikes.gd::onPrepare": {
+            "method_ast_sha256": "1d3cf8324abd91ec9d2cf9d947b67a848f6573ec7415abbd18468b7307d8a9cf",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          },
+          "gd_core_items/Exclusive/BurningSpikes.gd::onSpikesChanged": {
+            "method_ast_sha256": "3be87d3c1318a9fcfcb4c86217953a9521c6df104899ac608c971b5caa44a339",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/BurningSpikes.gd::onPrepare": {
+            "method_ast_sha256": "1d3cf8324abd91ec9d2cf9d947b67a848f6573ec7415abbd18468b7307d8a9cf",
+            "writes": [
+              "8bf6503d754dfa09a6b47fb0300032981a2769997c0033aff32bd735dc54a71f"
+            ]
+          }
+        },
+        "assignment_ast_sha256": "8bf6503d754dfa09a6b47fb0300032981a2769997c0033aff32bd735dc54a71f",
+        "clear_ast_sha256": [],
+        "producer_ast_sha256": "b3d65b9a5fbdd02a95201804f7a93343067762e7e497b5b83d87142d803136f7",
+        "membership_ast_sha256": "d1fb856735e361140065d7e5cdf692994bc269fa2f3b0bb11d1c38b374550352"
+      },
+      "gd_core_items/Exclusive/Toad.gd::affectedItemsDict": {
+        "family": "item_index_dict",
+        "allowed_leaves": [
+          "gd_core_items/Exclusive/FrogPrince.gd",
+          "gd_core_items/Exclusive/Toad.gd"
+        ],
+        "effective_source_sha256": "992de1db2a7576982913eab21b403e714157c877a3549dc6b8647ee897c685ba",
+        "field_ast_sha256": "b20eb0a35de1b238543fd44195d52baf0053f59ca5f1c01e1d2a33bdcfab2260",
+        "uses": {
+          "gd_core_items/Exclusive/Toad.gd::onPrepare": {
+            "method_ast_sha256": "7aa1d7456b96299b97165398d9c87964e0a4effbc5568b38bd98c0768b74e0cb",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          },
+          "gd_core_items/Exclusive/Toad.gd::onBuffsChanged": {
+            "method_ast_sha256": "f8b2a461ad07b8af97a8e727f3429ce86f76840e5771fb5d62afb320b67a8e7f",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/Toad.gd::onPrepare": {
+            "method_ast_sha256": "7aa1d7456b96299b97165398d9c87964e0a4effbc5568b38bd98c0768b74e0cb",
+            "writes": [
+              "8bf6503d754dfa09a6b47fb0300032981a2769997c0033aff32bd735dc54a71f"
+            ]
+          }
+        },
+        "assignment_ast_sha256": "8bf6503d754dfa09a6b47fb0300032981a2769997c0033aff32bd735dc54a71f",
+        "clear_ast_sha256": [],
+        "producer_ast_sha256": "b3d65b9a5fbdd02a95201804f7a93343067762e7e497b5b83d87142d803136f7",
+        "membership_ast_sha256": "4fef19ab5f307d911b9595551aa11e6e83fbc0ef0455d3303cc13f275d854b86"
+      },
+      "gd_core_items/Exclusive/InvestmentOpportunity.gd::affectedItemsDict": {
+        "family": "item_bool_dict",
+        "allowed_leaves": [
+          "gd_core_items/Exclusive/InvestmentOpportunity.gd"
+        ],
+        "effective_source_sha256": "cce39f2ce48ee9baf5ae0c55d073e55127dfab43ec959a2a12013e0abe780b18",
+        "field_ast_sha256": "b20eb0a35de1b238543fd44195d52baf0053f59ca5f1c01e1d2a33bdcfab2260",
+        "uses": {
+          "gd_core_items/Exclusive/InvestmentOpportunity.gd::onPrepare": {
+            "method_ast_sha256": "341e5ad87219217e85da69cf1c52fef2e947a12c250a21cae66ae8c43e67b771",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21",
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          },
+          "gd_core_items/Exclusive/InvestmentOpportunity.gd::onBuffChanged": {
+            "method_ast_sha256": "0c460c8667eeaa4286a4468ee68c6195b4cd6585c5132a6f95a9846ef66c82c6",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/InvestmentOpportunity.gd::onPrepare": {
+            "method_ast_sha256": "341e5ad87219217e85da69cf1c52fef2e947a12c250a21cae66ae8c43e67b771",
+            "writes": [
+              "4eb52cf890c283082d3545d428089356ac225bf7b39a61614d2a9535034ca9c0",
+              "fd73eb3cc7643bff297d6372f0add396a5564cfba9a9362af5dc59def98d52b6"
+            ]
+          }
+        },
+        "assignment_ast_sha256": "fd73eb3cc7643bff297d6372f0add396a5564cfba9a9362af5dc59def98d52b6",
+        "clear_ast_sha256": [
+          "4eb52cf890c283082d3545d428089356ac225bf7b39a61614d2a9535034ca9c0"
+        ],
+        "producer_ast_sha256": null,
+        "membership_ast_sha256": "4fef19ab5f307d911b9595551aa11e6e83fbc0ef0455d3303cc13f275d854b86"
+      },
+      "gd_core_items/Exclusive/PoisonFrog.gd::affectedItemsDict": {
+        "family": "item_bool_dict",
+        "allowed_leaves": [
+          "gd_core_items/Exclusive/PoisonFrog.gd"
+        ],
+        "effective_source_sha256": "b7f74cb890b2f72d8d7b9ec42af6191831ac53c7ce0f8c41c34c3b4284b2d16e",
+        "field_ast_sha256": "b20eb0a35de1b238543fd44195d52baf0053f59ca5f1c01e1d2a33bdcfab2260",
+        "uses": {
+          "gd_core_items/Exclusive/PoisonFrog.gd::onPrepare": {
+            "method_ast_sha256": "4f936dc83ae01482078650fec713e0154816faf83d51bf4cae3dac4ea683090c",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21",
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          },
+          "gd_core_items/Exclusive/PoisonFrog.gd::onBuffsChanged": {
+            "method_ast_sha256": "5c09960579dc3614814a10bdb338f3e34244456eadb0667a4727be3d63130600",
+            "accesses": [
+              "f792a1630c7d499d3fffbb721cff098c37a4290d601b2ef2792216fc2fa8bd21"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/PoisonFrog.gd::onPrepare": {
+            "method_ast_sha256": "4f936dc83ae01482078650fec713e0154816faf83d51bf4cae3dac4ea683090c",
+            "writes": [
+              "4eb52cf890c283082d3545d428089356ac225bf7b39a61614d2a9535034ca9c0",
+              "fd73eb3cc7643bff297d6372f0add396a5564cfba9a9362af5dc59def98d52b6"
+            ]
+          }
+        },
+        "assignment_ast_sha256": "fd73eb3cc7643bff297d6372f0add396a5564cfba9a9362af5dc59def98d52b6",
+        "clear_ast_sha256": [
+          "4eb52cf890c283082d3545d428089356ac225bf7b39a61614d2a9535034ca9c0"
+        ],
+        "producer_ast_sha256": null,
+        "membership_ast_sha256": "4fef19ab5f307d911b9595551aa11e6e83fbc0ef0455d3303cc13f275d854b86"
+      },
+      "gd_core_items/Exclusive/VampiricCollar.gd::affectedItems_dict": {
+        "family": "item_index_dict",
+        "allowed_leaves": [
+          "gd_core_items/Exclusive/VampiricCollar.gd"
+        ],
+        "effective_source_sha256": "d3e4cdedb073f8bbf49395b0aa68c8310e649f01fa894224b6d0dd201bbd4f21",
+        "field_ast_sha256": "13a140fba0fc6e7d5327a8246ff750ac8e585bb4c64a3678eae0f6411eb38740",
+        "uses": {
+          "gd_core_items/Exclusive/VampiricCollar.gd::onPrepare": {
+            "method_ast_sha256": "0019d8e2f0aa726543a8db03d3a500beb2d289854ba60b599eec0282dd6ea606",
+            "accesses": [
+              "ca7f6df0963055870d190327c03aac48fd4b1aa92e068a8f480bbd33581df403"
+            ]
+          },
+          "gd_core_items/Exclusive/VampiricCollar.gd::onOpponentAttacked": {
+            "method_ast_sha256": "975cd012a417158ec248816d0481e9f31a349adbc3ca177ea40305361aa49ef9",
+            "accesses": [
+              "ca7f6df0963055870d190327c03aac48fd4b1aa92e068a8f480bbd33581df403"
+            ]
+          }
+        },
+        "writers": {
+          "gd_core_items/Exclusive/VampiricCollar.gd::onPrepare": {
+            "method_ast_sha256": "0019d8e2f0aa726543a8db03d3a500beb2d289854ba60b599eec0282dd6ea606",
+            "writes": [
+              "6b37fd86bd744d0312f7ee388d2158f86f48eedd3cbddf015261061a6a015153"
+            ]
+          }
+        },
+        "assignment_ast_sha256": "6b37fd86bd744d0312f7ee388d2158f86f48eedd3cbddf015261061a6a015153",
+        "clear_ast_sha256": [],
+        "producer_ast_sha256": "50fe043a1d7766555aca97347a446fe1f0cf2e019f4dd505c9c471ac55a1b682",
+        "membership_ast_sha256": "ca1b658cf103a481a95b7951d203b7bbe396e619b66292c5aabdc3a958b83525"
+      }
+    },
+    "targets": {
+      "72": "gd_core_items/Exclusive/BurningSpikes.gd",
+      "191": "gd_core_items/Exclusive/FrogPrince.gd",
+      "238": "gd_core_items/Exclusive/InvestmentOpportunity.gd",
+      "327": "gd_core_items/Exclusive/PoisonFrog.gd",
+      "475": "gd_core_items/Exclusive/Toad.gd",
+      "488": "gd_core_items/Exclusive/VampiricCollar.gd"
+    },
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "target_sources": {
+      "gd_core_items/Exclusive/BurningSpikes.gd": "7e11c22a27ae418704c24f5a08c76aa8e70fd19c4d4659aa70ad472c6f8bff43",
+      "gd_core_items/Exclusive/FrogPrince.gd": "0ad36b917702402063d77a2f41aa213d338ba661238279595013080df4d4a4ce",
+      "gd_core_items/Exclusive/InvestmentOpportunity.gd": "cce39f2ce48ee9baf5ae0c55d073e55127dfab43ec959a2a12013e0abe780b18",
+      "gd_core_items/Exclusive/PoisonFrog.gd": "b7f74cb890b2f72d8d7b9ec42af6191831ac53c7ce0f8c41c34c3b4284b2d16e",
+      "gd_core_items/Exclusive/Toad.gd": "992de1db2a7576982913eab21b403e714157c877a3549dc6b8647ee897c685ba",
+      "gd_core_items/Exclusive/VampiricCollar.gd": "d3e4cdedb073f8bbf49395b0aa68c8310e649f01fa894224b6d0dd201bbd4f21"
+    },
+    "util_method_ast_sha256": "cde14005a0cbadc38e81fb845ba68861d337a18691f7ae77696175b0a2deecda",
+    "event_origin_method_ast_sha256": "d014297ce83ad9374a459d1db6cc045d93611aa4eddda57170ece573d55b2f8f",
+    "frog_methods": {
+      "onGainThresholdReached": "743d911a9be8775877cc8ddd4d7e9122f3cedf0f4d58832179c5dbff99afdedd",
+      "onUseThresholdReached": "2a2fc1b92669347e63cee6fefc5ce54b7281d542b135c4892d561d0e0e107e8b",
+      "onPrepare": "9ccd9209a3fb865f60faf70a9a0e8b2a2386405b74898f2954415a89dda7885b",
+      "buffEnded": "0b89d9e65cea1f0d46719c7618bc18dcf8544b18d52e4418124b300b0a552924",
+      "onCombatEnd": "76fb5b23ca3ccc1539375ab7f492a0a1daf581f7335da52c3a8eee5c28053a99",
+      "onShopEntered": "c86b0eb15f22afa58c50ff78e83e0e06ca21b3d0a5c796276334e6ffc1d365d9",
+      "onStateChanged": "bb7b6b8196c15a9e83bdf20c93f8567604bde94d775efd99202fc6cece5989d4",
+      "_readyInit": "d588de00468b4993a2e213e6ad5bd73eb35d23c4ba3820e7bd69587de6fb9ed8"
+    },
+    "origin_call_binding": {
+      "args": [],
+      "cpp": "h.rule_event_origin({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "result": "origin",
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "origin_attribute_binding": {
+      "cpp": "h.rule_event_origin({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "type": "origin"
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_dicts.hpp",
+        "sha256": "bc9052f7dd049ce8d18abafe0ca5fd4fd9dec62f12671bf6419e022c33a0997f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dict_atoms.inc",
+        "sha256": "d2526e505453edc6e78cb64ebf53fc859935b549f0d8234d0ded3eb8a8836e27"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_ref.hpp",
+        "sha256": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_atoms.inc",
+        "sha256": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+        "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      }
+    ],
+    "extensions": {
+      "vampiric_collar": {
+        "enabled": true,
+        "domain": "exact_vampiric_damage_source_origin_dict_488"
+      }
+    },
+    "damage_origin_attribute_binding": {
+      "type": "origin",
+      "cpp": "h.rule_source_origin_ref({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "result_source_attribute_binding": {
+      "cpp": "h.rule_result_source_handle({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "type": "damage_source"
+    },
+    "inherited_array": {
+      "source": "gd_core_items/RangerCollar.gd",
+      "effective_source_sha256": "4f069592d23942673f068715bff50b6a7c7d2e35564b2478b217084fa195ed29",
+      "field_ast_sha256": "1159afd032b1aa2928baca7d6655c0687fa37a47b45a27e43888e8e752110826",
+      "prepare_ast_sha256": "eee754c3108d145fca7bb5e3e1bc948d320a0828cdab6a3b42a7b1fe64a927ea"
+    },
+    "vampiric_primitive_refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/damage_source_atoms.inc",
+        "sha256": "56516ed2ba494c2e3627f9c485e5490f99d5890beab28261e7917a6ff2ce644b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/source_origin_atoms.inc",
+        "sha256": "547116a252b158781ae4afa8151f1d9e7b1146bc3f6f613122de7e6b9c0f9ac5"
+      }
+    ]
+  },
+  "semantics": {
+    "declaration": "VampiricCollar.affectedItems_dict is annotated Dictionary with Source fresh-empty default. Actual onPrepare replaces it with one fresh arrayAsIndexDict of the inherited RangerCollar.affectedItems live array;do not replace with getAffectedItems or alias the input array.",
+    "keys": "Reuse actual ordered ItemIndexDict runtime:keep Null key,first insertion order and duplicate key last source index;index0 is present,true membership. No field/Dict return or reflective mutation is opened.",
+    "origin": "Exact callback onOpponentAttacked typed CoreDamageResult reads damageRes.damageSource.origin through two source-bound readonly getters. OriginRef keeps None,Character0/1,Item entity and Counter tags distinct;never cast globally to Item or read Event.origin. Membership uses existing rule_item_dict_origin_in,not map value truth.",
+    "ordering": "Read current copied Source origin and current Dict header in a readonly interval. Keep getDamage>0/canApplyLifesteal short circuit and all actual lifesteal arithmetic/heal/event callbacks Source.",
+    "compatibility": "Original FIELDS/TARGETS constants and default make_policy result remain unchanged. Only extensions.vampiric_collar exact optin enables extra field/target/producer/member,all prior Event-origin Source checks remain unchanged."
+  },
+  "merge_obligations": [
+    "Replace Main.source_item_dict_policy with this complete optional-extension policy after merging root source_origin attributes/source bindings and Ranger projection.",
+    "Do not merge root Mecha/Piercing source_origin_consumers just for this Dict extension;only getter dependencies are required.",
+    "Root owns actual Native origin/Dict alias/fresh/order and matching real488 battle acceptance."
+  ]
+}

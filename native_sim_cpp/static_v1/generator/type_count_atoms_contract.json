@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "scope": "Source CoreItem.countTypes fixed-key value snapshot;initial consumer only actual RainbowOrb.onCombatStart local",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_includes": [
+    "type_count_snapshot.hpp"
+  ],
+  "cpp_member_includes": [
+    "type_count_atoms.inc"
+  ],
+  "views": {
+    "type_counts_snapshot": {
+      "cpp": "static_v1::type_counts::Snapshot"
+    }
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::countTypes": {
+      "args": [
+        "item_array"
+      ],
+      "result": "type_counts_snapshot",
+      "cpp": "h.rule_count_types_snapshot({self}, {arg0})",
+      "phase": "after_setup",
+      "dispatches": [
+        "getTypes"
+      ],
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::countTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "countTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "68e9fa68d9cffd022e734ac148565ef2698008d7d50b97eee31cf0067f35baf2",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countTypes",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "ofItems",
+            "type_ann": "Array",
+            "default": null
+          }
+        ],
+        "ret_type": "Dictionary"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 6001,
+        "last_line": 6032,
+        "body_sha256": "345e282318a20bd0c5539c4328ed6cc2b82a5715b6ca48fef3f71c51032a3599"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3"
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::getTypes": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "15771e77b55a640d23213253964b76813c0c5b84e0bc6aef9f03f3f59806e548"
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+  },
+  "enum_proof": {
+    "source": "gd_core/CoreConst.gd",
+    "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+    "enum": "Type",
+    "enum_ast_sha256": "1429869fa2ac19aac87304341b7a7c66a9843967b0a245b6034a374e3041a42f",
+    "ordered_members": [
+      [
+        "Bag",
+        0
+      ],
+      [
+        "Consumable",
+        1
+      ],
+      [
+        "Food",
+        2
+      ],
+      [
+        "Pet",
+        3
+      ],
+      [
+        "Weapon",
+        4
+      ],
+      [
+        "Shield",
+        5
+      ],
+      [
+        "Armor",
+        6
+      ],
+      [
+        "Gloves",
+        7
+      ],
+      [
+        "Shoes",
+        8
+      ],
+      [
+        "Helmet",
+        9
+      ],
+      [
+        "Accessory",
+        10
+      ],
+      [
+        "Potion",
+        11
+      ],
+      [
+        "Card",
+        12
+      ],
+      [
+        "Gem",
+        13
+      ],
+      [
+        "Scroll",
+        14
+      ],
+      [
+        "Book",
+        15
+      ],
+      [
+        "Skill",
+        16
+      ],
+      [
+        "ChessPiece",
+        17
+      ],
+      [
+        "Spell",
+        18
+      ],
+      [
+        "Melee",
+        19
+      ],
+      [
+        "Ranged",
+        20
+      ],
+      [
+        "Effect",
+        21
+      ],
+      [
+        "Holy",
+        22
+      ],
+      [
+        "Magic",
+        23
+      ],
+      [
+        "Vampiric",
+        24
+      ],
+      [
+        "Dark",
+        25
+      ],
+      [
+        "Nature",
+        26
+      ],
+      [
+        "Fire",
+        27
+      ],
+      [
+        "Ice",
+        28
+      ],
+      [
+        "Musical",
+        29
+      ]
+    ],
+    "known_keys": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "initial_consumer_proof": {
+    "source": "gd_core_items/Exclusive/RainbowOrb.gd",
+    "method": "onCombatStart",
+    "effective_source_sha256": "43997dc5ebac6319ee8e2ff94d18b2762c1e4d90faa31a4bb5a9c40ab15c5cc9",
+    "method_ast_sha256": "9b7d19522b973889d6a60a5ff700c2b86de35eb55857538a752f0099c0875e82",
+    "actual_wire_kind": 359,
+    "local": "typesDict",
+    "index_keys": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "no_escape": true,
+    "no_mutation_or_iteration": true,
+    "separate_source_policy_required": "T-only type_count_snapshot_contract must authenticate each fixed IndexExpr and exact method;this fragment does not authorize Dictionary fields"
+  },
+  "override_audit": {
+    "getTypes_definitions": [
+      "gd_core/CoreItem.gd::getTypes",
+      "gd_core_items/Exclusive/MagicRing.gd::getTypes"
+    ],
+    "dispatch": "rule_dynamic_get_types on each actual receiver;mandatory actual-kind getTypes entry;Ring still requires its entire real rule closure",
+    "countTypes_definitions": [
+      "gd_core/CoreItem.gd::countTypes"
+    ]
+  },
+  "runtime_cpp": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp",
+      "sha256": "9f869591f837d0ce8b045bbd3209eaa6df1991549d4e4d4a1e46277a4c964bb3"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/type_count_atoms.inc",
+      "sha256": "07b26bfd17060008b132c7862902056dd4fd138db83dfbef2e56c61234e1df55"
+    }
+  ],
+  "primitive_source_refs": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+      "sha256": "e9936ec508cd832cd408738e6c4f0b967fa8b3e3f2caedaf56939565260b19da"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+      "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+    }
+  ],
+  "source_semantics": {
+    "initialization": "Declared CoreConst.Type keys0..29 each Int0 in enum declaration order;projection has no observable Dict key iteration/identity",
+    "selection": "Captured input len;live slot load each iteration;actual getTypes once per item occurrence;captured returned len and live returned slots;do not de-duplicate items/types or replace with mask/hasType/multiplicity",
+    "null": "ItemArrayNull and returned IntArrayNull each iterate zero;Null item still follows real rule_dynamic_get_types Null->NullArray;no Null.size success or fake freshArray is introduced",
+    "unknown": "Unknown full-width Int key is absent so Source Null+Int1 remains Null on every occurrence;those keys/entries cannot be read/iterated/escaped in the admitted fixed-key projection. Future Null type-element transport is not admitted by current IntArray",
+    "numeric": "Known count uses numeric::add(I64,I64{1});actual certified affected/getTypes capacities fit I64. No arbitrary signed-overflow domain or INT64_MAX+1 test claim",
+    "effects": "No own RNG/FP/log/event. Full virtual getTypes order and allocation/effects are retained. Source-only Base and MagicRing getter membership/list reads emit no Bus signals;future getter definitions require source review",
+    "snapshot": "Result owns240B of thirtyI64 values and never aliases input Arrays,ledger keys or descriptor arrays",
+    "unsupported": [
+      "Dictionary fields/null-or-empty field initialization",
+      "dynamic count key/index",
+      "snapshot mutation/keys/foreach/size/truth/raw return",
+      "general Dict or I64-to-I64 family",
+      "Ring nullable-element or incomplete leaf closure",
+      "foreign receiver/null self fixed Snapshot API"
+    ]
+  },
+  "merge_actions": [
+    "include global type_count_snapshot.hpp and Runtime member type_count_atoms.inc",
+    "add only CoreItem.countTypes binding;do not replace actual getTypes dispatch with base/mask",
+    "merge T-only fixed-key IndexExpr consumer Source policy separately;initial admission only kind359 onCombatStart local",
+    "retain mandatory getTypes runtime table closure for every actually constructed kind",
+    "do not interpret component/source checks as whole-battle or Native admission"
+  ]
+}

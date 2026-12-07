@@ -1,0 +1,106 @@
+{
+  "calls": {
+    "gd_core/CoreItem.gd::getAffectedGoldValue": {
+      "args": [],
+      "cpp": "h.rule_query_affected_gold({self})",
+      "dispatches": [
+        "canAffect"
+      ],
+      "emits_signals": [],
+      "phase": "after_setup",
+      "result": "i64"
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreGrid.gd::getItemsInCells": {
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "getItemsInCells",
+      "method_ast_sha256": "69f5a85dc617719154e9e4fa5f321d6998d9430b7e5f1dd4d144e851c4f38752",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsInInventory": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedCellsInInventory",
+      "method_ast_sha256": "0a89743a74ec5d80c449d6f2207307e5dc08d350ded0100c5f121cd2741da03f",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedItems_nocache": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedItems_nocache",
+      "method_ast_sha256": "77b17580b68987b9983cef481b35083631d51ce870f8d140bf428203cffb347a",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getItemsInAffectedCells": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getItemsInAffectedCells",
+      "method_ast_sha256": "0d1b01b317032961e23c7cc3175681f9547ec99b15473bd7582b484f716c1018",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getOwnOrPlayerInventory",
+      "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "schema_version": 1,
+  "scope": "Source GoldValue in placed fixed-geometry CABI lifecycle only",
+  "source_bindings": {
+    "gd_core/CoreItem.gd::getAffectedGoldValue": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "getAffectedGoldValue",
+      "method_ast_sha256": "b5d8aa858ffb9480928ef18aabf52fc2446ee41b0f94db8f73ed8f67ffdece41",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_boundary": {
+    "actual_consumers": [
+      "gd_core_items/Exclusive/LuckyCat.gd",
+      "gd_core_items/Exclusive/Recombobulator.gd"
+    ],
+    "geometry": "Neither actual consumer overrides getAffectedPoints/noRotate;CABI packed geometry remains fixed during admitted onAdd/affectedAdded/onPrepare. Query fresh ordered cells every time,not currentAffected cache.",
+    "not_opened": "Recipe/bonded containers of Recombobulator remain independent real blockers;no stub or wholesale admission from this atom.",
+    "order": "Geometry candidate snapshot,all live predicates to accepted snapshot,then actual Int getPrice loop;no getPrice override in663 source classes.",
+    "phases": "Actual business consumers are placed;unplaced source fallback to player/emptyGrid is a separate unsupported lifetime,not source Null.",
+    "review": "Root source review plus independent Codex review_track3 agreed on this limited domain;no Gemini/no Native at merge."
+  }
+}

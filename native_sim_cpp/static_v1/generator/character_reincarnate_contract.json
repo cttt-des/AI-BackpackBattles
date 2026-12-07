@@ -1,0 +1,1034 @@
+{
+  "calls": {
+    "character::reincarnate": [
+      {
+        "args": [
+          "i64",
+          "bool",
+          "item",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_character_reincarnate({recv}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "emits_signals": [
+          "reincarnated"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "item",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_character_reincarnate({recv}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "emits_signals": [
+          "reincarnated"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "character::reincarnate": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "reincarnate",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e98da88f3690ed8e6a333436c9ffd1b692984b3de71c28984830d372b9ed7191",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "reincarnate",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "healAmount",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "isHeal",
+            "type_ann": "bool",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "reincarnate_proof::gd_core/CoreCharacter.gd::heal": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "heal",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7785527a5b2c2211ce8b5154c97cb4e73346da379f3db75e74a8fd59b8016ba5",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "heal",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "origin",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "reincarnate_proof::gd_core/CoreCharacter.gd::setCurrentHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "setCurrentHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "dd73fc27b30711856b83bb58a00093e811751528a631f896b96c8b313cc5ba56",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setCurrentHealth",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_curHealth",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    },
+    "reincarnate_proof::gd_core/CoreItem.gd::addMetric": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addMetric",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "addMetric",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "metricsIndex",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "int",
+              "val": 1
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "reincarnate_proof::gd_core/CoreItem.gd::getMetric": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getMetric",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "307f88bcf3e663b6475913f4af4e6ea2edc6084917a9fb0a9c958bb8404b71e3",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getMetric",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "metric",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "reincarnate_proof::gd_core/CoreHooks.gd::snapshotItemMetric": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemMetric",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "19df8d75e88ad1654f785329374d38d501b5d6e2221b319166de7a48ab910bb2",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotItemMetric",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "metricIndex",
+            "type_ann": "int",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    },
+    "reincarnate_proof::gd_core/CoreHooks.gd::onHealthChangedUI": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "onHealthChangedUI",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "84f7a48e889ef47695dee152aee8f9c04abf1bf3642d9a556d33966287f33e35",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onHealthChangedUI",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "character",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    }
+  },
+  "cpp_member_includes": [
+    "character_reincarnate_atoms.inc"
+  ],
+  "native_passed": false,
+  "integration": "Post-super authorize leaves IR unchanged. Omit only these three self-origin Int Heal1 counter additions,never a Float shadow. Refresh policy refs after Runtime atom/ABI observer freeze.",
+  "character_reincarnate_consumers": {
+    "enabled": true,
+    "domain": "exact_three_self_origins_with_unobserved_int_heal_metric",
+    "allowed_leaves": {
+      "123": "gd_core_items/Exclusive/DarkLantern.gd",
+      "314": "gd_core_items/Exclusive/Phoenix.gd",
+      "315": "gd_core_items/Exclusive/Phoenix2.gd"
+    },
+    "actual_sources_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "callers": {
+      "gd_core_items/Exclusive/Phoenix.gd": {
+        "method": "onDamaged",
+        "leaves": [
+          "gd_core_items/Exclusive/Phoenix.gd",
+          "gd_core_items/Exclusive/Phoenix2.gd"
+        ],
+        "amount": "i64",
+        "source_sha256": "06165c6f3f7cdf8109dcac4e641ac9503516362a5ec59cb62494774f56843a7e",
+        "method_ast_sha256": "32a63070c2ad39cc45593ad2b79c1e189402d1475141535726ccbd03c64b0902",
+        "expression_ast_sha256": "1dff5d1e6d76d55c559e5e4b366f1385360a949433a48705af30618982fbbdf1"
+      },
+      "gd_core_items/Exclusive/DarkLantern.gd": {
+        "method": "onDamaged",
+        "leaves": [
+          "gd_core_items/Exclusive/DarkLantern.gd"
+        ],
+        "amount": "f64",
+        "source_sha256": "f7e1beaa2d8515acbe3f52b9a50471f416f3c239fb39c2452a7709327ba2bde3",
+        "method_ast_sha256": "100c8e83021f9b5e962d71dea39f5b0462829f0dd9e682e35c8e197c06bad1c3",
+        "expression_ast_sha256": "95d2ccd45213c9a72af5642b35e9046f40a6a525b3751b280a7080800b30c5cd"
+      }
+    },
+    "binding": [
+      {
+        "args": [
+          "i64",
+          "bool",
+          "item",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_character_reincarnate({recv}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "emits_signals": [
+          "reincarnated"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "item",
+          "event"
+        ],
+        "result": "event",
+        "cpp": "h.rule_character_reincarnate({recv}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "phase": "after_setup",
+        "emits_signals": [
+          "reincarnated"
+        ]
+      }
+    ],
+    "metric_closure": {
+      "accesses": {
+        "gd_core/CoreItem.gd::setup": {
+          "paths": [
+            "$[9].expr.callee.recv",
+            "$[10].expr.callee.recv"
+          ],
+          "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e"
+        },
+        "gd_core/CoreItem.gd::resetCombatState": {
+          "paths": [
+            "$[21].expr.callee.recv"
+          ],
+          "method_ast_sha256": "a596dc6c681013d77780e9ccd695fb408d40bebf8605ea4809ab242f2845eacd"
+        },
+        "gd_core/CoreItem.gd::addMetric": {
+          "paths": [
+            "$[0].target.recv"
+          ],
+          "method_ast_sha256": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c"
+        },
+        "gd_core/CoreItem.gd::getMetric": {
+          "paths": [
+            "$[0].expr.recv"
+          ],
+          "method_ast_sha256": "307f88bcf3e663b6475913f4af4e6ea2edc6084917a9fb0a9c958bb8404b71e3"
+        },
+        "gd_core/Item.gd::shopEntered": {
+          "paths": [
+            "$[21].expr.callee.recv"
+          ],
+          "method_ast_sha256": "eec396582e76f14acddca38644569a941b71966e1d7e5a45d8e5dcbd9c0d0d67"
+        },
+        "gd_core_items/Item.gd::shopEntered": {
+          "paths": [
+            "$[21].expr.callee.recv"
+          ],
+          "method_ast_sha256": "eec396582e76f14acddca38644569a941b71966e1d7e5a45d8e5dcbd9c0d0d67"
+        }
+      },
+      "targeted_ordinary_heal": [
+        [
+          "gd_core/CoreItem.gd",
+          "heal",
+          "92563380527d0dc188706aaa841234066aef2476796d7ab13c250cccbfbbfcde"
+        ]
+      ],
+      "ordinary_heal_and_stealLife_calls": [
+        [
+          "gd_core/Banana.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/BloodGoobert.gd",
+          "doCooldownEffect",
+          "stealLife",
+          "911a821d06fb8a45f797f2dd6decf881a50aabe3667a675bbb7fd3f8e19a09d3"
+        ],
+        [
+          "gd_core/BloodyDagger.gd",
+          "onPreDealDamage_early",
+          "heal",
+          "59e6ca7adc2a3511bd110330018e8235507caee577ad0312d5509cee5c443e7d"
+        ],
+        [
+          "gd_core/CoreCharacter.gd",
+          "onTick",
+          "heal",
+          "c777900abb6fa1044eee52ef5b2bb901599ad2397cd82ffb1743d3aff9de8d4c"
+        ],
+        [
+          "gd_core/CoreCharacter.gd",
+          "applyVampirism",
+          "heal",
+          "930301ecd55a6b70b3aa0555d1725e8a2156ae587f30e34364ca07decd205c98"
+        ],
+        [
+          "gd_core/CoreItem.gd",
+          "stealLife",
+          "heal",
+          "84b98d4f2edf7eb428246eb00c02ce9990aa3519db86632efc60a1367a58dac4"
+        ],
+        [
+          "gd_core/Crown.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/CursedHairComb.gd",
+          "onAffectedAttacked",
+          "heal",
+          "7d04ba73f20a752cc119d9beb2f087fd80349f33ea6c4649eb0f0a9f879098d2"
+        ],
+        [
+          "gd_core/Goobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/HealthPotion.gd",
+          "onTriggerPotion",
+          "heal",
+          "03b5738a9717ec0f1cfb5105d33d442da1b0da91a51b7bfb55dfbe6b7e098efa"
+        ],
+        [
+          "gd_core/LightGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/Manathirst.gd",
+          "onManaChanged",
+          "stealLife",
+          "79e026710d52c9d237c08566c84904672bd9b938418a65284d77057123c0e103"
+        ],
+        [
+          "gd_core/Pineapple.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/PoisonGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/RainbowGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/RainbowGoobertRanger.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core/StaffofUnhealing.gd",
+          "doCooldownEffect",
+          "heal",
+          "9f60bc38c11dbb0c6cc1b545a83d3b9f5458890ca3d5eb277acb01e3298f2c24"
+        ],
+        [
+          "gd_core/StaffofUnhealing.gd",
+          "doCooldownEffect",
+          "heal",
+          "c1dc10195e76c173f2ae48816cb049d05fa1455dbf7b553368c76069fa93b2c9"
+        ],
+        [
+          "gd_core/StrongDemonicFlask.gd",
+          "onTriggerPotion",
+          "stealLife",
+          "693ff1cec365de99324621db7701192b9870505b4cc8d22aad9cb26a42af0468"
+        ],
+        [
+          "gd_core/TheLovers.gd",
+          "doRevealEffect",
+          "stealLife",
+          "aab8af2c34983b8c8a311b9160e5e4a73f997986263378b05fa54bb937a9e04c"
+        ],
+        [
+          "gd_core/YggdrasilLeaf.gd",
+          "onManaChanged",
+          "heal",
+          "df7e85d1d8abdcf176724122bb3c495e260431d1dedc0e381cf955300f6c3c9c"
+        ],
+        [
+          "gd_core_items/Banana.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/BloodGoobert.gd",
+          "doCooldownEffect",
+          "stealLife",
+          "911a821d06fb8a45f797f2dd6decf881a50aabe3667a675bbb7fd3f8e19a09d3"
+        ],
+        [
+          "gd_core_items/BloodyDagger.gd",
+          "onPreDealDamage_early",
+          "heal",
+          "59e6ca7adc2a3511bd110330018e8235507caee577ad0312d5509cee5c443e7d"
+        ],
+        [
+          "gd_core_items/Crown.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/CursedHairComb.gd",
+          "onAffectedAttacked",
+          "heal",
+          "7d04ba73f20a752cc119d9beb2f087fd80349f33ea6c4649eb0f0a9f879098d2"
+        ],
+        [
+          "gd_core_items/Exclusive/BadgerSpirit.gd",
+          "onDamaged",
+          "heal",
+          "387e18519377af41a7a3faab57ccf1d0362283385daacaa330573e4d02e06170"
+        ],
+        [
+          "gd_core_items/Exclusive/BookofLight.gd",
+          "doCooldownEffect",
+          "heal",
+          "d23c12c5bac6022ff360f132decd72f3cacfefd9d5883e2d246dd7745d77ab7b"
+        ],
+        [
+          "gd_core_items/Exclusive/Cauldron.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/ChainWhip.gd",
+          "onPreDealDamage_early",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/ChiliGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/ChiliPepper.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/Cthulhu.gd",
+          "doCooldownEffect",
+          "stealLife",
+          "aab8af2c34983b8c8a311b9160e5e4a73f997986263378b05fa54bb937a9e04c"
+        ],
+        [
+          "gd_core_items/Exclusive/Cupcake.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/CupcakeGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/DeerTotem.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/DevouringSphere.gd",
+          "doCooldownEffect",
+          "stealLife",
+          "aab8af2c34983b8c8a311b9160e5e4a73f997986263378b05fa54bb937a9e04c"
+        ],
+        [
+          "gd_core_items/Exclusive/DragonKnight.gd",
+          "onDealtDamage",
+          "heal",
+          "ea1657ce8898419744e7d753c66493829e9faba969a2d2cbe574db2f73e0f95f"
+        ],
+        [
+          "gd_core_items/Exclusive/DragonNest.gd",
+          "onDragonAttacked",
+          "heal",
+          "ea1657ce8898419744e7d753c66493829e9faba969a2d2cbe574db2f73e0f95f"
+        ],
+        [
+          "gd_core_items/Exclusive/DragonSet.gd",
+          "onOpponentDamaged",
+          "heal",
+          "54f7ae273305e1dbb219227b76927e43cc0b35e248c7dedee12dea3b1459725d"
+        ],
+        [
+          "gd_core_items/Exclusive/FalseLife.gd",
+          "doCooldownEffect",
+          "heal",
+          "c1dc10195e76c173f2ae48816cb049d05fa1455dbf7b553368c76069fa93b2c9"
+        ],
+        [
+          "gd_core_items/Exclusive/FrogPrince.gd",
+          "onGainThresholdReached",
+          "heal",
+          "15544443393bbcdbe54b213d88184b1aa1cdc860446f87763d461d6cc2d99721"
+        ],
+        [
+          "gd_core_items/Exclusive/Ghost.gd",
+          "doCooldownEffect",
+          "heal",
+          "47b109b78d22f78177d601f0d57c976c2dd9b8d290ede0495d3822297354c9bf"
+        ],
+        [
+          "gd_core_items/Exclusive/GoldCube.gd",
+          "onDamaged",
+          "heal",
+          "628fb06ce3d6b7a1d7da6221c47526a14ec3b2ff568dce439d2b131badd5e960"
+        ],
+        [
+          "gd_core_items/Exclusive/HogusBogus.gd",
+          "doCooldownEffect",
+          "heal",
+          "39aee1f744ecf880b6b3d3f58f760505ac653480fbda0639c109efd7b3dbcb34"
+        ],
+        [
+          "gd_core_items/Exclusive/KingCrown.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/KingGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/LightningPotion.gd",
+          "onTriggerPotion",
+          "heal",
+          "f2e8e700da61034b9d11fe564cd1afd6dd792e46e4690af9a3a7bd2f957460b2"
+        ],
+        [
+          "gd_core_items/Exclusive/Mananana.gd",
+          "doCooldownEffect",
+          "heal",
+          "9780df0ba24ecb8ec026f46b60a0784029ebb9e8a524f1dd6d4b01ea42c71d42"
+        ],
+        [
+          "gd_core_items/Exclusive/MechaBat.gd",
+          "onOpponentDamaged",
+          "heal",
+          "9cfaa457c9c267f5e91b6990e434e0e640f19617bf8313de333100e10a8fcd96"
+        ],
+        [
+          "gd_core_items/Exclusive/PineProtector.gd",
+          "onItemActivated",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/PoisonFrog.gd",
+          "onBuffsChanged",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/Pot.gd",
+          "onPotionTriggered",
+          "heal",
+          "735aa24fcd0a975ad6a424619c328974f5562ebcc4e8bd0af113f5ddc0e1e547"
+        ],
+        [
+          "gd_core_items/Exclusive/PrismaticSword.gd",
+          "onPreDealDamage_late",
+          "heal",
+          "87ec4c465988999a22afd5c5acace503f63c05c438b10f9555a72620ae913f52"
+        ],
+        [
+          "gd_core_items/Exclusive/RainbowGoobertAdventurer.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/RainbowGoobertEngineer.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/RainbowGoobertMage.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/RainbowGoobertPyromancer.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/ShellTotem.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/Shelly.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/ShinyShell.gd",
+          "doCooldownEffect",
+          "heal",
+          "c1dc10195e76c173f2ae48816cb049d05fa1455dbf7b553368c76069fa93b2c9"
+        ],
+        [
+          "gd_core_items/Exclusive/SpellScrollLight.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/SpicyBanana.gd",
+          "onStaminaUsed",
+          "heal",
+          "11691d45ceb057c784da0c40ee184fbcff3dc1049cc1a781375cb87426fcbf5b"
+        ],
+        [
+          "gd_core_items/Exclusive/StrongVampiricPotion.gd",
+          "onOpponentDamaged",
+          "heal",
+          "3ff11d7d2ec97d887477973cd4e51dcb2f526e1d5d97ff6962102f028a5f7e66"
+        ],
+        [
+          "gd_core_items/Exclusive/SunArmor.gd",
+          "doCooldownEffect",
+          "heal",
+          "d23c12c5bac6022ff360f132decd72f3cacfefd9d5883e2d246dd7745d77ab7b"
+        ],
+        [
+          "gd_core_items/Exclusive/Toad.gd",
+          "onGainThresholdReached",
+          "heal",
+          "15544443393bbcdbe54b213d88184b1aa1cdc860446f87763d461d6cc2d99721"
+        ],
+        [
+          "gd_core_items/Exclusive/Toolbox.gd",
+          "onOpponentDamaged",
+          "heal",
+          "0a3dc60dee37fe48157a447a295fc5d67480002f0c914c5067a3ca5939dac653"
+        ],
+        [
+          "gd_core_items/Exclusive/Ukulele.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Exclusive/VampiricCollar.gd",
+          "onOpponentAttacked",
+          "heal",
+          "97baae6ed9187b54c1f861a8a1854b2233715416655a575468bdea822970c081"
+        ],
+        [
+          "gd_core_items/Exclusive/VampiricPotion.gd",
+          "onTriggerPotion",
+          "stealLife",
+          "693ff1cec365de99324621db7701192b9870505b4cc8d22aad9cb26a42af0468"
+        ],
+        [
+          "gd_core_items/Exclusive/WaterElemental.gd",
+          "onDealtDamage",
+          "heal",
+          "ea1657ce8898419744e7d753c66493829e9faba969a2d2cbe574db2f73e0f95f"
+        ],
+        [
+          "gd_core_items/Gems/Ruby.gd",
+          "doCooldownEffect",
+          "stealLife",
+          "b2c646ae32ea2407d8fab0d8bf53ea523bf6818febfd6a01f0075c3ad9d2787a"
+        ],
+        [
+          "gd_core_items/Gems/Ruby.gd",
+          "onAttack",
+          "heal",
+          "c4eef7ddef40793ef5e5de06446902f424d2d34a916f3fb52215563b71168895"
+        ],
+        [
+          "gd_core_items/Gems/Skull.gd",
+          "onOpponentDamaged",
+          "heal",
+          "d23c12c5bac6022ff360f132decd72f3cacfefd9d5883e2d246dd7745d77ab7b"
+        ],
+        [
+          "gd_core_items/Goobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/HealthPotion.gd",
+          "onTriggerPotion",
+          "heal",
+          "03b5738a9717ec0f1cfb5105d33d442da1b0da91a51b7bfb55dfbe6b7e098efa"
+        ],
+        [
+          "gd_core_items/LightGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/Manathirst.gd",
+          "onManaChanged",
+          "stealLife",
+          "79e026710d52c9d237c08566c84904672bd9b938418a65284d77057123c0e103"
+        ],
+        [
+          "gd_core_items/Pineapple.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/PoisonGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/RainbowGoobert.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/RainbowGoobertRanger.gd",
+          "doCooldownEffect",
+          "heal",
+          "3a95f6994d4ee67f8386f12ab6ee4dd60ba6dba865ed68da64870860bf8d617f"
+        ],
+        [
+          "gd_core_items/StaffofUnhealing.gd",
+          "doCooldownEffect",
+          "heal",
+          "9f60bc38c11dbb0c6cc1b545a83d3b9f5458890ca3d5eb277acb01e3298f2c24"
+        ],
+        [
+          "gd_core_items/StaffofUnhealing.gd",
+          "doCooldownEffect",
+          "heal",
+          "c1dc10195e76c173f2ae48816cb049d05fa1455dbf7b553368c76069fa93b2c9"
+        ],
+        [
+          "gd_core_items/StrongDemonicFlask.gd",
+          "onTriggerPotion",
+          "stealLife",
+          "693ff1cec365de99324621db7701192b9870505b4cc8d22aad9cb26a42af0468"
+        ],
+        [
+          "gd_core_items/TheLovers.gd",
+          "doRevealEffect",
+          "stealLife",
+          "aab8af2c34983b8c8a311b9160e5e4a73f997986263378b05fa54bb937a9e04c"
+        ],
+        [
+          "gd_core_items/YggdrasilLeaf.gd",
+          "onManaChanged",
+          "heal",
+          "df7e85d1d8abdcf176724122bb3c495e260431d1dedc0e381cf955300f6c3c9c"
+        ]
+      ]
+    },
+    "methods": {
+      "gd_core/CoreItem.gd::setup": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "gd_core/CoreItem.gd::resetCombatState": "a596dc6c681013d77780e9ccd695fb408d40bebf8605ea4809ab242f2845eacd",
+      "gd_core/CoreItem.gd::addMetric": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c",
+      "gd_core/CoreItem.gd::getMetric": "307f88bcf3e663b6475913f4af4e6ea2edc6084917a9fb0a9c958bb8404b71e3",
+      "gd_core/CoreItem.gd::heal": "9394bf65a15abd1ca5c3f399c1892cc65de9121c9edeb83f66503bca3e1f345a",
+      "gd_core/CoreItem.gd::stealLife": "6d03acc77a5aa9cea95949bebd1b4a3f3eb0cdb027a8d3e6d0b348fd60eef54f",
+      "gd_core/CoreItem.gd::getStackMetricIndex": "eb65397a993aa6c9422c7522a6be0c67057b7b7cf066403f10a4b6a9cb53490f",
+      "gd_core/CoreItem.gd::getMultiMetricIndex": "1a6c67bab98035ed0d6132e950f35beb3d78765d5c8e3e5e7e1296bb35209ab4",
+      "gd_core/CoreCharacter.gd::heal": "7785527a5b2c2211ce8b5154c97cb4e73346da379f3db75e74a8fd59b8016ba5",
+      "gd_core/CoreCharacter.gd::reincarnate": "e98da88f3690ed8e6a333436c9ffd1b692984b3de71c28984830d372b9ed7191",
+      "gd_core/CoreCharacter.gd::onTick": "c92f8263dfee12ab140b9e3cec469a2b28f8cc061ca87634aae00d39438d9dae",
+      "gd_core/CoreCharacter.gd::applyVampirism": "ef886b9e26770ffb4d29705671e53d568fe638b30fbc03901a042b0b0d97125f",
+      "gd_core/CoreHooks.gd::snapshotItemMetric": "19df8d75e88ad1654f785329374d38d501b5d6e2221b319166de7a48ab910bb2",
+      "gd_core/CoreHooks.gd::onHealthChangedUI": "84f7a48e889ef47695dee152aee8f9c04abf1bf3642d9a556d33966287f33e35"
+    },
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    void item_metric(EntityId id, damage::Metric metric, double amount)",
+        "sha256": "14076782b2a062d06277a32ffef8a50c611f5f2dad5a5e63f768ffa5ab6181d3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    void heal_metric(std::uint8_t, damage::Origin origin, damage::Metric metric, double amount)",
+        "sha256": "bee788e9e00207ecf1b55dfd68f26bca9911a077a891552f7044f76f760f9e71"
+      }
+    ],
+    "refs": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/abi.hpp",
+        "sha256": "17fb9186e849add3f00b8ac17c7dc93d4c96bdbf5522a130d498dca98df2505e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/kernel_result.hpp",
+        "sha256": "7f8415f6f46e747166a21804a313b96ed2aea8c0d43e1034d11ff55a45cfbca2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_schema.hpp",
+        "sha256": "62b49fb3566f506eb3348fc2eedef4c6fb913f5c8bc198029cca44be9189b020"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_observation.hpp",
+        "sha256": "27b1f31bc936ef32fc107a1fc9c732c6c546e81000baa7773009359152d72b8d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_oracle.hpp",
+        "sha256": "e53b1493222d4b778aff620e31840c8c542b69226db97e91cf522d84a71127f7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/observation.hpp",
+        "sha256": "db9867357bd98b97e3d24db2cb4fb1506c3aa747074412789ebc2904350f4ed4"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_reincarnate_atoms.inc",
+        "sha256": "370b9f9c4768d045226c6a724abda2e7e7feff4c62d1439030ac444acb8faf09"
+      }
+    ],
+    "proof": "Only actual self origins DarkLantern123/Phoenix314/Phoenix2_315 omit the Int Heal1 counter RMW. All metric readers and ordinary-heal origin routes are frozen. These three Item lineages never heal/stealLife;no foreign Item-targeted heal exists. Regen/Vampirism origins are stack enums and Gem heal origin is the distinct Gem self. Their counter therefore stays Int and is never consumed/promoted by a Float RMW. getMetric has no Source caller/reflection or public binding;metric/UI hooks are Pass. record_per_item exports Activations4 only;assembly/frame schemas contain no metric. Generic origin elision is forbidden because later Float promotion could affect MXCSR. Health casts/FP/event arguments and ordering remain actual Source;no shadow Float counter,MXCSR masking or generic DCE."
+  }
+}

@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "scope": "Readonly Descriptor-reference inventory queries;fresh ItemArray and exact I64 counts,not Book reflection",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/descriptor_inventory_atoms.inc"
+  ],
+  "required_shared_type": {
+    "owner": "Root services_ref.hpp",
+    "cpp": "struct ItemBookRef {};",
+    "logical": "item_book",
+    "singleton": "this battle CoreContext.item_book after_setup only;no nullable/generic object,pool or mutable state"
+  },
+  "views": {
+    "item_book": {
+      "cpp": "static_v1::ItemBookRef"
+    }
+  },
+  "attributes": {
+    "context::item_book": {
+      "type": "item_book",
+      "cpp": "h.rule_context_item_book({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attribute_source_bindings": {
+    "context::item_book": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "item_book",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "865607cf476f6efbf055cf90be7ae8cc60b4c4e3298b70c1259b78b7fedc8eca",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    }
+  },
+  "calls": {
+    "gd_core_items/Item.gd::getAllInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_item_all_descriptor_items({self}, {arg0})",
+      "result": "item_array",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "dispatches": [
+        "isOwnedByOpponent"
+      ]
+    },
+    "gd_core_items/Item.gd::countAllInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_item_count_all_descriptor_items({self}, {arg0})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "dispatches": [
+        "isOwnedByOpponent"
+      ]
+    },
+    "gd_core/Item.gd::getAllInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_item_all_descriptor_items({self}, {arg0})",
+      "result": "item_array",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "dispatches": [
+        "isOwnedByOpponent"
+      ]
+    },
+    "gd_core/Item.gd::countAllInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_item_count_all_descriptor_items({self}, {arg0})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "dispatches": [
+        "isOwnedByOpponent"
+      ]
+    },
+    "gd_core/CoreItem.gd::countAllPlacedOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_item_count_placed_descriptor_items({self}, {arg0})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "dispatches": [
+        "isOwnedByOpponent"
+      ]
+    },
+    "item_book::getItemsInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_book_descriptor_items({recv}, {arg0}, false)",
+      "result": "item_array",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "item_book::getItemsInInventoryOfType_opponent": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_book_descriptor_items({recv}, {arg0}, true)",
+      "result": "item_array",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "item_book::countItemsInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_book_descriptor_count({recv}, {arg0}, false)",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "item_book::countItemsInInventoryOfType_opponent": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_book_descriptor_count({recv}, {arg0}, true)",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "item_book::countPlacedItemsInInventoryOfType": {
+      "args": [
+        "descriptor"
+      ],
+      "cpp": "h.rule_book_placed_descriptor_count({recv}, {arg0})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    }
+  },
+  "source_bindings": {
+    "gd_core_items/Item.gd::getAllInInventoryOfType": {
+      "source": "gd_core_items/Item.gd",
+      "method": "getAllInInventoryOfType",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "b835d147c25eef6325ca087233f6d4870c05d0035d6c108fbe6bc77ebaf4313a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getAllInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    },
+    "gd_core_items/Item.gd::countAllInInventoryOfType": {
+      "source": "gd_core_items/Item.gd",
+      "method": "countAllInInventoryOfType",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "3a906be7ccacf8d48efe829615671c6b3baf752a644fe22d4b3bc5d39b66dadc",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countAllInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    },
+    "gd_core/Item.gd::getAllInInventoryOfType": {
+      "source": "gd_core/Item.gd",
+      "method": "getAllInInventoryOfType",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "b835d147c25eef6325ca087233f6d4870c05d0035d6c108fbe6bc77ebaf4313a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getAllInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/Item.gd::countAllInInventoryOfType": {
+      "source": "gd_core/Item.gd",
+      "method": "countAllInInventoryOfType",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "3a906be7ccacf8d48efe829615671c6b3baf752a644fe22d4b3bc5d39b66dadc",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countAllInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::countAllPlacedOfType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "countAllPlacedOfType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0a5a937445d84c4eebb85e66fd2227e7f9816c7af56042a37284eff7b3b0bec7",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countAllPlacedOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "item_book::getItemsInInventoryOfType": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "getItemsInInventoryOfType",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "f334108161ac9d0cafbc260e8cdcc6eefc6273720a160d16611244a57ce4b309",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getItemsInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "item_book::getItemsInInventoryOfType_opponent": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "getItemsInInventoryOfType_opponent",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "eead374d124e58384ff77892232cde279d23933ed61641f4909f600627e839a2",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getItemsInInventoryOfType_opponent",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "item_book::countItemsInInventoryOfType": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "countItemsInInventoryOfType",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "acfe2d460918a58be323caece291246a7e3c98103d613de44c3627680facfeaa",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countItemsInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "item_book::countItemsInInventoryOfType_opponent": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "countItemsInInventoryOfType_opponent",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "93861fc0cd8059ad8df41769f16155c5b0d0ef7215c99db41545777b43165b1b",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countItemsInInventoryOfType_opponent",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "item_book::countPlacedItemsInInventoryOfType": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "countPlacedItemsInInventoryOfType",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "14e040da73ef53562594cb0eac53f6537e9002892cecd81c889025ec9df18d15",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "countPlacedItemsInInventoryOfType",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "int"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItemBook.gd::_sideItems": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "_sideItems",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "b4820bf187dc0e79ae0e01ccd83bff7ce72683b203835800b37072b97bed6409",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_sideItems",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "opponentSide",
+            "type_ann": "bool",
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/CoreItemBook.gd::_filter": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "_filter",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "7b1c058ff6bc161ce57424b1eacccb494d5768c18befe9693c2bdfd0dee9db60",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_filter",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "descr",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "opponentSide",
+            "type_ann": "bool",
+            "default": null
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/CoreItemBook.gd::_inventorySide": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "_inventorySide",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "f949ee105b2adefaf2785acdc27f6d4ec23ef7043c854a6092153748d9da8942",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_inventorySide",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ]
+    },
+    "gd_core/CoreContext.gd::_init": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "_init",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "526295ff0897fa0c6ed4766d52ed98c8298eff3e089e63549f238a7284c8a4ba",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_init",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_seed",
+            "type_ann": "int",
+            "default": {
+              "node": "LitExpr",
+              "kind": "int",
+              "val": 0
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "_hooks",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::isOwnedByOpponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isOwnedByOpponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3c880af81fde5a0096a109b66e677df28b7f96ace12a9cac71d0053661e63633",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isOwnedByOpponent",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core_items/Gems/Gem.gd::isOwnedByOpponent": {
+      "source": "gd_core_items/Gems/Gem.gd",
+      "method": "isOwnedByOpponent",
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "method_ast_sha256": "38a9cffd96d99c16e68ebcaf2c416ee9418a785b5c12d6dc07f41bbd04ced8b2",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isOwnedByOpponent",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ]
+    },
+    "gd_core/CoreGrid.gd::getItemsAndGems": {
+      "source": "gd_core/CoreGrid.gd",
+      "method": "getItemsAndGems",
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "method_ast_sha256": "6279d026bef9438f679d310c74b167191da4c9bb5191339a7c846743a6e00816",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getItemsAndGems",
+        "is_static": false,
+        "params": [],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getGemsNoNull": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getGemsNoNull",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "67d3de5e7a2d096f1b40807db63190d608cb3d5e617ab24ae6d925b39b72f559",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getGemsNoNull",
+        "is_static": false,
+        "params": [],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "input_identity": {
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "frozen_source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/descriptor_inventory_atoms.inc",
+    "sha256": "944a420f81cda69981747849df8df8676641979f9eda038948292a98087a9866"
+  },
+  "dependency_implementation_sha256": {
+    "native_sim_cpp/static_v1/generator/inventory_atoms.inc": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9",
+    "native_sim_cpp/static_v1/generator/context_atoms.inc": "7dfe1cf1b6d4ef0aca171ae1d705c7eca5faa89ea0f64f60898c02c06672f051",
+    "native_sim_cpp/static_v1/generator/descriptor_ref.hpp": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+  },
+  "source_semantics": {
+    "side_selection": "Item wrappers call actual virtual isOwnedByOpponent once,including the real Gem override,not item.side. Direct Book APIs choose named side;direct countPlaced always player even for an opponent MushroomFarm.",
+    "order": "All live tops first,then each top attached nonnull gem slots. Never interleave/dedup/sort or count excess/unattached gems/all Packed entries. Current partially constructed inventory prefix is authoritative.",
+    "descriptor": "Existing DescriptorRef object identity including full/placeholder/literal-token distinctions. Null descriptor uses identity equality,not wildcard/Int0;the closed placed inventory normally has full descriptors.",
+    "player_normal": "ownerType PlayerInventory1 or Socket7,without placed requirement.",
+    "player_placed": "Socket7 irrespective placed OR PlayerInventory1 with placed=true.",
+    "opponent": "No ownerType/placed filter even for Item countAllPlaced.",
+    "array_return": "Fresh nonnull ItemArray every call,including no matches or missing Context character. Never return a canonical cache or borrowed Array header.",
+    "count": "I64. Source _filter/size allocation is private and can be omitted:matching has no callbacks,FP,RNG or mutations.",
+    "character_availability": "Live rule_context_player/opponent handles;NoEntity yields fresh[]/0. Do not infer existence from a default C++ CharacterState id or complete Packed input.",
+    "phase": "Both wrapper paths install ctx.player before any admitted Item.setup. Thus existing ContextRef after_setup legitimately gives player0;no raw pre-player Context is admitted. Opponent may remain Null through player ready/placement in reseed-after-player;use the live getter. Singleton Book exists before character creation.",
+    "effects": "Only integer/identity reads and explicit fresh Array allocation. No FP/RNG/Bus/logging or Source mutable business-field write;generic native observer/watch APIs remain outside typed-array scope."
+  },
+  "actual_phase_evidence": {
+    "RangerCollar": "readyInit only getDescriptor(Acorn Ace);countAll occurs in prepare8.",
+    "ChessMaster_Everburning_AcornAce": "onPrepare queries,after both sides assembled.",
+    "ManaMastery": "getAll onPreCombatStart;ready only resolves ManaOrb descriptor.",
+    "DragonSet": "countAllPlaced from checkItems in onItemAdded/Removed;normal countAll onPrepare.",
+    "MushroomFarm": "direct Book placed-count inside isActive from onItemAdded/Removed,always player index.",
+    "public_abi": "engine_wrapper1182-1238 installs player before build_side_items;late opponent only after all player items in reseed branch. lifecycle330-377 preserves this actual-prefix sequence."
+  },
+  "explicitly_unsupported": [
+    "Before after_setup/pre-player Context or new mutable Book instances;Book identity/iteration/Null casts,general string lookup/reflection/setters.",
+    "Non-Descriptor numeric/foreign arguments or registry mutation after setup.",
+    "No external item::getAll/count overload opened;actual shared lexical methods have nonnull self. Existing isTypeInInventory unchanged."
+  ],
+  "merge_obligations": [
+    "Root adds empty ItemBookRef before member include,then merges views/attributes/attribute_source_bindings/calls/source_bindings. Existing literal descriptor lookup remains unchanged.",
+    "Include after inventory/Context/ItemArray helpers. Keep after_setup phase and actual Context availability;do not widen to raw unconstructed Context.",
+    "Close actual isOwnedByOpponent entry;do not substitute own side/base ownerType for Gem dispatch.",
+    "Native/component verification still needed for fresh empty headers,identity,top/gem order,owner/placed filters,partial/unready Context and resets."
+  ],
+  "pure_validation": {
+    "status": "passed_pure_only",
+    "python_unittests": 6,
+    "python_unittests_seconds": 14.824,
+    "actual_ChessMaster88_all_entries_and_ready_body_closed": true,
+    "other_actual_consumer_probes": [
+      {
+        "item_id": 143,
+        "name": "Dragon Set",
+        "body_closed": true,
+        "remaining_blockers": []
+      },
+      {
+        "item_id": 278,
+        "name": "Mana Mastery",
+        "body_closed": false,
+        "remaining_blockers": [
+          {
+            "entry": "onPreCombatStart",
+            "node_path": "$.body[0].body[0].expr",
+            "reason": "unbound static call:item::addBonusRandomBuffs"
+          },
+          {
+            "entry": "preCombatStart",
+            "node_path": "$.body[0].body[0].expr",
+            "reason": "unbound static call:item::addBonusRandomBuffs"
+          }
+        ]
+      },
+      {
+        "item_id": 297,
+        "name": "Mushroom Farm",
+        "body_closed": true,
+        "remaining_blockers": []
+      }
+    ],
+    "native_calls": 0,
+    "cpp_compiled": false,
+    "whole_rule_scan": false,
+    "performance_samples": 0,
+    "runtime_semantics_not_executed": "Root-managed C++ component and real replay gates remain required;this package still needs the Root-owned empty ItemBookRef declaration."
+  }
+}

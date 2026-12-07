@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "scope": "Only four actual Rope ledger calls,two Float0 gets and fullFloat CoreUtil add/sub;Source leaf/control/timer body remain generated.",
+  "rope_ledger_consumer": {
+    "enabled": true,
+    "domain": "exact_rope_context_item_float_ledger",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "owner": "gd_core_items/Exclusive/Rope.gd",
+    "source_sha256": "428f1a1609c4bcdb80de5a5c8e184c0f8cd944c1e73446148689407c6806acc2",
+    "nodes": {
+      "onTriggerItemActivated::get": "b898ce0220984b1a4411d7fc035beb4863475cb82ea15cd906c4d8afca4a33e2",
+      "onTriggerItemActivated::add": "731824df30163e2b59655f9390cef4eca1fa19ff20687726e2ba41ead419ee47",
+      "onSpeedTimeout::sub": "e65039e603fd80bbafd300141f718a697600f6bfbd062bb4837cf57f5a904502",
+      "onSpeedTimeout::get": "b898ce0220984b1a4411d7fc035beb4863475cb82ea15cd906c4d8afca4a33e2"
+    },
+    "observer_inventory": [
+      [
+        "gd_core/CoreCombat.gd",
+        "combatEndDeferred",
+        "$[13].expr.callee.recv",
+        "ctx.rope_speedups",
+        "6ace11969b6f12723621a9896f3df4cb8bbda8602e3d9c6032ceff45bbfc8b6e"
+      ],
+      [
+        "gd_core_items/Exclusive/Rope.gd",
+        "onTriggerItemActivated",
+        "$[0].init.callee.recv",
+        "ctx.rope_speedups",
+        "6ace11969b6f12723621a9896f3df4cb8bbda8602e3d9c6032ceff45bbfc8b6e"
+      ],
+      [
+        "gd_core_items/Exclusive/Rope.gd",
+        "onTriggerItemActivated",
+        "$[3].expr.args[0]",
+        "ctx.rope_speedups",
+        "6ace11969b6f12723621a9896f3df4cb8bbda8602e3d9c6032ceff45bbfc8b6e"
+      ],
+      [
+        "gd_core_items/Exclusive/Rope.gd",
+        "onSpeedTimeout",
+        "$[0].expr.args[0]",
+        "ctx.rope_speedups",
+        "6ace11969b6f12723621a9896f3df4cb8bbda8602e3d9c6032ceff45bbfc8b6e"
+      ],
+      [
+        "gd_core_items/Exclusive/Rope.gd",
+        "onSpeedTimeout",
+        "$[1].init.callee.recv",
+        "ctx.rope_speedups",
+        "6ace11969b6f12723621a9896f3df4cb8bbda8602e3d9c6032ceff45bbfc8b6e"
+      ]
+    ],
+    "context_declaration_sha256": "ee4c5ca21754afd25ab5ee50861f974beceb0975b45db9097e2655812072f81a",
+    "common_methods": {
+      "gd_core/CoreItem.gd::setup": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "gd_core/CoreItem.gd::_readyInit": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2",
+      "gd_core/CoreItem.gd::newItemTimer": "280b30b067b810c8c371c34dc00c05f10957b4cf7bdd50199b6f7ca004295979",
+      "gd_core/CoreUtil.gd::dictAdd": "064b28c4c83858dc430ca16d77a934880377f478c1cd05f2c1533f4d1c41329c",
+      "gd_core/CoreUtil.gd::dictSub": "494b650fc3f930095334393677302d36d07a04aecb586795f46612c2a80e240c",
+      "gd_core/CoreCombat.gd::combatEndDeferred": "291aa0e6d6ebcf836357233a373f932a0dd0ee0df2fa7c733ef2d374c531b4a2"
+    },
+    "bindings": {
+      "ctx": {
+        "common_lifecycle_owned": true,
+        "cpp": "h.rule_item_context(self)",
+        "do_not_reinitialize_in_ready": true,
+        "emits_signals": [],
+        "field_id": "core_ctx",
+        "phase": "after_setup",
+        "readonly": true,
+        "source_annotation": "",
+        "source_initializer_ast": null,
+        "storage": "base",
+        "type": "context"
+      },
+      "factory": {
+        "cpp": "h.rule_new_item_timer({self}, rule_timers::NameKey{{{name_key}}}, MethodId{{{callback_id}}}, {arg0})",
+        "emits_signals": [],
+        "operation": "create",
+        "phase": "after_setup",
+        "result": "timer",
+        "timer_dispatch": "phase_only"
+      },
+      "connection": {
+        "binds": "not forwarded in frozenCPP;provided effects evaluated in source order then discarded",
+        "cpp": "h.rule_connect_for_combat({self}, {arg0}, SignalKey{{{signal_key}}}, MethodId{{{callback_id}}})",
+        "emits_signals": [],
+        "emitters": {
+          "combat_cpp": "h.rule_combat_emitter()",
+          "context_cpp": "h.rule_context_emitter()",
+          "entity_cpp": "h.rule_entity_emitter({entity})"
+        },
+        "phase": "after_setup",
+        "receiver": "self,never emitter;literal leaf method closure mandatory",
+        "receiver_field": "gd_core/CoreItem.gd::ctx",
+        "source_method": "gd_core/CoreItem.gd::connectForCombat"
+      },
+      "timer_start": [
+        {
+          "args": [],
+          "cpp": "h.rule_timer_start({recv})",
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64"
+          ],
+          "cpp": "h.rule_timer_start({recv}, {arg0})",
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "i64"
+          ],
+          "cpp": "h.rule_timer_start({recv}, {arg0})",
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool"
+          ],
+          "cpp": "h.rule_timer_start({recv}, {arg0})",
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "null"
+          ],
+          "cpp": "h.rule_timer_start_null({recv})",
+          "emits_signals": [],
+          "result": "void"
+        }
+      ],
+      "timer_stop": {
+        "args": [],
+        "cpp": "h.rule_timer_stop({recv})",
+        "emits_signals": [],
+        "result": "void"
+      }
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/rope_ledger_atoms.inc",
+        "sha256": "697d02e915101678aea38c8c7a504912914adf76e9ac9219b537e784e708f74c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dict_atoms.inc",
+        "sha256": "d2526e505453edc6e78cb64ebf53fc859935b549f0d8234d0ded3eb8a8836e27"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_dicts.hpp",
+        "sha256": "bc9052f7dd049ce8d18abafe0ca5fd4fd9dec62f12671bf6419e022c33a0997f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/prepare_dispatch_atoms.inc",
+        "sha256": "89052b06e91dbf21a53e7431cc9384092766c6570ddb377f940244f8558978d5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "f71f85a1bbc0d1823d15637a44952e1275b8e3a2ceaf1a12675d12eddf12ae66"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/rule_timers.hpp",
+        "sha256": "1ba00d9d4a84bb4626bb2547b75a078a697b7d0307d32a036c4eb406aeea4a8d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+      }
+    ]
+  },
+  "cpp_member_includes": [
+    "../generator/rope_ledger_atoms.inc"
+  ],
+  "integration": {
+    "prelower": "Root invokes rope_ledger_policy.lower(self,node,path) before generic lowering;return nonNone. No Context dictionary Source type or public binding.",
+    "merge": "Copy rope_ledger_consumer=make_policy(actual_program,merged_Main);include atoms after dict_atoms.",
+    "public_API": "Root owns ItemFloatStore/context_rope_speedups,rule_rope_ledger_ref/reset/clear;fifth internal family is not typed_pass FloatDict."
+  },
+  "semantics": {
+    "get": "Real lazy Context empty header;Object/Null key and exact Float0 fallback.",
+    "add": "Missing Int0+Float or presentFloat+Float;write full amount even when Source speed clips;return raw Float.",
+    "sub": "MissingInt0-Float or presentFloat-Float;erase<=0 otherwise write;return rawFloat,no Int return cast.",
+    "FP": "One volatile materialization preserves arithmetic in Source expression statements,including erased/missing results and allocation failure after compute.",
+    "cleanup": "All item.combatEnd callbacks first (Rope timer.stop then targetNull);global clear rope->cube->sandbag;battle reset expires refs,unused battles allocate no Rope header."
+  },
+  "mandatory_scope": [
+    "Existing CoreItem.ctx exact readonly lifecycle-owned binding,Source setup/_readyInit and full Rope factory callback retained",
+    "Canonical generated Rope fields and state_layout/prove_ready must initialize actual timer/perTrigger/max before callback entry",
+    "Only the complete five Context map observations and actual empty declaration are accepted;no aliases/iteration/reflective/general context APIs",
+    "No Native/all-actor/performance acceptance claimed by pure closure or component alone",
+    "Whole Source closure is only actual376;Native components and directed/original combat remain Root acceptance obligations.",
+    "A repeated prepare with no secondaries retains the previous target;callbacks read current speedUpItem rather than a target snapshot. Old target ledger survives until expiry addressing that target or Context clear."
+  ],
+  "frozen_raw_return_evidence": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+      "line": 1936,
+      "marker": "gd::GdVal Gd__gd_core__CoreUtil::sf_dictAdd(",
+      "function_sha256": "9969b207371e0a2b604c4cf4e130dd21af7d594fe790209c538ba4f0d8e35402"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+      "line": 1946,
+      "marker": "gd::GdVal Gd__gd_core__CoreUtil::sf_dictSub(",
+      "function_sha256": "a1c0022ee8c62ab61ccac1228ac935ee7ec9bfcb27d5a2bf8d41c777ee92f92f"
+    }
+  ],
+  "verification": {
+    "pure_checks": 5,
+    "pure_passed": 5,
+    "actual_target_body_closed": [
+      376
+    ],
+    "actual_target_native_passed": false,
+    "initial_attempt": "3 of 5 were blocked by pre-existing Context Bool core_runtime whole-file proof after authorized shared change;not bypassed;rerun 3 after Root exact re-seal passed. Other 2 were not repeated.",
+    "cpp_component": "native_sim_cpp/static_v1/tests/rope_ledger_tests.cpp",
+    "cpp_component_run_by_child": false,
+    "cpp_component_mock_boundary": "Actual private atoms,typed Store and epoch MultiTimer;Source-shaped exterior prepare/speed/miniActivate wiring is mock. Not complete generated Rope combat,EventBus or geometry.",
+    "component_budget": "Root-managed serial build/run only;180s/30s budget;no simultaneous Native.",
+    "structural_touches_repair": {
+      "change": "Match actual AttrExpr.attr==rope_speedups in callee/argument subtrees,never arbitrary symbol-name substrings. Actual four Source node identity and full policy proof unchanged.",
+      "new_check": "Unrelated abs(rope_speedups_note) returns None;direct,nested-argument,and-callee foreign ledger properties remain rejected.",
+      "new_check_passed": true,
+      "component_reuse": "No CPP atoms/tests change;existing Root-managed73 pass remains applicable to identical component/atoms bytes."
+    }
+  },
+  "machine_work_budget": {
+    "cold": "One latent ItemFloatDict handle in Context;one stable header allocated only on first exact Rope use. Existing ItemFloatStore lifecycle resets actual active prefix. No Source generic dictionary type.",
+    "hot": "Two gets plus one full-amount RMW per trigger/timeout. Linear typedStore lookup;sub may linearly erase. Single volatile Float arithmetic materialization per add/sub. Existing MultiTimer actual queue remains unchanged.",
+    "shared_lifecycle": "One Context clear after item combatEnd;guarded null header operation if unused. Root owns reset and rope->cube->sandbag frame hook.",
+    "claim": "Work count only;no benchmark or speedup claim."
+  }
+}

@@ -47,6 +47,37 @@ def main():
     assert digest(canonical.encode('utf8')) == gate['runtime_data_sha256']
     assert manifest['sha256']['libgdcore.dll'] == gate['dll_sha256']
     assert gate['complete']
+    static_evidence = None
+    if manifest.get('kernel') == 'static519-pgo-lto':
+        assert gate.get('static_release'), 'Static kernel requires a release evidence manifest'
+    if gate.get('static_release'):
+        reference = gate['static_release']
+        proof_path = ROOT / reference['path']
+        assert digest(proof_path.read_bytes()) == reference['sha256']
+        proof = json.loads(proof_path.read_bytes())
+        assert proof['schema'] == 'native-static519-release-v1'
+        assert proof['version'] == version and proof['complete']
+        assert proof['dll_sha256'] == gate['dll_sha256']
+        assert proof['runtime_data_sha256'] == gate['runtime_data_sha256']
+        assert proof['source_file_count'] == len(proof['sources']) == 191
+        for name, expected_hash in proof['sources'].items():
+            target = (ROOT / name).resolve()
+            assert target.is_relative_to(ROOT.resolve()), name
+            assert digest(target.read_bytes()) == expected_hash, name
+        for entry in proof['copied_evidence']:
+            target = (ROOT / entry['path']).resolve()
+            assert target.is_relative_to(ROOT.resolve()), entry['path']
+            raw = target.read_bytes()
+            assert len(raw) == entry['bytes'] and digest(raw) == entry['sha256'], entry['path']
+        for key in ('membership', 'release_transport_bridge'):
+            entry = proof[key]
+            target = (ROOT / entry['path']).resolve()
+            assert target.is_relative_to(ROOT.resolve()), entry['path']
+            assert digest(target.read_bytes()) == entry['sha256'], entry['path']
+        assert proof['semantic_gate']['full2604'] and proof['semantic_gate']['passed_originals'] == 2604
+        assert sum(row['passed'] for row in proof['cohorts'].values()) == 2604
+        static_evidence = dict(path=reference['path'], sha256=reference['sha256'],
+                               source_files_verified=191, copied_receipts_verified=len(proof['copied_evidence']))
     build = json.loads((ROOT / f'dist/release_v{version}_build.json').read_bytes())
     old_wheel = ROOT / 'dist/backpack_battles_sim-0.6.1-cp314-cp314-win_amd64.whl'
     assert digest(old_wheel.read_bytes()) == build['legacy_wheel_sha256']
@@ -102,6 +133,7 @@ def main():
     with zipfile.ZipFile(native_zip) as z:
         for name,expected_hash in manifest['sha256'].items():assert digest(z.read(name))==expected_hash
     report['assets'][native_zip.name]={'bytes':native_zip.stat().st_size,'sha256':digest(native_zip.read_bytes())}
+    if static_evidence is not None: report['static_release_evidence'] = static_evidence
     report['source_tree']=build['source_tree']
     report['legacy_extensions_from_verified_v061']=build['preserved_legacy_extensions']
     report['legacy_extension_content_checks']='all extension paths and SHA-256 hashes match v0.6.1'

@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "scope": "Exactly zero explicit arguments to lexical Item.gd playActivationAnimation in the fixed3539/850d readonly descriptor domain",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/activation_animation_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/Item.gd::playActivationAnimation": {
+      "args": [],
+      "cpp": "h.rule_default_item_activation_animation({self})",
+      "result": "void",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "restriction": "zero_explicit_arguments_lexical_Item_only"
+    },
+    "gd_core_items/Item.gd::playActivationAnimation": {
+      "args": [],
+      "cpp": "h.rule_default_item_activation_animation({self})",
+      "result": "void",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "restriction": "zero_explicit_arguments_lexical_Item_only"
+    }
+  },
+  "source_bindings": {
+    "gd_core/Item.gd::playActivationAnimation": {
+      "source": "gd_core/Item.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "afe548ba46d93126925b707a353c91c889ee3d6eeba5974ca99837d298375167",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "aniType",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "IdentExpr",
+                "name": "descriptor"
+              },
+              "attr": "activationAni"
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "consume",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 2319,
+        "last_line": 2384,
+        "body_sha256": "c0c5fc06fd84643d7cbcbcf03572827b5c10130bcc0f2fc481be227b4339eb43"
+      }
+    },
+    "gd_core_items/Item.gd::playActivationAnimation": {
+      "source": "gd_core_items/Item.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "afe548ba46d93126925b707a353c91c889ee3d6eeba5974ca99837d298375167",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "aniType",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "IdentExpr",
+                "name": "descriptor"
+              },
+              "attr": "activationAni"
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "consume",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 2218,
+        "last_line": 2283,
+        "body_sha256": "15a84c0cc26b85c9abbc3ac175ca4207a1ba1c2adef6c308a62f43cfdd1c157b"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/Item.gd::resetSprite": {
+      "source": "gd_core/Item.gd",
+      "method": "resetSprite",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "e7f03fe811ad5f0945889e64ee02b0c1319e4fe3edb85847a2ad8f35827ea3ff",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "resetSprite",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 2020,
+        "last_line": 2023,
+        "body_sha256": "fa777b28ed51df78b203295cb1bcc1664ea0649634b1689aea5f43d44e217bf0"
+      }
+    },
+    "gd_core/Item.gd::playActivationAnimation_Scale": {
+      "source": "gd_core/Item.gd",
+      "method": "playActivationAnimation_Scale",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "c67719df06aab32582bd83e939d0d79b3ed5b3bbed2425a60303d24aefd28ab1",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation_Scale",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "maxScale",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 2291,
+        "last_line": 2296,
+        "body_sha256": "4c188011fe8b191ad730e63e34bcbdc4e4d4215a278483da46cfad03fac082e0"
+      }
+    },
+    "gd_core/Item.gd::playActivationAnimation_Jump": {
+      "source": "gd_core/Item.gd",
+      "method": "playActivationAnimation_Jump",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "80a0ee0d97093a9e86059e150d3c8b8b6f9f2fd6d55d5045ac4b27c4864ab6f4",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation_Jump",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "height",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "maxScale",
+            "type_ann": "float",
+            "default": {
+              "node": "LitExpr",
+              "kind": "float",
+              "val": 1.0
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 2297,
+        "last_line": 2303,
+        "body_sha256": "9414e7cee25dcc44dd18e8a0e05938332b18c3c0757145d711c09686b1fe2bfe"
+      }
+    },
+    "gd_core/Item.gd::playActivationAnimation_JumpSquash": {
+      "source": "gd_core/Item.gd",
+      "method": "playActivationAnimation_JumpSquash",
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "method_ast_sha256": "f45fc9da3131163291cc454f15c35f96d38430b9e7e02a10ba475f9ab1f87797",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation_JumpSquash",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "height",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "intensity",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "float",
+              "val": 0.2
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 2304,
+        "last_line": 2318,
+        "body_sha256": "6c0c880a6af2cabf2d158512fec5edb18f9d198ecb75f34928bb4978d4fe1f4d"
+      }
+    },
+    "gd_core_items/Item.gd::resetSprite": {
+      "source": "gd_core_items/Item.gd",
+      "method": "resetSprite",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "e7f03fe811ad5f0945889e64ee02b0c1319e4fe3edb85847a2ad8f35827ea3ff",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "resetSprite",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 1919,
+        "last_line": 1922,
+        "body_sha256": "d6f02885c672e742670ff668d4c0a9c2f290e7046b2faf6d4983f2fa1a788b88"
+      }
+    },
+    "gd_core_items/Item.gd::playActivationAnimation_Scale": {
+      "source": "gd_core_items/Item.gd",
+      "method": "playActivationAnimation_Scale",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "c67719df06aab32582bd83e939d0d79b3ed5b3bbed2425a60303d24aefd28ab1",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation_Scale",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "maxScale",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 2190,
+        "last_line": 2195,
+        "body_sha256": "f52cf0f7b311b84ba36612eb556af12b6dc26a3bfbde1428e1ab24fad1e956aa"
+      }
+    },
+    "gd_core_items/Item.gd::playActivationAnimation_Jump": {
+      "source": "gd_core_items/Item.gd",
+      "method": "playActivationAnimation_Jump",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "80a0ee0d97093a9e86059e150d3c8b8b6f9f2fd6d55d5045ac4b27c4864ab6f4",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation_Jump",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "height",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "maxScale",
+            "type_ann": "float",
+            "default": {
+              "node": "LitExpr",
+              "kind": "float",
+              "val": 1.0
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 2196,
+        "last_line": 2202,
+        "body_sha256": "2e5b25ff076ceffd4758a78199b06b7fbc8a0cd8d42c43c7f51d68239d41ebc1"
+      }
+    },
+    "gd_core_items/Item.gd::playActivationAnimation_JumpSquash": {
+      "source": "gd_core_items/Item.gd",
+      "method": "playActivationAnimation_JumpSquash",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "f45fc9da3131163291cc454f15c35f96d38430b9e7e02a10ba475f9ab1f87797",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation_JumpSquash",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "height",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "intensity",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "float",
+              "val": 0.2
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "first_line": 2203,
+        "last_line": 2217,
+        "body_sha256": "a60b14cfd4cdbd3f82420b11d2f1cedcd0ea97508b5f29a94392cb95e0e9be31"
+      }
+    },
+    "gd_core/Card.gd::playActivationAnimation": {
+      "source": "gd_core/Card.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "ef2be4b7badb835b509640d1f781951bf7d2a6bf24ab96d72718e678b334d7d6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "aniType",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "IdentExpr",
+                "name": "descriptor"
+              },
+              "attr": "activationAni"
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "consume",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 432,
+        "last_line": 438,
+        "body_sha256": "c1a2e64124f61aeb0b1e13fe68ddc192f95d4c02d2223ba8777d81ca5f3320d7"
+      }
+    },
+    "gd_core_items/Card.gd::playActivationAnimation": {
+      "source": "gd_core_items/Card.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "ef2be4b7badb835b509640d1f781951bf7d2a6bf24ab96d72718e678b334d7d6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "playActivationAnimation",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "aniType",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "IdentExpr",
+                "name": "descriptor"
+              },
+              "attr": "activationAni"
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "consume",
+            "type_ann": "bool",
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 6158,
+        "last_line": 6164,
+        "body_sha256": "dfad9e38424ea1fe6deef2d3f6e083baf78ab2eebe5401fb6a4e0161b01026ec"
+      }
+    },
+    "gd_core/Pumpkin.gd::onPrepare": {
+      "source": "gd_core/Pumpkin.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "4be5276a58231e9fb159a5c6952bee7a1dc9206de85cfc75d3ac5e3204ce60ec",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onPrepare",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 2277,
+        "last_line": 2282,
+        "body_sha256": "71f58144b257a4f62884946c555c96a0bf86f356a06c089bcfb91809a04581eb"
+      }
+    },
+    "gd_core_items/Pumpkin.gd::onPrepare": {
+      "source": "gd_core_items/Pumpkin.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+      "method_ast_sha256": "4be5276a58231e9fb159a5c6952bee7a1dc9206de85cfc75d3ac5e3204ce60ec",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onPrepare",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 7192,
+        "last_line": 7197,
+        "body_sha256": "5d11021d6c13491e7dc87199d21154e0b3cf24fced77c0a3650eacebdd6cd58b"
+      }
+    },
+    "gd_core/CoreItemData.gd::fromDict": {
+      "source": "gd_core/CoreItemData.gd",
+      "method": "fromDict",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "method_ast_sha256": "bb055d1b3dcf5d3e0ae9cd7c5d4dec4ec3c697a7c9f2a0b0af73325c00d56ff2",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "fromDict",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "d",
+            "type_ann": "Dictionary",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 5246,
+        "last_line": 5302,
+        "body_sha256": "becf5ce14ed120b4bb781f4dd34c880862ae482ebc75943a00dda2340017a79d"
+      }
+    },
+    "gd_core/CoreItem.gd::setup": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setup",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setup",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_ctx",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "_descriptor",
+            "type_ann": "CoreItemData",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "_character",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1431,
+        "last_line": 1492,
+        "body_sha256": "cc45476407864802bd37ac054495f99c45469dc8c4f00e1893d9f8dd47b1b041"
+      }
+    },
+    "gd_core/CoreItemBook.gd::getDescriptor": {
+      "source": "gd_core/CoreItemBook.gd",
+      "method": "getDescriptor",
+      "effective_source_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+      "method_ast_sha256": "e1de67eddfc22d8e2e7674068d0899d7f2d816d6f12b13ada824d8814011bf27",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getDescriptor",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "itemName",
+            "type_ann": "String",
+            "default": null
+          }
+        ],
+        "ret_type": "CoreItemData"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 3106,
+        "last_line": 3114,
+        "body_sha256": "5705c8898aba3ba016a469f807896f4036ea1b7b83943998614cc790d94916a9"
+      }
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/Item.gd": {
+        "repository_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+        "effective_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+        "adapted": false
+      },
+      "gd_core_items/Item.gd": {
+        "repository_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "effective_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "adapted": false
+      },
+      "gd_core/Card.gd": {
+        "repository_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+        "effective_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+        "adapted": false
+      },
+      "gd_core_items/Card.gd": {
+        "repository_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+        "effective_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+        "adapted": false
+      },
+      "gd_core/Pumpkin.gd": {
+        "repository_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+        "effective_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+        "adapted": false
+      },
+      "gd_core_items/Pumpkin.gd": {
+        "repository_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+        "effective_sha256": "65aa61dbc2afc1ac75c0a275a259d6eaa8ea8f39a327b598b0fd08dc29e77553",
+        "adapted": false
+      },
+      "gd_core/CoreItemData.gd": {
+        "repository_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "effective_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "adapted": false
+      },
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreItemBook.gd": {
+        "repository_sha256": "e14b0cfe98b3fa735c2e8e8326259d4a80db1c74fe09130b993ff281d5ad4c55",
+        "effective_sha256": "7139cf184bc094cba232bc7cd8b42eef70017f71940793037448695cc6f71f02",
+        "adapted": true
+      }
+    }
+  },
+  "factory_source": {
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_array_index.hpp",
+        "sha256": "c2d1c6e545fe1e5c1fc26e2614f9333357fd6fd31f17e8b5c3b013e01ccb9576"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp",
+        "sha256": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0"
+      }
+    ],
+    "exact_descriptor_factory": "engine_wrapper.cpp:458-459 construct_class META_CoreItemData;remaining field assignment whitelist leaves activationAni at Null;no subtype/descriptor input in PackedSide or ItemProto register ABI",
+    "identity": "register_side_descriptors shares the same descriptor by wirekind for both sides;build_single_item_obj passes that exact descriptor to the unique CoreItem.setup;named placeholders are exact CoreItemData.new().fromDict({identifier,name}) with the same Null default",
+    "fromDict": "Explicit field whitelist does not read activationAni,even if a dictionary were to contain it;no general key->set loop",
+    "generic_mutator_boundary": "gd_rt.cpp:1628 set_index DOES support Obj+String->set_prop;CoreItemData.set_prop DOES accept activationAni. Neither is presumed harmless. DescriptorRef typed attributes are readonly and generic object index/set/fromDict/new/register-after-install are unbound for every alias.",
+    "native_scalar_equal": "native_scalar_equal.hpp:5-15:Null-vs-Int returns false before gd_eq;Int15-vs-Int compares integer words. No Float comparison/conversion."
+  },
+  "activation_domain": {
+    "initial_kind": "Null",
+    "only_source_written_value": {
+      "kind": "Int",
+      "payload": 15,
+      "enum": "ActivationAni.Throw"
+    },
+    "write_phase": "Pumpkin.onPrepare,not _readyInit",
+    "shared_descriptor_aliases": "Both-side samewire aliases may observe Null->Throw;both possible default animation branches are noops. No immutable-Null claim.",
+    "default_consume": {
+      "kind": "Bool",
+      "value": false
+    },
+    "evaluation": "The default descriptor property load performs no FP/RNG/getter user dispatch on the exact CoreItemData factory object;scalar Null-vs-Int comparisons and Throw-vs-Int comparisons perform no FP. resetSprite is empty with no source override. Throw body and consume=false are empty.",
+    "not_general_animation_elimination": "SquishyJump/VerySquishyJump compute 1.0+intensity and 1.0/longScale and MUST retain FP if explicitly selected;this fragment has no one/two-argument overload."
+  },
+  "source_write_audit": {
+    "occurrences": [
+      {
+        "source": "gd_core/Card.gd",
+        "line": 79,
+        "text": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core/CoreItemData.gd",
+        "line": 149,
+        "text": "var activationAni = null"
+      },
+      {
+        "source": "gd_core/Item.gd",
+        "line": 1215,
+        "text": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core/Pumpkin.gd",
+        "line": 12,
+        "text": "descriptor.activationAni = ActivationAni.Throw"
+      },
+      {
+        "source": "gd_core_items/Card.gd",
+        "line": 79,
+        "text": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core_items/Item.gd",
+        "line": 1219,
+        "text": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core_items/Pumpkin.gd",
+        "line": 12,
+        "text": "descriptor.activationAni = ActivationAni.Throw"
+      }
+    ],
+    "definitions": [
+      {
+        "source": "gd_core/Card.gd",
+        "line": 79,
+        "declaration": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core/CoreHooks.gd",
+        "line": 38,
+        "declaration": "func playActivationAnimation(item, aniType, consume: bool) -> void :"
+      },
+      {
+        "source": "gd_core/Item.gd",
+        "line": 1004,
+        "declaration": "func resetSprite():"
+      },
+      {
+        "source": "gd_core/Item.gd",
+        "line": 1215,
+        "declaration": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core_items/Card.gd",
+        "line": 79,
+        "declaration": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      },
+      {
+        "source": "gd_core_items/Item.gd",
+        "line": 1008,
+        "declaration": "func resetSprite():"
+      },
+      {
+        "source": "gd_core_items/Item.gd",
+        "line": 1219,
+        "declaration": "func playActivationAnimation(aniType = descriptor.activationAni,"
+      }
+    ],
+    "reflective_set_calls": [],
+    "activation_field_ast": {
+      "node": "VarDecl",
+      "name": "activationAni",
+      "type_ann": null,
+      "init": {
+        "node": "LitExpr",
+        "kind": "null",
+        "val": null
+      },
+      "is_const": false
+    },
+    "runtime_rows_with_activationAni": 0,
+    "shadow": "CoreItem.descriptor is the sole instance declaration and setup is its sole source assignment;no subclass descriptor or activationAni shadow in fixed sources. Local/parameter identity resolution must remain normal compiler behavior.",
+    "alias_limit": "Direct named writes are audited across all663 effective sources. Arbitrary alias/index/reflective writes are excluded by the typed readonly producer/consumer contract,not by an unproved generic points-to claim.",
+    "discarded_call_sites": [
+      {
+        "source": "gd_core/Potion.gd",
+        "line": 61,
+        "method": "triggerPotion",
+        "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+        "method_ast_sha256": "e35ac1f7b62097cfd680d1d9c85aaebf9ee6545d90b74d1499faf79266f52c18"
+      },
+      {
+        "source": "gd_core_items/Potion.gd",
+        "line": 61,
+        "method": "triggerPotion",
+        "effective_source_sha256": "6acd15b7cbac6678e5d135aa7bad624b672ec2fc885a63cf756f7d9275eb5c64",
+        "method_ast_sha256": "e35ac1f7b62097cfd680d1d9c85aaebf9ee6545d90b74d1499faf79266f52c18"
+      },
+      {
+        "source": "gd_core/Hammer.gd",
+        "line": 10,
+        "method": "onFusingAsCatalystFinished",
+        "effective_source_sha256": "1f68c4e5d8f3f4795eb918a7c173e05191107b841a933b5b165d64e2df1480f9",
+        "method_ast_sha256": "4907f0c5f94b0977939c187b12799b3c9009d4d53bbf6231ba4d4c33f6fd2623"
+      },
+      {
+        "source": "gd_core_items/Hammer.gd",
+        "line": 10,
+        "method": "onFusingAsCatalystFinished",
+        "effective_source_sha256": "1f68c4e5d8f3f4795eb918a7c173e05191107b841a933b5b165d64e2df1480f9",
+        "method_ast_sha256": "4907f0c5f94b0977939c187b12799b3c9009d4d53bbf6231ba4d4c33f6fd2623"
+      }
+    ],
+    "enum_evidence": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "line": 303,
+        "mapping": "Throw=15LL"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "line": 206,
+        "mapping": "Throw=15LL"
+      }
+    ]
+  },
+  "merge_obligations": [
+    "Bind only the exact gd_core/Item.gd and gd_core_items/Item.gd lexical source keys with args[]. Do not add item::playActivationAnimation or Card keys.",
+    "No explicit ani or consume overload. Unknown arity remains unsupported after ordinary AST operand evaluation.",
+    "Keep readonly DescriptorRef assignment/index/set/new/fromDict/register-after-install blocked for all aliases. Any future writable activationAni API needs re-audit of allowed values.",
+    "Do not suppress Pumpkin.onPrepare or its listener;it is not admitted merely by this no-op and its descriptor assignment stays independently closed/blocked.",
+    "No new general descriptor field read or VarDecl default replacement is introduced.",
+    "Source calls currently observe this result only as discarded statements in Hammer.onFusingAsCatalystFinished and Potion.triggerPotion;no successful generic Null-valued expression API is exposed.",
+    "No whole-item/scene admission or Native success follows from this fragment."
+  ],
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/activation_animation_atoms.inc",
+    "sha256": "30cd8ac33d338977e57a840f07f10ac688ab995c48c4d3d2d4b6404f749b78c7"
+  },
+  "pure_validation": {
+    "selected_ast_source_count": 9,
+    "frozen_effective_source_inventory_verified": 663,
+    "binding_count": 2,
+    "dependency_method_count": 15,
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_scan": false,
+    "source_binding_and_overload_checks": 46,
+    "compiler_source_binding_validation": true,
+    "explicit_arity_rejected": true
+  }
+}

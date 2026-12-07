@@ -1,0 +1,1259 @@
+{
+  "schema_version": 1,
+  "scope": "Optional source-bound scalar common atoms;fixed primitive types only;not merged or admitted",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/scalar_common_atoms.inc"
+  ],
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/scalar_common_atoms.inc",
+    "sha256": "f7ad654d438c2f5e89a8afe8e96abd9ca4023ef00f464699614886036b73ab1b",
+    "include_scope": "inside kernel::Runtime after host_methods.inc",
+    "requires": [
+      "numeric scalar functions",
+      "rule_character virtual leaf dispatch",
+      "generated::dispatch_canBlock<Runtime> table",
+      "immutable catalog block/gained_stacks;per-instance speed_scale/buff_power/character health/resistance",
+      "sealed EntityId item or Null;character0/1 or Null;no external forged identities"
+    ]
+  },
+  "calls": {
+    "character::getRelativeHealth": {
+      "args": [],
+      "cpp": "h.rule_scalar_relative_health({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "requires_nonnull_numeric_result": true,
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "gd_core/CoreCharacter.gd::getRelativeHealth": {
+      "args": [],
+      "cpp": "h.rule_scalar_relative_health({self})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "requires_nonnull_numeric_result": true,
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "gd_core/CoreItem.gd::canBlock": {
+      "args": [],
+      "cpp": "h.rule_scalar_base_can_block({self})",
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    },
+    "item::canBlock": {
+      "args": [],
+      "cpp": "h.rule_scalar_can_block({recv})",
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "external_entry_required": [
+        "canBlock"
+      ]
+    },
+    "gd_core/CoreItem.gd::getRelativeHealth": {
+      "args": [],
+      "cpp": "h.rule_scalar_item_relative_health({self})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "external_entry_required": [
+        "character"
+      ],
+      "requires_nonnull_numeric_result": true
+    },
+    "item::getRelativeHealth": {
+      "args": [],
+      "cpp": "h.rule_scalar_item_relative_health({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "external_entry_required": [
+        "character"
+      ],
+      "requires_nonnull_numeric_result": true
+    },
+    "gd_core/CoreCharacter.gd::changeDamageResistance": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_change_damage_resistance({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_defaults": {
+          "item": "Null",
+          "duration": "Null",
+          "triggerEvent": "Null"
+        }
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_change_damage_resistance({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_defaults": {
+          "item": "Null",
+          "duration": "Null",
+          "triggerEvent": "Null"
+        }
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_change_damage_resistance({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_defaults": {
+          "item": "Null",
+          "duration": "Null",
+          "triggerEvent": "Null"
+        }
+      }
+    ],
+    "character::changeDamageResistance": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_change_damage_resistance({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_defaults": {
+          "item": "Null",
+          "duration": "Null",
+          "triggerEvent": "Null"
+        }
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_change_damage_resistance({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_defaults": {
+          "item": "Null",
+          "duration": "Null",
+          "triggerEvent": "Null"
+        }
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_change_damage_resistance({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "source_defaults": {
+          "item": "Null",
+          "duration": "Null",
+          "triggerEvent": "Null"
+        }
+      }
+    ],
+    "gd_core/CoreItem.gd::reduceSpeed": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_reduce_speed({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_reduce_speed({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_reduce_speed({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ]
+      }
+    ],
+    "item::reduceSpeed": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_reduce_speed({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_reduce_speed({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_reduce_speed({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::gainsStack": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_base_gains_stack({self}, {arg0})",
+        "result": "i64",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_base_gains_stack({self}, {arg0})",
+        "result": "i64",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_base_gains_stack({self}, {arg0})",
+        "result": "i64",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "ready_effect": "readonly_no_dispatch"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveBuffPower": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_give_buff_power({self}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "existing Int key100..110;not a stack bitmask"
+        }
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_give_buff_power({self}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "existing Int key100..110;not a stack bitmask"
+        }
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_give_buff_power({self}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "existing Int key100..110;not a stack bitmask"
+        }
+      }
+    ],
+    "item::giveBuffPower": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_scalar_give_buff_power({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "existing Int key100..110;not a stack bitmask"
+        }
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_scalar_give_buff_power({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "existing Int key100..110;not a stack bitmask"
+        }
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_scalar_give_buff_power({recv}, {arg0}, {arg1})",
+        "result": "void",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "argument_domain": {
+          "arg0": "existing Int key100..110;not a stack bitmask"
+        }
+      }
+    ],
+    "item::gainsStack": {
+      "args": [
+        "i64"
+      ],
+      "result": "i64",
+      "cpp": "h.rule_scalar_gains_stack({recv}, {arg0})",
+      "dispatch_entry": "gainsStack",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch"
+    }
+  },
+  "entry_points": {
+    "canBlock": {
+      "args": [],
+      "result": "bool"
+    },
+    "gainsStack": {
+      "args": [
+        "i64"
+      ],
+      "result": "i64"
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreCharacter.gd::getRelativeHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getRelativeHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "fa0988ded42796a7b452a9a0c8824c4bff757ecfa4adaad06b6de95fa7b5af0e",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "getRelativeHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2668,
+        "last_line": 2671,
+        "body_sha256": "b7232c52d3d4d15b3bea10fc32eb3e33f576fdfb8881a236faed4968aab16387",
+        "file_sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      }
+    },
+    "gd_core/CoreCharacter.gd::changeDamageResistance": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "changeDamageResistance",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7fc98b1b93e9711815d07b8366ead7c39f490d3aaaef68855a11f7e80abcecf5",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "changeDamageResistance",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "float",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4488,
+        "last_line": 4515,
+        "body_sha256": "4f5c3fbe58cbb25b18440efaf27f97c1535526466d808032096cf79bad6284c6",
+        "file_sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      }
+    },
+    "gd_core/CoreItem.gd::reduceSpeed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "reduceSpeed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ee0bfa4cd69d286bdd48b291e32902439418c3a9e26ded3cf3c08cf273a23fb0",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "reduceSpeed",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3452,
+        "last_line": 3458,
+        "body_sha256": "68446efa5ef8ac67338514c4dc16a20f6f121db3c87062ef385cc4ee5e40a742",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    },
+    "gd_core/CoreItem.gd::canBlock": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canBlock",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8756fab11d00f8a15cf3cacb798298eca1de6a947a5d2fe26ae1bb5745ff9486",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "canBlock",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3585,
+        "last_line": 3588,
+        "body_sha256": "3311171d5f2973b91cb583f786c7b5eef601b0a826db07fa26adbb19f9c66773",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    },
+    "gd_core/CoreItem.gd::gainsStack": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "gainsStack",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "45f62069538553533c58d8f2a1a5664179209753032df31d0ae35d830d451184",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "gainsStack",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "stackType",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1563,
+        "last_line": 1567,
+        "body_sha256": "9be4c57e29fc8fb3daf054e111d2a75e39c4048bfc7b1e685efa1cb900374bd6",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    },
+    "gd_core/CoreItem.gd::giveBuffPower": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveBuffPower",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3cf012263729c6878bfb481d903860a0c530a73d439eac62c5ba76d4bf6bdb98",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "giveBuffPower",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "buffType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "power",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3645,
+        "last_line": 3650,
+        "body_sha256": "12d34e4becee27c4366bea3a30591d83893a414eb6a783b67ca25451e208cb06",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    },
+    "gd_core/CoreItem.gd::getRelativeHealth": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getRelativeHealth",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3ed845bd7264b1c554b6675eed3572c5ba5b8bf7898acbdc3da6e43206d90b81",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "getRelativeHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3640,
+        "last_line": 3643,
+        "body_sha256": "cda920d87e65d4bfd0caf29ca335e01615f5748950c4476ee7bf59379e893b18",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    },
+    "character::getRelativeHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getRelativeHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "fa0988ded42796a7b452a9a0c8824c4bff757ecfa4adaad06b6de95fa7b5af0e",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "getRelativeHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2668,
+        "last_line": 2671,
+        "body_sha256": "b7232c52d3d4d15b3bea10fc32eb3e33f576fdfb8881a236faed4968aab16387",
+        "file_sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      "binding_alias_of": "gd_core/CoreCharacter.gd::getRelativeHealth"
+    },
+    "character::changeDamageResistance": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "changeDamageResistance",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7fc98b1b93e9711815d07b8366ead7c39f490d3aaaef68855a11f7e80abcecf5",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "changeDamageResistance",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "float",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "duration",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4488,
+        "last_line": 4515,
+        "body_sha256": "4f5c3fbe58cbb25b18440efaf27f97c1535526466d808032096cf79bad6284c6",
+        "file_sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      "binding_alias_of": "gd_core/CoreCharacter.gd::changeDamageResistance"
+    },
+    "item::canBlock": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canBlock",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8756fab11d00f8a15cf3cacb798298eca1de6a947a5d2fe26ae1bb5745ff9486",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "canBlock",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3585,
+        "last_line": 3588,
+        "body_sha256": "3311171d5f2973b91cb583f786c7b5eef601b0a826db07fa26adbb19f9c66773",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      "binding_alias_of": "gd_core/CoreItem.gd::canBlock"
+    },
+    "item::getRelativeHealth": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getRelativeHealth",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3ed845bd7264b1c554b6675eed3572c5ba5b8bf7898acbdc3da6e43206d90b81",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "getRelativeHealth",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3640,
+        "last_line": 3643,
+        "body_sha256": "cda920d87e65d4bfd0caf29ca335e01615f5748950c4476ee7bf59379e893b18",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      "binding_alias_of": "gd_core/CoreItem.gd::getRelativeHealth"
+    },
+    "item::reduceSpeed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "reduceSpeed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ee0bfa4cd69d286bdd48b291e32902439418c3a9e26ded3cf3c08cf273a23fb0",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "reduceSpeed",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3452,
+        "last_line": 3458,
+        "body_sha256": "68446efa5ef8ac67338514c4dc16a20f6f121db3c87062ef385cc4ee5e40a742",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      "binding_alias_of": "gd_core/CoreItem.gd::reduceSpeed"
+    },
+    "item::giveBuffPower": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveBuffPower",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3cf012263729c6878bfb481d903860a0c530a73d439eac62c5ba76d4bf6bdb98",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "giveBuffPower",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "buffType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "power",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3645,
+        "last_line": 3650,
+        "body_sha256": "12d34e4becee27c4366bea3a30591d83893a414eb6a783b67ca25451e208cb06",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      "binding_alias_of": "gd_core/CoreItem.gd::giveBuffPower"
+    },
+    "item::gainsStack": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "gainsStack",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "45f62069538553533c58d8f2a1a5664179209753032df31d0ae35d830d451184",
+      "source_signature": {
+        "node": "FuncDecl",
+        "name": "gainsStack",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "stackType",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": "bool"
+      },
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1563,
+        "last_line": 1567,
+        "body_sha256": "9be4c57e29fc8fb3daf054e111d2a75e39c4048bfc7b1e685efa1cb900374bd6",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::getCurrentHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getCurrentHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812",
+      "source_signature": [],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2663,
+        "last_line": 2666,
+        "body_sha256": "79d83af59fad747615a2042a96295dfdaef487da2422eb618c5ebaf0824fd6c3",
+        "file_sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      }
+    },
+    "gd_core/CoreCharacter.gd::getMaxHealth": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getMaxHealth",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "b3c677e198f97e581c10cdd57eca0d9b3edea65e1d4e948322e88c9c1b0888c9",
+      "source_signature": [],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 2767,
+        "last_line": 2770,
+        "body_sha256": "6f995c2274caae9e7dc8918d0c8e375933a8ba3055e07066537869ad7259aa6d",
+        "file_sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      }
+    },
+    "gd_core/CoreItem.gd::getBlock": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBlock",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cdf314b7c1ab3273484c8c8df8b946dc05edefc6626281d7b69fcffd1efc2c34",
+      "source_signature": [],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2868,
+        "last_line": 2871,
+        "body_sha256": "42222cceabb0e526bf3db679a32e3f2e89356a8f90974a18bfb0a99a6876de0d",
+        "file_sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    },
+    "gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065",
+      "source_signature": [
+        {
+          "node": "ParamDecl",
+          "name": "item",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "statType",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "playerId",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        },
+        {
+          "node": "ParamDecl",
+          "name": "withNextEvent",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        {
+          "node": "ParamDecl",
+          "name": "event",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 1365,
+        "last_line": 1402,
+        "body_sha256": "eaf9fa80b974fa93776a4e0f2282ec50551cb300787f92dbdbdd45f33b1cb611",
+        "file_sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      }
+    },
+    "gd_core/CoreCombatLog.gd::snapshotCharacterStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotCharacterStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0872bb6ce3c8ecb89b0076a3347b0d158a53229ab908449fbd45e46796acfd0",
+      "source_signature": [
+        {
+          "node": "ParamDecl",
+          "name": "character",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "statType",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "withNextEvent",
+          "type_ann": "bool",
+          "default": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        {
+          "node": "ParamDecl",
+          "name": "event",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 1440,
+        "last_line": 1457,
+        "body_sha256": "63a3f28cadd46e7d07e19d81a9e99d1c5f751ef14c64c22fa206d2cfdeefad8f",
+        "file_sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      }
+    },
+    "gd_core/CoreHooks.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154",
+      "source_signature": [
+        {
+          "node": "ParamDecl",
+          "name": "item",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "statType",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "playerId",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        },
+        {
+          "node": "ParamDecl",
+          "name": "withNextEvent",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        {
+          "node": "ParamDecl",
+          "name": "event",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 710,
+        "last_line": 717,
+        "body_sha256": "668bc2e3da28a34eb5cd1f2369174b48234f9ad509f239f1de5099b305856423",
+        "file_sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+      }
+    },
+    "gd_core/CoreHooks.gd::snapshotCharacterStat": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotCharacterStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "5d22649672d283f4ceb5780b4db9b48d18858f1738943b681f916784a75373ec",
+      "source_signature": [
+        {
+          "node": "ParamDecl",
+          "name": "character",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "statType",
+          "type_ann": null,
+          "default": null
+        },
+        {
+          "node": "ParamDecl",
+          "name": "withNextEvent",
+          "type_ann": "bool",
+          "default": {
+            "node": "LitExpr",
+            "kind": "bool",
+            "val": false
+          }
+        },
+        {
+          "node": "ParamDecl",
+          "name": "event",
+          "type_ann": null,
+          "default": {
+            "node": "LitExpr",
+            "kind": "null",
+            "val": null
+          }
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 737,
+        "last_line": 744,
+        "body_sha256": "be67630c407865030d72ebb404df1cc8688857f3284cb6b6d14f12821b832b3c",
+        "file_sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+      }
+    },
+    "gd::gd_bitand": {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "line": 588,
+      "body": "GdVal gd_bitand(const GdVal& a, const GdVal& b) { return GdVal::from_int(a.as_int() & b.as_int()); }"
+    }
+  },
+  "method_declaration_audit": {
+    "methods": {
+      "getRelativeHealth": [
+        {
+          "source": "gd_core/CoreCharacter.gd",
+          "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+          "method_ast_sha256": "fa0988ded42796a7b452a9a0c8824c4bff757ecfa4adaad06b6de95fa7b5af0e"
+        },
+        {
+          "source": "gd_core/CoreItem.gd",
+          "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "method_ast_sha256": "3ed845bd7264b1c554b6675eed3572c5ba5b8bf7898acbdc3da6e43206d90b81"
+        }
+      ],
+      "changeDamageResistance": [
+        {
+          "source": "gd_core/CoreCharacter.gd",
+          "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+          "method_ast_sha256": "7fc98b1b93e9711815d07b8366ead7c39f490d3aaaef68855a11f7e80abcecf5"
+        }
+      ],
+      "reduceSpeed": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "method_ast_sha256": "ee0bfa4cd69d286bdd48b291e32902439418c3a9e26ded3cf3c08cf273a23fb0"
+        }
+      ],
+      "canBlock": [
+        {
+          "source": "gd_core/BurningCoal.gd",
+          "effective_source_sha256": "b973e9924254102ac06fce8f90a9a368888e34ccf13264acba9b359af5ea5ed2",
+          "method_ast_sha256": "3a56c2468f1e566e8019e9d2bc3804072f6a100fb8ccdec76843b3a04ef33f5b"
+        },
+        {
+          "source": "gd_core/CoreItem.gd",
+          "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "method_ast_sha256": "8756fab11d00f8a15cf3cacb798298eca1de6a947a5d2fe26ae1bb5745ff9486"
+        },
+        {
+          "source": "gd_core_items/BurningCoal.gd",
+          "effective_source_sha256": "b973e9924254102ac06fce8f90a9a368888e34ccf13264acba9b359af5ea5ed2",
+          "method_ast_sha256": "3a56c2468f1e566e8019e9d2bc3804072f6a100fb8ccdec76843b3a04ef33f5b"
+        },
+        {
+          "source": "gd_core_items/Exclusive/Halberd.gd",
+          "effective_source_sha256": "65784455085360b94a577df7c8cd5bb5011f5320af68bc6a99931875b4a9da92",
+          "method_ast_sha256": "5125a566629caf9da2cc0ce3196c45192b79c28017a9e44727e1a32f63efbdec"
+        },
+        {
+          "source": "gd_core_items/Exclusive/Stoned.gd",
+          "effective_source_sha256": "02bd11bba3745ff4fb4947a2f08ade60154c445a980a9e68c3ef809a4c718b25",
+          "method_ast_sha256": "5125a566629caf9da2cc0ce3196c45192b79c28017a9e44727e1a32f63efbdec"
+        },
+        {
+          "source": "gd_core_items/Gems/LumpofCoal.gd",
+          "effective_source_sha256": "5c452d58bebe65f94e58a0ae4c4b8a6176d876b09033f551f02cd8e3595384a2",
+          "method_ast_sha256": "3a56c2468f1e566e8019e9d2bc3804072f6a100fb8ccdec76843b3a04ef33f5b"
+        }
+      ],
+      "gainsStack": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "method_ast_sha256": "45f62069538553533c58d8f2a1a5664179209753032df31d0ae35d830d451184"
+        },
+        {
+          "source": "gd_core_items/Exclusive/MagicRing.gd",
+          "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+          "method_ast_sha256": "32a64e4ccb30bc030d2c57ec94fa7f99d145b6654619e2a3be814a805eb6d5aa"
+        },
+        {
+          "source": "gd_core_items/Exclusive/SpintoWin.gd",
+          "effective_source_sha256": "e7ed4cc1cc1ef5aed548df98cc557817b0101c5c329fd2208aa0ec08a7a400e9",
+          "method_ast_sha256": "e8591c64de2809a98199b7b740c8191b66c355723e2623d4d673d7e9ad2c3ffa"
+        }
+      ],
+      "giveBuffPower": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "method_ast_sha256": "3cf012263729c6878bfb481d903860a0c530a73d439eac62c5ba76d4bf6bdb98"
+        }
+      ],
+      "getBlock": [
+        {
+          "source": "gd_core/CoreCharacter.gd",
+          "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+          "method_ast_sha256": "e47f4333545a49a289a518ba06950039e3aa4f9b5b98c4ce7cbf2c26bfec1780"
+        },
+        {
+          "source": "gd_core/CoreItem.gd",
+          "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "method_ast_sha256": "cdf314b7c1ab3273484c8c8df8b946dc05edefc6626281d7b69fcffd1efc2c34"
+        }
+      ]
+    },
+    "class_count": 674,
+    "source_count": 663
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_sources": {
+      "gd_core/BurningCoal.gd": {
+        "repository_sha256": "b973e9924254102ac06fce8f90a9a368888e34ccf13264acba9b359af5ea5ed2",
+        "effective_sha256": "b973e9924254102ac06fce8f90a9a368888e34ccf13264acba9b359af5ea5ed2",
+        "adapted": false
+      },
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      },
+      "gd_core/CoreCombatLog.gd": {
+        "repository_sha256": "dcd7b3bfecc64d6bb4b65bf3a35bb3fb11a1babdabc9f7de12552ecad000a8be",
+        "effective_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "adapted": true
+      },
+      "gd_core/CoreHooks.gd": {
+        "repository_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+        "effective_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+        "adapted": false
+      },
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core_items/BurningCoal.gd": {
+        "repository_sha256": "b973e9924254102ac06fce8f90a9a368888e34ccf13264acba9b359af5ea5ed2",
+        "effective_sha256": "b973e9924254102ac06fce8f90a9a368888e34ccf13264acba9b359af5ea5ed2",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Halberd.gd": {
+        "repository_sha256": "65784455085360b94a577df7c8cd5bb5011f5320af68bc6a99931875b4a9da92",
+        "effective_sha256": "65784455085360b94a577df7c8cd5bb5011f5320af68bc6a99931875b4a9da92",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/MagicRing.gd": {
+        "repository_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "effective_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/SpintoWin.gd": {
+        "repository_sha256": "e7ed4cc1cc1ef5aed548df98cc557817b0101c5c329fd2208aa0ec08a7a400e9",
+        "effective_sha256": "e7ed4cc1cc1ef5aed548df98cc557817b0101c5c329fd2208aa0ec08a7a400e9",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Stoned.gd": {
+        "repository_sha256": "02bd11bba3745ff4fb4947a2f08ade60154c445a980a9e68c3ef809a4c718b25",
+        "effective_sha256": "02bd11bba3745ff4fb4947a2f08ade60154c445a980a9e68c3ef809a4c718b25",
+        "adapted": false
+      },
+      "gd_core_items/Gems/LumpofCoal.gd": {
+        "repository_sha256": "5c452d58bebe65f94e58a0ae4c4b8a6176d876b09033f551f02cd8e3595384a2",
+        "effective_sha256": "5c452d58bebe65f94e58a0ae4c4b8a6176d876b09033f551f02cd8e3595384a2",
+        "adapted": false
+      }
+    },
+    "effective_gd_count": 663
+  },
+  "semantics": {
+    "getRelativeHealth": "Float curHealth / Float(maxHealth + temporaryMaxHealth);source evaluation has no mutation or RNG. Null receiver/result is unsupported for fixed F64,never a successful numeric zero.",
+    "changeDamageResistance": "Only one amount argument. Skip all callee conversion for Null character;otherwise annotation Float conversion precedes F64 addition. Default item Null bypasses event creation. SnapshotStat15 NativeHook is empty. No optional item/duration/parent overload offered.",
+    "reduceSpeed": "Unannotated scalar amount;Float speedScale minus original scalar preserves promotion. Keep two virtual character calls AFTER write for default-player Speed3/Cooldown9 snapshot wrappers. EventNum/playerId pure reads and empty NativeHook omitted;no log/RNG/event.",
+    "canBlock": "Base is descriptor.getBlock > Int0. Registered block Int32 is exactly F64 representable. External receiver uses generated leaf entry;BurningCoal/LumpofCoal/Halberd/Stoned are not folded into base.",
+    "gainsStack": "Qualified CoreItem only: descriptor.gainedStacks & original argument.as_int returns raw Int despite bool annotation. Mask is CoreConst.Stack,not EventType. External mixed I64/Bool dispatch deliberately not registered.",
+    "giveBuffPower": "Existing Int100..110 dictionary slots only;each initial/current value Float. Evaluate original scalar power and add to live per-instance slot. No positivity/clamp/round/RNG/log/event. Unknown key/tag is not coerced into known slot."
+  },
+  "merge_obligations": [
+    "Do not replace an already-existing contract call silently;verify exact source/AST identity and list the replaced binding.",
+    "Add canBlock to global generated entry tables for every admitted kind;all leaf implementations must close before admission.",
+    "rule_character remains virtual generated dispatch;both snapshot calls in reduceSpeed are required.",
+    "No per-call valid_item/range/finite checks added for sealed internal identities;existing finite/representable-no-overflow contract remains.",
+    "Fixed numeric getters on Null must stop unsupported;do not count returned failure placeholder as a successful Float/Bool result.",
+    "Source-bound common bridge does not certify leaf/lifecycle/listener closure or Native behavior."
+  ],
+  "explicitly_unsupported": [
+    "item::gainsStack external dispatch:CoreItem/MagicRing raw Int versus SpintoWin Bool requires result-tag-preserving scoped dispatch,not normalization or coercion.",
+    "changeDamageResistance with explicit optional item/duration/triggerEvent until exact event damage/isPercent/duration tags are represented.",
+    "giveBuffPower unknown,Null,Bool/Float or missing dictionary keys;mutable replacement/enumeration of buffPowers.",
+    "getRelativeHealth or canBlock where actual result is source Null but caller expects fixed scalar.",
+    "Null/non-numeric mask or amount;arbitrary external entity handles;runtime reflection or dynamic class registration."
+  ],
+  "verification": {
+    "kind": "pure source binding/schema only",
+    "native_calls": 0,
+    "compiled": false,
+    "battle_tests": 0,
+    "pure_schema_assertions": 90,
+    "effective_gd_inputs": 663,
+    "ast_class_entries": 674,
+    "source_bound_methods": 7,
+    "call_overloads": 27
+  },
+  "whole_scene_tag_partition": "gainsStack external I64 mask/result only:SpintoWin Bool override is rejected by exact per-return result check;all created active kinds must body-close at entrance;no helper_signatures override of GD return annotation and no Bool-to-I64 adapter. Cold whole-fight routing only at Wave4 if retained."
+}

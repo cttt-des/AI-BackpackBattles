@@ -1,0 +1,155 @@
+{
+  "late_scalar_tail_initialization": {
+    "enabled": true,
+    "domain": "exact159_261_ready_then_actual_prepare",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "leaves": {
+      "gd_core_items/Exclusive/Everburning.gd": {
+        "deferred_fields": [
+          "gd_core_items/Exclusive/Everburning.gd::numFlames"
+        ],
+        "reader": "doCooldownEffect",
+        "lineage": [
+          "gd_core_items/Exclusive/Everburning.gd",
+          "gd_core_items/Item.gd",
+          "gd_core/CoreItem.gd"
+        ],
+        "complete_leaf_ast_sha256": "92221f455a85abcee15c1bea189844ff3266c7ed98f7de99c1021061afe97771",
+        "proof_patch_keys": [
+          "gd_core/CoreItem.gd::isOwnedByOpponent"
+        ]
+      },
+      "gd_core_items/Exclusive/LongSpear.gd": {
+        "deferred_fields": [
+          "gd_core_items/Exclusive/LongSpear.gd::blockRemoval"
+        ],
+        "reader": "onPreDealDamage_early",
+        "lineage": [
+          "gd_core_items/Exclusive/LongSpear.gd",
+          "gd_core_items/Weapon.gd",
+          "gd_core_items/Item.gd",
+          "gd_core/CoreItem.gd"
+        ],
+        "complete_leaf_ast_sha256": "7ad5457d6a7d59a60ae74b0fb5f65237635a07566041477d133c6b7c60411a3b",
+        "proof_patch_keys": []
+      }
+    },
+    "bindings": {
+      "gd_core/CoreItem.gd::isOwnedByOpponent": {
+        "args": [],
+        "cpp": "h.rule_base_is_owned_by_opponent({self})",
+        "result": "bool"
+      },
+      "gd_core/CoreItem.gd::prepare": {
+        "args": [],
+        "cpp": "h.rule_base_prepare({self})",
+        "dispatches": [
+          "cacheAffectedItemsForCombat",
+          "onPrepare"
+        ],
+        "result": "void"
+      },
+      "gd_core_items/Item.gd::countAllInInventoryOfType": {
+        "args": [
+          "descriptor"
+        ],
+        "cpp": "h.rule_item_count_all_descriptor_items({self}, {arg0})",
+        "result": "i64",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "dispatches": [
+          "isOwnedByOpponent"
+        ]
+      },
+      "gd_core_items/Item.gd::getAllInInventoryOfType": {
+        "args": [
+          "descriptor"
+        ],
+        "cpp": "h.rule_item_all_descriptor_items({self}, {arg0})",
+        "result": "item_array",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "dispatches": [
+          "isOwnedByOpponent"
+        ]
+      }
+    },
+    "outer_prepare_entry": {
+      "args": [],
+      "result": "void"
+    },
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/late_scalar_tail_policy.py",
+        "sha256": "7b6f197423367e297025d040d77a9a7738e041fbec4ce2abb68dcbf37d5f9d84"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/state_layout.py",
+        "sha256": "77a90d52bbc93b91fbeb6cebd26c236486bb3ec991d9f7f9c32b5202e1539c1c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_inventory_atoms.inc",
+        "sha256": "944a420f81cda69981747849df8df8676641979f9eda038948292a98087a9866"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_atoms.inc",
+        "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      }
+    ],
+    "functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "bool rule_base_is_owned_by_opponent(EntityId self) const",
+        "sha256": "e4ec308f58da2df8dba6adfea44a11f4c64b1d8642e7b545a08ef359a265eaca"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/prepare_dispatch_atoms.inc",
+        "marker": "void rule_base_prepare(EntityId self)",
+        "sha256": "1581283457f0ee20a3d5b34309fae2a2a64c0f404e813601a8ae879ccb5c99e1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+        "marker": "void item_prepare(EntityId id)",
+        "sha256": "0355a0cdb294a818f6ee47c733d3b409e9fc394bc9317da06e94dc4ad9fc813f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_prepare(EntityId self)",
+        "sha256": "49a0e8e0f771cd1b19230a319866e132a6be3414a6d3116aadc90c781e8556df"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "template<class Function> void rule_gems(EntityId self,Function fn)",
+        "sha256": "6f45ecf8f968bd5c2e9a9e589e7c9591b29ea038d3352b012c120829e7af824b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "marker": "template<class Host> Status prepare_items(Host& h)",
+        "sha256": "38079b653788f441414196884846c6d39d1ad4348d9775d5551dc86b337ee902"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "marker": "template<class Host> Status activate_begin(Host& h)",
+        "sha256": "7ab319ed8521996ce99eeaa0b67f376c12f4774a1a46e55f7d3a7c86e0183ab4"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "marker": "template<class Host> Status prepare_common_item(Host& h, EntityId id)",
+        "sha256": "e47ee485036e0685cd452684759cbfc6422cbf6145917df3fbfc09dcc1f12c00"
+      }
+    ],
+    "proof": "Source Null remains uninitialized until the real prepare assignment. Existing definite-assignment/live-listener proof checks ready,prepare and repeat prepare. Only159 proof copies mark its real owner-type equality getter signal-free;no runtime body,scalar default,dispatch or effect is removed.261 needs no metadata patch. Gem preparation finishes each parent before activation as the existing PoisonSpear boundary."
+  }
+}

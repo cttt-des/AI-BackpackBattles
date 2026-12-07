@@ -1,0 +1,1971 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "prismatic_source": {
+    "enabled": true,
+    "owner": "gd_core_items/Exclusive/PrismaticSword.gd",
+    "allowed_leaves": [
+      "gd_core_items/Exclusive/PrismaticSword.gd"
+    ],
+    "registered_kinds": [
+      340
+    ],
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "all_class_AST_inventory_sha256": "7d7525a4d21722893e2f218d749ca1cc04b4a557b42cf6c8162c2b9d003db7bf",
+    "classes": {
+      "gd_core/CoreCharacter.gd": "3812f22d04ed8f95cfdd85cb9c1357c63dde523a459f1737533394ed30845d91",
+      "gd_core/CoreCombat.gd": "3cae49daf90ad3aed3fb4fd9f8acc730f11ad14dc88f9a195171a979cfffddae",
+      "gd_core/CoreCombatLog.gd": "668a2ce97900d2d85eb92a831b2ea45ca17098ca2e4e55e7626cb7466996ccbb",
+      "gd_core/CoreConst.gd": "dfd5ae7bfcccdd77cdc4de8013902d3aab81bc40608ca8d641ddd9a21cf77bc2",
+      "gd_core/CoreContext.gd": "b75fb73dd2b515eaa781d2d5f32465d8918cf79dfa9a69fd6ac6a0d13fdeb142",
+      "gd_core/CoreDamageSource.gd": "a0e155afc9d9b8a7b09152de050f0d64467ec726c802652a084ba04985bbafe3",
+      "gd_core/CoreEventBus.gd": "1470cd4ecca67ffed200667b1146d5368a267010b9d52fa2a07574805ccb6bcc",
+      "gd_core/CoreHooks.gd": "18eef3727852f59b2cc362d411bf41c5504e067fd31b73a035950e6a370d0b1f",
+      "gd_core/CoreItem.gd": "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23",
+      "gd_core/CoreRng.gd": "c27133e9c8a31f4de9ab9c17d2712edba57c92596f531b8414573e4f3df518ba",
+      "gd_core_items/CorruptedArmor.gd": "468111a1a71c27c9198610124c371619a0be2bf20d5abbe7f9be6342e47a75f5",
+      "gd_core_items/Eggscalibur.gd": "2d6708156754fe23812c03318e0f3c6008b6258c860ace66e67e1fd85e934c76",
+      "gd_core_items/Exclusive/AmuletoftheWild.gd": "2c627add92aba6b23f27029c7658f9cf22859c354044aa39d6c6ce11c561ae9d",
+      "gd_core_items/Exclusive/BuytheHolyLight.gd": "986420d74b5ce462dae40cffafad0fa47f11842da6d30e4277dc6d15532e7a38",
+      "gd_core_items/Exclusive/Cthulhu.gd": "c7c89897135eb2be503eac7fdc6b3450060128967daec6cf225d415da9a610d4",
+      "gd_core_items/Exclusive/MagicRing.gd": "157791cece2464363bb4aab8ff29e106b50048813615fbaced4661e25d3c1b16",
+      "gd_core_items/Exclusive/PrismaticSword.gd": "2a882a1ded82c4f92b32d9f0b17952906af1cba1e23ea4133a84fbdeed1d8f1c",
+      "gd_core_items/Exclusive/SunArmor.gd": "c36644c872314c52bd4429d3eb794d16a18022be1a392c7db441a2be8d080e25",
+      "gd_core_items/Item.gd": "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972",
+      "gd_core_items/Pan.gd": "b671bd8c33fc4fe03d8b58a495369f1dd5eaaefc8691560b28490d539875545d",
+      "gd_core_items/Weapon.gd": "66c3e9d4b4fbd229c66b740b121ddb05fe7e81208e82c0ef2acaaf23696eb1b6"
+    },
+    "nodes": {
+      "onPrepare:$.body[0].val": {
+        "method": "onPrepare",
+        "path": "$.body[0].val",
+        "kind": "publish",
+        "key": null,
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      "onPrepare:$.body[1].branches[0][0].left": {
+        "method": "onPrepare",
+        "path": "$.body[1].branches[0][0].left",
+        "kind": "count",
+        "key": "CoreConst.Type.Magic",
+        "ast_sha256": "4ca9e63183d6a07ce75f6cf20680dcbaaaffe0b32c47f2cd80b91623dc9c66fb"
+      },
+      "onPrepare:$.body[1].branches[0][1][0].expr.args[0].left.left": {
+        "method": "onPrepare",
+        "path": "$.body[1].branches[0][1][0].expr.args[0].left.left",
+        "kind": "count",
+        "key": "CoreConst.Type.Magic",
+        "ast_sha256": "4ca9e63183d6a07ce75f6cf20680dcbaaaffe0b32c47f2cd80b91623dc9c66fb"
+      },
+      "onPreDealDamage_early:$.body[0].branches[0][1][0].expr.args[0].right": {
+        "method": "onPreDealDamage_early",
+        "path": "$.body[0].branches[0][1][0].expr.args[0].right",
+        "kind": "count",
+        "key": "CoreConst.Type.Holy",
+        "ast_sha256": "34d9071e5b752b12af5451032ffe025a08ebfc692b592a543ff82246231133ee"
+      },
+      "onPreDealDamage_early:$.body[0].branches[0][1][1].branches[0][0].args[0].right": {
+        "method": "onPreDealDamage_early",
+        "path": "$.body[0].branches[0][1][1].branches[0][0].args[0].right",
+        "kind": "count",
+        "key": "CoreConst.Type.Dark",
+        "ast_sha256": "66187eda28d80311debadf1a92ad2bb19b6ccc36793a757e458d27d16734d240"
+      },
+      "onPreDealDamage_late:$.body[0].expr.args[0].args[0].right": {
+        "method": "onPreDealDamage_late",
+        "path": "$.body[0].expr.args[0].args[0].right",
+        "kind": "count",
+        "key": "CoreConst.Type.Vampiric",
+        "ast_sha256": "ebc53f97735ef1fb0d32b8ecaa518cb54fad35c4660ac208e895bd5fb2aa053f"
+      }
+    },
+    "field": "gd_core_items/Exclusive/PrismaticSword.gd::affectedTypes",
+    "family": "type_counts_snapshot",
+    "initial_kind": "FreshEmptyDictionaryUnobservableUntilPublished",
+    "field_ast_sha256": "1a39675450f248eb94cca3ef34f7be1600660d4068ac5bfb9ce49ae1e7c906de",
+    "source_initial": "Fresh EMPTY Dictionary;prepublication lookup would be Null",
+    "physical_initial": "type_counts::Snapshot{} hidden until original publication;not Source zeros",
+    "publication_closure": [
+      {
+        "route": "placed top",
+        "reason": "CoreCombat.prepareItems and startup.prepare_items traverse captured combined top order completely before Prepared/activate. During own prepare, cache/RNG/gems precede onPrepare; onPrepare first publishes countTypes(getAffectedItems()), then Magic conditional."
+      },
+      {
+        "route": "attached nongem script",
+        "reason": "Lifecycle attaches only slot<effective socket_count; rule_gems captures only attached nonNull slots and calls rule_prepare before host onPrepare. Sword has no prepare override; exact own publication still precedes its Magic reads. inventory Null is handled by original getOwnOrPlayerInventory player fallback; do not replace it with synthetic empty."
+      },
+      {
+        "route": "excess slot",
+        "reason": "Constructed/readied then lifecycle continues before host/slot assignment. Not in top inventory/order or host gems; no later prepare/activate/attack traversal. It may remain fresh EMPTY, which is unobserved. Selector rejects unsupported placed-Gem-with-attached-child shape; do not widen it."
+      },
+      {
+        "route": "external direct doCooldownEffect",
+        "reason": "Exactly AmuletoftheWild foreach Pet; Eggscalibur inherited Pan filter Food; Cthulhu stores only Food. Sword catalog lacks both and complete current dynamic type writers only add Holy/Dark, so cache construction cannot ever include it. Cached/current ownership and no external array mutation are part of closure, not just present-time type check."
+      },
+      {
+        "route": "advance/trigger/time",
+        "reason": "Sword Core constructor _cooldown_active=false; no Sword ready/prepare writer activates it. External activate/setCooldownActive receivers are self on Card/DeerTotem/DragonSet/ExtraAngy, never Sword. Both advance methods return before trigger when inactive. Timer physics/idle execution and source _process are not called during public cold prepare; activation is phase-gated after Prepared."
+      },
+      {
+        "route": "damage callbacks",
+        "reason": "Only CoreCharacter.takeDamage calls item._behavior_call onPreDealDamage_early/late, gated by Item origin and Source.isAttack. Weapon owned ready factory setItem(self); own attack/dealDamage passes own Source, result copies retain origin. No external item.attack/dealDamage caller or foreign Sword Source escape in complete Source call/field inventory. Self Dagger/Goobert/other effect callbacks cannot change receiver identity to Sword."
+      },
+      {
+        "route": "publisher synchronous calls",
+        "reason": "Prismatic.canAffect only four hasType calls; countTypes only getTypes and ordered Int accumulation. Effective item getTypes/hasType overrides are CoreItem plus MagicRing getter concat/lookup, read-only and no signal/dispatch to attacks. Pin full existing Lab readonly dependency closure and forbid Host getter reentry; Source snapshot/log hooks are no-dispatch in fresh public CABI."
+      }
+    ],
+    "incoming_calls": [
+      {
+        "owner": "gd_core/Bag.gd",
+        "method": "prepare",
+        "path": "$.body[2].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Bow.gd",
+        "method": "prepare",
+        "path": "$.body[2].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Broom.gd",
+        "method": "attack",
+        "path": "$.body[0].expr",
+        "callee": "super.attack",
+        "ast_sha256": "31a952d6957cee3c46266eec453b63b1fe299f5624c48a1e9a7ce3fb9a0ce5d3"
+      },
+      {
+        "owner": "gd_core/Card.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/CoreCombat.gd",
+        "method": "prepareItems",
+        "path": "$.body[2].expr",
+        "callee": "player.prepare",
+        "ast_sha256": "b68756ba66e17a704823b47e60d4b2bae63e9a913c56c1fb71ee7e1d93a31dde"
+      },
+      {
+        "owner": "gd_core/CoreCombat.gd",
+        "method": "prepareItems",
+        "path": "$.body[3].expr",
+        "callee": "opponent.prepare",
+        "ast_sha256": "2975e234745d4532d29d86c5ead208da1e4367d761094c0f4d2c220ebbe0d6a6"
+      },
+      {
+        "owner": "gd_core/CoreCombat.gd",
+        "method": "prepareItems",
+        "path": "$.body[4].body[0].expr",
+        "callee": "item.prepare",
+        "ast_sha256": "a366bdd96e3a6b12c90069da7c8111f564d9d87ada93cec0ec00191e98b33363"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "prepare",
+        "path": "$.body[3].body[0].expr",
+        "callee": "gem.prepare",
+        "ast_sha256": "f453d44b81ab83fa43c8ad174b05c240c2fa9fd61a63fcbe1496237747083f50"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "physicsTick",
+        "path": "$.body[2].branches[0][1][2].branches[0][1][0].expr",
+        "callee": "trigger",
+        "ast_sha256": "d36edcc75ce1c3e58be9547d621c5f9cb270a2a1accbef9529deea5ecc9ea7ba"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "trigger",
+        "path": "$.body[3].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "trigger",
+        "path": "$.body[4].branches[0][1][0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "advanceCooldownPercent",
+        "path": "$.body[3].body[0].expr",
+        "callee": "trigger",
+        "ast_sha256": "d36edcc75ce1c3e58be9547d621c5f9cb270a2a1accbef9529deea5ecc9ea7ba"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "advanceCooldownSeconds",
+        "path": "$.body[2].body[0].expr",
+        "callee": "trigger",
+        "ast_sha256": "d36edcc75ce1c3e58be9547d621c5f9cb270a2a1accbef9529deea5ecc9ea7ba"
+      },
+      {
+        "owner": "gd_core/CoreItem.gd",
+        "method": "dealDamage",
+        "path": "$.body[1].init",
+        "callee": "character().dealDamage",
+        "ast_sha256": "953874b358f3780ce8bf22f4e196cb157587dc65ad274904df4d2cefab89b64e"
+      },
+      {
+        "owner": "gd_core/CorruptedArmor.gd",
+        "method": "onAffectedItemAdded",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "item.addDynamicType",
+        "ast_sha256": "3bec6bf1ed31919f83981dd403d2b70e182f84531dc9ef7a4793a9d4e9bd7bf2"
+      },
+      {
+        "owner": "gd_core/Dagger.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Dagger.gd",
+        "method": "onStun",
+        "path": "$.body[0].expr",
+        "callee": "attack",
+        "ast_sha256": "e7bd4536bb9a9d535daad1bf0b81262623de54550d653836c47e29b4e6053384"
+      },
+      {
+        "owner": "gd_core/Eggscalibur.gd",
+        "method": "onDealtDamage",
+        "path": "$.body[1].branches[0][1][2].body[0].expr",
+        "callee": "food.doCooldownEffect",
+        "ast_sha256": "bf9a6f232d7e407d54729dcf60b20a164121d9bf74e6f94f521f80f25c91ff66"
+      },
+      {
+        "owner": "gd_core/FalconBlade.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/FalconBlade.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][2].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/Food.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Goobert.gd",
+        "method": "prepare",
+        "path": "$.body[5].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Goobert.gd",
+        "method": "onItemActivated",
+        "path": "$.body[4].branches[0][1][1].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core/Goobert.gd",
+        "method": "onItemActivated",
+        "path": "$.body[4].branches[0][1][3].branches[0][1][0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core/Item.gd",
+        "method": "_physics_process",
+        "path": "$.body[0].branches[0][1][2].branches[0][1][0].expr",
+        "callee": "trigger",
+        "ast_sha256": "d36edcc75ce1c3e58be9547d621c5f9cb270a2a1accbef9529deea5ecc9ea7ba"
+      },
+      {
+        "owner": "gd_core/LuckyBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/LuckyBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][2].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "7e9a995dd8e3babc274ea2f2543fe1e9ea2bf1809e244635afe174d43d081e71"
+      },
+      {
+        "owner": "gd_core/PoisonBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][4].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/Potion.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Pumpkin.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/RangerCollar.gd",
+        "method": "prepare",
+        "path": "$.body[3].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/RubyChonk.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][1].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/RubyEgg.gd",
+        "method": "onCombatStart",
+        "path": "$.body[0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "facceebdbc0843c9e8ebcfaa5ad1d4b362f090569a4d2eaed909f8ca0275dfaa"
+      },
+      {
+        "owner": "gd_core/Shield.gd",
+        "method": "prepare",
+        "path": "$.body[3].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core/Stone.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][1].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/ThornBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core/Weapon.gd",
+        "method": "attack",
+        "path": "$.body[0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "08d983dadcfe6d0ea30518ec2f08bb72ecb7a28cb8003be71b8b720dd59729be"
+      },
+      {
+        "owner": "gd_core/Weapon.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "attack",
+        "ast_sha256": "8513ed5f5ed9254757ae19445dd3a24569027881d3125f2f9e83e94350ff7c36"
+      },
+      {
+        "owner": "gd_core/WoodenSword.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Bag.gd",
+        "method": "prepare",
+        "path": "$.body[2].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Bow.gd",
+        "method": "prepare",
+        "path": "$.body[2].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Broom.gd",
+        "method": "attack",
+        "path": "$.body[0].expr",
+        "callee": "super.attack",
+        "ast_sha256": "31a952d6957cee3c46266eec453b63b1fe299f5624c48a1e9a7ce3fb9a0ce5d3"
+      },
+      {
+        "owner": "gd_core_items/Card.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/CorruptedArmor.gd",
+        "method": "onAffectedItemAdded",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "item.addDynamicType",
+        "ast_sha256": "3bec6bf1ed31919f83981dd403d2b70e182f84531dc9ef7a4793a9d4e9bd7bf2"
+      },
+      {
+        "owner": "gd_core_items/Dagger.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Dagger.gd",
+        "method": "onStun",
+        "path": "$.body[0].expr",
+        "callee": "attack",
+        "ast_sha256": "e7bd4536bb9a9d535daad1bf0b81262623de54550d653836c47e29b4e6053384"
+      },
+      {
+        "owner": "gd_core_items/Eggscalibur.gd",
+        "method": "onDealtDamage",
+        "path": "$.body[1].branches[0][1][5].body[0].expr",
+        "callee": "food.doCooldownEffect",
+        "ast_sha256": "bf9a6f232d7e407d54729dcf60b20a164121d9bf74e6f94f521f80f25c91ff66"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/AmethystEgg.gd",
+        "method": "onCombatStart",
+        "path": "$.body[0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/AmuletoftheWild.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[1].body[0].expr",
+        "callee": "item.doCooldownEffect",
+        "ast_sha256": "e15c9f0b4085558a7efbdf801ff29131f632792077a18b3d2cef086782e033d7"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Bewitchment.gd",
+        "method": "onPrepare",
+        "path": "$.body[0].val",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Bewitchment.gd",
+        "method": "getDescription",
+        "path": "$.body[2].val",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/BismuthCube.gd",
+        "method": "onBuffsChanged",
+        "path": "$.body[2].branches[0][1][4].branches[0][1][0].branches[0][1][0].branches[0][1][1].expr",
+        "callee": "affectedItem.advanceCooldownSeconds",
+        "ast_sha256": "4b543ecc7b1867eb996ef2c4cff885baba4c9d42d611b70c00c1c7c10e7756a8"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/BismuthCube.gd",
+        "method": "onBuffsChanged",
+        "path": "$.body[2].branches[0][1][4].branches[0][1][0].branches[0][1][0].else_body[0].expr",
+        "callee": "affectedItem.advanceCooldownSeconds",
+        "ast_sha256": "56eec52ef3cfbd6f8cf2d144a7a31bbb532659d52f23740724759c4598867272"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+        "method": "onItemInstantiated",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "item.addDynamicType",
+        "ast_sha256": "79d7277866442ba6e12fedda07b9e123b6c182e4c12ec147bb339ee4c2e889b0"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+        "method": "_tagLamp",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "item.addDynamicType",
+        "ast_sha256": "79d7277866442ba6e12fedda07b9e123b6c182e4c12ec147bb339ee4c2e889b0"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Chess/ChessPiece.gd",
+        "method": "prepare",
+        "path": "$.body[4].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/ConTrapTron.gd",
+        "method": "onDamaged",
+        "path": "$.body[2].branches[0][1][4].branches[0][1][2].expr",
+        "callee": "item.advanceCooldownSeconds",
+        "ast_sha256": "950a9174057916d1664abc68f687e1bf3fee3bd2044ae7d477890deada106813"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/CouragePuppy.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Cthulhu.gd",
+        "method": "onAffectedItemAdded",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "item.addDynamicType",
+        "ast_sha256": "3bec6bf1ed31919f83981dd403d2b70e182f84531dc9ef7a4793a9d4e9bd7bf2"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Cthulhu.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[2].branches[0][1][0].expr",
+        "callee": "ctx.util.pickRandomElement().doCooldownEffect",
+        "ast_sha256": "6341375e7f34ba17b742883c92cd48b5c0a7a24241dcf829fc0a308be51823b0"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Cube.gd",
+        "method": "advanceAffectedItem",
+        "path": "$.body[0].branches[0][1][1].expr",
+        "callee": "affectedItem.advanceCooldownSeconds",
+        "ast_sha256": "df5fa8bef2b2a13119df8ff2cc98200cd9c19e3a1b5738788f599302be1a3a67"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Cube.gd",
+        "method": "advanceAffectedItem",
+        "path": "$.body[0].else_body[0].expr",
+        "callee": "affectedItem.advanceCooldownSeconds",
+        "ast_sha256": "b7aafa730816d1f6b74b4dfbbaec61ead0d964036673c4153390210e41c94ee9"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/DoubleAxe.gd",
+        "method": "onBattleRageStarted",
+        "path": "$.body[0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/DragonKnight.gd",
+        "method": "onItemActivated",
+        "path": "$.body[0].expr",
+        "callee": "advanceCooldownPercent",
+        "ast_sha256": "d26ec84418e18be1e8985456f511208174978ea7575d093076d10b24f47e16bc"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/EmeraldEgg.gd",
+        "method": "onCombatStart",
+        "path": "$.body[0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/FireShelly.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[1].expr",
+        "callee": "super.doCooldownEffect",
+        "ast_sha256": "5ab255679c5224e396068a3daec0aacd2786b6fd265e726bd830b2dce8205d73"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/HogusBogus.gd",
+        "method": "trigger",
+        "path": "$.body[1].expr",
+        "callee": "super.trigger",
+        "ast_sha256": "e4b0282862c9e5edadc38cd452f2f91b5726818df0bbe66f2acadbb7b96d650a"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/KingCrown.gd",
+        "method": "prepare",
+        "path": "$.body[2].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/KingGoobert.gd",
+        "method": "prepare",
+        "path": "$.body[4].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Laboratory.gd",
+        "method": "onPreCombatStart",
+        "path": "$.body[1].val",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Laboratory.gd",
+        "method": "trigger",
+        "path": "$.body[1].expr",
+        "callee": "super.trigger",
+        "ast_sha256": "e4b0282862c9e5edadc38cd452f2f91b5726818df0bbe66f2acadbb7b96d650a"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Phoenix.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].branches[0][1][1].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/PlasticCube.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[2].branches[0][1][0].branches[0][1][1].expr",
+        "callee": "affectedItem.advanceCooldownPercent",
+        "ast_sha256": "e4bbe34c4e7f47671e9bfdf68b894787af43345d090d242b7cbcbc739bd621b6"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/PlasticCube.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[2].branches[0][1][0].else_body[0].expr",
+        "callee": "affectedItem.advanceCooldownPercent",
+        "ast_sha256": "5e194f075d6aff7b0c45df2ce9ca9527cc74c41a34af16af828db103d8782854"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/PoisonGrenade.gd",
+        "method": "onChargeReceived",
+        "path": "$.body[0].expr",
+        "callee": "advanceCooldownSeconds",
+        "ast_sha256": "48899d09965f901b6f9244b2c156b819c53d9084e2ae1ade9435d3596eecf8e0"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/PrismaticSword.gd",
+        "method": "onPrepare",
+        "path": "$.body[0].val",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/PrismaticSword.gd",
+        "method": "getDescription",
+        "path": "$.body[2].init",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/RainbowOrb.gd",
+        "method": "onCombatStart",
+        "path": "$.body[0].init",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/RainbowOrb.gd",
+        "method": "getDescription",
+        "path": "$.body[2].init",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/SapphireEgg.gd",
+        "method": "onCombatStart",
+        "path": "$.body[0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Sloth.gd",
+        "method": "trigger",
+        "path": "$.body[1].expr",
+        "callee": "super.trigger",
+        "ast_sha256": "e4b0282862c9e5edadc38cd452f2f91b5726818df0bbe66f2acadbb7b96d650a"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/SpringLoader.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[1].body[1].expr",
+        "callee": "item.advanceCooldownSeconds",
+        "ast_sha256": "950a9174057916d1664abc68f687e1bf3fee3bd2044ae7d477890deada106813"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/SquirrelArcher.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/StoneGolem.gd",
+        "method": "attack",
+        "path": "$.body[1].init",
+        "callee": "dealDamage",
+        "ast_sha256": "08d983dadcfe6d0ea30518ec2f08bb72ecb7a28cb8003be71b8b720dd59729be"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/SunArmor.gd",
+        "method": "onAffectedItemAdded",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "item.addDynamicType",
+        "ast_sha256": "79d7277866442ba6e12fedda07b9e123b6c182e4c12ec147bb339ee4c2e889b0"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/TeslaCoil.gd",
+        "method": "advanceItem",
+        "path": "$.body[0].body[3].branches[0][1][0].expr",
+        "callee": "item.advanceCooldownSeconds",
+        "ast_sha256": "950a9174057916d1664abc68f687e1bf3fee3bd2044ae7d477890deada106813"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/TimePendant.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[1].branches[0][1][0].expr",
+        "callee": "item.advanceCooldownSeconds",
+        "ast_sha256": "950a9174057916d1664abc68f687e1bf3fee3bd2044ae7d477890deada106813"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Ukulele.gd",
+        "method": "onItemActivated",
+        "path": "$.body[0].body[2].branches[0][1][0].expr",
+        "callee": "item.advanceCooldownPercent",
+        "ast_sha256": "4d7cb582643818f086ac87a27168aa54609f36c5626fa34d07f53bd3fa0a9f3a"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Ultima.gd",
+        "method": "onPrepare",
+        "path": "$.body[0].val",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/Exclusive/Ultima.gd",
+        "method": "getDescription",
+        "path": "$.body[2].val",
+        "callee": "countTypes",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      {
+        "owner": "gd_core_items/FalconBlade.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/FalconBlade.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][2].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Food.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Goobert.gd",
+        "method": "prepare",
+        "path": "$.body[5].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Goobert.gd",
+        "method": "onItemActivated",
+        "path": "$.body[1].branches[0][1][1].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core_items/Goobert.gd",
+        "method": "onItemActivated",
+        "path": "$.body[1].branches[0][1][3].branches[0][1][0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "01b8c6f49bfe28a3ba37fa6a585299baf03a55de7382b7ae7237ab82980c650d"
+      },
+      {
+        "owner": "gd_core_items/Item.gd",
+        "method": "_physics_process",
+        "path": "$.body[0].branches[0][1][2].branches[0][1][0].expr",
+        "callee": "trigger",
+        "ast_sha256": "d36edcc75ce1c3e58be9547d621c5f9cb270a2a1accbef9529deea5ecc9ea7ba"
+      },
+      {
+        "owner": "gd_core_items/LuckyBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/LuckyBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][2].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "7e9a995dd8e3babc274ea2f2543fe1e9ea2bf1809e244635afe174d43d081e71"
+      },
+      {
+        "owner": "gd_core_items/PoisonBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][4].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Potion.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Pumpkin.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/RangerCollar.gd",
+        "method": "prepare",
+        "path": "$.body[4].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/RubyChonk.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][1].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/RubyEgg.gd",
+        "method": "onCombatStart",
+        "path": "$.body[0].expr",
+        "callee": "doCooldownEffect",
+        "ast_sha256": "facceebdbc0843c9e8ebcfaa5ad1d4b362f090569a4d2eaed909f8ca0275dfaa"
+      },
+      {
+        "owner": "gd_core_items/Shield.gd",
+        "method": "prepare",
+        "path": "$.body[3].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/Stone.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][1].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/TheLovers.gd",
+        "method": "prepare",
+        "path": "$.body[0].expr",
+        "callee": "super.prepare",
+        "ast_sha256": "fa800c1538ae94611981e4e5963056e1c68d02ee418ef4202ad31006c8eb8898"
+      },
+      {
+        "owner": "gd_core_items/ThornBow.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      },
+      {
+        "owner": "gd_core_items/Weapon.gd",
+        "method": "attack",
+        "path": "$.body[0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "08d983dadcfe6d0ea30518ec2f08bb72ecb7a28cb8003be71b8b720dd59729be"
+      },
+      {
+        "owner": "gd_core_items/Weapon.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].expr",
+        "callee": "attack",
+        "ast_sha256": "8513ed5f5ed9254757ae19445dd3a24569027881d3125f2f9e83e94350ff7c36"
+      },
+      {
+        "owner": "gd_core_items/WoodenSword.gd",
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][0].init",
+        "callee": "dealDamage",
+        "ast_sha256": "d5ed9e1624a52e61ba2b5ac5f921a00f7dd451152ea0a48919e95330dfeffcea"
+      }
+    ],
+    "files": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+        "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "sha256": "f768a2b9f26e6709e80ef0dff6dd7ecd3cf759aea914ded1754de6ef41c9f0f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+        "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+        "sha256": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/rule_timers.hpp",
+        "sha256": "1ba00d9d4a84bb4626bb2547b75a078a697b7d0307d32a036c4eb406aeea4a8d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_observation.hpp",
+        "sha256": "27b1f31bc936ef32fc107a1fc9c732c6c546e81000baa7773009359152d72b8d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_oracle.hpp",
+        "sha256": "e53b1493222d4b778aff620e31840c8c542b69226db97e91cf522d84a71127f7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/prepare_dispatch_atoms.inc",
+        "sha256": "89052b06e91dbf21a53e7431cc9384092766c6570ddb377f940244f8558978d5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+        "sha256": "1ece097c3d82498114564d21165d4117070dd04e214c8354260df2ff1d5cafd7"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp",
+        "sha256": "9f869591f837d0ce8b045bbd3209eaa6df1991549d4e4d4a1e46277a4c964bb3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_oracle_bag_socket_null.hpp",
+        "sha256": "3609711fc17643b09c25cd387edf5b84f0ec5bbdd1bab936c65bb228422d1173"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/assembly_bag_socket_null_guard.inc",
+        "sha256": "6d117479f1aeaf55cdf9c98a6d346efec7bdef2e089ef031e9487fb81466b0b1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc",
+        "sha256": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+        "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.json",
+        "sha256": "6b1e1f818d93ca4a760273570e475ab296d899bd2a0880edfe7685b49bcbc9c8"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/input_view.hpp",
+        "sha256": "eb36f09fc34997975b6e9481f772d73c609999a38f102c5316b43a816b5936b0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+        "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      }
+    ],
+    "frozen_functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "void Gd__gd_core_items__Exclusive__PrismaticSword::init_fields(",
+        "sha256": "ad5a526b0da9c602f2526620bdabb4045124dcd7fb06b0c8c81ffec045e995b0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__PrismaticSword::fn_onPrepare(",
+        "sha256": "43dc876e15c992ccfbf9318bcbd88aaa421f462f31f69a3195de7f1affc6307d"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__PrismaticSword::fn_onPreDealDamage_early(",
+        "sha256": "cc5166109255b0a2faf4e385414e4f3a79d1ee8e7dd5c9425380f21d5f30d915"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__PrismaticSword::fn_onPreDealDamage_late(",
+        "sha256": "defc9d1f3887c20af2552c4820f2f0775535c481a11394a7e77a7a5d319415ca"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__PrismaticSword::fn_canAffect(",
+        "sha256": "17e07cc343e589789ddb3f7a1173d1db44329513467ed096d45da2e554bf9944"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__PrismaticSword::fn_getDescription(",
+        "sha256": "7465c3babed58f54d6496cba6991c9a767033288e42322ea6156378b14369dc1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__PrismaticSword::fn__readyInit(",
+        "sha256": "d8c39f3a1da1aff25459e4034700a947631945706d50c10d17eb483c7cb478a3"
+      }
+    ],
+    "param_protocol": {
+      "param_pos": "catalog::param(h.rule_kind({self}), static_cast<std::size_t>({index}))",
+      "param_named": "catalog::param<catalog::ParamKey::{key}>(h.rule_kind({self}))",
+      "param_modified": "h.template modified_param<catalog::ParamKey::{key}>({self})",
+      "mutable_param_layout_authenticated": true,
+      "param_keys": {
+        "acc": "acc",
+        "accuracy": "accuracy",
+        "activations": "activations",
+        "advance": "advance",
+        "ampbonus": "ampbonus",
+        "attackspeed": "attackspeed",
+        "attackst": "attackst",
+        "bagweight": "bagweight",
+        "basecd": "basecd",
+        "blind": "blind",
+        "blind_self": "blind_self",
+        "block": "block",
+        "block2": "block2",
+        "blockbonus": "blockbonus",
+        "blockfactor": "blockfactor",
+        "blockfordam": "blockfordam",
+        "blockpercard": "blockpercard",
+        "blockperhealth": "blockperhealth",
+        "blockremoval": "blockremoval",
+        "blockt": "blockt",
+        "bonus_damblock": "bonus_damblock",
+        "bonuschance": "bonuschance",
+        "bonusdam": "bonusdam",
+        "bonusdur": "bonusdur",
+        "bonusspeed": "bonusspeed",
+        "bonusvalue": "bonusvalue",
+        "bookchance": "bookchance",
+        "buff": "buff",
+        "buffedcd": "buffedcd",
+        "buffedstam": "buffedstam",
+        "buffremoval": "buffremoval",
+        "buffs": "buffs",
+        "buffs2": "buffs2",
+        "buffs_amulet": "buffs_amulet",
+        "buffst": "buffst",
+        "buffsteal": "buffsteal",
+        "cards": "cards",
+        "cd": "cd",
+        "cdadvance": "cdadvance",
+        "cdadvance_base": "cdadvance_base",
+        "cdadvance_bonus": "cdadvance_bonus",
+        "cdincrease": "cdincrease",
+        "chance": "chance",
+        "chance_vamp": "chance_vamp",
+        "charges": "charges",
+        "cleanse": "cleanse",
+        "cleanses": "cleanses",
+        "cold": "cold",
+        "cold2": "cold2",
+        "coldonhit": "coldonhit",
+        "coldresist": "coldresist",
+        "coldt": "coldt",
+        "crit": "crit",
+        "critchance": "critchance",
+        "critdam": "critdam",
+        "crits": "crits",
+        "dam": "dam",
+        "dam_blind": "dam_blind",
+        "dam_empower": "dam_empower",
+        "dam_flat": "dam_flat",
+        "dam_perm": "dam_perm",
+        "dam_spikes": "dam_spikes",
+        "dam_temp": "dam_temp",
+        "dam_tile": "dam_tile",
+        "damagegain": "damagegain",
+        "damagereduction": "damagereduction",
+        "damblock": "damblock",
+        "damblock2": "damblock2",
+        "dambonus": "dambonus",
+        "dambuff": "dambuff",
+        "damfactor": "damfactor",
+        "damforpoison": "damforpoison",
+        "damincrease": "damincrease",
+        "dampercard": "dampercard",
+        "damperdebuff": "damperdebuff",
+        "damperheat": "damperheat",
+        "damperspike": "damperspike",
+        "damreduction": "damreduction",
+        "damresistance": "damresistance",
+        "damt": "damt",
+        "darkspeed": "darkspeed",
+        "debuffs": "debuffs",
+        "debufft": "debufft",
+        "delay": "delay",
+        "dmgreduction": "dmgreduction",
+        "dodge": "dodge",
+        "dur": "dur",
+        "dur_1": "dur_1",
+        "dur_base": "dur_base",
+        "dur_blind": "dur_blind",
+        "dur_bonus": "dur_bonus",
+        "dur_cold": "dur_cold",
+        "dur_dmgreduction": "dur_dmgreduction",
+        "dur_invu": "dur_invu",
+        "dur_rage": "dur_rage",
+        "dur_resist": "dur_resist",
+        "dur_self_stun": "dur_self_stun",
+        "dur_speed": "dur_speed",
+        "dur_stun": "dur_stun",
+        "dur_stun_amulet": "dur_stun_amulet",
+        "dur_stunself": "dur_stunself",
+        "dur_unhealing": "dur_unhealing",
+        "effects": "effects",
+        "empower": "empower",
+        "empower_holy": "empower_holy",
+        "empowerdam": "empowerdam",
+        "empowert": "empowert",
+        "fatigue": "fatigue",
+        "fatiguemana": "fatiguemana",
+        "fire": "fire",
+        "flatsteal": "flatsteal",
+        "foodspeed": "foodspeed",
+        "gain": "gain",
+        "gained": "gained",
+        "gempower": "gempower",
+        "gold": "gold",
+        "gold1": "gold1",
+        "gold2": "gold2",
+        "goldvalue": "goldvalue",
+        "hatch": "hatch",
+        "heal": "heal",
+        "heal_bonus": "heal_bonus",
+        "heal_dark": "heal_dark",
+        "heal_food": "heal_food",
+        "heal_regen": "heal_regen",
+        "healamp": "healamp",
+        "healingreduction": "healingreduction",
+        "healreduction": "healreduction",
+        "health": "health",
+        "healthamp": "healthamp",
+        "healthreduction": "healthreduction",
+        "healtht": "healtht",
+        "healtht_opp": "healtht_opp",
+        "heat": "heat",
+        "heat1": "heat1",
+        "heat2": "heat2",
+        "heatt": "heatt",
+        "heatt1": "heatt1",
+        "heatt2": "heatt2",
+        "heatt3": "heatt3",
+        "hits": "hits",
+        "insideitems": "insideitems",
+        "lifesteal": "lifesteal",
+        "lifesteal_factor": "lifesteal_factor",
+        "lifesteal_scaling": "lifesteal_scaling",
+        "lifesteal_weapon": "lifesteal_weapon",
+        "luck": "luck",
+        "luck2": "luck2",
+        "luckneeded": "luckneeded",
+        "luckt": "luckt",
+        "lucky": "lucky",
+        "mana": "mana",
+        "mana1": "mana1",
+        "mana2": "mana2",
+        "manacost": "manacost",
+        "manaforblock": "manaforblock",
+        "manaonhit": "manaonhit",
+        "manat": "manat",
+        "manat1": "manat1",
+        "manat2": "manat2",
+        "manat3": "manat3",
+        "max": "max",
+        "max1": "max1",
+        "max2": "max2",
+        "max_regen": "max_regen",
+        "maxblock": "maxblock",
+        "maxhealth": "maxhealth",
+        "maxhealth_base": "maxhealth_base",
+        "maxhealth_bonus": "maxhealth_bonus",
+        "maxhealth_item": "maxhealth_item",
+        "maxhealth_spell": "maxhealth_spell",
+        "maxhealth_use": "maxhealth_use",
+        "maxspeed": "maxspeed",
+        "maxspikes": "maxspikes",
+        "maxspikes_food": "maxspikes_food",
+        "maxstamina": "maxstamina",
+        "missdam": "missdam",
+        "num": "num",
+        "opphpt": "opphpt",
+        "ownhpt": "ownhpt",
+        "penalty": "penalty",
+        "petspeed": "petspeed",
+        "poison": "poison",
+        "poison2": "poison2",
+        "poisononhit": "poisononhit",
+        "poisonperspike": "poisonperspike",
+        "poisonpierce": "poisonpierce",
+        "poisont": "poisont",
+        "pos": "pos",
+        "potions": "potions",
+        "purge": "purge",
+        "ragedamreduction": "ragedamreduction",
+        "ragespeed": "ragespeed",
+        "reflect": "reflect",
+        "refund": "refund",
+        "refund_buffs": "refund_buffs",
+        "refund_stamina": "refund_stamina",
+        "regen": "regen",
+        "regen_holy": "regen_holy",
+        "regeneration": "regeneration",
+        "regent": "regent",
+        "reincarnate_health": "reincarnate_health",
+        "remove": "remove",
+        "resist": "resist",
+        "revealspeed": "revealspeed",
+        "round1": "round1",
+        "round2": "round2",
+        "sale": "sale",
+        "sales": "sales",
+        "scale1": "scale1",
+        "scale2": "scale2",
+        "scale3": "scale3",
+        "scale4": "scale4",
+        "selfdam": "selfdam",
+        "skillround": "skillround",
+        "slow": "slow",
+        "speed": "speed",
+        "speed2": "speed2",
+        "speed3": "speed3",
+        "speed_blind": "speed_blind",
+        "speed_cold": "speed_cold",
+        "speed_dark": "speed_dark",
+        "speed_rage": "speed_rage",
+        "speedbonus": "speedbonus",
+        "speedbuff": "speedbuff",
+        "speedincrease": "speedincrease",
+        "speedperspike": "speedperspike",
+        "speedreduction": "speedreduction",
+        "spikedam": "spikedam",
+        "spikes": "spikes",
+        "spikest": "spikest",
+        "stamina": "stamina",
+        "stamina2": "stamina2",
+        "staminacost": "staminacost",
+        "staminaregen": "staminaregen",
+        "staminat": "staminat",
+        "staminat1": "staminat1",
+        "staminat2": "staminat2",
+        "steal": "steal",
+        "time": "time",
+        "unhealing": "unhealing",
+        "unhealing2": "unhealing2",
+        "uniques": "uniques",
+        "uniquest": "uniquest",
+        "use": "use",
+        "used": "used",
+        "value": "value",
+        "vamp": "vamp",
+        "vampirism": "vampirism",
+        "vampirism2": "vampirism2",
+        "weight": "weight"
+      }
+    },
+    "scope": "Only original collector and5 IndexExpr;all arithmetic/chance/heal/early/late bodies remain normal Source",
+    "work": {
+      "runtime_hot_guards_added": 0,
+      "new_Runtime_or_Host": false,
+      "cold_AST_inventory_pass": true,
+      "Source_dependency_classes": 21,
+      "Snapshot_value_transport_unmeasured": true
+    },
+    "native_passed": false
+  },
+  "source_bindings": {
+    "prismatic_source::gd_core_items/Exclusive/PrismaticSword.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/PrismaticSword.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "c0d7222e30d7039f7931ae8fd303eb1058d4a49425603f3d9ba79c2ca978c95c",
+      "method_ast_sha256": "bc8ae846c8dfc5fcaf2299ee12395d79acd36ace6ae8d026f8728c589d06d2b8"
+    },
+    "prismatic_source::gd_core_items/Exclusive/PrismaticSword.gd::onPreDealDamage_early": {
+      "source": "gd_core_items/Exclusive/PrismaticSword.gd",
+      "method": "onPreDealDamage_early",
+      "effective_source_sha256": "c0d7222e30d7039f7931ae8fd303eb1058d4a49425603f3d9ba79c2ca978c95c",
+      "method_ast_sha256": "8f1c82a05da2ab32d444ccd45c1c8fac33ea48363b57c29793c27be4bfd65907"
+    },
+    "prismatic_source::gd_core_items/Exclusive/PrismaticSword.gd::onPreDealDamage_late": {
+      "source": "gd_core_items/Exclusive/PrismaticSword.gd",
+      "method": "onPreDealDamage_late",
+      "effective_source_sha256": "c0d7222e30d7039f7931ae8fd303eb1058d4a49425603f3d9ba79c2ca978c95c",
+      "method_ast_sha256": "6ddb376c504ac95b37f3ceadb7fd0fcd8c7d545938a01891c1bf2217f5666a8f"
+    },
+    "prismatic_source::gd_core_items/Exclusive/PrismaticSword.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/PrismaticSword.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "c0d7222e30d7039f7931ae8fd303eb1058d4a49425603f3d9ba79c2ca978c95c",
+      "method_ast_sha256": "4849502bfda0e75ff4459afc8715fa551c5a5af2cf5430dff46182e4f2c412db"
+    },
+    "prismatic_source::gd_core_items/Exclusive/PrismaticSword.gd::getDescription": {
+      "source": "gd_core_items/Exclusive/PrismaticSword.gd",
+      "method": "getDescription",
+      "effective_source_sha256": "c0d7222e30d7039f7931ae8fd303eb1058d4a49425603f3d9ba79c2ca978c95c",
+      "method_ast_sha256": "127e2f93781f276c7de3d7abf61b87d63927c8b4df1bbea83466d1fd70bfc68b"
+    },
+    "prismatic_source::gd_core_items/Exclusive/PrismaticSword.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/PrismaticSword.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c0d7222e30d7039f7931ae8fd303eb1058d4a49425603f3d9ba79c2ca978c95c",
+      "method_ast_sha256": "c2256b3b2323761a58d8ddd6e2745d08043e7937070bded0b070b595b4966ca2"
+    },
+    "prismatic_source::gd_core_items/Weapon.gd::_readyInit": {
+      "source": "gd_core_items/Weapon.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+      "method_ast_sha256": "61e5e103277c07f4a1ab4f9ef7798c5379bdb5db419c83f4d0d5d2d568705486"
+    },
+    "prismatic_source::gd_core_items/Weapon.gd::attack": {
+      "source": "gd_core_items/Weapon.gd",
+      "method": "attack",
+      "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+      "method_ast_sha256": "4e21d87de19553039c873d0f5a3e5fdec8193b5b40fcf4db8fa0074f6b51c219"
+    },
+    "prismatic_source::gd_core_items/Weapon.gd::doCooldownEffect": {
+      "source": "gd_core_items/Weapon.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+      "method_ast_sha256": "c6c601caeadea0314aabffe7307e27fc686fd788c1382c3be9b52c865b83a4b5"
+    },
+    "prismatic_source::gd_core_items/Item.gd::_readyInit": {
+      "source": "gd_core_items/Item.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::setup": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setup",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::_readyInit": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::prepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "prepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::preCombatStart": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "preCombatStart",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d633e40c5656a533b011de49f40499fe6dc4fb6222428ec251cd4109102b0f32"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::combatStart": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "combatStart",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "4fa7884520cccb473968cb00a9a66c449497fc0f9d576d2d4685391229190f06"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::repeatCombatStart": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "repeatCombatStart",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "97467640e8a581a99ce243f8c25b40edf69b4bb2a741ee9d5bff56eae21417eb"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::trigger": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "trigger",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ce1026a63373684d1ddaf1d2b97a8a676a7310fdddfb04af865ca6c7d0bfda02"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::doCooldownEffect": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "660ee3e9cedead60483a5d1e0bb9e169b3e436a132ef5769911e06fb08aa3d67"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::dealDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "dealDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "1310c381f5713d0ce3730e0bb33f8975d51b588d26983ab398a780aef81ce7d0"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::preDealDamage_early": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "preDealDamage_early",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b6dc703203b9b21fbaddeb929c49b63a8fe1d7c17222c73a768514da8a41ea02"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::preDealDamage_late": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "preDealDamage_late",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2da77b0870ab93701758abbc546eecd6965e35829f4a213feca8ea8ec31fd4a7"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::countTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "countTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "68e9fa68d9cffd022e734ac148565ef2698008d7d50b97eee31cf0067f35baf2"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getItemsInAffectedCells_cached": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getItemsInAffectedCells_cached",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getOwnOrPlayerInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::isCooldownActive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isCooldownActive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "1a05bf873aa71fe7b872b0be3c113f4ffee41acee4b384c86c573044cd22130c"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::activateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c0e10d9b6d329271adfccba058baf49156f83c509643b2aae69bacbee92f9114"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::setCooldownActive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setCooldownActive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6aa91fc06da557034bd87c489803091c4d89855979d6db962ea53c96092d1b63"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::advanceCooldownPercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownPercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "54681a9a861f67c4c3ccad6d2bf8148d1e51e177fefb8fb17ca0ba5f1c492346"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::advanceCooldownSeconds": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownSeconds",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2a4fa62a4f009a2706913bb98b0c0d0ae201b91b8ce6ba31aa245b82ef0d300a"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getP": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getP_m": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP_m",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "31b97934d42c23ac50db940b2cf9be8bf352825517225bd75e3dfdf462c4dff5"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getBaseChance2": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseChance2",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "96ff19a78bc7599444426d19777869660299ab18d77012873af1392150aa961a"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::canAffect_color": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_color",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7ff50836f1825aa99f90e96ccb1dee0bf0a769eaa3ae732ef9f1062f463ccf28"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::cacheAffectedItemsForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "cacheAffectedItemsForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bef16772cd15f1601e3fea67673089a96a29e5697016e71ef0e9ea9f7eb72c3d"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getAffectedCellsInInventory_cached": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedCellsInInventory_cached",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7695467e6b7e592de4baa05228fae8992d389992ebb0a69f744ea3b75f495053"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getAffectedCellsInInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedCellsInInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0a89743a74ec5d80c449d6f2207307e5dc08d350ded0100c5f121cd2741da03f"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getMinDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getMinDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "72582a46bcadad12305157ea44dff8fd769b1542d08a6bc6852af6b957c60d3d"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getMaxDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getMaxDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "11e124cb821db64a2d4a54c470b8943c5534edccbb137a6f76c120f74b33dc43"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getAccuracy": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAccuracy",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b9a26ab91bcdf1aee4ccfe531af297427270333f71e03b5c01a252742b196208"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getCritChancePercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getCritChancePercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "fb31d44d3bca9f899e9a1c7ff0e9f71d05da7db9849dfea169535829925c1203"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::hasCharacter": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasCharacter",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7f3b1d4934ad6a456db751de15979779095011123c409f553997067187842f41"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::canBeEmpowered": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canBeEmpowered",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d25aa62b6ecfc7a02b3ffba4aa52d849288a2527b479a332937e1960933fcc52"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::isWeapon": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isWeapon",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "979b7ddca4f9f67d11d031d93fb1ec461d218c4e007c1b6004d96c62adc7e9f4"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::isPlaced": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isPlaced",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8fd49ab4f7ce2d4d38fa396788e8f05e17501bca3cd1786b9f406cb0ee2b3a11"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::isOwnedByOpponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isOwnedByOpponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3c880af81fde5a0096a109b66e677df28b7f96ace12a9cac71d0053661e63633"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::hasCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "85c0b2818d818506e690b2a27a318e1ce9f8d128ce9d480f010158afb7fddd56"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "9c04a1165fbb191837834d642441da1ec0014ae214e89f3167e9e2464f07de3a"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::getModifiedCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getModifiedCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "25c531fbae1855d58c05b987d900e729d96bc17c5766671ea65306ba769742ed"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::rollChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "rollChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c3d77346e193b613fc28d80b197c84cd8523b67772b1a236e021665dfc3a5d23"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::inflictRandomDebuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "inflictRandomDebuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "9ec93ebd6d0f2120f3bb34752f0242beceeba60d494c9d18f939fcbf0ad8b111"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::addBonusDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addBonusDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7f671f6fde295368f6a18eecfa50b3fa4d4abaa41a2650db2a7c5fbc62ff9098"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::addSpeed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addSpeed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "adc02f5da0891fba57e30fb5b456b493dbdaf1d59ec32a93686b8008a3bcf479"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::heal": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "heal",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "9394bf65a15abd1ca5c3f399c1892cc65de9121c9edeb83f66503bca3e1f345a"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::addDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c70b17e4b53f38cd8a6833d662cea201d7bcfb83510f8fde6982b44d70e9c94c"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::removeDynamicType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeDynamicType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "72eafefe4546566db4dd3edc5c3fce9331b5e416314a877473df6617c3d67857"
+    },
+    "prismatic_source::gd_core/CoreItem.gd::onItemTypeChanged": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onItemTypeChanged",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e45a93a1abfbe0f0cd1d84764221acc8b177076aecd1466575baf2cb194da9fd"
+    },
+    "prismatic_source::gd_core/CoreCharacter.gd::dealDamage": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "dealDamage",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e772a442752a6413243b481cf2e02f48413c4d3f7754f01a5ae4a158e448a321"
+    },
+    "prismatic_source::gd_core/CoreCharacter.gd::takeDamage": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "takeDamage",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7d1dddd50300419a285f68e58e92789e591868694d19a938f574a3643737bac9"
+    },
+    "prismatic_source::gd_core_items/Exclusive/MagicRing.gd::getTypes": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "15771e77b55a640d23213253964b76813c0c5b84e0bc6aef9f03f3f59806e548"
+    },
+    "prismatic_source::gd_core_items/Exclusive/MagicRing.gd::hasType": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "hasType",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e"
+    },
+    "prismatic_source::gd_core_items/Exclusive/AmuletoftheWild.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/AmuletoftheWild.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "9b6a08ae90f263cde1037dd703e03bb07f4ccf1a9cf50f8ae75346633afbbfdf",
+      "method_ast_sha256": "a6164eaafa5e99448a563816319895bd7aaa019ce2399a5a08866661be075fcb"
+    },
+    "prismatic_source::gd_core_items/Exclusive/AmuletoftheWild.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/AmuletoftheWild.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "9b6a08ae90f263cde1037dd703e03bb07f4ccf1a9cf50f8ae75346633afbbfdf",
+      "method_ast_sha256": "6bd6b815a3a1efbf05881670b67215b8aa026bf90e23e517432cc0acb4d1eac9"
+    },
+    "prismatic_source::gd_core_items/Exclusive/AmuletoftheWild.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/AmuletoftheWild.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "9b6a08ae90f263cde1037dd703e03bb07f4ccf1a9cf50f8ae75346633afbbfdf",
+      "method_ast_sha256": "febfba1b841e37c2fb4a537724bdac57755f25ba2649cb09b48cbb9adc23d0d9"
+    },
+    "prismatic_source::gd_core_items/Exclusive/AmuletoftheWild.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/AmuletoftheWild.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "9b6a08ae90f263cde1037dd703e03bb07f4ccf1a9cf50f8ae75346633afbbfdf",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "prismatic_source::gd_core_items/Exclusive/Cthulhu.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+      "method_ast_sha256": "bae86822f396a2064fd89d79764c0fabddfb20040626297bcbe495992c2ee080"
+    },
+    "prismatic_source::gd_core_items/Exclusive/Cthulhu.gd::onAffectedItemAdded": {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "onAffectedItemAdded",
+      "effective_source_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+      "method_ast_sha256": "55dd96d47af1303ca9f8f9530be33abb6be4e60afd4b517d820c644789d48cc2"
+    },
+    "prismatic_source::gd_core_items/Exclusive/Cthulhu.gd::onAffectedItemRemoved": {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "onAffectedItemRemoved",
+      "effective_source_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+      "method_ast_sha256": "96fa333a58f7b6c7d1379fea30787be3802414fe0747bfcb7f3a7bc59471112d"
+    },
+    "prismatic_source::gd_core_items/Exclusive/Cthulhu.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+      "method_ast_sha256": "7616c09e295b4643e5f90c949f5ba7e162849057e8218bde592b17b024efbac6"
+    },
+    "prismatic_source::gd_core_items/Exclusive/Cthulhu.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+      "method_ast_sha256": "ca05aaf96ba1b9e33a514745b76e99da2de3f1ed1bc1811bc05a0e76702b358e"
+    },
+    "prismatic_source::gd_core_items/Exclusive/Cthulhu.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/Cthulhu.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "3971d5d73c3d047beecf4359c735f8d3b1b5282a0cc1185422232630bcd73cd4",
+      "method_ast_sha256": "625beb58634e17269967d7281f8e4818057a24f9eeca8fcebe91b0fb7390b57d"
+    },
+    "prismatic_source::gd_core_items/Pan.gd::canAffect": {
+      "source": "gd_core_items/Pan.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "86fc3f9bae26f9ef367aaff5e0294b36a93be1dd4510489ba3940afec7caaa87",
+      "method_ast_sha256": "3ccf0a32a6f491719d9fdf99cdb94d88edd6f6f3ad789b2fa725c68de3212e96"
+    },
+    "prismatic_source::gd_core_items/Pan.gd::onPreCombatStart": {
+      "source": "gd_core_items/Pan.gd",
+      "method": "onPreCombatStart",
+      "effective_source_sha256": "86fc3f9bae26f9ef367aaff5e0294b36a93be1dd4510489ba3940afec7caaa87",
+      "method_ast_sha256": "13ca4a6d7467323b62a4d615e1a7c25d889c0aed0747cdd859a13092f0d59981"
+    },
+    "prismatic_source::gd_core_items/Pan.gd::_readyInit": {
+      "source": "gd_core_items/Pan.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "86fc3f9bae26f9ef367aaff5e0294b36a93be1dd4510489ba3940afec7caaa87",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "prismatic_source::gd_core_items/Eggscalibur.gd::onDealtDamage": {
+      "source": "gd_core_items/Eggscalibur.gd",
+      "method": "onDealtDamage",
+      "effective_source_sha256": "32d640b87fee70ac77963ab86bdd8503201602d2241aec8ecad8373ae27c9af5",
+      "method_ast_sha256": "31b6e7783d554c7673b12d5a626bbefb0995dec81aa871101dea5fa08f4123fa"
+    },
+    "prismatic_source::gd_core_items/Eggscalibur.gd::_readyInit": {
+      "source": "gd_core_items/Eggscalibur.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "32d640b87fee70ac77963ab86bdd8503201602d2241aec8ecad8373ae27c9af5",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::canAffect": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "8d9f8d6df64bfb1785df0541501c31b3f594d4b68f8721c002dfad5682ab7469"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::reactToItemTypeChange": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "reactToItemTypeChange",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "34501f7899d48d2a7571d3a4b20b4b9cb8cad66c82e22a689c66d9a97c1f0096"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::onAffectedItemAdded": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "onAffectedItemAdded",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "5ae6ec97bb8d18a65531b8aaf8df99ecac372f281aa00c66eec94116842cfe18"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::onAffectedItemRemoved": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "onAffectedItemRemoved",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "96fa333a58f7b6c7d1379fea30787be3802414fe0747bfcb7f3a7bc59471112d"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::onCombatStart": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "onCombatStart",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "1293341d9e3e93edd456f77ea6fdf6649f66dea17233a700d951317e6b0acb30"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::doCooldownEffect": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "b9f48752c7a6c3b8bd367718f69a6877afc582623c896a28e366c44f07786b87"
+    },
+    "prismatic_source::gd_core_items/CorruptedArmor.gd::_readyInit": {
+      "source": "gd_core_items/CorruptedArmor.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "87543c137f8ed0fc2bb975cb12ad627d34b6b9a7dabf3a6571fcf269f98038eb",
+      "method_ast_sha256": "ffa8f2f4d59036d36f0fe72209c00b7ce33881bb8bbb0a625308c8e855c86619"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "1bcd8d0e6ecaacdbddc1685a8be436b5623a7f689433f00e6ae4053c8f4e09f4"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::canAffect_global": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "canAffect_global",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "e82593daa44806802694053c180c4adff73a752171cb67588a8cd001e1ef01d3"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::isLamp": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "isLamp",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "62c8cb80ccee564bfabede942bfabe54bd2d77c3b9037494f2931e4cc3d1778d"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onItemInstantiated": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onItemInstantiated",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "68e8113a0de33a6ef1db66496059181d0739d0fd9bf2967206207cb7bf2de4af"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "fbaaf198bd3b60aba3f8febf958a1b0eba6494379f78285a832449a734a6800d"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onSaleRoll": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onSaleRoll",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "d12b0d044bcaf658cd34d396a9198986be8b00a852702499767fb54eafc177d5"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onAddToInventory": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onAddToInventory",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "7286666cb705d8c273c54dd7cb1496cab39cf59399653f4c6c782d0b8f7486ed"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onItemAdded": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onItemAdded",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "dc8350de70bc74d2fad45b66805440a8d848d0ef2cfbbd1665c6598252d510de"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onItemRemoved": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onItemRemoved",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "19e3487bc900c0f6766d8d9a2733ff031ae28b83179d5d44816ee50dd74d6d00"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onRemoveFromInventory": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onRemoveFromInventory",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "424676d11986bf3e3c7d944dd8cc3f3f7dc496803b4ede80755e190f57e1090a"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::_tagLamp": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "_tagLamp",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "cca9412dbc84de1040f888cb0b4e67d22cb8cf0db39405c01ac1947a9c8b0518"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::onItemRoll": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "onItemRoll",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "043d94b1c90273fa240155505cc36b9d62b6d93cae428160a623feb166057661"
+    },
+    "prismatic_source::gd_core_items/Exclusive/BuytheHolyLight.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/BuytheHolyLight.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "f5800d690869296961269470b7b168518de63d3230cfb4621a3dfe2860446665",
+      "method_ast_sha256": "e8407e7aa0d3887db980aaaaa3c1570efe54a65227bdc1eaece3e57b2d470782"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "3e6676069eab19e8dbec1b1e90770708556ed2666e5fc7306f9ab680e6697b56"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::reactToItemTypeChange": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "reactToItemTypeChange",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "4a157a9d78da032874e67fef41a912ed2b099bca89e4bcc974e0211247d3103d"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::onAffectedItemAdded": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "onAffectedItemAdded",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "10d834c3ad59ea6d1f9cbfcb0384c890ecb98178c17853bd8a22b5475ed1376b"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::onAffectedItemRemoved": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "onAffectedItemRemoved",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "2a2d727d83ae66a586a9e3c13af1c808e7e92616283f4d28d2678654cbc14925"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "1f06df0b4c94117d90597bc00b7e0cd4527f36445e99f609ce123aa122a478bf"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::onCombatStart": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "onCombatStart",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "4d6c597a191eb1c0440a5cc5a65db64cdf3e2ec59ff75eaac200249da216d671"
+    },
+    "prismatic_source::gd_core_items/Exclusive/SunArmor.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/SunArmor.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "38f83817aba82d511b4a183c3b43a34e123ad16f3cbaff96823dc407f2bb99e5",
+      "method_ast_sha256": "d8e84eca5403d6de3682a500cfa5596f49b3143457b6cc7840c2f4f16de19c9c"
+    }
+  },
+  "integration": {
+    "C": "unconditional guard/enable validate/cache then exact lower prehook;no whole leaf replacement",
+    "T_S": "Only FIELD candidate/initializer/INITIAL_KIND;add independently authenticated second Snapshot field to existing exact stored gate",
+    "Runtime_Host": "No new code/guard;existing Snapshot collector/index. Fresh Source EMPTY differs from backing zeros.",
+    "pending": "Factory/pure/normal target/whole/Native remain Root-authorized later work"
+  }
+}

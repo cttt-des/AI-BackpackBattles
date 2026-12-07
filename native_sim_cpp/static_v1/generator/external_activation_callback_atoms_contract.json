@@ -1,0 +1,1114 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed item.onItemActivated actual-receiver optional table;Event/literalNull input,original callback/leaf rules remain AST",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/external_activation_callback_atoms.inc"
+  ],
+  "entry_points": {
+    "onItemActivated_external": {
+      "method": "onItemActivated",
+      "args": [
+        "event"
+      ],
+      "result": "void",
+      "optional": true
+    }
+  },
+  "calls": {
+    "item::onItemActivated": [
+      {
+        "args": [
+          "event"
+        ],
+        "cpp": "h.rule_external_on_item_activated({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "external_entry_required": [
+          "onItemActivated_external"
+        ]
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_external_on_item_activated({recv}, no_event)",
+        "result": "void",
+        "phase": "after_setup",
+        "external_entry_required": [
+          "onItemActivated_external"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "item::onItemActivated": {
+      "source": "gd_core_items/Goobert.gd",
+      "method": "onItemActivated",
+      "effective_source_sha256": "e8d5daac7947a88954a8f9369beb29c81de37ca0016e5f8da6754474514704d1",
+      "method_ast_sha256": "8e8e677fcfb664588fecb12bfb0ed4bf9c2855f99a3f4aae7563f3f3be48cfe1",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onItemActivated",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "first_line": 1516,
+        "last_line": 1536,
+        "body_sha256": "20ea0dcd1481e98be74ce20aa73243c541bd2ffb59283b1dbbcaf59d4d7eec6e"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core_items/Goobert.gd::onItemActivated": {
+      "source": "gd_core_items/Goobert.gd",
+      "method": "onItemActivated",
+      "effective_source_sha256": "e8d5daac7947a88954a8f9369beb29c81de37ca0016e5f8da6754474514704d1",
+      "method_ast_sha256": "8e8e677fcfb664588fecb12bfb0ed4bf9c2855f99a3f4aae7563f3f3be48cfe1",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onItemActivated",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "first_line": 1516,
+        "last_line": 1536,
+        "body_sha256": "20ea0dcd1481e98be74ce20aa73243c541bd2ffb59283b1dbbcaf59d4d7eec6e"
+      }
+    },
+    "gd_core_items/Goobert.gd::prepare": {
+      "source": "gd_core_items/Goobert.gd",
+      "method": "prepare",
+      "effective_source_sha256": "e8d5daac7947a88954a8f9369beb29c81de37ca0016e5f8da6754474514704d1",
+      "method_ast_sha256": "9d2984d1e91ef68968e4b2a43496139d749351d313b48c492a92cd5d12e10845",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "prepare",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "first_line": 1493,
+        "last_line": 1510,
+        "body_sha256": "fc0a269ed8cefdb347077185c1ad12e72937cad71bbd0f78559c6a6cbf42cc44"
+      }
+    },
+    "gd_core_items/Goobert.gd::_readyInit": {
+      "source": "gd_core_items/Goobert.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "e8d5daac7947a88954a8f9369beb29c81de37ca0016e5f8da6754474514704d1",
+      "method_ast_sha256": "648ba38e2edd1859583be556efae84127521e38c6810a5fc097617883b28bc13",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "_readyInit",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "first_line": 1537,
+        "last_line": 1542,
+        "body_sha256": "3400ec904237bb7de78e099f5b7dc02278fb1d000bb1b96a9170c555c8ff6d75"
+      }
+    },
+    "gd_core_items/Exclusive/SlimeTime.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/SlimeTime.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "437f7e95b432f10382718cc44305fe1558ee30c72457da276f7b14d7d064cef2",
+      "method_ast_sha256": "1799e09baa2a3135d08ccd5c1eb12739fd5fff935305a45d165fd72a2420abc6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 8673,
+        "last_line": 8688,
+        "body_sha256": "1916364affffa762b7f592f9d2a3d50f62246596683006e3771212a7a4519d4d"
+      }
+    },
+    "gd_core_items/Exclusive/SlimeTime.gd::canAffect_global": {
+      "source": "gd_core_items/Exclusive/SlimeTime.gd",
+      "method": "canAffect_global",
+      "effective_source_sha256": "437f7e95b432f10382718cc44305fe1558ee30c72457da276f7b14d7d064cef2",
+      "method_ast_sha256": "56378ace33e207b68de1b058025c46570db60fefa71db88ad392dc57011c49b0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "canAffect_global",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 8695,
+        "last_line": 8700,
+        "body_sha256": "429d05d733bbc57c283d9e771448498fee95a0966b7566dca44b4a2e532e9ff8"
+      }
+    },
+    "gd_core_items/BloodGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/BloodGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "1af40ed4553f4f3d488de76df3ab9962e3d14f3b14fe290e8848340f1ec1493c",
+      "method_ast_sha256": "d41320f4a74999dba5e7707cf6d81fb2257681b4ade73f8a4fd2b95a5a30e8fc",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 1529,
+        "last_line": 1533,
+        "body_sha256": "e824e0184dbe682d4b481349dbaebed4ee48ceaba28727d41d6d2da9eeccfec2"
+      }
+    },
+    "gd_core_items/Exclusive/BroccoliGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/BroccoliGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "4ca2652244cf5ca6e1afbdddcbff6040d96577ab0adaa7d4d57e2be2fb9e7880",
+      "method_ast_sha256": "5ba131fe20602f2a1e1f5f55d8009f883924e322dc7a858434252e32208f5409",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 6771,
+        "last_line": 6780,
+        "body_sha256": "96feb670ef89055e8362742dcd091af60d6ad7af72e41c36729565d17d6b0033"
+      }
+    },
+    "gd_core_items/CarrotGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/CarrotGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "3f76db7d185654414d9edc6371907faf8a4b4ab59769c916e61a74ed7cad55df",
+      "method_ast_sha256": "eb25329364ee1c2b3438273a62ed0d4cd6192c714f8158d1fb7fb5d396317a20",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "first_line": 2744,
+        "last_line": 2753,
+        "body_sha256": "27a47f5b38ced2931960e6ef427f2fe1ceeb097dbf1de28d8a21735a6226eb7f"
+      }
+    },
+    "gd_core_items/Exclusive/CheeseGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/CheeseGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "aa4d886ce1fcd3d44482ab7d2bda6858dcd31a53590b541a572dab6d44265cde",
+      "method_ast_sha256": "c1bfc6c227f3a6e248fcac4d19ee0c8591c9d88a95ecdb3c51799f060c85384c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 4700,
+        "last_line": 4705,
+        "body_sha256": "88b6efe4d87df5b23b0cfa2d585ee654e3d6a58924e3d86fa547f079bc23426c"
+      }
+    },
+    "gd_core_items/Exclusive/ChiliGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/ChiliGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "67b8df21b337228c4136c77a2875d5f3463a86d05270281c3cc2df3689fdc224",
+      "method_ast_sha256": "198668c413e9a421450d896fe7c21dc3306fa60073596eea70aa08a0eb1212ef",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 4749,
+        "last_line": 4754,
+        "body_sha256": "859317701ec701b93528a46a0d68df89d348c3f136f8875eec127982b4289240"
+      }
+    },
+    "gd_core_items/Exclusive/CupcakeGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/CupcakeGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "a07a1cd789575bb2e23a423588973adc372dcbe11caa4ae484a6bb3b040b9f3c",
+      "method_ast_sha256": "69076e2c92147f13ba1d026cfa9902ff4a344346b729cc735daecb500b31c4ec",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 2390,
+        "last_line": 2395,
+        "body_sha256": "c55f205a2acf602e85406137ec64f3fbded8a8ee36dea77a501e5a98c840fbc5"
+      }
+    },
+    "gd_core_items/Goobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Goobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "e8d5daac7947a88954a8f9369beb29c81de37ca0016e5f8da6754474514704d1",
+      "method_ast_sha256": "a955a6d001e6a00f0125e780339ba46743ab038bdcce0c2bb71f2401ccc2d177",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "first_line": 1511,
+        "last_line": 1515,
+        "body_sha256": "52c6da41e7875558ca902de548ad5452a10ebda08fca56b4e7f5455d45efc7d3"
+      }
+    },
+    "gd_core_items/Exclusive/KingGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/KingGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "237fe10711eb88ae5c06ef8b0df24515db96d1948f98e136b86186d4fd4df6ae",
+      "method_ast_sha256": "486a67bdfbc41e17c10c07601324417f2f7dbf29faa7856daef4e921ccf73372",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+        "first_line": 3057,
+        "last_line": 3070,
+        "body_sha256": "82460eb1f5d4a5ffbd27a103ad69e454b5b358d5b0f0bc7db591d7bf07f5276e"
+      }
+    },
+    "gd_core_items/LightGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/LightGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "43a13d33d215c5ecd2472f0ffc8b601af34e491d03970bc4a9c23e6b6f9e9bce",
+      "method_ast_sha256": "d40c2a4d8da0efa5dd3d65e516016072103025133d80acea7573ca4d5e14e21d",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "first_line": 5827,
+        "last_line": 5836,
+        "body_sha256": "ba7aceef0521eaa3ebfda838318a2ea9fc9146d0d4ee14856de6fbb1a0019de1"
+      }
+    },
+    "gd_core_items/PoisonGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/PoisonGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "30eb1796c34f3c40e1d01d95edaecfbf931822569559ca8c63c6b3814b3b3fbb",
+      "method_ast_sha256": "1db93a4a7df36a0420fd82cb900062adb3be5f29d5ad999021391ed1922a0e8e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+          "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "first_line": 4250,
+        "last_line": 4255,
+        "body_sha256": "d84951b9fa4683cbca3b5252095f6d2702e7ca1235b000dd45c1b76443e3bb35"
+      }
+    },
+    "gd_core_items/RainbowGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/RainbowGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "b5f3ec21aed8c4b08833cae0fcede23dda136fb8804f6929476008eb171f3c98",
+      "method_ast_sha256": "527ca12d24b6c476410d1b05d5bc42bbd37acb64e9b6472b1f92ff9b32b06aea",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 9457,
+        "last_line": 9476,
+        "body_sha256": "f9c9eeb10686d24a3ff27c4f1a89f987bf4d8601f94e53b0a9777aeeeb6771e6"
+      }
+    },
+    "gd_core_items/Exclusive/RainbowGoobertAdventurer.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/RainbowGoobertAdventurer.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "e0a8fa84da7781ab505c4d7397797a8a1334af09d12619724b1a51e54e2179ae",
+      "method_ast_sha256": "57a1774b8dbe7e9a65a286d2a202c07d6acf17a78bb88aca6334cc3711f8518d",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 3268,
+        "last_line": 3287,
+        "body_sha256": "befe1bfe87adaab481677bc9db99201a409729f6f8d9f01886d16f8feb22999e"
+      }
+    },
+    "gd_core_items/Exclusive/RainbowGoobertBerserker.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/RainbowGoobertBerserker.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "2eb6e5a9c40c71db6182405eef0bdba809ae940aad972e1f115404de81b81218",
+      "method_ast_sha256": "c50a559aa3981dd75b49b862d856f33684f8d3fea2c2c7a7c340c93c2894f7cb",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+        "first_line": 3167,
+        "last_line": 3186,
+        "body_sha256": "5ef035c6d0d777a42edb1b221590ce891ff1c2d61b8a14d5b9ea6ce627bf8207"
+      }
+    },
+    "gd_core_items/Exclusive/RainbowGoobertEngineer.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/RainbowGoobertEngineer.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "eb428f2b4b1b7a4dfdb54b1381d02dea240b4b3d8a3e0c37c4e119d16f9414fc",
+      "method_ast_sha256": "75ecd51978e0a0ed21b3aee3225fe9568201802f4866801f20ed34ce370e263e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 9812,
+        "last_line": 9832,
+        "body_sha256": "8941091cb3aeec9f3e6c21d1b362c9d7446e1ed1364fb181cdbb3c6071a5eaaa"
+      }
+    },
+    "gd_core_items/Exclusive/RainbowGoobertMage.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/RainbowGoobertMage.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "a17eaa3c9be6c83c6c8108e2cc9d28d154a565822affc6668be5c4bdc99b88ae",
+      "method_ast_sha256": "d85674f588cdfa8e932f9dc617f0e2fdd96ecc8578e855f9f23ba970c70cb609",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "first_line": 6164,
+        "last_line": 6183,
+        "body_sha256": "610f6d7d563d42440b9ae60b7eea364ce817a82a5b8a9fe182339008c7523b4c"
+      }
+    },
+    "gd_core_items/Exclusive/RainbowGoobertPyromancer.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/RainbowGoobertPyromancer.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "1f05518351052e83b357912064f8d8fb88b43f447df7542e11b276389e287777",
+      "method_ast_sha256": "5697222f79d7ba6db818d603ccdd42bfa9eafc04652ef3d9cc0afe861d480b66",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 8321,
+        "last_line": 8340,
+        "body_sha256": "6c0507715bdd15699759b6acdbad66059e80078567cb95650e7f16f9bc3f1960"
+      }
+    },
+    "gd_core_items/RainbowGoobertRanger.gd::doCooldownEffect": {
+      "source": "gd_core_items/RainbowGoobertRanger.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "8f7f8dd59e91babcd187dfb6f2747c412e26b1cc4e421f92f7e1f7c07886624b",
+      "method_ast_sha256": "bfd261a589ff8bc87b503f3f1a3da097e78bf6496b1738c3660b942030be5c2e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 5409,
+        "last_line": 5428,
+        "body_sha256": "314cab43373c5a4299ae2525c99622e817715398bd7a873d1c2903cd898f7204"
+      }
+    },
+    "gd_core_items/SteelGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/SteelGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "6b792393b56fd5e2cd812c4354263f9204db00fd6c33df8def0a4b34ba42b4c9",
+      "method_ast_sha256": "637da94db147786c6a69060e4130fbe367aacc1f953158ab0336426fff997634",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "first_line": 4504,
+        "last_line": 4517,
+        "body_sha256": "0a3fa4a510daf98acb6ac7a8f063f7c7d8ffe5be560744daf3038a15c66a0ce8"
+      }
+    },
+    "gd_core_items/Exclusive/ToastGoobert.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/ToastGoobert.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "16de1171311bbfca42efa47a8c7c2240becf2b2fd16d50aebef69a153436dec7",
+      "method_ast_sha256": "463bd8dea3d739d36f8821033936727bd45b77b6d0adc9881cf70bbd86929be4",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "doCooldownEffect",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 4861,
+        "last_line": 4870,
+        "body_sha256": "6946c983de41161ed2f80714724ed5e5f165fbefa70c63dd0d588f42cea3353b"
+      }
+    }
+  },
+  "input_identity": {
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "effective_gd_count": 663,
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/external_activation_callback_atoms.inc",
+    "sha256": "d04023cefe012baa95258c76224e7ee0476808577309488b69eec22acbc2a674"
+  },
+  "source_semantics": {
+    "actual_caller": "SlimeTime.doCooldownEffect iterates inventory captured length/live slots;only after canAffect_global(actual item) tests Source Goobert lineage calls item.onItemActivated(Null),then activates SlimeTime once after the loop.",
+    "receiver_identity": "Use the actual receiver wire kind and EntityId,not the SlimeTime caller kind. The Bool class guard is Source AST and is not repeated by this Host bridge. No fabricated callback receivers or reflective IDs.",
+    "event": "Pass the same EventId without copying/changing parent or creating an Event. LiteralNull maps to no_event. Do not substitute the currently executing event or synthesize an activated event.",
+    "goobert_body": "All20 registered Goobert-derived kinds inherit the same callback owner. The callback increments Int activations,compares live getP1,resets on equality,virtual doCooldownEffect then activate;positive doubleActivationChance flips Core util before a second actual effect/activate. showCooldownSmooth fraction and final triggerTime/snapshot(event) stay in their original AST order.",
+    "leaf_differences": "doCooldownEffect remains specialized for actual receiver leaf:Steel weapons+Block,King protect/heal/invulnerability/mana,Poison heal+Poison,Rainbow combined buffs/debuffs/weapon changes,etc. The bridge never calls activate or emits activated itself.",
+    "null": "Null receiver void call is no-op after caller argument evaluation;missing fixed method optional None mirrors discarded Source Null. Event Null is a typed identity,not numeric0.",
+    "effects": "Dynamic transitive callback/leaf effects are intentionally NOT described as emits_signals=[]/readonly. Compiler keeps conservative mutation/effect semantics;all real effect/RNG/FP/state work belongs to generated AST/common primitives."
+  },
+  "receiver_lineage_evidence": [
+    {
+      "script": "gd_core_items/BloodGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 47,
+          "name": "Blood Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/BloodGoobert.gd",
+      "virtual_effect_ast_sha256": "d41320f4a74999dba5e7707cf6d81fb2257681b4ade73f8a4fd2b95a5a30e8fc"
+    },
+    {
+      "script": "gd_core_items/Exclusive/BroccoliGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 66,
+          "name": "Broccoli Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/BroccoliGoobert.gd",
+      "virtual_effect_ast_sha256": "5ba131fe20602f2a1e1f5f55d8009f883924e322dc7a858434252e32208f5409"
+    },
+    {
+      "script": "gd_core_items/CarrotGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 79,
+          "name": "Carrot Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/CarrotGoobert.gd",
+      "virtual_effect_ast_sha256": "eb25329364ee1c2b3438273a62ed0d4cd6192c714f8158d1fb7fb5d396317a20"
+    },
+    {
+      "script": "gd_core_items/Exclusive/CheeseGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 86,
+          "name": "Cheese Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/CheeseGoobert.gd",
+      "virtual_effect_ast_sha256": "c1bfc6c227f3a6e248fcac4d19ee0c8591c9d88a95ecdb3c51799f060c85384c"
+    },
+    {
+      "script": "gd_core_items/Exclusive/ChiliGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 89,
+          "name": "Chili Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/ChiliGoobert.gd",
+      "virtual_effect_ast_sha256": "198668c413e9a421450d896fe7c21dc3306fa60073596eea70aa08a0eb1212ef"
+    },
+    {
+      "script": "gd_core_items/Exclusive/CupcakeGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 115,
+          "name": "Cupcake Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/CupcakeGoobert.gd",
+      "virtual_effect_ast_sha256": "69076e2c92147f13ba1d026cfa9902ff4a344346b729cc735daecb500b31c4ec"
+    },
+    {
+      "script": "gd_core_items/Goobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 206,
+          "name": "Goobert"
+        },
+        {
+          "item_id": 207,
+          "name": "Goobling"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_ast_sha256": "a955a6d001e6a00f0125e780339ba46743ab038bdcce0c2bb71f2401ccc2d177"
+    },
+    {
+      "script": "gd_core_items/Exclusive/KingGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 245,
+          "name": "King Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/KingGoobert.gd",
+      "virtual_effect_ast_sha256": "486a67bdfbc41e17c10c07601324417f2f7dbf29faa7856daef4e921ccf73372"
+    },
+    {
+      "script": "gd_core_items/LightGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 256,
+          "name": "Light Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/LightGoobert.gd",
+      "virtual_effect_ast_sha256": "d40c2a4d8da0efa5dd3d65e516016072103025133d80acea7573ca4d5e14e21d"
+    },
+    {
+      "script": "gd_core_items/PoisonGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 328,
+          "name": "Poison Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/PoisonGoobert.gd",
+      "virtual_effect_ast_sha256": "1db93a4a7df36a0420fd82cb900062adb3be5f29d5ad999021391ed1922a0e8e"
+    },
+    {
+      "script": "gd_core_items/RainbowGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 352,
+          "name": "Rainbow Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/RainbowGoobert.gd",
+      "virtual_effect_ast_sha256": "527ca12d24b6c476410d1b05d5bc42bbd37acb64e9b6472b1f92ff9b32b06aea"
+    },
+    {
+      "script": "gd_core_items/Exclusive/RainbowGoobertAdventurer.gd",
+      "registered_kinds": [
+        {
+          "item_id": 353,
+          "name": "Rainbow Goobert Adventurer"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/RainbowGoobertAdventurer.gd",
+      "virtual_effect_ast_sha256": "57a1774b8dbe7e9a65a286d2a202c07d6acf17a78bb88aca6334cc3711f8518d"
+    },
+    {
+      "script": "gd_core_items/Exclusive/RainbowGoobertBerserker.gd",
+      "registered_kinds": [
+        {
+          "item_id": 354,
+          "name": "Rainbow Goobert Berserker"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/RainbowGoobertBerserker.gd",
+      "virtual_effect_ast_sha256": "c50a559aa3981dd75b49b862d856f33684f8d3fea2c2c7a7c340c93c2894f7cb"
+    },
+    {
+      "script": "gd_core_items/Exclusive/RainbowGoobertEngineer.gd",
+      "registered_kinds": [
+        {
+          "item_id": 355,
+          "name": "Rainbow Goobert Engineer"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/RainbowGoobertEngineer.gd",
+      "virtual_effect_ast_sha256": "75ecd51978e0a0ed21b3aee3225fe9568201802f4866801f20ed34ce370e263e"
+    },
+    {
+      "script": "gd_core_items/Exclusive/RainbowGoobertMage.gd",
+      "registered_kinds": [
+        {
+          "item_id": 356,
+          "name": "Rainbow Goobert Mage"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/RainbowGoobertMage.gd",
+      "virtual_effect_ast_sha256": "d85674f588cdfa8e932f9dc617f0e2fdd96ecc8578e855f9f23ba970c70cb609"
+    },
+    {
+      "script": "gd_core_items/Exclusive/RainbowGoobertPyromancer.gd",
+      "registered_kinds": [
+        {
+          "item_id": 357,
+          "name": "Rainbow Goobert Pyromancer"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/RainbowGoobertPyromancer.gd",
+      "virtual_effect_ast_sha256": "5697222f79d7ba6db818d603ccdd42bfa9eafc04652ef3d9cc0afe861d480b66"
+    },
+    {
+      "script": "gd_core_items/RainbowGoobertRanger.gd",
+      "registered_kinds": [
+        {
+          "item_id": 358,
+          "name": "Rainbow Goobert Ranger"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/RainbowGoobertRanger.gd",
+      "virtual_effect_ast_sha256": "bfd261a589ff8bc87b503f3f1a3da097e78bf6496b1738c3660b942030be5c2e"
+    },
+    {
+      "script": "gd_core_items/SteelGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 438,
+          "name": "Steel Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/SteelGoobert.gd",
+      "virtual_effect_ast_sha256": "637da94db147786c6a69060e4130fbe367aacc1f953158ab0336426fff997634"
+    },
+    {
+      "script": "gd_core_items/Exclusive/ToastGoobert.gd",
+      "registered_kinds": [
+        {
+          "item_id": 476,
+          "name": "Toast Goobert"
+        }
+      ],
+      "callback_owner": "gd_core_items/Goobert.gd",
+      "virtual_effect_owner": "gd_core_items/Exclusive/ToastGoobert.gd",
+      "virtual_effect_ast_sha256": "463bd8dea3d739d36f8821033936727bd45b77b6d0adc9881cf70bbd86929be4"
+    }
+  ],
+  "homonym_signature_audit": [
+    {
+      "owner": "gd_core/Goobert.gd",
+      "method_ast_sha256": "8fde78ed69e4a9c14dce735033fbf6a4ee415b17d907904e5fed7728586e552a",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core/ManaOrb.gd",
+      "method_ast_sha256": "03fa1d6bfd2b342f9cfef6cb11edf5526843940fcaa9cfe2db47efa2a6cab47b",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core/PiercingArrow.gd",
+      "method_ast_sha256": "e842529f606d003570c790d5c880cc0815e15ab413e255b5ba8a910125abf181",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core/StorageCoffin.gd",
+      "method_ast_sha256": "789c5e8c2f359492c6e94fc6a043b64da64f829ece9ef1628cf19e2f4f814b70",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/AmuletofDarkness.gd",
+      "method_ast_sha256": "7cf704d7f1d60138d14bb8e22edac886c1b9fca6d02f711bedd6e7378eb7c610",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/AmuletofLight.gd",
+      "method_ast_sha256": "9cd462d31b63e64907495e904a21a7c2cadaf1bd7d718d98213604734ffb0912",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/BurningBanner.gd",
+      "method_ast_sha256": "9bd0ce59384922c1b4805cc9f667b878f50e7e3799e0af696c2eea09ea52f7f2",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/DragonKnight.gd",
+      "method_ast_sha256": "dc9526f35495c53a6257d1aebd73fe880ec9e0c191e6573cd6a30a9200e185f1",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/HolyCollar.gd",
+      "method_ast_sha256": "7f1b2b6e5c5ab63797bb3dfb317821de9515ff8409386e3acd3625d59beeeb0a",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/PineProtector.gd",
+      "method_ast_sha256": "fd6ba5e1aa8db063b65591880c8f487fc4fa99d79c0e82f585fadd8257ca7874",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Exclusive/Ukulele.gd",
+      "method_ast_sha256": "eeab9caddaddcaf88f2ed8efd3278f4786ea87729a27dd9e7fff8b42956bc821",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/Goobert.gd",
+      "method_ast_sha256": "8e8e677fcfb664588fecb12bfb0ed4bf9c2855f99a3f4aae7563f3f3be48cfe1",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/ManaOrb.gd",
+      "method_ast_sha256": "03fa1d6bfd2b342f9cfef6cb11edf5526843940fcaa9cfe2db47efa2a6cab47b",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/PiercingArrow.gd",
+      "method_ast_sha256": "e842529f606d003570c790d5c880cc0815e15ab413e255b5ba8a910125abf181",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    },
+    {
+      "owner": "gd_core_items/StorageCoffin.gd",
+      "method_ast_sha256": "789c5e8c2f359492c6e94fc6a043b64da64f829ece9ef1628cf19e2f4f814b70",
+      "arity": 1,
+      "source_parameter": "unannotated event",
+      "return_domain": "implicit/bare Null discarded by void call"
+    }
+  ],
+  "entry_scope": {
+    "current_global_optional_compatible": true,
+    "method_declarations_checked": 15,
+    "signatures": "All15 Source definitions including4 gd_core mirrors accept one unannotated event and have no value return;currently no same-name Event->void signature conflict.",
+    "caller_domain": "Current external Source caller is Goobert-guarded SlimeTime. Global optional entry may also generate legitimate same-name methods for other already-closed kinds.",
+    "future_incompatible_homonym": "Do not weaken arity/return checks. If a future unrelated same-name method adds a mismatched payload/value return,restrict the new alias entry by authenticated receiver Source lineage/target mask;current Compiler.entry has no such filter,so a metadata-only ignored mask would be invalid. This package does NOT implement a new mask mechanism."
+  },
+  "merge_obligations": [
+    "Merge entry_points,calls,source_bindings and member include;keep the optional table alias separate from callback MethodId dispatch.",
+    "Do NOT add dispatches:[onItemActivated_external] to this foreign binding:that means caller-self closure. external_entry_required is the cross-kind table requirement;all actual target kinds must remain cold-admitted/body-closed.",
+    "No zero-argument/I64/Bool/Float overload and no generic unknown-method fallback. Existing callback bus/activation producers are unchanged.",
+    "Entry-only probes of already-closed homonyms must confirm the added global optional table does not block them;403 requires complete entry/ready closure and later real managed battle coverage."
+  ],
+  "pure_validation": {
+    "status": "passed_pure_only",
+    "native_calls": 0,
+    "cpp_compiled": false,
+    "whole_rule_scan": false,
+    "actual_SlimeTime403_all_entries_and_ready_body_closed": true,
+    "already_closed_homonym_entry_probes": [
+      47,
+      66,
+      79,
+      86,
+      89,
+      115,
+      141,
+      206,
+      207,
+      245,
+      256,
+      279,
+      328,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      438,
+      448,
+      476
+    ],
+    "already_closed_homonym_entry_count": 23,
+    "explicit_Event_and_literalNull_caller_IR": true,
+    "caller_self_dispatch_not_created": true,
+    "absent_optional_method_slot": true,
+    "rejected_forms": [
+      "I64",
+      "Bool",
+      "F64"
+    ]
+  }
+}

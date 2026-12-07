@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "calls": {
+    "gd_core/CoreItem.gd::canUseStamina": {
+      "args": [],
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "cpp": "h.rule_stamina_base_capable({self})"
+    }
+  },
+  "entry_points": {
+    "canUseStamina": {
+      "args": [],
+      "result": "bool"
+    }
+  },
+  "source_while_loops": {
+    "enabled": true,
+    "domain": "source_bound_scalar_while",
+    "loops": {
+      "gd_core_items/Exclusive/SpellScrollNature.gd::onItemUsedStamina": {
+        "effective_source_sha256": "e7f33b332c5e1ace53eb8316603d5d301d3c01149241f49ec96c42a1ae9985ad",
+        "method_ast_sha256": "4d0b34d2abaf68800535ce97ae6087c817e1bf1ad9d0674fd33add64a93ab4ea",
+        "loop_ast_sha256": "c6d0d31b5e35235577bc9caf65c75d8f61b4b83070cb64102ee3876e97622c9b"
+      }
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::canUseStamina": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canUseStamina",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6ae421f7e80de0ba43688a3c1a4a8ba39052b9da0034d4e9334a5986ff72408d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+          "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+          "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "source_while::Spell.onItemUsedStamina": {
+      "source": "gd_core_items/Exclusive/SpellScrollNature.gd",
+      "method": "onItemUsedStamina",
+      "effective_source_sha256": "e7f33b332c5e1ace53eb8316603d5d301d3c01149241f49ec96c42a1ae9985ad",
+      "method_ast_sha256": "4d0b34d2abaf68800535ce97ae6087c817e1bf1ad9d0674fd33add64a93ab4ea",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+          "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+          "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getBaseStaminaCost": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseStaminaCost",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "029b71c63bc7fe031e89911482417371cffc7cab7a68da63fb360d0054b90992",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+          "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+          "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/HogusBogus.gd::canUseStamina": {
+      "source": "gd_core_items/Exclusive/HogusBogus.gd",
+      "method": "canUseStamina",
+      "effective_source_sha256": "f2f022b696e1c64902dd50be8eaea5dd121a144368db10bff09fdd0c3deb1bb5",
+      "method_ast_sha256": "ac7942d47d0566b9755f395e6e16d4790ce087797a10983f09341eee30216769",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+          "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+          "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+          "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+          "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+          "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+          "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+          "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        }
+      ]
+    }
+  },
+  "integration": {
+    "prehook": "P.lower before generic bound-call path",
+    "Host": "include stamina_capability_atoms.inc after descriptor helpers",
+    "table": "merge entry_points.canUseStamina;actual generated table preserves Hogus Source",
+    "while": "UNION one loops key into existing while policy;do not replace Bismuth",
+    "scope": "No target/whole/Native run by author;Root/402 existingProgram only for proof and narrow tests."
+  },
+  "stamina_capability_consumers": {
+    "enabled": true,
+    "domain": "spell421_whole_native_truth_capability_and_exact_while",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "sources": {
+      "gd_core_items/Exclusive/SpellScrollNature.gd": "e7f33b332c5e1ace53eb8316603d5d301d3c01149241f49ec96c42a1ae9985ad",
+      "gd_core_items/Exclusive/HogusBogus.gd": "f2f022b696e1c64902dd50be8eaea5dd121a144368db10bff09fdd0c3deb1bb5",
+      "gd_core/CoreItem.gd": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "gd_core/CoreItemData.gd": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6"
+    },
+    "declarations": {
+      "canUseStamina": [
+        "gd_core/CoreItem.gd",
+        "gd_core_items/Exclusive/HogusBogus.gd"
+      ],
+      "getBaseStaminaCost": [
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "node_sha256": "589aab816db61c355c4d0b28cd33693357515fab8b80da599c959351585d8db7",
+    "while": {
+      "effective_source_sha256": "e7f33b332c5e1ace53eb8316603d5d301d3c01149241f49ec96c42a1ae9985ad",
+      "method_ast_sha256": "4d0b34d2abaf68800535ce97ae6087c817e1bf1ad9d0674fd33add64a93ab4ea",
+      "loop_ast_sha256": "c6d0d31b5e35235577bc9caf65c75d8f61b4b83070cb64102ee3876e97622c9b"
+    },
+    "definitions": {
+      "gd_core/CoreItem.gd::canUseStamina": "6ae421f7e80de0ba43688a3c1a4a8ba39052b9da0034d4e9334a5986ff72408d",
+      "gd_core/CoreItem.gd::getBaseStaminaCost": "029b71c63bc7fe031e89911482417371cffc7cab7a68da63fb360d0054b90992",
+      "gd_core_items/Exclusive/HogusBogus.gd::canUseStamina": "ac7942d47d0566b9755f395e6e16d4790ce087797a10983f09341eee30216769"
+    },
+    "descriptor_stamina_writers": [
+      [
+        "gd_core/CoreItemData.gd",
+        "fromDict",
+        "$[6]",
+        "7a6882981ec5bca8ace393ed1b3771ac858befde1a554f52394155bae2fa7323"
+      ]
+    ],
+    "used_stamina_signal": {
+      "name": "used_stamina",
+      "key": 98,
+      "transport": "core_event_bus",
+      "shape": "f64",
+      "payload": [
+        "f64"
+      ],
+      "emit_sites": [
+        {
+          "source": "gd_core/CoreItem.gd",
+          "owner": "gd_core/CoreItem.gd",
+          "method": "useStamina",
+          "node_path": "$[2].else_body[0].expr",
+          "callee": "ctx.bus.emitSignal",
+          "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+          "payload_ast": [
+            {
+              "node": "IdentExpr",
+              "name": "amount"
+            }
+          ],
+          "logs_event": false
+        }
+      ],
+      "connect_sites": [
+        {
+          "source": "gd_core_items/Exclusive/SpellScrollNature.gd",
+          "owner": "gd_core_items/Exclusive/SpellScrollNature.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].body[0].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "e7f33b332c5e1ace53eb8316603d5d301d3c01149241f49ec96c42a1ae9985ad",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onItemUsedStamina"
+          },
+          "callback_implementation_accepted": false
+        }
+      ],
+      "listener_implementation_accepted": false,
+      "numeric_scope": {
+        "source_parameter_annotation": null,
+        "contract": "F64 on the fixed public-wrapper reachable producer paths; arbitrary direct/reflected I64 calls are not accepted",
+        "proof": [
+          "CoreItem.getStaminaCost returns Float from registered staminaCost and Float staminaFactor",
+          "BionicArmor.staminaUsed is assigned getP (all registered params are Float)",
+          "HogusBogus.staminaToUse is derived entirely from Float stamina/params/arithmetic",
+          "All explicit non-forwarding useStamina callsites above are exhaustively checked by this action"
+        ],
+        "explicit_producers": [
+          [
+            "gd_core_items/Exclusive/BionicArmor.gd",
+            "doCooldownEffect"
+          ],
+          [
+            "gd_core_items/Exclusive/HogusBogus.gd",
+            "doCooldownEffect"
+          ]
+        ]
+      }
+    },
+    "descriptor_binding": {
+      "cpp": "h.template rule_descriptor_scalar<&catalog::ItemMetadata::stamina_cost>({recv}, F64{{0.0}})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "type": "f64"
+    },
+    "descriptor_source_binding": {
+      "annotation": "float",
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "field": "staminaCost",
+      "field_ast": {
+        "init": {
+          "kind": "float",
+          "node": "LitExpr",
+          "val": 0.0
+        },
+        "is_const": false,
+        "name": "staminaCost",
+        "node": "VarDecl",
+        "type_ann": "float"
+      },
+      "field_ast_sha256": "80e76ef89841921a9666c3220d735aeb3177b4788df349fce14e0616b32f6512",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "get_prop": {
+        "line": 4923,
+        "line_sha256": "382a125033933f95dde92a7b8570e72c50472bc7936ae28b3bf44e8ee4d8d127",
+        "text": "case SYM_GEN_staminaCost_1677: out = this->f_staminaCost; return true;"
+      },
+      "init_fields": {
+        "line": 4855,
+        "line_sha256": "1c2a85cd5e67dd54dc408f7c5e365df89e647067766afd7d480a36f9728451eb",
+        "text": "this->f_staminaCost = gd::gd_coerce_float(gd::GdVal::from_float(0.0));"
+      },
+      "set_prop_annotation": {
+        "line": 4980,
+        "line_sha256": "42e25f0465f1276259b3d09bc7b925dcfb1aea68db6d61047088c1c62a61d1fe",
+        "text": "case SYM_GEN_staminaCost_1677: this->f_staminaCost = gd::gd_coerce_float(val); return true;"
+      },
+      "source": "gd_core/CoreItemData.gd",
+      "wrapper_materialization": {
+        "line": 466,
+        "line_sha256": "23602890128e47652a316d2beef53a181116505a23a0e79a95c2a8a3658fc5b9",
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+        "text": "d->f_staminaCost = gd::GdVal::from_float(p.staminaCost);"
+      }
+    },
+    "base_binding": {
+      "args": [],
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "cpp": "h.rule_stamina_base_capable({self})"
+    },
+    "truth_binding": {
+      "args": [
+        "item"
+      ],
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "cpp": "h.rule_spell_stamina_truth({arg0})"
+    },
+    "producer_bindings": {
+      "character::getMana": {
+        "args": [],
+        "cpp": "h.rule_character_stack({recv}, 105)",
+        "result": "i64"
+      },
+      "gd_core/CoreItem.gd::character": {
+        "args": [],
+        "cpp": "h.rule_base_character({self})",
+        "result": "character"
+      },
+      "gd_core/CoreItem.gd::useMana": [
+        {
+          "args": [
+            "i64"
+          ],
+          "cpp": "h.rule_stack_use_mana({self}, {arg0}, no_event)",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [
+            "character_mana_changed"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "i64",
+            "event"
+          ],
+          "cpp": "h.rule_stack_use_mana({self}, {arg0}, {arg1})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [
+            "character_mana_changed"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "f64"
+          ],
+          "cpp": "h.rule_stack_use_mana({self}, {arg0}, no_event)",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [
+            "character_mana_changed"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "f64",
+            "event"
+          ],
+          "cpp": "h.rule_stack_use_mana({self}, {arg0}, {arg1})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [
+            "character_mana_changed"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "bool"
+          ],
+          "cpp": "h.rule_stack_use_mana({self}, {arg0}, no_event)",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [
+            "character_mana_changed"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "bool",
+            "event"
+          ],
+          "cpp": "h.rule_stack_use_mana({self}, {arg0}, {arg1})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [
+            "character_mana_changed"
+          ],
+          "result": "event"
+        }
+      ],
+      "gd_core/CoreItem.gd::giveStamina": [
+        {
+          "args": [],
+          "cpp": "h.rule_give_stamina({self}, I64{{1}})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "i64"
+          ],
+          "cpp": "h.rule_give_stamina({self}, {arg0})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "i64",
+            "event"
+          ],
+          "cpp": "h.rule_give_stamina({self}, {arg0}, {arg1})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64"
+          ],
+          "cpp": "h.rule_give_stamina({self}, {arg0})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "f64",
+            "event"
+          ],
+          "cpp": "h.rule_give_stamina({self}, {arg0}, {arg1})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool"
+          ],
+          "cpp": "h.rule_give_stamina({self}, {arg0})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        },
+        {
+          "args": [
+            "bool",
+            "event"
+          ],
+          "cpp": "h.rule_give_stamina({self}, {arg0}, {arg1})",
+          "dispatches": [
+            "character"
+          ],
+          "emits_signals": [],
+          "result": "void"
+        }
+      ],
+      "gd_core/CoreItem.gd::activate": [
+        {
+          "args": [],
+          "cpp": "h.rule_activate({self})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "damage_result"
+          ],
+          "cpp": "h.rule_activate({self}, {arg0})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "args": [
+            "damage_result",
+            "bool"
+          ],
+          "cpp": "h.rule_activate({self}, {arg0}, false, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "damage_result",
+            "bool",
+            "bool"
+          ],
+          "cpp": "h.rule_activate({self}, {arg0}, {arg2}, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "damage_result",
+            "bool",
+            "bool",
+            "i64"
+          ],
+          "cpp": "h.rule_activate({self}, {arg0}, {arg2}, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "damage_result",
+            "bool",
+            "bool",
+            "null"
+          ],
+          "cpp": "h.rule_activate({self}, {arg0}, {arg2}, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "null"
+          ],
+          "cpp": "h.rule_activate({self}, no_damage, false, true)",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "null",
+            "bool"
+          ],
+          "cpp": "h.rule_activate({self}, no_damage, false, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "null",
+            "bool",
+            "bool"
+          ],
+          "cpp": "h.rule_activate({self}, no_damage, {arg2}, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "null",
+            "bool",
+            "bool",
+            "i64"
+          ],
+          "cpp": "h.rule_activate({self}, no_damage, {arg2}, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        },
+        {
+          "animation_override_proof": "Int or Null override only controls empty installed NativeHooks.playActivationAnimation;provided arguments still evaluated before call.",
+          "args": [
+            "null",
+            "bool",
+            "bool",
+            "null"
+          ],
+          "cpp": "h.rule_activate({self}, no_damage, {arg2}, {arg1})",
+          "emits_signals": [
+            "activated"
+          ],
+          "result": "event"
+        }
+      ]
+    },
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc",
+        "sha256": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_atoms.inc",
+        "sha256": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/descriptor_ref.hpp",
+        "sha256": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+        "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+        "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+        "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+        "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+      }
+    ],
+    "descriptor_getter": "39e4da87fc9848e1df169d6b83d1cfd75ac6ed58ea7a60f1c2dd0b6d1634a094",
+    "boundary": "Projection only at original421.canAffect Native-truth return. Nullmethod resultNull becomes original truthfalse;not genericNullBool. Nonnull uses actual generated Core/Hogus dispatch and raw live DescriptorRef staminaCost>Int0,not modified cost. While is original Source;no cap/floor/batching/terminal or good() shortcut;caller ANF+live fields/Mana/listeners/parent/FP retained."
+  }
+}

@@ -1,0 +1,1328 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "descriptor::isNeutral": {
+      "args": [],
+      "cpp": "h.rule_trait_descriptor_is_neutral({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "descriptor::isRangedWeapon": {
+      "args": [],
+      "cpp": "h.rule_trait_descriptor_is_ranged_weapon({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core/CoreItem.gd::canModifyChance": {
+      "args": [],
+      "cpp": "h.rule_trait_base_can_modify_chance({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core/CoreItem.gd::gainsBuffs": {
+      "args": [],
+      "cpp": "h.rule_trait_base_gains_buffs({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "i64"
+    },
+    "gd_core/CoreItem.gd::inflictsDebuffs": {
+      "args": [],
+      "cpp": "h.rule_trait_base_inflicts_debuffs({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "i64"
+    },
+    "gd_core/CoreItem.gd::isBattleRageItem": {
+      "args": [],
+      "cpp": "h.rule_base_is_battle_rage_item({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core/CoreItem.gd::isNeutral": {
+      "args": [],
+      "cpp": "h.rule_trait_base_is_neutral({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core/CoreItem.gd::repeatCombatStart": {
+      "args": [],
+      "cpp": "h.rule_trait_repeat_combat_start({self})",
+      "external_entry_required": [
+        "onPreCombatStart",
+        "onCombatStart",
+        "onPostCombatStart"
+      ],
+      "phase": "after_setup",
+      "result": "void"
+    },
+    "gd_core/CoreItem.gd::usesBuffs": {
+      "args": [],
+      "cpp": "h.rule_trait_base_uses_buffs({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "i64"
+    },
+    "gd_core/Item.gd::hasInventoryDuration": {
+      "args": [],
+      "cpp": "h.rule_trait_base_has_inventory_duration({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core_items/Item.gd::hasInventoryDuration": {
+      "args": [],
+      "cpp": "h.rule_trait_base_has_inventory_duration({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "item::canModifyChance": {
+      "args": [],
+      "cpp": "h.rule_trait_can_modify_chance({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "canModifyChance"
+      ],
+      "phase": "after_setup",
+      "result": "bool"
+    },
+    "item::gainsBuffs": {
+      "args": [],
+      "cpp": "h.rule_trait_gains_buffs({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "gainsBuffs"
+      ],
+      "phase": "after_setup",
+      "result": "i64"
+    },
+    "item::hasInventoryDuration": {
+      "args": [],
+      "cpp": "h.rule_trait_has_inventory_duration({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "hasInventoryDuration"
+      ],
+      "phase": "after_setup",
+      "result": "bool"
+    },
+    "item::inflictsDebuffs": {
+      "args": [],
+      "cpp": "h.rule_trait_inflicts_debuffs({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "inflictsDebuffs"
+      ],
+      "phase": "after_setup",
+      "result": "i64"
+    },
+    "item::isBattleRageItem": {
+      "args": [],
+      "cpp": "h.rule_trait_is_battle_rage_item({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "isBattleRageItem"
+      ],
+      "phase": "after_setup",
+      "result": "bool"
+    },
+    "item::isNeutral": {
+      "args": [],
+      "cpp": "h.rule_trait_is_neutral({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "isNeutral"
+      ],
+      "phase": "after_setup",
+      "result": "bool"
+    },
+    "item::repeatCombatStart": {
+      "args": [],
+      "cpp": "h.rule_trait_repeat_combat_start({recv})",
+      "external_entry_required": [
+        "onPreCombatStart",
+        "onCombatStart",
+        "onPostCombatStart"
+      ],
+      "phase": "after_setup",
+      "result": "void"
+    },
+    "item::usesBuffs": {
+      "args": [],
+      "cpp": "h.rule_trait_uses_buffs({recv})",
+      "emits_signals": [],
+      "external_entry_required": [
+        "usesBuffs"
+      ],
+      "phase": "after_setup",
+      "result": "i64"
+    }
+  },
+  "closed_domain": {
+    "dynamic_magic_ring": "Live Int field getter required. Its effects/other body/lifecycle obligations are not admitted by this fragment or initial metadata.",
+    "metadata": "sealed registered CABI descriptors; no descriptor/class mutation",
+    "null": "Null fixed-scalar failure payload is never accepted as successful zero/false. Placeholder remains a nonnull object with constructor defaults.",
+    "repeat": "Only source common sequencing. Existing listener/reentry/trigger guards and whole-fight closure remain required. No recursion waiver or generic dynamic dispatcher."
+  },
+  "definition_audit": {
+    "canModifyChance": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Exclusive/TigerRune.gd",
+      "gd_core_items/Gems/Gem.gd"
+    ],
+    "gainsBuffs": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Exclusive/MagicRing.gd"
+    ],
+    "getBaseChance": [
+      "gd_core/CoreItem.gd"
+    ],
+    "hasInventoryDuration": [
+      "gd_core/Item.gd",
+      "gd_core_items/Exclusive/ElephantRune.gd",
+      "gd_core_items/Item.gd"
+    ],
+    "inflictsDebuffs": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Exclusive/MagicRing.gd"
+    ],
+    "isBattleRageItem": [
+      "gd_core/CoreItem.gd",
+      "gd_core_items/Exclusive/BadgerRune.gd"
+    ],
+    "isNeutral": [
+      "gd_core/CoreItem.gd"
+    ],
+    "isRangedWeapon": [],
+    "repeatCombatStart": [
+      "gd_core/CoreItem.gd"
+    ],
+    "usesBuffs": [
+      "gd_core/CoreItem.gd"
+    ]
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::_behavior_call": {
+      "cpp_method_range": {
+        "first_line": 6126,
+        "last_line": 6142,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "_behavior_call",
+      "method_ast_sha256": "6fe65b6b6ebd922d4ed922deab5b8c91bff3a171fa711e95f599a5127f40bf2e",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::_hasBehaviorMethod": {
+      "cpp_method_range": {
+        "first_line": 6113,
+        "last_line": 6125,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "_hasBehaviorMethod",
+      "method_ast_sha256": "dfc6c11079b5be3bc6681f868ac337c05cd7d57d4ef2b19e46358a92f90d4ee9",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getBaseChance": {
+      "cpp_method_range": {
+        "first_line": 2558,
+        "last_line": 2562,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseChance",
+      "method_ast_sha256": "a0b0f95fdfe7051a2f2512932b99465f924866785c8ba09665c8eefd5a096f68",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::onPostCombatStart": {
+      "cpp_method_range": {
+        "first_line": 1986,
+        "last_line": 1989,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "onPostCombatStart",
+      "method_ast_sha256": "75e0c4962c28981f81f25730885378f2b6aa21e4f960450264976465c3b979da",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::onPreCombatStart": {
+      "cpp_method_range": {
+        "first_line": 1947,
+        "last_line": 1950,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "onPreCombatStart",
+      "method_ast_sha256": "e77462fc9399e0d1d72fb4225a3b6efeade24bfcdf397487bee49a947bfa40ec",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItemData.gd::hasParam": {
+      "cpp_method_range": {
+        "first_line": 5102,
+        "last_line": 5107,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasParam",
+      "method_ast_sha256": "6e96ad75c62d996fb416f92112ebd12a15d57caa34ffb74a1b2fc817a6e8bd56",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core/CoreItemData.gd::isWeapon": {
+      "cpp_method_range": {
+        "first_line": 5136,
+        "last_line": 5140,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isWeapon",
+      "method_ast_sha256": "700b0e89303d554920e75e7e07d432aacb7bd84799b00213b317e6a8e603821f",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core_items/Exclusive/BadgerRune.gd::isBattleRageItem": {
+      "cpp_method_range": {
+        "first_line": 2078,
+        "last_line": 2082,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp"
+      },
+      "effective_source_sha256": "531126c08f4b44fbaa9c6a5ca735d84862232930ab8d9ba278a19c53c7f34afd",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isBattleRageItem",
+      "method_ast_sha256": "795f882d63462df645ea76953f1c10b4119efa5297d1d70d9832abe3dff5762e",
+      "source": "gd_core_items/Exclusive/BadgerRune.gd"
+    },
+    "gd_core_items/Exclusive/ElephantRune.gd::hasInventoryDuration": {
+      "cpp_method_range": {
+        "first_line": 3976,
+        "last_line": 3980,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp"
+      },
+      "effective_source_sha256": "223c6d91c2cfd5ceec0acb213d9e1a22481c9b59aae81b084d7705b03c7efc82",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasInventoryDuration",
+      "method_ast_sha256": "332ac4fde6f28b9e2dac8ea89f724003c721b48453059cc8ceaf3d9982c5fb31",
+      "source": "gd_core_items/Exclusive/ElephantRune.gd"
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::gainsBuffs": {
+      "cpp_method_range": {
+        "first_line": 4423,
+        "last_line": 4427,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp"
+      },
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainsBuffs",
+      "method_ast_sha256": "bfe85df67b2e6fa682e2a41418ed1cc3f5a8c665f2c71ddfe54f00b7016f1dc1",
+      "source": "gd_core_items/Exclusive/MagicRing.gd"
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::inflictsDebuffs": {
+      "cpp_method_range": {
+        "first_line": 4428,
+        "last_line": 4432,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp"
+      },
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "inflictsDebuffs",
+      "method_ast_sha256": "01722c1e8ee6559476d863883fde70e1b9f7fa3b801b1a017562e9787a32cdbd",
+      "source": "gd_core_items/Exclusive/MagicRing.gd"
+    },
+    "gd_core_items/Exclusive/TigerRune.gd::canModifyChance": {
+      "cpp_method_range": {
+        "first_line": 6690,
+        "last_line": 6694,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp"
+      },
+      "effective_source_sha256": "17ff31f1bcd4f3fc0a1ffdabf1a01ddb0a1c41349538e5aded03b4ceeec2ee34",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canModifyChance",
+      "method_ast_sha256": "74e9d7a50c8aefaa16cc6989a4cd40d7207b332eb186fa5b0a28fd62339b7a98",
+      "source": "gd_core_items/Exclusive/TigerRune.gd"
+    },
+    "gd_core_items/Gems/Gem.gd::canModifyChance": {
+      "cpp_method_range": {
+        "first_line": 1149,
+        "last_line": 1153,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp"
+      },
+      "effective_source_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canModifyChance",
+      "method_ast_sha256": "3b1f64e0087b6ae6122cada15115c56ccb1dd195f48ffec8a97bddb65ad4f28c",
+      "source": "gd_core_items/Gems/Gem.gd"
+    }
+  },
+  "entry_points": {
+    "canModifyChance": {
+      "args": [],
+      "result": "bool"
+    },
+    "gainsBuffs": {
+      "args": [],
+      "result": "i64"
+    },
+    "hasInventoryDuration": {
+      "args": [],
+      "result": "bool"
+    },
+    "inflictsDebuffs": {
+      "args": [],
+      "result": "i64"
+    },
+    "isBattleRageItem": {
+      "args": [],
+      "result": "bool"
+    },
+    "isNeutral": {
+      "args": [],
+      "result": "bool"
+    },
+    "onCombatStart": {
+      "args": [],
+      "result": "void"
+    },
+    "onPostCombatStart": {
+      "args": [],
+      "result": "void"
+    },
+    "onPreCombatStart": {
+      "args": [],
+      "result": "void"
+    },
+    "usesBuffs": {
+      "args": [],
+      "result": "i64"
+    }
+  },
+  "explicitly_unsupported": [
+    "Nonexistent item::isRangedWeapon",
+    "Successful fixed scalar on Null receiver/descriptor; unknown class or descriptor mutation",
+    "Bool normalization of raw masks or casting a heterogeneous Bool leaf to I64",
+    "MagicRing effects/body admission from initial catalog flags",
+    "Unknown callback/reentry/script graph or reflection fallback"
+  ],
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside Runtime after descriptor_atoms.inc and common Host",
+    "path": "native_sim_cpp/static_v1/generator/item_trait_atoms.inc",
+    "requires": [
+      "readonly catalog chance/classes/gained_stacks/used_stacks and actual full descriptor kind",
+      "catalog has_param_group(ItemKind,ParamGroup::dur)",
+      "rule_descriptor_scalar/rule_item_descriptor exact full/placeholder/Null",
+      "generated trait tables matching entry_points for every admitted kind",
+      "onPre/onCombat/onPost tables; absent behavior callback has optional no-op table entry",
+      "existing source-bound rule_base_is_battle_rage_item"
+    ],
+    "sha256": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47"
+  },
+  "input_identity": {
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "adapted": true,
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d"
+      },
+      "gd_core/CoreItemData.gd": {
+        "adapted": false,
+        "effective_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+        "repository_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6"
+      },
+      "gd_core/Item.gd": {
+        "adapted": false,
+        "effective_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+        "repository_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b"
+      },
+      "gd_core_items/Exclusive/BadgerRune.gd": {
+        "adapted": false,
+        "effective_sha256": "531126c08f4b44fbaa9c6a5ca735d84862232930ab8d9ba278a19c53c7f34afd",
+        "repository_sha256": "531126c08f4b44fbaa9c6a5ca735d84862232930ab8d9ba278a19c53c7f34afd"
+      },
+      "gd_core_items/Exclusive/ElephantRune.gd": {
+        "adapted": false,
+        "effective_sha256": "223c6d91c2cfd5ceec0acb213d9e1a22481c9b59aae81b084d7705b03c7efc82",
+        "repository_sha256": "223c6d91c2cfd5ceec0acb213d9e1a22481c9b59aae81b084d7705b03c7efc82"
+      },
+      "gd_core_items/Exclusive/MagicRing.gd": {
+        "adapted": false,
+        "effective_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "repository_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3"
+      },
+      "gd_core_items/Exclusive/TigerRune.gd": {
+        "adapted": false,
+        "effective_sha256": "17ff31f1bcd4f3fc0a1ffdabf1a01ddb0a1c41349538e5aded03b4ceeec2ee34",
+        "repository_sha256": "17ff31f1bcd4f3fc0a1ffdabf1a01ddb0a1c41349538e5aded03b4ceeec2ee34"
+      },
+      "gd_core_items/Gems/Gem.gd": {
+        "adapted": false,
+        "effective_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d",
+        "repository_sha256": "f909146eeb8fc3bb42b479ea7109a65cb3a505f7111672ac210089ac1101632d"
+      },
+      "gd_core_items/Item.gd": {
+        "adapted": false,
+        "effective_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "repository_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e"
+      }
+    },
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "merge_obligations": [
+    "Explicitly replace old item::gainsBuffs Bool binding by the raw I64 real-entry binding, not a Bool/I64 cast.",
+    "Preserve existing identical isBattleRageItem base/entry; add missing external alias. Generate all declared table entries for every admitted actual kind.",
+    "MagicRing must compile its actual AST or cold-reject. Any Bool/mixed-mask override must fail the I64 body check rather than silently cast.",
+    "Keep existing hasStartofBattle live dispatch; the catalog dynamic MagicRing marker is not its getter. This fragment does not replace that mechanism.",
+    "Repeat calls only the three callback entries. Missing source onCombatStart is optional no-op; never invent a source definition or use full combatStart/gem/cooldown wrappers.",
+    "Root managed gates must test raw mask arithmetic, source overrides, placeholder/Null/ranged-without-weapon and repeat callback trace. Source counts are not native/corpus acceptance."
+  ],
+  "native_passed": false,
+  "pure_validation": {
+    "compilation": false,
+    "dependency_bindings": 13,
+    "direct_bindings": 19,
+    "directed_checks": 19,
+    "directed_examples": [
+      {
+        "case": "gains mask keeps raw2 not Bool1",
+        "expected": 2
+      },
+      {
+        "case": "uses mask excludes block",
+        "expected": 0
+      },
+      {
+        "case": "debuff mask keeps raw512",
+        "expected": 512
+      },
+      {
+        "case": "live MagicRing mask differs from initial metadata",
+        "expected": [
+          0,
+          512
+        ]
+      },
+      {
+        "case": "base chance comparison has no modified chance",
+        "expected": false
+      },
+      {
+        "case": "neutral constructor placeholder classes0",
+        "expected": false
+      },
+      {
+        "case": "neutral full sourceclasses127",
+        "expected": true
+      },
+      {
+        "case": "ranged type without weapon is false",
+        "expected": false
+      },
+      {
+        "case": "ranged requires both source types",
+        "expected": true
+      },
+      {
+        "case": "actual repeat AST has exact three callbacks",
+        "expected": [
+          [
+            "onPreCombatStart",
+            []
+          ],
+          [
+            "_behavior_call",
+            [
+              "onCombatStart"
+            ]
+          ],
+          [
+            "onPostCombatStart",
+            []
+          ]
+        ]
+      },
+      {
+        "case": "CoreItem optional onCombatStart really absent",
+        "expected": null
+      },
+      {
+        "case": "actual typed entry gd_core_items/Gems/Gem.gd::canModifyChance",
+        "expected": "bool"
+      },
+      {
+        "case": "actual typed entry gd_core_items/Exclusive/TigerRune.gd::canModifyChance",
+        "expected": "bool"
+      },
+      {
+        "case": "actual typed entry gd_core_items/Exclusive/ElephantRune.gd::hasInventoryDuration",
+        "expected": "bool"
+      },
+      {
+        "case": "actual typed entry gd_core_items/Exclusive/MagicRing.gd::gainsBuffs",
+        "expected": "i64"
+      },
+      {
+        "case": "actual typed entry gd_core_items/Exclusive/MagicRing.gd::inflictsDebuffs",
+        "expected": "i64"
+      },
+      {
+        "case": "optional callback entry stays no-op",
+        "expected": null
+      },
+      {
+        "case": "no fabricated item isRangedWeapon",
+        "expected": false
+      },
+      {
+        "case": "gainsBuffs replacement is rawI64",
+        "expected": "i64"
+      }
+    ],
+    "limitations": "Five individual method IR probes,not whole-kind scalar initializer/body/lifecycle closure,Native execution or admission. No all519 scan.",
+    "native_calls": 0,
+    "typed_entry_probes": [
+      {
+        "cpp_name": "rule_Gem_eb562c5ad4__canModifyChance",
+        "entry": "canModifyChance",
+        "leaf": "gd_core_items/Gems/Gem.gd",
+        "result": "bool"
+      },
+      {
+        "cpp_name": "rule_TigerRune_ec185ad20d__canModifyChance",
+        "entry": "canModifyChance",
+        "leaf": "gd_core_items/Exclusive/TigerRune.gd",
+        "result": "bool"
+      },
+      {
+        "cpp_name": "rule_ElephantRune_ccda82d941__hasInventoryDuration",
+        "entry": "hasInventoryDuration",
+        "leaf": "gd_core_items/Exclusive/ElephantRune.gd",
+        "result": "bool"
+      },
+      {
+        "cpp_name": "rule_MagicRing_2785b610d6__gainsBuffs",
+        "entry": "gainsBuffs",
+        "leaf": "gd_core_items/Exclusive/MagicRing.gd",
+        "result": "i64"
+      },
+      {
+        "cpp_name": "rule_MagicRing_2785b610d6__inflictsDebuffs",
+        "entry": "inflictsDebuffs",
+        "leaf": "gd_core_items/Exclusive/MagicRing.gd",
+        "result": "i64"
+      }
+    ],
+    "typed_forms": 19,
+    "whole_catalog_scan": false
+  },
+  "required_replacements": {
+    "item::gainsBuffs": {
+      "new_binding": {
+        "args": [],
+        "cpp": "h.rule_trait_gains_buffs({recv})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "gainsBuffs"
+        ],
+        "phase": "after_setup",
+        "result": "i64"
+      },
+      "old_binding": {
+        "args": [],
+        "cpp": "h.gains_buffs({recv})",
+        "result": "bool"
+      },
+      "reason": "Frozen CPP returns raw Int mask. Old Bool loses the return tag and ignores live MagicRing override."
+    }
+  },
+  "root_optional_method_fix": "repeatCombatStart onCombatStart slot may be absent:source _behavior_call returns Null then continues. Keep explicit optional function branch;pre/post base methods exist. No dynamic fallback.",
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Optional CoreItem/ItemData typed traits and exact repeat callback wrapper. No leaf implementation or reflection fallback.",
+  "source_bindings": {
+    "descriptor::isNeutral": {
+      "cpp_method_range": {
+        "first_line": 5173,
+        "last_line": 5177,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isNeutral",
+      "method_ast_sha256": "2ed75fecbbcae026fcf3f05d3d93dfb53011d5f49312e9b361b4b9ae3ccf50c0",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "descriptor::isRangedWeapon": {
+      "cpp_method_range": {
+        "first_line": 5203,
+        "last_line": 5207,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isRangedWeapon",
+      "method_ast_sha256": "4696bf0171dd104770ec14bdb4899966027b1b8be10d408c5c4a2ada2376a7bd",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core/CoreItem.gd::canModifyChance": {
+      "cpp_method_range": {
+        "first_line": 3595,
+        "last_line": 3599,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canModifyChance",
+      "method_ast_sha256": "c1b7afafd612e55d3b0e7ece9f23ebb3967277989ef67319d12f086d8d403724",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::gainsBuffs": {
+      "cpp_method_range": {
+        "first_line": 3610,
+        "last_line": 3614,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainsBuffs",
+      "method_ast_sha256": "3bd0039236cedea26ee1c1cde30265507aca0ee40ae790313c918c17d7f41410",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::inflictsDebuffs": {
+      "cpp_method_range": {
+        "first_line": 3620,
+        "last_line": 3624,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "inflictsDebuffs",
+      "method_ast_sha256": "c62fa9dee8b04bc4abfd28e12091b18e9ea9ed05fa3c495f7598379ac099c79d",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::isBattleRageItem": {
+      "cpp_method_range": {
+        "first_line": 1558,
+        "last_line": 1562,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isBattleRageItem",
+      "method_ast_sha256": "4a0a0aa1e77098c97887ad9334108d5d63da5bc6d269ac41e6fd3ddef00cce13",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::isNeutral": {
+      "cpp_method_range": {
+        "first_line": 3217,
+        "last_line": 3221,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isNeutral",
+      "method_ast_sha256": "e2be66a4f7b82412278eb52f2a166148991a9de499c9ab0f014685ab432e3228",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::repeatCombatStart": {
+      "cpp_method_range": {
+        "first_line": 1990,
+        "last_line": 1996,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "repeatCombatStart",
+      "method_ast_sha256": "97467640e8a581a99ce243f8c25b40edf69b4bb2a741ee9d5bff56eae21417eb",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::usesBuffs": {
+      "cpp_method_range": {
+        "first_line": 3615,
+        "last_line": 3619,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "usesBuffs",
+      "method_ast_sha256": "5592a8a4bb9224c8daa1623d887f5005f477d941c7ba7ab8d6f7eac1c0e9e117",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/Item.gd::hasInventoryDuration": {
+      "cpp_method_range": {
+        "first_line": 2493,
+        "last_line": 2497,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp"
+      },
+      "effective_source_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasInventoryDuration",
+      "method_ast_sha256": "01d33e13e15100e9d001dc0f82937bb990e506f8f6d28b433d66fc9106066442",
+      "source": "gd_core/Item.gd"
+    },
+    "gd_core_items/Item.gd::hasInventoryDuration": {
+      "cpp_method_range": {
+        "first_line": 2392,
+        "last_line": 2396,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasInventoryDuration",
+      "method_ast_sha256": "01d33e13e15100e9d001dc0f82937bb990e506f8f6d28b433d66fc9106066442",
+      "source": "gd_core_items/Item.gd"
+    },
+    "item::canModifyChance": {
+      "cpp_method_range": {
+        "first_line": 3595,
+        "last_line": 3599,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canModifyChance",
+      "method_ast_sha256": "c1b7afafd612e55d3b0e7ece9f23ebb3967277989ef67319d12f086d8d403724",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::gainsBuffs": {
+      "cpp_method_range": {
+        "first_line": 3610,
+        "last_line": 3614,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainsBuffs",
+      "method_ast_sha256": "3bd0039236cedea26ee1c1cde30265507aca0ee40ae790313c918c17d7f41410",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::hasInventoryDuration": {
+      "cpp_method_range": {
+        "first_line": 2392,
+        "last_line": 2396,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasInventoryDuration",
+      "method_ast_sha256": "01d33e13e15100e9d001dc0f82937bb990e506f8f6d28b433d66fc9106066442",
+      "source": "gd_core_items/Item.gd"
+    },
+    "item::inflictsDebuffs": {
+      "cpp_method_range": {
+        "first_line": 3620,
+        "last_line": 3624,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "inflictsDebuffs",
+      "method_ast_sha256": "c62fa9dee8b04bc4abfd28e12091b18e9ea9ed05fa3c495f7598379ac099c79d",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::isBattleRageItem": {
+      "cpp_method_range": {
+        "first_line": 1558,
+        "last_line": 1562,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isBattleRageItem",
+      "method_ast_sha256": "4a0a0aa1e77098c97887ad9334108d5d63da5bc6d269ac41e6fd3ddef00cce13",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::isNeutral": {
+      "cpp_method_range": {
+        "first_line": 3217,
+        "last_line": 3221,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isNeutral",
+      "method_ast_sha256": "e2be66a4f7b82412278eb52f2a166148991a9de499c9ab0f014685ab432e3228",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::repeatCombatStart": {
+      "cpp_method_range": {
+        "first_line": 1990,
+        "last_line": 1996,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "repeatCombatStart",
+      "method_ast_sha256": "97467640e8a581a99ce243f8c25b40edf69b4bb2a741ee9d5bff56eae21417eb",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::usesBuffs": {
+      "cpp_method_range": {
+        "first_line": 3615,
+        "last_line": 3619,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "usesBuffs",
+      "method_ast_sha256": "5592a8a4bb9224c8daa1623d887f5005f477d941c7ba7ab8d6f7eac1c0e9e117",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_semantics": {
+    "canModifyChance": "Core base is descriptor.chance>Int0 through getBaseChance, not modified getChance. Gem false and TigerRune true remain actual AST overrides through the Bool entry. Derived catalog flag cannot replace a .super body.",
+    "entries": "external_entry_required is a dependency on actual RECEIVER kind tables, not eager compilation of the caller leaf. Every admitted active kind must have all declared entry closures. Repeat has no narrow emits_signals declaration because its source callbacks can emit anything.",
+    "hasInventoryDuration": "Both real Item.gd owners separately authenticated. Base descriptor.hasParam(\"dur\") tests named PARAM GROUP presence, not raw named value/nonzero. ElephantRune false remains AST. Do not use the catalog derived flag for the base.",
+    "masks": "Base gainsBuffs/usesBuffs/inflictsDebuffs are raw I64 masks254/254/1792 despite GD Bool annotations. Entry result i64 is explicit, with no Bool conversion. MagicRing gains/inflicts AST read live annotated Int gainedStacks (defaultInt0 then effect writes), never initial catalog state. Future heterogeneous Bool leaf must be body-rejected rather than hot-cast.",
+    "neutral": "Descriptor classes==Int127. Full readonly classes retain I64; placeholder constructor classesInt0 gives false. Null fixed Bool rejects. Item base uses its actual descriptor and external uses real entry.",
+    "optional_callback": "No CoreItem.onCombatStart source method exists. Compiler.entry records None for absent callback and the generated optional table no-op matches _behavior_call absent -> Null. Source hashes bind the real _behavior_call and _hasBehaviorMethod,not an invented pass source method.",
+    "phases": "Item traits require actual setup descriptor; descriptor placeholder domain is separate. Null receiver fixed Bool/I64 rejects actual Null; repeat void on Null is no-op. No foreign ID/range/finite scans.",
+    "rage": "Keep existing source-bound base descriptor.hasBattleRageEffect. External real entry executes BadgerRune getGemMode()==Armor AST rather than descriptor flag.",
+    "ranged": "Only CoreItemData defines isRangedWeapon: raw types includes Ranged20 AND isWeapon4. Placeholder types=[] gives false. Null fixed Bool rejects. No nonexistent item::isRangedWeapon is fabricated.",
+    "repeat": "Exact onPreCombatStart -> behavior onCombatStart -> onPostCombatStart. No full pre/start/post wrappers, gem recursion, cooldown reroll, hasStartofBattle gate or extra activation. CoreItem has NO onCombatStart method: source _behavior_call returns Null when absent and the optional generated entry is no-op. Existing leaf callbacks stay AST."
+  }
+}

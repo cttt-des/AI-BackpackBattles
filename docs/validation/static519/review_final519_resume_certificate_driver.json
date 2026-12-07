@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "accepted_for_defined_segmented_certificate_scope;actualPGO2604pending",
+  "certificate_driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\certify_final519_semantics.py",
+    "sha256": "9ca1f03bf67262522c82666f5b598ad3bddce31b0683c4c3ead57122bc1781b5"
+  },
+  "resume_driver_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_resume_driver.json",
+    "sha256": "690087e101f23d7d041c1ac3a0131841078ed0ad773fc2741e7f98c52a2d912d"
+  },
+  "resume_driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\resume_final519_validation.py",
+    "sha256": "09878dfc3bf9310d44b8228518772eebff56b103d81f57570157b6aebd569543"
+  },
+  "resume_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_resume_plan.json",
+    "sha256": "86ce036eea7d3becb4fde9c7fddc4823040c023298e245f1bc1d994bc2bc04af"
+  },
+  "prior_certificate_archive": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_certificate_resume_before.zip",
+    "sha256": "a227fe32a2ab7e219aa3ef56010b3a4eac3cb1b86b3236dab2212dd64fb896cc"
+  },
+  "paused_input_delta": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_paused_prefix_input_delta.json",
+    "sha256": "85cbf19975924823e9016fc6e57b0cc34bc5e92b2ca4afba82303af1e62b156f"
+  },
+  "scope": "Independent final joint text/schema/actual-old-evidence review. No certificate/main execution,fake future JSON,Program,Compiler or Native;actual remaining2593+stamina pending.",
+  "resolved_bug": {
+    "original": "Unconditional driver_plan[driver_sha256] would KeyError on real resume schema driver:{path,sha256}.",
+    "fixed": "Segmented reads driver_plan.driver.sha256 andchecks its path equals admission.runner;nonsegmented keeps originaltop-levelkey. Actual plan86ce/driver09878 and independentreview690087 interface matches."
+  },
+  "checks": [
+    {
+      "area": "paths",
+      "result": "ROOTcwd guardretained;--validation must explicitly chooseA/final519_validation_resume1. Defaultoriginalresult remainsfailed andcannotpass. PGOattempt2/fourprerequisite/sourceRoot bindings unchanged."
+    },
+    {
+      "area": "newsummary",
+      "result": "Actual selected2593 IDs unique subsetfull2604;summary/records counters match2593,including400B/raw/strictitemgem/6phase/assembly andcandidateSHA. No fabricated2604aggregate. Unpausedbranch stillrequirescomplete first-pass2604/no retry."
+    },
+    {
+      "area": "union",
+      "result": "ReusedIDs unique/disjoint selected;union equalsfrozenfull2604;orderedunionIDs exactlyfulljoborder. Everyunionrowequalsitsactualold/newinventoryrow includingcase_id/path/SHA. 2593new length+IDs exact;inputreview locksold11 IDs. Subsequentlyevery2604actualrecord isreopened andSHAchecked,thenpass/native0/400Bexact/raworigins/naturalending/winner/missingfields/6snapshots+mask63/phasepass/certifiedassemblysameDLLrequired."
+    },
+    {
+      "area": "oldinput88leaf",
+      "result": "Exact85cbf199 review is11cases/88inputleaves. Its recordpath/SHA mapping equalsactualold11inventory. Certifier rechecks eachrecord/cache/wholefixturemanifest/8inputleaffileSHA before acceptance;readcache onlydeduplicates IO perpath,all expectedhashchecks remain. WholefixtureSHA locksselectedfixture. Independent402 audit reused;no repeatedleaf matrix here."
+    },
+    {
+      "area": "baseguard/reviews",
+      "result": "Actual resume review status/driverSHA/planSHA matchnewadmission;original19protectedbaseplan isbound separately. Driverfinally alreadychecksdeepPGO/fulljobs/code/plan/oldresources/GitHEAD-index. No protected verifier/oracle/runtime weakened. Segmented certifierreadsmynewreview shape exactly."
+    },
+    {
+      "area": "stamina/PGO",
+      "result": "Unchangedoneactualstamina summary/record 400B/raw/phase/assembly;inputSHA equalsreallegacy492. ActualPGOattempt2candidate/build/plan/use/exportedDLL andfrozenprerequisites remainbound. No artificialChessGem/Bag/privateinput."
+    },
+    {
+      "area": "outputs",
+      "result": "Rootsemanticreview explicitlyrecords segmented_resume,new2593,reused11,actualnewsummary,newrecords,trueunion andinputdelta. Full2604 certificate meansdistinctunion pass,not singleInvocation. Independent scope remainsSource+drivertextreviews/Rootactualreceiptinspection,notindependentNative. PerformanceFalse,timing0,Phase1completeFalse;final_timing schema unchanged."
+    }
+  ],
+  "limitations": [
+    "Future2593+stamina must actually pass before certificate. Oldfailedresult remainsunchanged.",
+    "No claim of newNativepasscounts from thisreview. Anotherpause needsnewRootadmission;no recursiveauto-retry.",
+    "FormalperformanceAA/AB andPhase1finalacceptance separate."
+  ],
+  "operations": {
+    "Native": 0,
+    "Program_or_Compiler": 0,
+    "driver_or_certificate_executed": false,
+    "fake_future_outputs": 0,
+    "old11_or88leaf_checks_repeated": false,
+    "writes": "Only this dedicated new review receipt."
+  }
+}

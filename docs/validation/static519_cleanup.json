@@ -1,0 +1,2868 @@
+{
+  "schema": 1,
+  "release_version": "v0.7.0",
+  "status": "completed_source_retirement;final191_unchanged;84pure_tests_passed",
+  "scope": "User-authorized retirement of unused Stage0 tools/tests/prototype and bytecode only. No Native, no W script/data/evidence/wheel deletion;root owns index and release.",
+  "recommendations": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\release_cleanup_recommendations.json",
+    "sha256": "d51c52b6c793b3127dfef8bb4f49c98dede16582d64673b984f32d36eeed2942"
+  },
+  "deletions": [
+    {
+      "path": "tools/run_native_stage0.py",
+      "sha256": "ae2d2212c1602fa95d61ba4c865565138375dbb958af9bb5af314cf6d7d5f74c",
+      "bytes": 54983,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_aggregate_correctness.py",
+      "sha256": "313ee384ab25509eec3a296d53842afdcf0a9977a6da681a87fc74f92bb47cb4",
+      "bytes": 13850,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_aggregate_runtime.py",
+      "sha256": "33c0a299fd94c9ed725c64af4e05e0ea3c1386d29c6d561ca098a7973e97cfc4",
+      "bytes": 13151,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_api_checks.py",
+      "sha256": "cee78591f1a4eec7e89e824b0bf32f23f5340a12ede7ed8ca4e11fc31f958808",
+      "bytes": 14886,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_b1_aggregate_gate.py",
+      "sha256": "ac11be7926eda83f64ea0699474e365b8541d7060c32149b3ca0d2f368b224db",
+      "bytes": 22328,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_b1_aggregate_gate_v2.py",
+      "sha256": "d4fe2687a050c1f577a39ef5301635c35861ca93aa492cf5476f7c09e70f4d05",
+      "bytes": 26980,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_b1_aggregate_timing.py",
+      "sha256": "fe9d2a112f60a320c8a3c72c079696ee6494440e56f74b52b8fae9b8daca0603",
+      "bytes": 43309,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_b1_timing_prepare.py",
+      "sha256": "76474f339e5a47af3fe066af3d6db9695014c614dd35c238961efe77fe3bba93",
+      "bytes": 14509,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_benchmark.py",
+      "sha256": "b3d95062b5694d08a813dd706daefcf1879945532f0f9a46405758f811d49147",
+      "bytes": 87713,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_benchmark_longcall.py",
+      "sha256": "934e01bffe209c8a70a3640b7902ac25f23a9a234e6476268526bb29bb3661a1",
+      "bytes": 41469,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_benchmark_native_timer.py",
+      "sha256": "f5b61a0810b141c2862b2a59e0309c37aca5c665f367e9d66b7422ae99fd351a",
+      "bytes": 46491,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_benchmark_strict.py",
+      "sha256": "4c3a41350a5fd8163eae4261ec4ac98333eb2cfd57bd11cefdcfd40867126b77",
+      "bytes": 28816,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_bridge_check.py",
+      "sha256": "7a7d2427c27f9ffb2947204bfd5e297bb2c0af42aa65a51204fe12aecd5b2dad",
+      "bytes": 2951,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_build_aggregate.py",
+      "sha256": "3a0fadd2f79f021522af494498fcb4c1678a6fe39a03bd191a3fa23545f3b02e",
+      "bytes": 2991,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_build_probe.py",
+      "sha256": "20b43d2317d1226b6ab8501b5043fa52d7152ac5247fa6f94bc861bb9b6cfefa",
+      "bytes": 2744,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_build_startup.py",
+      "sha256": "ad6a053ae088f74b8dae63fa6dc066f0ad7ddd780217aa6c4cd1376be405577d",
+      "bytes": 4248,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_collect_statistics.py",
+      "sha256": "53d05e6c27fe6ba80fa95be9d41fbabde2056f8773cdb65a1760e0264ec79f11",
+      "bytes": 61853,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_des_benchmark.py",
+      "sha256": "419b913c52bb102cdf0ae4773b13c508eebc779ffe12b55789b1a7bd4537503a",
+      "bytes": 44599,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_finish_statistics.py",
+      "sha256": "deda84b6a0370cb2f9a7669cc70f78a8b9cb97b37297e31b0078877f0388e001",
+      "bytes": 48234,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_finish_statistics_v2.py",
+      "sha256": "e9b90c5d4a4e345de941df52b01903f988800faa3cf40c30ede6e57390ca107c",
+      "bytes": 54391,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_finite_entry_check.py",
+      "sha256": "8461be7a60b7901805f2851613280158464b6181dc7476c9a03906077d88d3a9",
+      "bytes": 2940,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_fixed_session_screen.py",
+      "sha256": "716d9207bb25a603ed4e6246acab6bcee1ae8d5d902f689c4ed355aad226ecdb",
+      "bytes": 5025,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_fixed_session_screen_v2.py",
+      "sha256": "7cba306b23f644448f2b27df80b9a1ad579885cad3112ee8da2a22009a4f75df",
+      "bytes": 5031,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_longcall_check.py",
+      "sha256": "3b0b4d851f5cde6acfca88e6d573b53fc7c257e388714ce7a89a7ea8ce99bf55",
+      "bytes": 3422,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_metadata.py",
+      "sha256": "189f3e7617cc347f164dd60da318954b4ce648bba02dc5e7ff7ae60daf3161c1",
+      "bytes": 6089,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_modes_check.py",
+      "sha256": "5fa1d092db42855a3147bab62ae390e3b0affa83b54e0ce68f1a26e1649bc43a",
+      "bytes": 5600,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_native_timer_resume.py",
+      "sha256": "9f722e0bd2125fd9d300e883fe7d99340cda0263071e85e3d5798a19f79d8e6b",
+      "bytes": 35841,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_observer_probe.py",
+      "sha256": "8945a1d80b41b061a3c18ed0068f04583783a049f22a7df09050cd4c712ae48d",
+      "bytes": 15932,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_observer_runtime.py",
+      "sha256": "ea47018a88aecb110fce3fdcd9f6299ec408aa9c4796ae7e02382ee9a9f54100",
+      "bytes": 7883,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_python_process_probe.py",
+      "sha256": "f598f66259e9a605b02dbc198d3c77aa43c393affc1549268732f07f7281b73c",
+      "bytes": 1374,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_rng_repeat_check.py",
+      "sha256": "a173ad272b412d2b619e822f2277fc44dda7dd5b9360358346b8f094521614f9",
+      "bytes": 6134,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_startup_check.py",
+      "sha256": "17f598745bc09c19bec843036fb780e68afbe0553c2e34ca956542e63a9dffc4",
+      "bytes": 4393,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_statistics.py",
+      "sha256": "988c4da1cd2ab116f3ae97415fb73e6cd1d79f4a53e7e6fa02e7b32d5b8322c0",
+      "bytes": 22849,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_telemetry.py",
+      "sha256": "a045dcd21c3be8924faca8d32215f3eeebc40f22ff58a76f46a5d1dda402d645",
+      "bytes": 22333,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_transport_statistics.py",
+      "sha256": "9c1d24640c25ca48e5271c127191118fe9dad83804f0bfcf630c8c00c2d2ab4c",
+      "bytes": 51945,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_visual_aggregate_check.py",
+      "sha256": "bfe9d39e2cee9bbe44917669ad8bae5cf150786c64d8210bee3df55ee7ec8ba8",
+      "bytes": 5165,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_visual_benchmark.py",
+      "sha256": "2a9933226a40a96c575b5f3397c34c44d21669e3a3677f81678d610c5f938cf2",
+      "bytes": 38070,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_visual_native_timer.py",
+      "sha256": "3eaf609004648123b134beeafd9e142167a16a6ef00cff5e2c296584c7352271",
+      "bytes": 41288,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_visual_probe_check.py",
+      "sha256": "35a10246492d4690ca12cc0f79f7868557c4a07d57225e6c3098456aeebbe232",
+      "bytes": 5515,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/stage0_visual_session_screen.py",
+      "sha256": "d990ff1decf9d22853083f324834e578f36c849fc1a1078cd2d26d661a7bba4e",
+      "bytes": 4846,
+      "reason": "Legacy Stage0 experiment CLI;not active final519 build/strict reader;retire with obsolete tests/docs or retain localignored historical provenance",
+      "category": "legacy_stage0_tool_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_b1_aggregate_gate.py",
+      "sha256": "fbca19d320ed197f22b3d5c84ec63a43d67c50f2cc858840ad3d3754debe55c7",
+      "bytes": 3583,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_b1_aggregate_gate_v2.py",
+      "sha256": "d867214fd154902a5a885e5ea99660ed48a3df41e5a7e7bda6e834268d993915",
+      "bytes": 1894,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_b1_aggregate_timing.py",
+      "sha256": "247dc505cde62531bec4b4a55d98eefdb2b4ce6ee573309bcf519ed492c6be84",
+      "bytes": 10896,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_b1_timing_prepare.py",
+      "sha256": "755783e5468b7b0df2df4c6ca517904f3f0ee2455be000f9e12eec0dcc9967f2",
+      "bytes": 7465,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_benchmark.py",
+      "sha256": "5f7cbe9491b6cbb4cf55658a3f55db24972d1d5cf1e67ad12a48da4a5c6e9623",
+      "bytes": 19296,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_benchmark_longcall.py",
+      "sha256": "245c37aec2e8a70e1292a7b5d78b800aff1f46ec51bd12bc2e0e5425ebb07eda",
+      "bytes": 16409,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_benchmark_native_timer.py",
+      "sha256": "6bd551bc8d7efb7b070da6a08bed60b12bc5da9f0d65a125724f8849ca1d8161",
+      "bytes": 19726,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_benchmark_strict.py",
+      "sha256": "4b2c490e45aff94c8865aac28353fd625e984550860f48f66697e02af10cbcd3",
+      "bytes": 8413,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_collect_statistics.py",
+      "sha256": "8745ecfa2d5f24eb71bcd0e3acba70a32307cf846d6cf9ec2647c7df0a433aa8",
+      "bytes": 14493,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_des_benchmark.py",
+      "sha256": "ce5693cefc15afd3f695f2e612eb3dc5dc16e936b1943b2f00d099d66404ec80",
+      "bytes": 16949,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_finish_statistics.py",
+      "sha256": "b94106f6ab92f98dfc60f64d602365dee6974daa8fdeb49b71a4a7f60f212b5c",
+      "bytes": 9218,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_finish_statistics_v2.py",
+      "sha256": "83be30730e7df5b0e7a9a5e1f39723970f868f617c3753d7d96431725aa4ed3d",
+      "bytes": 17090,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_native_aggregate.py",
+      "sha256": "de1624b4dd01510082b1b98a2379ee90c195a2cf656ae1f57bfb04fa5b89b961",
+      "bytes": 5681,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_native_timer_resume.py",
+      "sha256": "daeb911e2c3d2a589f037410326d637f33bcbd47b1cff48f03ae05140c57f77e",
+      "bytes": 9350,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_observer_probe.py",
+      "sha256": "ce1ed86a412a17fd593d5fc8e4a84a356f587d55248838d4c5683f1a3ae55259",
+      "bytes": 3386,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_statistics.py",
+      "sha256": "e0012f9de2ae9940c79b1aceab7ebbc8ccacdcc4e83123bf993adc559e3ae12d",
+      "bytes": 11467,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_telemetry.py",
+      "sha256": "894f80733f0f9ea341d5fe9922b383df553f17748fc6704ca3e53e97f5bab05b",
+      "bytes": 9890,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_transport_statistics.py",
+      "sha256": "0a9a65a6601fa517460a95fff69782523c2171b378f7bfe2f78ea983e205508a",
+      "bytes": 8978,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_transport_statistics_v2.py",
+      "sha256": "93a30a24452ae4047cd49198c76da90bdafec4d8f93490a6520fd67d5191cd3f",
+      "bytes": 14896,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_visual_benchmark.py",
+      "sha256": "3a375908738e9674b407014ad75dbfba6ee35e8d86fa79832a430ace0c24bf23",
+      "bytes": 10714,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_stage0_visual_native_timer.py",
+      "sha256": "d81e5b8e58a3d12418f8e8c60fd3df6715ccbb4f3c5d984d89fd4618de8397c4",
+      "bytes": 9649,
+      "reason": "Tests only retired legacy Stage0 experiment entrypoints;not maintained prepare/strict transport projection test",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "tools/tests/test_native_stage0_driver.py",
+      "sha256": "cc911afc30bf080b4c01369b94226782255444e6128fe53ce7c06c5ac022a830",
+      "bytes": 2676,
+      "reason": "Only old run_native_stage0 evidence-driver behavior;retire only together with driver",
+      "category": "legacy_stage0_test_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/assembly_fixture.cpp",
+      "sha256": "6d393421b0f7446955198619b820a96d30250402752b07349a332d02179a9f47",
+      "bytes": 3570,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/battle_state.hpp",
+      "sha256": "508953da105aa84917425781887164cbbd62b556fca335ba9e1e85e4d8d6c032",
+      "bytes": 11496,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/buff_runtime.hpp",
+      "sha256": "c765232d9e8d38496613b7ecffe5782a35367eb23c6db495d445da7a723a83ec",
+      "bytes": 24925,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/buff_runtime_tests.cpp",
+      "sha256": "3b5d28a41fd9fbd82e464ccfbc5811add761c7e3d41af9b2fd8da25ac8098d5c",
+      "bytes": 16859,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/compact_events.hpp",
+      "sha256": "a0446784b90f0e7e27886316dc723d2c417167e32c8b0ac01091b23f19dc290a",
+      "bytes": 12489,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/compact_events_tests.cpp",
+      "sha256": "bd20e9e67848e227205aeb3fde231d43a65ee6fa4d9d59b2eac8570d14f03ee7",
+      "bytes": 14449,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/construction.hpp",
+      "sha256": "3e1ccddf06820ab46b40580a1904d4f774c7b7fdebb140cf8fa02db0ebbfd25d",
+      "bytes": 2781,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/core_des.inc",
+      "sha256": "5d8a1f3a77a7c82a91525490062e932d9947fa03cef252726fd703b067b03755",
+      "bytes": 21160,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/core_frame.inc",
+      "sha256": "66a8e796d5394d70019808d0f212316868f3be915cd67f916c9789db46d68966",
+      "bytes": 10544,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/core_host_tests.cpp",
+      "sha256": "e5185d8e2ac5f959c8305d8ae049e2779ae618d0a61137de5fd89dd86b442b84",
+      "bytes": 349,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/core_lifecycle.inc",
+      "sha256": "a05f507942a5911abdf5336c500518187e2bc8303834b9ffa9afcfc3f63f1094",
+      "bytes": 7808,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/core_runtime.hpp",
+      "sha256": "a6856568ab89f9fd22fc6dd61576134fa8faeb86347a88f2ff1a2caeeb1caf35",
+      "bytes": 28448,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/damage_runtime.hpp",
+      "sha256": "166779e45c7aa1b1f3aa83a7448781f5082cc937b2d66c5821e10da2750ec9cf",
+      "bytes": 29482,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/damage_runtime_tests.cpp",
+      "sha256": "7f97408bc517efb6ca675cc041f6d2d008e5c43b4b25871cf222a5c760ffee1a",
+      "bytes": 24033,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/des_runtime.hpp",
+      "sha256": "e6e92dea5e3f7ac0e717e8dcd9a29003e184a6de47b84afb4eb0a91d8364896e",
+      "bytes": 20619,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/des_runtime_tests.cpp",
+      "sha256": "e17be274e9b6fbd5e1a6f582d5020d065dcd67249b14fe40df939d8e014f2528",
+      "bytes": 18847,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/event_runtime.hpp",
+      "sha256": "d333c996679c8e5e0408c4a549b13f2cc917ea7fd365d05291b0587eef2b1670",
+      "bytes": 8833,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/event_runtime_tests.cpp",
+      "sha256": "b5464801ee8df01d8ebb386ff1ff33e35a315d5299fc6f2f8145030aa38c4056",
+      "bytes": 3037,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/fault_report.hpp",
+      "sha256": "8110777e0b529465bf8d3ddc4c37d938790e93a443b59b9e1eea71a6fdd0a263",
+      "bytes": 1513,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/finite_contract.hpp",
+      "sha256": "2907ee5e569e0664ce611fa4fba44dfbb3537d3c0c2af01d5f0bc1d8d3768b36",
+      "bytes": 3622,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/frame_runtime.hpp",
+      "sha256": "fa97c3ec04a3be220f987002ffe89314532c53c6e6146ce3828819ee7a948f13",
+      "bytes": 16863,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/frame_runtime_tests.cpp",
+      "sha256": "511ef61216ecef42a60a06b3ea19c4ec0ab1a50be3daeaced8781d0bebcf2bc3",
+      "bytes": 19045,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/grid_startup_fix/core_des.inc",
+      "sha256": "9106e212ca946b7bd4e1ea5da4f90d6133d313c442c0dd57877bcce57785a03e",
+      "bytes": 22936,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/grid_startup_fix/startup_delay_tests.cpp",
+      "sha256": "c5e5f3e3e0607b1a7fb37d545a8d60fdb851724e0d42100a92b03770c0ebf901",
+      "bytes": 6406,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/item_rules_tests.cpp",
+      "sha256": "4ae59be2bfa0d41d6fc7a119d5f03b7c7179176e95b638026247f400c1f92123",
+      "bytes": 32663,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/kernel_api.cpp",
+      "sha256": "7a17f0d56cfef4753f41f677183a0748746fc2c8ec6eea3943be7f6495890763",
+      "bytes": 10836,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/kernel_fixture.cpp",
+      "sha256": "d14c73a25d4b8ae49954d47beb83b8e0ef0456329b6c73582dbfd8e51f75c2ec",
+      "bytes": 6152,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/kernel_observation.hpp",
+      "sha256": "8b0e64a0d2d68577a64f54e11c3cdc2d5c164200a390d1bdc485e18f11036c26",
+      "bytes": 4380,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/kernel_result.hpp",
+      "sha256": "eca70c2f4ccff2196d33b2ae69690157283b09dc85eb92e9728beeb45b4b319c",
+      "bytes": 2356,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/kernel_visual_probe.cpp",
+      "sha256": "a89b89eae32166bd7b7bee5288c3e987e907b1398a1aaa8a1899770b0ce781ab",
+      "bytes": 12718,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/lifecycle.hpp",
+      "sha256": "bf66831c4c91e347bf3bb55dc22658a68e509e8dae3a0883d78d85a39646c702",
+      "bytes": 27408,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/lifecycle_tests.cpp",
+      "sha256": "dde3bda8106891fb5ec9b4b2c2f71eadfc41888c4a3e7c24dbd55539dc0f3a62",
+      "bytes": 15520,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/native_timing_aggregate.cpp",
+      "sha256": "a428d373da2f3b1e1f3bd7246973af697bb6f2542715a861cdd3da5bca0baaa8",
+      "bytes": 6771,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/native_timing_aggregate.hpp",
+      "sha256": "ffa8f5cb3ceae26f7fe3da82e2539d6dcbfdeead67771338f260e1f4fef62632",
+      "bytes": 4248,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/oracle_metrics_bridge.cpp",
+      "sha256": "18abd180bddf7de176f9fbd135deb75ab00f0f2982b1eb7e10776a229ecbdaa4",
+      "bytes": 19283,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/startup_runtime.hpp",
+      "sha256": "35d048153d865783ed073e0abfeebe998dc095f5d4454d395d68baeadd66205c",
+      "bytes": 20845,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/startup_runtime_tests.cpp",
+      "sha256": "a83f58634d9a89b0230a93b467f33a888f8bf24f5810fecd76b425aa8fb64c23",
+      "bytes": 14939,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/visual_runtime.hpp",
+      "sha256": "034b39a598b0d74f1a5b45dc26465341dc8aeb9d5954d03fe3aed0177e0bdadc",
+      "bytes": 29912,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/stage0/visual_runtime_tests.cpp",
+      "sha256": "b83d518d1f06908112868ba6d337b02af1827b17c801ef142bf0b170b1689ad3",
+      "bytes": 17896,
+      "reason": "Not in final191;not currentcatalog/oracle directdependency. Conditional retirement of old19 prototype with legacy harness;preserve frozen historicalsource evidence",
+      "category": "legacy_stage0_cpp_retirement_candidates"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/acorn_ace_policy.cpython-314.pyc",
+      "sha256": "8b30fae73442f6b37b761912d9b006411fc137541168b06c4ba581af7e3dd6ec",
+      "bytes": 17817,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/affected_nocache_policy.cpython-314.pyc",
+      "sha256": "c44acb7c88303ca7185285c97b775aa6275f06d1e9ce4f9ed9648ed4aaef8792",
+      "bytes": 12948,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/artifact_fatigue_policy.cpython-314.pyc",
+      "sha256": "593a69089bfa8194e5d1b5da473620922818cfa0a35af3329451ef88caf6ac60",
+      "bytes": 37727,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/bag_null_truth_policy.cpython-314.pyc",
+      "sha256": "6709de89f8332b13b674d841996c832e9a16ba51ce2fd7226bb990645361b652",
+      "bytes": 17506,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/bewitchment_policy.cpython-314.pyc",
+      "sha256": "f1f395710751717ea3107048dba613117dc42cbf1ef86c5e2c9b4f8b8e5662ad",
+      "bytes": 79491,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/blinding_idle_policy.cpython-314.pyc",
+      "sha256": "8921fcc28e4c7ffb8ed19299e1d4fb4d0dc3bd8a2eb78cb745d18869aa747755",
+      "bytes": 34878,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/bomb_stack_policy.cpython-314.pyc",
+      "sha256": "e7c871e2f3091f423e1e3c7501a658f37e7bcb6e63258518a8f28346dca7e5aa",
+      "bytes": 25791,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/card_chain_policy.cpython-314.pyc",
+      "sha256": "4861ed1d42c982e419becd62df5e3fc005989353e6c1c19844502d0879b916ac",
+      "bytes": 162268,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/card_chain_tables.cpython-314.pyc",
+      "sha256": "2443ca74cc8d406227f99441086a5c8c1068c22ec4e0dee56b8e8d06099486c7",
+      "bytes": 16571,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/card_counts_policy.cpython-314.pyc",
+      "sha256": "a9bcefb04ded718d0c93f43b032f827192b15ee584427a7be3eee2072462a035",
+      "bytes": 82432,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/chainsaw_fraction_policy.cpython-314.pyc",
+      "sha256": "ddde041ab00d73f781212ab1ca1e4b3a187f18acae8848701eb8a9884e1dd68d",
+      "bytes": 16136,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/chain_whip_connection_policy.cpython-314.pyc",
+      "sha256": "e922abfed536b0ea5b09a174d6a0d816efd33d094814c15373c191083abbcf4f",
+      "bytes": 55098,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/character_reincarnate_policy.cpython-314.pyc",
+      "sha256": "aaf71a6b79b4dfe8232830736331fe154e7581c3085a5be591343af8d7cd63f7",
+      "bytes": 17238,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/character_stun_policy.cpython-314.pyc",
+      "sha256": "3650542de7d4cae6f7421d08a38b8b9fe2c093f690652f7a2abd36e0ff589b00",
+      "bytes": 7162,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/character_tail_policy.cpython-314.pyc",
+      "sha256": "c8e79050a89bdc87ee4a503ff7c1d0f522a34d5e48204ea5a7803c67a3452c0e",
+      "bytes": 20686,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/chess_protocol_policy.cpython-314.pyc",
+      "sha256": "7917d852a634b9cac4570e7bb7ecb92a107c89ac58d73a43be8213fb4b86e252",
+      "bytes": 513911,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/chess_source_policy.cpython-314.pyc",
+      "sha256": "9ec8c4ee0819e9c1f973fccf1dccbb90a1f59ac68c54194fb8d5a6c33373bef4",
+      "bytes": 224249,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/chess_tables.cpython-314.pyc",
+      "sha256": "434709a6e06d995383f54e3a54c9f6038736ea18efdac2e3d073eaddfe98439b",
+      "bytes": 8169,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/cold_connection_policy.cpython-314.pyc",
+      "sha256": "bcb5698d6752bb7ffbfd43708be85c59e2edc77676c1d25aa4b33e1eae50cf0a",
+      "bytes": 30630,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/cold_shop_ready_policy.cpython-314.pyc",
+      "sha256": "617827a1030ced5ad1c659b19b18c0783fab9638f0fc5b72fe09a7d548aaed4d",
+      "bytes": 25139,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/combat_tail_policy.cpython-314.pyc",
+      "sha256": "e0fa5cf819da953dfda4e40ebe067ceafae792cd184c047ca7a0d1162165060b",
+      "bytes": 21447,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/compile_rules.cpython-314.pyc",
+      "sha256": "d1900e3e2af5986a639fe07cfe5b9727251bd549a8b9ae2fcf24f36e32b17482",
+      "bytes": 324096,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/consume_dispatch_policy.cpython-314.pyc",
+      "sha256": "62f74b2bf2a230c2c2c49f0b3541bbaeac44b6b8db03658aa6ba348b5eacd076",
+      "bytes": 21499,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/context_bool_policy.cpython-314.pyc",
+      "sha256": "47fc26c46bd714f2605267137f3dcac7d1b17368ac13b8a0bb066943b976c260",
+      "bytes": 9730,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/cupcake_source_policy.cpython-314.pyc",
+      "sha256": "987794736f6f8c12574e15298780d3d54e996b5d2593644e000cf5755eca7ee3",
+      "bytes": 121116,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/current_affected_projection.cpython-314.pyc",
+      "sha256": "494aef651465243215d2a64cce0da698c0467cada9c54c44ba8e697a8f3e18ff",
+      "bytes": 10658,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/dark_lantern_damage_policy.cpython-314.pyc",
+      "sha256": "f1688d4e38d195ee51908fdee4729ca3b94f92bbce6575bce5eb4cd63cf699fe",
+      "bytes": 10727,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/descriptor_collection_policy.cpython-314.pyc",
+      "sha256": "cb1a3abaae0a1bce87e9e97952701af6e9d07d3a0ddb34b15bf6e339f122ae5a",
+      "bytes": 27469,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/dual_stamina_policy.cpython-314.pyc",
+      "sha256": "0f11c03df9194f6a6ee287ae356388fcf84b4b86615849e8f6bafc5e9842f757",
+      "bytes": 25417,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/eat_current_policy.cpython-314.pyc",
+      "sha256": "880cb9cb8cb1d509b44ae62771f1f0176c1606f948b07a72829a2cfbb7393f94",
+      "bytes": 29744,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/eggscalibur_diagnostic_projection.cpython-314.pyc",
+      "sha256": "f79472c0b92deb3a9de3327cbeb65ee7660043fa89b1aac8760c6e11035b6fcd",
+      "bytes": 13923,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/event_duration_policy.cpython-314.pyc",
+      "sha256": "77992f9d59bdc69a68700a2862df1ca504b7141d4b950ccb8f4f01da3b4d333b",
+      "bytes": 5582,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/evil_hat_source_policy.cpython-314.pyc",
+      "sha256": "389cfd379d7c7778c7a1f21caa3b64f6bb0d6c865e585944e3833911b252f172",
+      "bytes": 138414,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/exact_preparation_projection.cpython-314.pyc",
+      "sha256": "226d3992365a63425d49d39dde0299ebca4429d0ad3d1bfeeacfb44c14e7418f",
+      "bytes": 17353,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/frontend.cpython-314.pyc",
+      "sha256": "8cdeec3235d4b681e3b7aa47e72f43b26c65deb1d109ce9f45f2fe19058200bc",
+      "bytes": 19003,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/fullbody_truth_policy.cpython-314.pyc",
+      "sha256": "c0428eed137a62043fdb77c292354248d8a2239fb48e0896c63fd37b8c6693d7",
+      "bytes": 19119,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ice_lethal_policy.cpython-314.pyc",
+      "sha256": "54a50cffabaedfb5de47a484135044c27960f1f228d472c607ff8d6dba21b433",
+      "bytes": 32255,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/inventory_iteration_policy.cpython-314.pyc",
+      "sha256": "a80f370eebcb3f1fc88d68df9afa458cd7f21d57a3b9ee40fbbf114e127c8c87",
+      "bytes": 70454,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/laboratory_policy.cpython-314.pyc",
+      "sha256": "405d6c171e8572045469c945971137abb18f95a9535967b0920da0f05d49a07f",
+      "bytes": 80613,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/late_prepare_policy.cpython-314.pyc",
+      "sha256": "c2b2104fd6cd85c11921c76759e50c89dd5f9a8fb9bd1d99b749bb9536da4876",
+      "bytes": 26204,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/late_scalar_tail_policy.cpython-314.pyc",
+      "sha256": "fa27f7f7b7e7578bceb6d476ffe0e95f58ebc98189944ed9f09457a2f2b2c940",
+      "bytes": 15921,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/lovers_source_policy.cpython-314.pyc",
+      "sha256": "7658b4006bed1bb81b07e417fa3bdf686e8ecef867fe6b6becb51d8e915ffc89",
+      "bytes": 76616,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/mr_struggles_policy.cpython-314.pyc",
+      "sha256": "675085d1e2f7e30397a169adeca52a83a7a952ea1b6b75dceb9a9889553507e3",
+      "bytes": 58256,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/particle_draws_policy.cpython-314.pyc",
+      "sha256": "62902b1a7a0725931129a92d61193b71361e3a79d6a4ea52310515cc5fb05dfd",
+      "bytes": 16242,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/perpetuum_policy.cpython-314.pyc",
+      "sha256": "b8f992f3fc18014b390fe15ceac00ea9ae79d69dc8e1c122c8511179168d34ba",
+      "bytes": 35760,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/pestilence_diag_policy.cpython-314.pyc",
+      "sha256": "8114c61176b8bfe587e6d2269926217dcc3ac80499db135cf0c963d4c6781cd5",
+      "bytes": 72692,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/priority_steal_policy.cpython-314.pyc",
+      "sha256": "1f169bda5defcfac4490f96b716e09cf09af03fbe066a27cf06f9b646010f0b5",
+      "bytes": 17893,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/prismatic_source_policy.cpython-314.pyc",
+      "sha256": "752d534a4d4dad0b0d1876a3e275a2354d20641c54923a57e32739b3f25f8574",
+      "bytes": 175312,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/pumpkin_descriptor_policy.cpython-314.pyc",
+      "sha256": "327aec27da2bd553458419eedcc97720ee16c9733761fbd607a4073b9e262ff7",
+      "bytes": 23765,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/rainbow_source_policy.cpython-314.pyc",
+      "sha256": "4a8844220f5a1036f09f87ae0dc46764147ce91e8e7f65beaaf231ad04c12870",
+      "bytes": 122501,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/random_stacks_policy.cpython-314.pyc",
+      "sha256": "53d3f75a600bfef6879890acba6cf3047484a8b0249210fa49085d6eef525936",
+      "bytes": 42664,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ranger_extension_policy.cpython-314.pyc",
+      "sha256": "0596267ed0401e61244f581bdc05e8b79ac122902189662bb0d6f0c2b5e9c5e7",
+      "bytes": 17609,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/rat_source_factory_policy.cpython-314.pyc",
+      "sha256": "09bd17ed9f7bf0e2b7eb2c1bdcac581b2fcb1c1768ea9d9984f67c3f34672ac3",
+      "bytes": 21882,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/recombobulator_policy.cpython-314.pyc",
+      "sha256": "2b8fc639fc3630f4c5751040f0d9461a920d7b1e08ae0e37fc0e4fc37a9a1f78",
+      "bytes": 20434,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ring_bridge_policy.cpython-314.pyc",
+      "sha256": "3860f288a2cb048fcfdd7190aa63979e0e3fe6b511ade1343a4ac0086e3830a3",
+      "bytes": 35693,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ring_param_policy.cpython-314.pyc",
+      "sha256": "e3e953292695f9a870261a38c1c6a0e11318db8dc0b246f8d8c37680dde24d45",
+      "bytes": 21714,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ring_projection_policy.cpython-314.pyc",
+      "sha256": "27479be0163fca5a69973c80588c8f0614bd3d42417e22d4393c3ef5b8b041c4",
+      "bytes": 23920,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/rope_ledger_policy.cpython-314.pyc",
+      "sha256": "b91e1da39818613a9d14de3716055de152ea0727c36623d81475b1bad6d6b409",
+      "bytes": 21515,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/serpent_mana_stack_policy.cpython-314.pyc",
+      "sha256": "31a1e6baa56c7f69b2b28ed340eeaf73613381e0c0a44482b9ea9e8e6961ffb0",
+      "bytes": 402480,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/source_identifier_projection.cpython-314.pyc",
+      "sha256": "de68f72e81f100535af2f8889ab5ebd4743efe173206b05f623b15bc05a81b76",
+      "bytes": 21994,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/source_integer_iteration.cpython-314.pyc",
+      "sha256": "1680e940fa9e81ce1e5537f8d6cc6a401510f6de7a7d811be57f014288a434d0",
+      "bytes": 12254,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/source_item_dict_policy.cpython-314.pyc",
+      "sha256": "3e47c6de4fb16a9c1d3b141d5bd15f06a7e36f43327ae43502185b282b2e06c7",
+      "bytes": 39505,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/source_origin_policy.cpython-314.pyc",
+      "sha256": "59fbb7843914fbccbf50bb8e00bf1634314675234ff336e5b93c35bea06d8e72",
+      "bytes": 44023,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/speak_animals_policy.cpython-314.pyc",
+      "sha256": "918b62fe26e26dca58f2d4797a1f84700c741e40ab2aa1b4bbf81d050814c694",
+      "bytes": 22274,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/spike_inventory_policy.cpython-314.pyc",
+      "sha256": "f499db0b87222e7599a996b668f927711d78abc2fa2226910912f29fbb52a5bc",
+      "bytes": 24078,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/stack_truth_projection.cpython-314.pyc",
+      "sha256": "2de58306640393f386b479d481b897a5e9c180bf54a2ccc1a764d888511d500d",
+      "bytes": 15308,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/stamina_capability_policy.cpython-314.pyc",
+      "sha256": "61e51eca842dde294e8bc439484aef7adf8e69b66fbd39304ae4d90d148d6e96",
+      "bytes": 26377,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/state_layout.cpython-314.pyc",
+      "sha256": "7cca5e79ff354dd086e96e81d38ceba95c1b3a8dd0e55d01d3dff5e4a0476d00",
+      "bytes": 78032,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/steal_stack_policy.cpython-314.pyc",
+      "sha256": "061328c8f7d62d4f661214ac3cce6766e108a43cb37bf3f3a8d76dca75bf06a0",
+      "bytes": 10413,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/strong_demonic_diag_policy.cpython-314.pyc",
+      "sha256": "d23382771179dd30d5a0f9068800f9f38c6b8cb2c68bb5501dd6d642408f03d3",
+      "bytes": 50371,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/strong_vampiric_source_policy.cpython-314.pyc",
+      "sha256": "021a0cf268f6c39d144b7164b42ea1773c79673c0d8df4e6638bb9839a16e40a",
+      "bytes": 473860,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/tesla_source_policy.cpython-314.pyc",
+      "sha256": "f6d0ab79ca2877c3460c1b7bdeadd37ad4489e8d5c21e9f0e18e3c1da0afc0ad",
+      "bytes": 120634,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_acorn_ace.cpython-314.pyc",
+      "sha256": "c23ccf26789390af83438c10cd5bfe8f8160869ea8b12c7b834d1389cdce8417",
+      "bytes": 15169,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_affected_nocache_super_guard.cpython-314.pyc",
+      "sha256": "2e18c78df15ea7eb0962adf2088c1791e88276d8cfd3f3fc409ce4bcc28647dd",
+      "bytes": 6377,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_attack_effect_damage_atoms.cpython-314.pyc",
+      "sha256": "c61128e07c06cabdab1ec32267f582bffa363ddec960f62ae07d57eab1053270",
+      "bytes": 10158,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_bomb_stack.cpython-314.pyc",
+      "sha256": "8c7a06c72fb44d38a1a023b4a9950b3eed7383240ab142c9b544e869705f5525",
+      "bytes": 21167,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_buff_fraction.cpython-314.pyc",
+      "sha256": "7ed5d4803506759212894e1e2042a5545e7a90c5c691eedc33370c9c99d7832a",
+      "bytes": 11085,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_cabi_dragged.cpython-314.pyc",
+      "sha256": "361d0a474b7adb1e1d9ae57d1b21274f919edf9f2e41cb707c5d67a592b26166",
+      "bytes": 18591,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_callback_lowering.cpython-314.pyc",
+      "sha256": "89499b49032624f7a0f77f7b879a08bf9a7575ea8d876d66651c840746698eb5",
+      "bytes": 21588,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_card_chain.cpython-314.pyc",
+      "sha256": "0affbc9e12cacd4097ad120f2f218faf3e49e8236cd968bd74c1bacb7736cde0",
+      "bytes": 41206,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_card_counts.cpython-314.pyc",
+      "sha256": "45c2756c8c1f0673b56910f22c609919f69e28a6e43909041c016640780c2c07",
+      "bytes": 43378,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_cell_literals.cpython-314.pyc",
+      "sha256": "417f3866bc500b909b0a0435217d3fac37b509f962fb0e55f77441e617c9526a",
+      "bytes": 15754,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_chain_whip_connection.cpython-314.pyc",
+      "sha256": "a60737c26232422c6201b272912cd459a33aa75dedf4d91ace8aca532cdcb437",
+      "bytes": 26233,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_chance_additive.cpython-314.pyc",
+      "sha256": "6b19be01ac97c79f7f16c046907bb5140b7234cf465b6b435b35793ac4e90c4d",
+      "bytes": 14673,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_chance_bonus_atoms.cpython-314.pyc",
+      "sha256": "d4e9109d7761263dd0d9435c5908140c0b428668279d60e33e674e05e322b665",
+      "bytes": 10939,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_character_buff_fanout.cpython-314.pyc",
+      "sha256": "e3014446397881a873c15ee0245c606104b4cf0731b0ee39a481fb8e2bed7481",
+      "bytes": 23070,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_character_debuff_fanout.cpython-314.pyc",
+      "sha256": "6f4a00133d8ec3882b2ac5828536720a39bf10e4b7f3cdb8736bd6ec5b67073e",
+      "bytes": 20588,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_character_reincarnate.cpython-314.pyc",
+      "sha256": "3b27b7a606be722977a0a62809659f538e33c6aa7c0ca2679cd6f94e3f867f80",
+      "bytes": 15071,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_character_stun.cpython-314.pyc",
+      "sha256": "f40a8b50c2e6916f2f76bd45e1e73db8038e8e79557c51d7b59eaa1836920991",
+      "bytes": 12707,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_character_tail.cpython-314.pyc",
+      "sha256": "f0ef2c03b6e1fe8b71ef4eeddc191074966db1f1421cd13b5f801dd9e578e444",
+      "bytes": 16695,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_charge_closure.cpython-314.pyc",
+      "sha256": "05ef373b241d0cda1a0feb504ecd0da1ee15ff0179f021109a5aaf74562a66de",
+      "bytes": 19630,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_chess_cells.cpython-314.pyc",
+      "sha256": "b107c4f31e47e22112ca77e87eab27c2334ab3543913d170fb5cda6419516a81",
+      "bytes": 8357,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_chess_source.cpython-314.pyc",
+      "sha256": "b63d6f69ed1684c69d89dd1d790a2b03479a6f251c55a945f8f2d701820d6a6c",
+      "bytes": 14892,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_chess_spatial.cpython-314.pyc",
+      "sha256": "0ea7784dae86c8efdd9cddc5c94e2191a6dc3a08c700002c283eb41cb4e61f7a",
+      "bytes": 7535,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_cold_connection.cpython-314.pyc",
+      "sha256": "fafe1d9033026fbb851abb4514319f377792053c7a77a1ed77cb11ab2b696f44",
+      "bytes": 22133,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_cold_shop_ready.cpython-314.pyc",
+      "sha256": "54bafe0f84bd3a4b2de7253b5466c37555515ea6a12e1578d34c415425a642e8",
+      "bytes": 16296,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_combat_service.cpython-314.pyc",
+      "sha256": "ca0dfd901ff8c09368ab117c784a5b642c49b6a915f2c269d2520aac7356dc49",
+      "bytes": 6997,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_combat_tail.cpython-314.pyc",
+      "sha256": "15987c47920fc566bedeee34f8e93cec550a90606c55303a032e14465970efe7",
+      "bytes": 18652,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_consume_dispatch.cpython-314.pyc",
+      "sha256": "db54aa633e098c41504963f18eaa0dc5dbef4c78c1c5cc75822e33b1d46a1949",
+      "bytes": 17084,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_context_bool_policy.cpython-314.pyc",
+      "sha256": "a4b24dfdbad2912d8fb33bdbf5cd0f3521deacf58e3b721cc646798a69cd84d2",
+      "bytes": 10072,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_cupcake_source.cpython-314.pyc",
+      "sha256": "efa9f87de295fccc7b8ea0849b9e2d4a38721b2dfe0f032acee268810a590a0d",
+      "bytes": 19056,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_current_affected_projection.cpython-314.pyc",
+      "sha256": "2b6af056a6212a0e999a66b4cbdeaf7c09841def917e38860904a266ecd04549",
+      "bytes": 14067,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_damage_hit.cpython-314.pyc",
+      "sha256": "15e18c527c6ce4053e20dd7d78dcb8e6e1015c7a04b60d63bd538916cece0d99",
+      "bytes": 14093,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_dark_lantern_damage.cpython-314.pyc",
+      "sha256": "b06cedba9a35d6c4d14c5870b4e56a73dfc0579be427ad2f647e29016b423b35",
+      "bytes": 7709,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_dependency_entries.cpython-314.pyc",
+      "sha256": "df960a4bb869b905111216fc67c33ffb2df48fd18a1fd9cd09b9eafd00da8eae",
+      "bytes": 11133,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_descriptor_collection_policy.cpython-314.pyc",
+      "sha256": "82ca7d57b181ea140364d061cdcf2a0c7dabb251b61c07ceca13be7e0f645554",
+      "bytes": 17850,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_descriptor_lowering.cpython-314.pyc",
+      "sha256": "60a09500c760851a320233eca83748cb4403460db1d1001bd08046d44ff5c439",
+      "bytes": 27429,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_dual_stamina.cpython-314.pyc",
+      "sha256": "dc4a828622fab3e32749e4e1678ce8fc8b069b6540976989271516046cf03cfc",
+      "bytes": 21188,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_dynamic_runtime_dependencies.cpython-314.pyc",
+      "sha256": "6398223f0a412a5eac4d0846171a4b80d146e48d2ed38f7f4a902951c8922dc6",
+      "bytes": 24741,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_effect_damage.cpython-314.pyc",
+      "sha256": "336f75c3c023801ffc52b74091e355172d1ca57b48378afd34ec660d1379cd3b",
+      "bytes": 18520,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_empty_environment_ifs.cpython-314.pyc",
+      "sha256": "388be96e9e7070dd77782a82e03ea2b762756c78c25df8760b94a581d6403229",
+      "bytes": 19983,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_engineer_box_closure.cpython-314.pyc",
+      "sha256": "7cc57ca6f5fea12ab2b8fe5b8f72c36c318e4370c9c3e726719f5027ca2082b6",
+      "bytes": 20793,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_event_duration.cpython-314.pyc",
+      "sha256": "d862d3ca85b54914f3decce1610092013ff28b3202b8a10da171684920079b39",
+      "bytes": 10882,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_evil_hat_source.cpython-314.pyc",
+      "sha256": "94bfb19d6ea247ef4b399ab386e1b213415869042c00246af17f68f74ea8f716",
+      "bytes": 26552,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_exact_preparation_projection.cpython-314.pyc",
+      "sha256": "1a26a6263216460a1939e2d3ef19ad8c29b60ac4dc00cc7f94b1a659ca425ebf",
+      "bytes": 17986,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_external_bonus_i64.cpython-314.pyc",
+      "sha256": "e063efb46ccbb005a1aea0b201b169d6fa9d54bbbfef707acb5dd0cd19784371",
+      "bytes": 10974,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_external_bonus_point.cpython-314.pyc",
+      "sha256": "992c4a3a335bdf21a2c062fbf317debc842880174789e5237a70f6da5cb3256b",
+      "bytes": 21003,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_fullbody_truth.cpython-314.pyc",
+      "sha256": "1d9560229edaba1e3148c6169e576ff35afc83a52c2db95919dbcde8b16ed92d",
+      "bytes": 16240,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_generator.cpython-314.pyc",
+      "sha256": "c3da0c96b23950b95559373e9b9c70857d0dfc42f560ff5225fe6326d1521a7c",
+      "bytes": 49462,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_i64_choice.cpython-314.pyc",
+      "sha256": "187ca148e569bafe7f92a5820992062fbd34a39ad9b847ee373b80429cdf19ee",
+      "bytes": 8114,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_identity_truth.cpython-314.pyc",
+      "sha256": "c129cec2516fc5d257dd446a77860f9cf891f1d52d086eaf5904fa5bb5a725fa",
+      "bytes": 20545,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_item_array_more.cpython-314.pyc",
+      "sha256": "81f66bd45ae190dbc18b053fcdc93415455044f04b0bb3926454958cd1af3036",
+      "bytes": 8661,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_item_view_concat.cpython-314.pyc",
+      "sha256": "de00c523e5db20f1f11b6068315231bd11cb2d08d8260545c7982f61c9a229ee",
+      "bytes": 11712,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_item_view_index.cpython-314.pyc",
+      "sha256": "5b9b24715382ebe4fc075b85d948e2e8effba8e112efcef1bbd4bd35904015b8",
+      "bytes": 18474,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_late_prepare_policy.cpython-314.pyc",
+      "sha256": "7a7771b67b8c1b4f1f0fdc3e2567bcfc5f716ebc130ded9a033b2a72d5d00a7c",
+      "bytes": 14822,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_late_scalar_tail.cpython-314.pyc",
+      "sha256": "dc2f24ed3874ec783b62fd7e44b1917e062b9ee300ac4c28c73b62e452aa892d",
+      "bytes": 10468,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_light_origin_condition.cpython-314.pyc",
+      "sha256": "6ca661db01d39b07e24404a3c205a46c70a8ba55ede7def1918afcccc9b2162e",
+      "bytes": 20156,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_literal_callback_fanout.cpython-314.pyc",
+      "sha256": "2cee0f385264ad8676e782c78b15168b18fdec2bf3bffb8e56c835996e71b825",
+      "bytes": 14853,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_literal_tails.cpython-314.pyc",
+      "sha256": "91a199ff20470fe62ff86edb7ee32e5700d7dda792e7b747796fbeb480ace217",
+      "bytes": 16078,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_lvalue_lowering.cpython-314.pyc",
+      "sha256": "046b096a127a713ff605bfb464b1d39a29f9b1616ca1f5bbc2ad8f44f318eb72",
+      "bytes": 18759,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_mr_struggles.cpython-314.pyc",
+      "sha256": "811d3a7750e4b1a92ba303bc7b17853f6a0dfa69b356d4be0da1aaabfa037831",
+      "bytes": 20423,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_native_truth_projection.cpython-314.pyc",
+      "sha256": "eb45a62fc3c6df6f33fd38d611438be7dc811d88ea184e36a98f68b700dd5a75",
+      "bytes": 20374,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_nullable_identity.cpython-314.pyc",
+      "sha256": "39b874ab25d9f6d44e3bbff85edb53926565b30d733f8b44e58a2ad52d94ac62",
+      "bytes": 22697,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_numeric_fields.cpython-314.pyc",
+      "sha256": "383be15ac91d9e19c867c8ebb2be6259c5a1233dfe9ca09106d7b0cdb341c09a",
+      "bytes": 42865,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_origin_item_guards.cpython-314.pyc",
+      "sha256": "34bae52c4255b18a080dc46d46aa31d208bf8586f3249d02b15ce381081a5de8",
+      "bytes": 19622,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_param_base.cpython-314.pyc",
+      "sha256": "ae9a16733723faf518ac50ff97f3aabd72733dfda9781e3e92fded64c65db18c",
+      "bytes": 8233,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_particle_draws.cpython-314.pyc",
+      "sha256": "42c2f74c23785fe1036702a2fa85ba94491c7e7ec834fe3460d3ef71eda01a3e",
+      "bytes": 10656,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_perpetuum.cpython-314.pyc",
+      "sha256": "cba1ab4bf1c5c0d5e4d154f7539c76a58cf390e64ea2c64923e5b68420ab22b1",
+      "bytes": 25087,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_pestilence_diag.cpython-314.pyc",
+      "sha256": "2da1070ff40393c0283f78711c4c8de8f8672f0c14f28932608f787668d1efdc",
+      "bytes": 15870,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_pine_max_spikes.cpython-314.pyc",
+      "sha256": "47de16efc2508bb3fed676d4cab4ff44619ff75ac774b2ff7b6e3deec9e3b962",
+      "bytes": 18791,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_poison_spear_prepare.cpython-314.pyc",
+      "sha256": "d4615d4c844e66cfe2f3d0d3e8121dacfc15265116b54a25f2057c88ce776248",
+      "bytes": 16694,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_potion_literal_signals.cpython-314.pyc",
+      "sha256": "fd4d0fea0cc038f28c1cd5846ec7ecf10f926d2c6e4b90a8522f6ae0eaeacbf3",
+      "bytes": 13612,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_pumpkin_descriptor.cpython-314.pyc",
+      "sha256": "eaff771007a5d5f9a01ee93a0f53433906355204716429c2f49064cc7d244bf2",
+      "bytes": 19262,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_puzzlebag_origin.cpython-314.pyc",
+      "sha256": "ff2382ae68032abd9c57c5a65e9e9da9683b25c5758bc429f9de7a089d12ebeb",
+      "bytes": 26694,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_random_stacks.cpython-314.pyc",
+      "sha256": "b30f4a4e9b62cdd1497b028ec09f6e17d35e93b68282962e8d173382d847d840",
+      "bytes": 26033,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_ranger_extension.cpython-314.pyc",
+      "sha256": "058857a1a1c70500758990b38be573b4a9fdee8fc45f1acdb0f50f412c75ee9f",
+      "bytes": 13278,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_rat_source_factory.cpython-314.pyc",
+      "sha256": "61d7c9001cea94ec74039d0758777bc9b69f600b372a41ab9074f5cc724b737a",
+      "bytes": 19839,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_recombobulator.cpython-314.pyc",
+      "sha256": "fa60faa6867e5be523315ddc03f39baaa993d31ae171420ca04a66140f88254a",
+      "bytes": 14641,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_ring_param.cpython-314.pyc",
+      "sha256": "044d51372a52046d2e60cee2d42120faba95b37ae1f47f3cb09a8837f350d720",
+      "bytes": 15935,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_self_blind.cpython-314.pyc",
+      "sha256": "ba545a1b80b3af10b15acfd9afba5ba2190e687f5be9ed5f452492d11d01d9dd",
+      "bytes": 14258,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_shared_scalar_tail_atoms.cpython-314.pyc",
+      "sha256": "136cad4de3a3dd8a4a5cb2a7a1522831c0817850c3d79e01882a6795dce34b2d",
+      "bytes": 11820,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_source_dead_diagnostics.cpython-314.pyc",
+      "sha256": "30825e943908fb295e43b8ece2eb7507bb7389d3d6bc65f30ad9aff0e0d3fb84",
+      "bytes": 15201,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_source_identifier_projection.cpython-314.pyc",
+      "sha256": "ca3c9758ced1699e2f3995fc3d5738efbf4a58c36a586e4bd0937dab37d018d6",
+      "bytes": 22226,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_source_integer_iteration.cpython-314.pyc",
+      "sha256": "2bf70d75288d0a2f62ab8b37d491a7c2bfb7bf74128be5954c7db57423b30c2c",
+      "bytes": 15760,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_source_item_classes.cpython-314.pyc",
+      "sha256": "1dca0d50fe495ab0186fbc1d78ee8e21b0c3c1cd32d5b00f0df9b6f7438db618",
+      "bytes": 10594,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_source_item_dict_policy.cpython-314.pyc",
+      "sha256": "e726212b769755bbc093c1609db265302861341be15283e536ccc145495192e0",
+      "bytes": 18295,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_source_origin.cpython-314.pyc",
+      "sha256": "fed02d75c7e0c42c5a6e0b05d5336f84f41a5c85865bf0f642ad186742ff7654",
+      "bytes": 10080,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_speak_animals.cpython-314.pyc",
+      "sha256": "ddf02032ed51415e5ed4f2bc84f094fa5ff257843b4d87474e6de8b929772ff0",
+      "bytes": 16072,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_spike_inventory.cpython-314.pyc",
+      "sha256": "e3099104957a7b1e53834dcf943a890e6986edc42a66364f8e1a5e922e43ba9a",
+      "bytes": 24783,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_stack_truth_projection.cpython-314.pyc",
+      "sha256": "d95ee8beeb0a2bb147402f8b19ee32334201d0055dc35bf9841245a227516eea",
+      "bytes": 19684,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_stamina_capability.cpython-314.pyc",
+      "sha256": "d22f33ef2f7baf7e6ed5e2b88690d5a5df47f25c589f98ace89b6ed9a00ebc4c",
+      "bytes": 17741,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_state_layout.cpython-314.pyc",
+      "sha256": "789b8aa4ed4c5bad5cf3675750c2090b50326d366970219b66df544f515f5d6d",
+      "bytes": 43916,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_static_scalar_closure.cpython-314.pyc",
+      "sha256": "1fabb75dd46caeb52522270e7b76612215df6ef36953fd70a7b2163b8cb87e09",
+      "bytes": 29739,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_strong_vampiric_source.cpython-314.pyc",
+      "sha256": "5d173733b4b7a2f6af43acbbf1745cd960e2414579190e806b7a2ceec69545ce",
+      "bytes": 16423,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_ternary_lowering.cpython-314.pyc",
+      "sha256": "13731e9ea16cb9eebec702da3169f1deda1abaf5022b252bef6f6b464b0bfaa1",
+      "bytes": 18723,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_thunder_charge.cpython-314.pyc",
+      "sha256": "d4caeb0414378c99e239b607991f670edd741a9ecf8bb5676515df9a0cbee8bc",
+      "bytes": 23674,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_thunder_count.cpython-314.pyc",
+      "sha256": "cf9dd36570645206ba5dbde8cc451bbf2f16d65435e594c607798c383ba00309",
+      "bytes": 23218,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_timer_lowering.cpython-314.pyc",
+      "sha256": "3b8ca44f61bd861faff0e123c6ad22b159a45166adff9e28f51e0f6829517f2e",
+      "bytes": 22637,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_typed_array_lowering.cpython-314.pyc",
+      "sha256": "5fa11582e28b3054271fc2a8680d2322b754645906566e4e0848f7201d88af95",
+      "bytes": 23907,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_typed_dict_lowering.cpython-314.pyc",
+      "sha256": "02ffe36b32a478fcf538364a4683f89fd5c8e7d71c5d0367f3770d9fdeb24ea5",
+      "bytes": 32173,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_ukulele_loop.cpython-314.pyc",
+      "sha256": "1d82995caed0e52a0f9c93926ec3594a001fd0291b7929b6c767f9951ecbe26f",
+      "bytes": 20420,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_unused_null_formals.cpython-314.pyc",
+      "sha256": "2aa375365b3844adc5ea45c60b8f2e9f17cce44c11e0c1a05f0247c8ce3b4ee8",
+      "bytes": 15766,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/test_vampiric_dict.cpython-314.pyc",
+      "sha256": "a0c32fb34cc9c5c0f7dd1d7e925be103452473af11f42ad8af817d403338c1be",
+      "bytes": 17969,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/thor_source_policy.cpython-314.pyc",
+      "sha256": "73448bff30406484b9d0db79d8cc90d10407ef41fa2f7c9f9c13b2a65dd25f52",
+      "bytes": 49638,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/thunder_charge_policy.cpython-314.pyc",
+      "sha256": "24438a8abe0cd4786a2dfa4489ad0a7be6485c50e1a420abcb2580ab1e7ec35e",
+      "bytes": 42649,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/thunder_count_policy.cpython-314.pyc",
+      "sha256": "0ed68af3dfae664e5906bb9d0059edefe7d6948bb349416b1e75a879d3ba34fc",
+      "bytes": 41637,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/typed_pass.cpython-314.pyc",
+      "sha256": "da00c6e4b38b5f9721a28d0a684592501352c73e183db687280d5f1a6a27e6c8",
+      "bytes": 254313,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ukulele_loop_policy.cpython-314.pyc",
+      "sha256": "fe484fae431ae82b803eb465eb319170c4698ffad1869792cc22e8fbcf1edb94",
+      "bytes": 28154,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/ultima_source_policy.cpython-314.pyc",
+      "sha256": "07e9512d6725667f4e4e9a244af944dbd6a5f18e39fcf8f1066c5590793fafea",
+      "bytes": 208195,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/wand_source_policy.cpython-314.pyc",
+      "sha256": "dfbc69083b28aed6f470a70dd64fad52f59a0b87dce3b0fa3a52ca18d009e485",
+      "bytes": 115561,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/__pycache__/water_event_truth_policy.cpython-314.pyc",
+      "sha256": "8c4c65a168c66f416ce2c3759689159e51723df336cd3fb57e698f7a87e7e3ec",
+      "bytes": 27221,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/build_static_final.cpython-314.pyc",
+      "sha256": "c26540792fd036529ffbadffedc49d91055f25c17440f5bd186d14d61e7e2ffb",
+      "bytes": 49809,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/certify_final519_semantics.cpython-314.pyc",
+      "sha256": "48c85dc28bd802b1c65c4c2a2b15c6f436268a76ec008202a088477350f84fa9",
+      "bytes": 19333,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/check_planning_policy_cache.cpython-314.pyc",
+      "sha256": "68db11675ab89d8fe759b304a79878bb5fbe6289261485826d531e12affd4edb",
+      "bytes": 5773,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/check_stamina_overload_callsites.cpython-314.pyc",
+      "sha256": "3b09af5de576137b71af28e5870a9196a2ebcb5751dee92861789535b13940fc",
+      "bytes": 5842,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/commit_card_lovers_batch.cpython-314.pyc",
+      "sha256": "b05f0800850a219f852916967ed5bb3489b24b5e2b385bb5cec010cbf92c89fb",
+      "bytes": 7879,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/commit_card_package.cpython-314.pyc",
+      "sha256": "f85a3eafda1b7068e5229b8ce0dca61264a07127bb719077a806460a983d8659",
+      "bytes": 7633,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/commit_private_card_crit.cpython-314.pyc",
+      "sha256": "9762a614808e02393b92bc44b5cd77e9517190df57f3f32433bd0b0fa6eddf7c",
+      "bytes": 6199,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/emit_private_consumers_whole.cpython-314.pyc",
+      "sha256": "d96f8cfe8039b6bb2fcfd9dd624f84388f7ee78e25c307d77159ff1e6d29fbf8",
+      "bytes": 3890,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/emit_terminal_loop_whole.cpython-314.pyc",
+      "sha256": "f5d4aca8c735913905088884866b8236d6e6a11a3b005f72b108385027a005c2",
+      "bytes": 3262,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/estimate_final519_load20.cpython-314.pyc",
+      "sha256": "553333eb06cb9220640b060a09b698f515748aa83d1b3327eb1f3756810bda6d",
+      "bytes": 16010,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/final_timing.cpython-314.pyc",
+      "sha256": "2dd5c9430dca4dea10941f9dee37227946f4832aaa29bf2c8df2b9820e92a440",
+      "bytes": 23558,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/final_timing_user_override.cpython-314.pyc",
+      "sha256": "089a3ed83c44bb8fbf4d89c27a5be8d22ac75d62040d1b9261af8dc02f781837",
+      "bytes": 9572,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/freeze_chess519_interfacefix.cpython-314.pyc",
+      "sha256": "2250ea084d353b0774051ec3450ae7b29103db58e8c9f7758c037f61832b1a78",
+      "bytes": 7102,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/generate_source_batch.cpython-314.pyc",
+      "sha256": "491948840edd07d092aa2160db5c30fb8f6d0ada7729fb3224dc97eb2950ed73",
+      "bytes": 4814,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/harden_prismatic_param_keys.cpython-314.pyc",
+      "sha256": "b7f0e4705e151178988a1ec35998df4a5ff272848ef662c0aa379b7e86ec69e0",
+      "bytes": 10273,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_batch496_private_storage.cpython-314.pyc",
+      "sha256": "d1f55e07a9da24a20710f8f95464856ccb58e09b48de53f42c684d10362340c8",
+      "bytes": 20183,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_card_chain_shared.cpython-314.pyc",
+      "sha256": "52c8ae7712890d31675bcb8232b8d018d77cdb9646a29016504c38a271be6816",
+      "bytes": 10128,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_card_counts_shared.cpython-314.pyc",
+      "sha256": "4e068f69f0113620f3a74b715be0ebac07dce8be56477695cbbd1263e1ceec57",
+      "bytes": 9053,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_chess_capture_alias.cpython-314.pyc",
+      "sha256": "2eecb2f63fb05bd23503384b8427a9ce106f6f4b96a51b719c4d2c92ba15b11a",
+      "bytes": 7137,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_ice_lethal.cpython-314.pyc",
+      "sha256": "0bcfc50df83a4f9fe14529051ca3ec659b8acadfa3a6b84e8dd43c8c42c674a6",
+      "bytes": 6635,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_inventory_iteration.cpython-314.pyc",
+      "sha256": "8bad88ab56f558847bea073aeff1d913ad0a5b3acd2d7e5faa5d83f873563c37",
+      "bytes": 10191,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_lovers_shared.cpython-314.pyc",
+      "sha256": "a512e37f5316e1a10925d726c885c1bf42b9a76854241408113131bd4ae80143",
+      "bytes": 12395,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_planning_policy_cache.cpython-314.pyc",
+      "sha256": "8cd92103a0b5bd2cc570507f338a5dc81ec338a8e06cc02a604f05af504f92a4",
+      "bytes": 6973,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_rainbow_source.cpython-314.pyc",
+      "sha256": "2a01d89ab50bd061ca07001a5f2957b329675d7e8ac35f297fef78fc641c93d4",
+      "bytes": 13120,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_scalar_refunds.cpython-314.pyc",
+      "sha256": "adde91eff4db49248acedb6b2408300bb64dfd8702f46d86d7bb0f049ffe7609",
+      "bytes": 20418,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_tesla_source.cpython-314.pyc",
+      "sha256": "290396f3cce7d35842263281ff24713ff33308afc134745b7396c62d7df3994d",
+      "bytes": 13025,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_thor_source.cpython-314.pyc",
+      "sha256": "638ce5371589610768853b17772ad435db23c2ddb93c976fcfab6b334ff370e8",
+      "bytes": 18963,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_ukulele_loop.cpython-314.pyc",
+      "sha256": "c7cda4dfa34aa239e9937b33461947e12916f24c905df3831493278f6a131226",
+      "bytes": 7474,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/integrate_ultima_snapshot.cpython-314.pyc",
+      "sha256": "57c34df0594f2f4eae27b8bbaf67659f86032d4a51a03685154e12aeb9b7b062",
+      "bytes": 10954,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/prepare_private_consumers_jobs.cpython-314.pyc",
+      "sha256": "5a18157025749629b274d496e82bc00a05d102d616f2b79aae0e8293f5ac60d1",
+      "bytes": 6549,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/prepare_source_batch_jobs.cpython-314.pyc",
+      "sha256": "88425b784908e6fc0d7d59950a3e12623d25169c508e8ce54268c1589837b139",
+      "bytes": 9693,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/repair_effect_fragment_capacity_identity.cpython-314.pyc",
+      "sha256": "c5ff31dd867ca559549bbcb9e887a3c969365f7c49be40ce3447945526ad6896",
+      "bytes": 7112,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/resume_batch496_after_collected_fixes.cpython-314.pyc",
+      "sha256": "2e074a4b2daa3c55b02c3a860db0e8b982f7099ae05d584d6549f7caf1780b93",
+      "bytes": 5950,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/resume_thor_source_commit.cpython-314.pyc",
+      "sha256": "b45880536a3db4c1ea3aa566a62e58bf50b95eb9ea71bb4c6413dbe184bd9416",
+      "bytes": 6595,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/review492_incremental.cpython-314.pyc",
+      "sha256": "9d057d5b187ea48fba43bd53c12173512a47db71d0d2ed890f35541c341573d6",
+      "bytes": 6855,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/review_batch496_native.cpython-314.pyc",
+      "sha256": "3df6ce9226847297b3953c78b014d4f48b56a6ead29c896214d99a891abdef6b",
+      "bytes": 11589,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/review_remaining_callback_symbols.cpython-314.pyc",
+      "sha256": "f92b71f033a11372ac3fd937dd497ce1b7db3271bc25abc919589b9bcd1eccb7",
+      "bytes": 6602,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/run_batch496_validation.cpython-314.pyc",
+      "sha256": "f9db4cfac6623cd8a627658d3c04083c3e69b23016394f252d1e19bced712645",
+      "bytes": 8272,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/run_final519_validation.cpython-314.pyc",
+      "sha256": "5600c9fdbdc52b4c70185a3ffe2b00a38901fb6353923e74eb746988dcf0a006",
+      "bytes": 36629,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/source_contract_tools.cpython-314.pyc",
+      "sha256": "7b3e91c51bbb601402c89ba096b9255fb6fd852b283b311d6ba6281389f2e6ea",
+      "bytes": 9218,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "output/_v1110/static_v1/wave2/__pycache__/test_build_static_final_text.cpython-314.pyc",
+      "sha256": "018f036ca706744c9eaf8a7b47fbbaf927325699b99b81fbca962e9176bad4b1",
+      "bytes": 20019,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/build_native_runtime.cpython-314.pyc",
+      "sha256": "ff71be287d91fe2031fcc21c3976466ed7cc1506f2d866b762670b8f1b39f1a9",
+      "bytes": 35653,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/native_stage0_oracle.cpython-314.pyc",
+      "sha256": "caf689ccb53b05620502a825ea97ad91a3ba62b82c9c0518eaadb30f02beb0b8",
+      "bytes": 36992,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/prepare_native_stage0.cpython-314.pyc",
+      "sha256": "639d3b839945ea752dfc08a01e5141609c87cac8ae9542604d277dfa7ca03673",
+      "bytes": 33603,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/run_native_stage0.cpython-314.pyc",
+      "sha256": "834d0650385e656b958641eca49f2ff3f43a65519e17b9893589b5e512dd9f8c",
+      "bytes": 55632,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/stage0_benchmark.cpython-314.pyc",
+      "sha256": "cd25a88e7eb9713e43097bc5c2928b4fdc8451467ee74d51a84309e58a5c2b82",
+      "bytes": 79245,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/stage0_benchmark_longcall.cpython-314.pyc",
+      "sha256": "12a905548411b496c3d80aac9840af64173d50e1faa08ec0bb07634334ec11e4",
+      "bytes": 69922,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/stage0_collect_statistics.cpython-314.pyc",
+      "sha256": "097a8aab4e039ad764c0d454758a8e6308ca78467ea4a62d6bc0b4537e5eb47e",
+      "bytes": 96180,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/stage0_des_benchmark.cpython-314.pyc",
+      "sha256": "16a86e1c659cb45367ad1064beb66b5ea5b8a7cacdd67ae274c3192435b9176c",
+      "bytes": 75834,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/stage0_statistics.cpython-314.pyc",
+      "sha256": "5280dcc60c069257c157736b9f6c3183770c050a85d26f29766db52120c73b3e",
+      "bytes": 40203,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/stage0_telemetry.cpython-314.pyc",
+      "sha256": "f1e510065641f6d2dfe275281701041097232ceebe8c34b2cff3f65aba64de50",
+      "bytes": 34108,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/static_assembly_observer_variants.cpython-314.pyc",
+      "sha256": "ccd007149ed2fb1b19499171881eecaf58f0276e9a03499aafb6642d069d6940",
+      "bytes": 8202,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/verify_oracle.cpython-314.pyc",
+      "sha256": "48abb053dcacb936ff6c082c403d9b931afac291a5b8839f5bfd858b9cfad076",
+      "bytes": 109601,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/__pycache__/_cpp_verify_events.cpython-314.pyc",
+      "sha256": "7551ccbd67113105e561b8348b81dfcae027285d6b05d1f641cee469137a46e4",
+      "bytes": 196885,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_cpp_verify_assembly.cpython-314.pyc",
+      "sha256": "7803fe4920925115326db6388f666fc624af29e170ae1a80a38c9bdd91670f29",
+      "bytes": 64393,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_cpp_verify_directed_effects.cpython-314.pyc",
+      "sha256": "91e93a7a53e7d6b7e56dd3b06c17c343859091807a3d6de7b1f7400e201e4078",
+      "bytes": 17174,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_cpp_verify_observer_variant.cpython-314.pyc",
+      "sha256": "b97e82f9423db1259a4a1342b80577dbcc016daa44aaff07617170416a8bd996",
+      "bytes": 21559,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_stage0_benchmark.cpython-314.pyc",
+      "sha256": "79cc3a161a4d74e5d4e13b5c61dc2e031dc89bf438bce918dc66de1aac9ff2d1",
+      "bytes": 28979,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_stage0_benchmark_longcall.cpython-314.pyc",
+      "sha256": "c0f4ac10b32fac78767d136de47b3c10675fbc2539a19c6e3bf39ee428ab6578",
+      "bytes": 33448,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_stage0_collect_statistics.cpython-314.pyc",
+      "sha256": "a31239d0a3dd920085192b0726c4dcba01ca1adc177930c068a508758576f604",
+      "bytes": 30059,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_stage0_des_benchmark.cpython-314.pyc",
+      "sha256": "a004ffc72fb714abb876d52e3bb99d550f0660f9ab3b39142932b6523c1fd454",
+      "bytes": 27340,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_stage0_statistics.cpython-314.pyc",
+      "sha256": "3174819e54f5ea279a8b9d00ca454374b2e6891dcf5742aeba165ac99eef8c17",
+      "bytes": 22977,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_stage0_telemetry.cpython-314.pyc",
+      "sha256": "bcd4df2f6651d3025ec15f009d88c88c1042a198c28246bec7b22433c75785ac",
+      "bytes": 17521,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/tests/__pycache__/test_static_assembly_observer_variants.cpython-314.pyc",
+      "sha256": "4ed14b30ff2e97663dd65f1c07026c8b14631608a3af1efcb8338d63b8cbd484",
+      "bytes": 18102,
+      "reason": "Regenerable Python bytecode;not final191 or policySource",
+      "category": "safe_disposable_cache_files"
+    },
+    {
+      "path": "tools/stage0_transport_statistics_v2.py",
+      "sha256": "de50cdc3548e1a4aec606df9faa9bf4012365ef6aef8f5ce6bb5c688f17fda5e",
+      "bytes": 60213,
+      "category": "legacy_stage0_tool_retirement_candidates",
+      "reason": "Only active caller now imports exact extracted permanent undefined_global_names;legacy statistics CLI retired."
+    }
+  ],
+  "missing_before_cleanup": [],
+  "shared_helper_extraction": {
+    "from": "tools/stage0_transport_statistics_v2.py::undefined_global_names",
+    "to": "tools/python_source_checks.py::undefined_global_names",
+    "function_AST_identical": true,
+    "function_AST_sha256": "195a049619257e0f2744d95882a3694ea391edf59035ec20838fff79c9a75cc8"
+  },
+  "compiled_source_verification": {
+    "count": 191,
+    "before_all_SHA_match": true,
+    "expected_sources": {
+      "native_sim_cpp/stage0/packed_input.hpp": "8808bc7b0b8b45f18f5eae0aca6bd13e95e0ec5036c7ad7543d38b18fe69821d",
+      "native_sim_cpp/stage0/rng.hpp": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834",
+      "native_sim_cpp/static_v1/catalog/catalog.hpp": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1",
+      "native_sim_cpp/static_v1/catalog/signals.hpp": "5f3d09a90b2cce9bff94c5a45f7eef14c71d7564050aca2021b183582547bcaa",
+      "native_sim_cpp/static_v1/generator/activation_animation_atoms.inc": "30cd8ac33d338977e57a840f07f10ac688ab995c48c4d3d2d4b6404f749b78c7",
+      "native_sim_cpp/static_v1/generator/affected_nocache_atoms.inc": "50bb6809f392924d87dc73c7489e929a35a8d73d72b5c024ca911f631a0fd8b5",
+      "native_sim_cpp/static_v1/generator/array_atoms.inc": "27f8ed9f925f8897091fe6e731a898a81dea7818cab6053068de212bb7e4a0ce",
+      "native_sim_cpp/static_v1/generator/array_choice_atoms.inc": "9cebd8f424407324210d068c691c974f3f154f2e3eb1efbcf77060822dd5c2a2",
+      "native_sim_cpp/static_v1/generator/array_element_random_atoms.inc": "54ed3a71d4a597458f5af956636d87356da2783f83fd09730add87dd508f1bf4",
+      "native_sim_cpp/static_v1/generator/array_random_atoms.inc": "1e8cee5aaf29417e956fd438944aa6a8eea9a3385845cfbc20bafb1121ad33d6",
+      "native_sim_cpp/static_v1/generator/artifact_fatigue_atoms.inc": "afa828ef9073fac6cc732175e5a7fe1dacb5d936e47475733a3818c4803ded10",
+      "native_sim_cpp/static_v1/generator/attack_effect_damage_atoms.inc": "c68d1878b2f423f0804c81c24f40761db6965b40921952fedbba265d90b445c4",
+      "native_sim_cpp/static_v1/generator/bag_null_truth_atoms.inc": "2de3c10a37b48223b9032321d71fbc4bd623e0518ebe2419bca7caee54637818",
+      "native_sim_cpp/static_v1/generator/bag_stones_atoms.inc": "b4d750fb3f83a4a0e8f3cf729c5aae0c3b3cfc6e1ea39ab2e01020561ee9adef",
+      "native_sim_cpp/static_v1/generator/behavior_atoms.inc": "70a95e6651876f010b215c46bdc874001f02614db35c19d80c175031e0f39a55",
+      "native_sim_cpp/static_v1/generator/bewitchment_atoms.inc": "5b7246312e2b9d7e1d7a67af4cb494b83e5a5cab175363b22740f445041f5031",
+      "native_sim_cpp/static_v1/generator/bewitchment_ref.hpp": "f51924fb40cf569cb0e42ee4b1cdfe5c38bce2ccfe4f693ec27b7aed275f60c6",
+      "native_sim_cpp/static_v1/generator/blinding_idle_atoms.inc": "d84c84041f043a8fc417cc310ad8e41784464cab8bfb31313278697da51b2f23",
+      "native_sim_cpp/static_v1/generator/bomb_stack_atoms.inc": "50159f223086171eb61d8a6831bc36e74d50ec5801c77fe18885be614b76a1ba",
+      "native_sim_cpp/static_v1/generator/buff_fraction_atoms.inc": "c4d7dcec24703f89524ba8846ec62fd35c26e49462cf88185fa692c522a45e41",
+      "native_sim_cpp/static_v1/generator/card_chain_atoms.inc": "10aba5e04c83ae862b7ae1da88badc93e0a1b9681a13d4425631eb022fc4c6cc",
+      "native_sim_cpp/static_v1/generator/card_chain_types.hpp": "b4f83e521dfba0a9c89abca6b042c9e99d7502a77842187f638370790f510a50",
+      "native_sim_cpp/static_v1/generator/card_counts_atoms.inc": "ad07468bd4971fc2a3348e6fb3013d8b5866a2e008c55c237ab3569f3ff6cd24",
+      "native_sim_cpp/static_v1/generator/card_counts_types.hpp": "6e69ad5139ddf216a0d34dcfc9506f55374d029d2dfff2f59895864d4d0a7729",
+      "native_sim_cpp/static_v1/generator/chainsaw_fraction_atoms.inc": "a13835f343ddd81a6766f27cb07d105a7efb2e99175654f0d12ad4fc7e62ff1a",
+      "native_sim_cpp/static_v1/generator/chance_additive_atoms.inc": "978c872cbfdf906584261392316630352f9f43d35f308c8f476bfe2e29fdf2de",
+      "native_sim_cpp/static_v1/generator/chance_bonus_atoms.inc": "a12d63c34cfaa15c19c94cebddbbd43a2153b8b473f21816c0a8296a000e4d10",
+      "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713",
+      "native_sim_cpp/static_v1/generator/character_extra_atoms.inc": "f5ce644fd22944d765a229a88c3deba64688326b3a11d0e86b7708cb5c6b324b",
+      "native_sim_cpp/static_v1/generator/character_invulnerability_atoms.inc": "ca4bf092e49402edc63a288b131a7508e4d9c2b355fd0f618d9713775adc1c92",
+      "native_sim_cpp/static_v1/generator/character_modifier_atoms.inc": "a1050aaae57120929f1e893e55680ab958682773ee8ef928537e30a3375ae96b",
+      "native_sim_cpp/static_v1/generator/character_reincarnate_atoms.inc": "370b9f9c4768d045226c6a724abda2e7e7feff4c62d1439030ac444acb8faf09",
+      "native_sim_cpp/static_v1/generator/character_scalar_atoms.inc": "b71223ca45f192c8af69c2a7f4f3794e81add079324d68e9509f44f0adcecc31",
+      "native_sim_cpp/static_v1/generator/character_stun_atoms.inc": "fe252e76f0d16dbf7d5a29a692ddae427937f9119a214231df712b9bfa6c3890",
+      "native_sim_cpp/static_v1/generator/character_tail_atoms.inc": "d5e1fe06d4884bee0d63b288cea48a4db42f975288488be08244731117f78f22",
+      "native_sim_cpp/static_v1/generator/charge_atoms.inc": "d6f9e84b3c3d8fc0382db8d6ab59e61dde401765373eb80d20d5557752d0493b",
+      "native_sim_cpp/static_v1/generator/charge_ref.hpp": "f80c4a73a14055b7d6a245895d185265ff44c4e51737e31be11eeb1c0e597982",
+      "native_sim_cpp/static_v1/generator/chess_cells_atoms.inc": "610edf1dd0f51a9c4e5ae8f3da925554b4712d9af2c3c58129d2cf2373774803",
+      "native_sim_cpp/static_v1/generator/chess_cells_types.hpp": "5512c6ec7d4483ceeca10422236f7a28cb9d83a5d5ce60b5ebafc4b2f0a926d6",
+      "native_sim_cpp/static_v1/generator/chess_protocol_atoms.inc": "391e5739e2c828e99525e38e17ef005aa85b43510471a9e654e5c82fe387944f",
+      "native_sim_cpp/static_v1/generator/chess_protocol_types.hpp": "f5a816cfbedba6d89a99481bcaf1cf34cd596a2f5381ff0b788332560f8710c5",
+      "native_sim_cpp/static_v1/generator/chess_spatial_atoms.inc": "5aa4ed2ece382a347e691bcecd35efb7d585469182870343ee5056beadb08e8b",
+      "native_sim_cpp/static_v1/generator/class_item_atoms.inc": "c816bf43a49634e928b6745bfcb0063661630fd12401eb1f8402e769e216ea90",
+      "native_sim_cpp/static_v1/generator/combat_scalar_atoms.inc": "81b70e04e0bc4146ac92d5bd5a1b621c83c05f9cd408b29bfaea5ff0e0232c33",
+      "native_sim_cpp/static_v1/generator/combat_service_atoms.inc": "bc8a3c350c45bb0512e0b7353dbaa9c91220be54f876c7b6c60f730fca915a53",
+      "native_sim_cpp/static_v1/generator/combat_service_ref.hpp": "95ce1250650e9fa95d9fddcc1f3c3c3ff49ed8d0a02c3eed2871c945816e5a44",
+      "native_sim_cpp/static_v1/generator/combat_tail_atoms.inc": "d305f695a6a8bd0655f3ab2da3153ca322a5b51ebb866e9d04e7f39cf19c2cc4",
+      "native_sim_cpp/static_v1/generator/consume_dispatch_atoms.inc": "8dceeb5cd5b7e3a3d266c920b3f5a9b84c19e0e386db6cbaa9ffe31d5e439f81",
+      "native_sim_cpp/static_v1/generator/context_atoms.inc": "7dfe1cf1b6d4ef0aca171ae1d705c7eca5faa89ea0f64f60898c02c06672f051",
+      "native_sim_cpp/static_v1/generator/context_bool_atoms.inc": "dd96312113a743104769308b86d22397cb1452c2ae4c877de5d94f942597f84e",
+      "native_sim_cpp/static_v1/generator/context_ref.hpp": "bcde98fa79369e6f03ca20bb30ab22bcd8869af8d8b5cf860d9db06fc66383fc",
+      "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc": "1ece097c3d82498114564d21165d4117070dd04e214c8354260df2ff1d5cafd7",
+      "native_sim_cpp/static_v1/generator/core_atoms.inc": "4a70ed3a98d330224fc674c387f9ff44242a5bedc88884eeb2904bdc9beeab71",
+      "native_sim_cpp/static_v1/generator/cupcake_source_atoms.inc": "7d44ffdcafe9414a5e040de1e94b9da5c1e7c5f25f3b3671d7f2648582459ff2",
+      "native_sim_cpp/static_v1/generator/damage_hit_atoms.inc": "fde5b9be00aa78ba3f342b592fdb55fca8a87ac454251874331ae6c2b3d20a55",
+      "native_sim_cpp/static_v1/generator/damage_result_atoms.inc": "6332841838792615ccd8a5f421dc3dec6bf5d79790309b57bf36aca8a2a2bb6e",
+      "native_sim_cpp/static_v1/generator/damage_source_atoms.inc": "56516ed2ba494c2e3627f9c485e5490f99d5890beab28261e7917a6ff2ce644b",
+      "native_sim_cpp/static_v1/generator/dark_lantern_damage_atoms.inc": "b4f7fbb704cfbabbc0dee4a8de300fa5ee57a727e5a734f4b16aeb7279b2562e",
+      "native_sim_cpp/static_v1/generator/descriptor_atoms.inc": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162",
+      "native_sim_cpp/static_v1/generator/descriptor_collection_atoms.inc": "8dfa0c0ae0b51ce039f55b6be163173197d4c39434c0ed2ccbd2f3b59b5c79c3",
+      "native_sim_cpp/static_v1/generator/descriptor_collections.hpp": "df0701c31c065ee2f06936cc219621f517ba8e3e25d070c254ffc1ead571d81e",
+      "native_sim_cpp/static_v1/generator/descriptor_inventory_atoms.inc": "944a420f81cda69981747849df8df8676641979f9eda038948292a98087a9866",
+      "native_sim_cpp/static_v1/generator/descriptor_ref.hpp": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32",
+      "native_sim_cpp/static_v1/generator/dict_atoms.inc": "d2526e505453edc6e78cb64ebf53fc859935b549f0d8234d0ded3eb8a8836e27",
+      "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2",
+      "native_sim_cpp/static_v1/generator/effect_damage_atoms.inc": "9e889126b5b248f2227e8975812fd96994a4cf1824133ec2502271e44ee265e5",
+      "native_sim_cpp/static_v1/generator/engineer_box_atoms.inc": "9fcc6ce611a54947a163337597493d1c9453ef069dcb3453117b4988abb22f6a",
+      "native_sim_cpp/static_v1/generator/event_duration_atoms.inc": "11032be6483669460c61838144ac0773ca94133eb283b65046f4d77dec89b361",
+      "native_sim_cpp/static_v1/generator/event_query_atoms.inc": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b",
+      "native_sim_cpp/static_v1/generator/external_activation_callback_atoms.inc": "d04023cefe012baa95258c76224e7ee0476808577309488b69eec22acbc2a674",
+      "native_sim_cpp/static_v1/generator/fatigue_atoms.inc": "73364191ffb39d5a4c20a82968d1eb563e75938a505169a802afc1c54401997d",
+      "native_sim_cpp/static_v1/generator/gem_base.inc": "dc78e4ec744e7a4a6a847ca6ac12286fa9427d5e7a056b9419445ce58a4c8dc7",
+      "native_sim_cpp/static_v1/generator/geometry_query_atoms.inc": "320c49f5ff0a681393e13393810e0dc59649c5edba1f05db6cc2875201fc78aa",
+      "native_sim_cpp/static_v1/generator/host_methods.inc": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd",
+      "native_sim_cpp/static_v1/generator/ice_lethal_atoms.inc": "8411b62b2b59440754b0eee3948c0a39761d78a4ec1aca4168adf648305fa393",
+      "native_sim_cpp/static_v1/generator/inventory_atoms.inc": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9",
+      "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc": "daa4bae463829e741d4bd1a9a8c26dee802e48524c40f83ea7b126caea7abbba",
+      "native_sim_cpp/static_v1/generator/item_array_membership_atoms.inc": "fd61eb94289656e9240950582293b7c48a528a6a11d10b0106873ae89bc0b122",
+      "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc": "d7bde8a7aa6bd6b1ba700af89995e369dce8c74d3ae58c91bf388d546150509b",
+      "native_sim_cpp/static_v1/generator/item_modifier_atoms.inc": "bf4464375218186ac1f4575641b620f560446f9d8087945ca373af5b17270a9e",
+      "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919",
+      "native_sim_cpp/static_v1/generator/item_query_atoms.inc": "60c256f05380b722e1fdc17ae5b4f8fd2f9c6a0968243695998fff7b3e8f313b",
+      "native_sim_cpp/static_v1/generator/item_scalar_more_atoms.inc": "05189b0c1240222e650f83ff1318b68af1f1a19a2ea5de622a758d9c75bdc99a",
+      "native_sim_cpp/static_v1/generator/item_trait_atoms.inc": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47",
+      "native_sim_cpp/static_v1/generator/item_view_concat_atoms.inc": "b6a47b2374d931ffb25fee942186603e0bd481b4a0b6418ecae0222ec53608bd",
+      "native_sim_cpp/static_v1/generator/light_origin_condition_atoms.inc": "99741036b9716e2d144ab856e40d786e7eb9ba9d2d364e94419ba5255ff1ecea",
+      "native_sim_cpp/static_v1/generator/lovers_source_atoms.inc": "bf7d384faad585f276eeaa5699c6b4be33c2c4bde4261b9b9ebfc81d02bb2426",
+      "native_sim_cpp/static_v1/generator/lovers_source_types.hpp": "64d8f9a40712108d60c38b479c7adfa148b3522eb1362842d9671aa2fad48df8",
+      "native_sim_cpp/static_v1/generator/metadata_predicate_atoms.inc": "ef46c81751ad0e966908bd8d8a2470e52495b0c9754f546f85c5879cf8e66065",
+      "native_sim_cpp/static_v1/generator/mr_struggles_atoms.inc": "c81919a0a57642c60b350484ab5f9e7944a8e1999c0fb626c4877959538dfaf5",
+      "native_sim_cpp/static_v1/generator/nullable_i64.hpp": "3a8bf8dbafb71c10c4187090b9040155a70f65b8152650e06c611a235cd6ae4e",
+      "native_sim_cpp/static_v1/generator/origin_atoms.inc": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5",
+      "native_sim_cpp/static_v1/generator/origin_ref.hpp": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641",
+      "native_sim_cpp/static_v1/generator/owned_effect_source_store.hpp": "bd7b905b478e8759157a74ab7ec6146a9fd3a86480baca2d8d9c660f5a0c4b13",
+      "native_sim_cpp/static_v1/generator/param_base_atoms.inc": "d697b1a85753635b26bf6d539a2eb0fd52a0e738224ea3a3795f1e7c19ff835d",
+      "native_sim_cpp/static_v1/generator/particle_draws_atoms.inc": "763f5c589aad076b47281bdaacf3feeef3b783d4f525a8b2476b2bbebf76de09",
+      "native_sim_cpp/static_v1/generator/perpetuum_atoms.inc": "5d1c7b04ba581924694f3c492375a4337823715e49cc5259eea15a04174f37ff",
+      "native_sim_cpp/static_v1/generator/prepare_dispatch_atoms.inc": "89052b06e91dbf21a53e7431cc9384092766c6570ddb377f940244f8558978d5",
+      "native_sim_cpp/static_v1/generator/priority_steal_atoms.inc": "ce5cb1bc75930bae862a45e278a45ccf45434774ab09fb46c73c4e9c606d2be1",
+      "native_sim_cpp/static_v1/generator/random_stack_atoms.inc": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0",
+      "native_sim_cpp/static_v1/generator/random_stacks_atoms.inc": "a5b661319cbb371f2ff74adf5ddb15550664e60c1a77d70c76b6054bcf8274ba",
+      "native_sim_cpp/static_v1/generator/random_stacks_ref.hpp": "660e4a38ebf63e1cb4615050fe745c3a3364802b99b949b7e63f4786c25b3ef7",
+      "native_sim_cpp/static_v1/generator/ranger_extension_atoms.inc": "3095812b262ea878974e629b605223750b2e11a3abcf1db566d18c14d89fa44c",
+      "native_sim_cpp/static_v1/generator/recombobulator_atoms.inc": "7eed6fae7b380fa32c7ec37788906038442882ce1f83617bc10bc3acfe13539e",
+      "native_sim_cpp/static_v1/generator/remove_block_more_atoms.inc": "2958e563e58613f38165fde3822c760a0436c219b09e2e2ae0256b39486dd634",
+      "native_sim_cpp/static_v1/generator/resist_stack_atoms.inc": "3ced1c2e4463e598e3279225955d05be30b8107b5b0800fe49ab3257111d9e13",
+      "native_sim_cpp/static_v1/generator/ring_bridge_atoms.inc": "22698a01337aeb6c6093e7a88abd4dc7a8250aec72efa54a6eaa4b42fd35e5ba",
+      "native_sim_cpp/static_v1/generator/ring_effects.hpp": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1",
+      "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0",
+      "native_sim_cpp/static_v1/generator/ring_param_atoms.inc": "911c27a9f26766655ee80fb8cbd12e514305887957f374a61e7653e5e1bffa42",
+      "native_sim_cpp/static_v1/generator/ring_param_key.hpp": "785e6cb84d549ddc83cc7c4ba17be9a1aff40519c7adc1fcb60bad0f43b50be2",
+      "native_sim_cpp/static_v1/generator/ring_type_table.hpp": "b17ffe41a633771962bb8d34560a40bb8a6433ed01a3af27cce06094173d34d0",
+      "native_sim_cpp/static_v1/generator/rope_ledger_atoms.inc": "697d02e915101678aea38c8c7a504912914adf76e9ac9219b537e784e708f74c",
+      "native_sim_cpp/static_v1/generator/rules.hpp": "392b455e4a7043e54d4a4afd71653ba85d75141c1a339a18c03ca26eb3801992",
+      "native_sim_cpp/static_v1/generator/scalar_common_atoms.inc": "263831fd09c25babcdf8f784af077be3b2b3bf302111246fb6a96e54513b6800",
+      "native_sim_cpp/static_v1/generator/scalar_rules.inc": "4d37c1492e35e0ba838ed8ee145142cefb1061b2dfbbd2fe0ba7f10bee40fa89",
+      "native_sim_cpp/static_v1/generator/scalar_view_atoms.inc": "acc0e50f4e30586630f2e0130b2b465c9b82de55ad2804e6e9285df38716dc8a",
+      "native_sim_cpp/static_v1/generator/scalar_views.hpp": "9932e97fb9d6f09a55ce61a3b9a3fdf21a2994190385544c7e5b3f27432ad76c",
+      "native_sim_cpp/static_v1/generator/self_blind_atoms.inc": "4d95e0f275d9d0ab3551230c58b34b43579744aa748ac9ccb5046ebb2ae2de65",
+      "native_sim_cpp/static_v1/generator/serpent_mana_stack_atoms.inc": "f82d8c531ecf348c5a44561ebe93640f1c2df2750362de7f7a422cbfd8b0dcc0",
+      "native_sim_cpp/static_v1/generator/services_atoms.inc": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c",
+      "native_sim_cpp/static_v1/generator/services_ref.hpp": "063a4584a0e4c14a98cd7f0f34a8eb3bebdaed366ce92f6c2a47a1769f18ecc9",
+      "native_sim_cpp/static_v1/generator/shared_scalar_tail_atoms.inc": "95fad7d429383d730d4480e79124bf12f5726e878ea9af8fcb9867ed41e5b324",
+      "native_sim_cpp/static_v1/generator/source_identifier_atoms.inc": "0765fd6fa05f3afe04e6e78c4c499bc5857858184a7cca4424db990f3988cc7a",
+      "native_sim_cpp/static_v1/generator/source_item_class_atoms.inc": "470194c86e7cb9182406ad04eabf30f8290484d9c4eb9fb21d84a19d83dfcbc5",
+      "native_sim_cpp/static_v1/generator/source_item_classes.hpp": "27b4b20f8dab19d41130ebe05a1a2ee98353aedfa71910fa78d0074e12b49a69",
+      "native_sim_cpp/static_v1/generator/source_origin_atoms.inc": "547116a252b158781ae4afa8151f1d9e7b1146bc3f6f613122de7e6b9c0f9ac5",
+      "native_sim_cpp/static_v1/generator/spike_inventory_atoms.inc": "da8be2e875a746bf69fe04dd6acadba34184c39f19d5195d30e9cdab4659da29",
+      "native_sim_cpp/static_v1/generator/stack_atoms.inc": "f0b5c0c5384f034073b2d306e5196013aef1cc928b1cbf2053fa70b116a7334a",
+      "native_sim_cpp/static_v1/generator/stack_selection_more_atoms.inc": "b084819bf686afd2f8a34ee1596fb8a94777b535ac3a43cf4e795e95c7870a93",
+      "native_sim_cpp/static_v1/generator/stamina_atoms.inc": "5f0e047976640607afb3f8af924c38e6801ac3404757affe4aa91d6273118ea2",
+      "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28",
+      "native_sim_cpp/static_v1/generator/stamina_explicit_atoms.inc": "295e6c48faed0f7fa178289323be06caf3ad1cab0c21365b67c16135bab407a2",
+      "native_sim_cpp/static_v1/generator/stat_display_prefix_atoms.inc": "79de410139a96bb56b96aa742412ecae0617e796e230433401e2c0e2e1dc24d0",
+      "native_sim_cpp/static_v1/generator/steal_buff_atoms.inc": "86fd1ffda1a6c68ec32e7f6bdfec1c41c4e0c0247b123cca3b2822020bca4c79",
+      "native_sim_cpp/static_v1/generator/steal_buff_selected_atoms.inc": "f79a530c351c8deb988d39c6eefeadd903d4ad1e30016b91a13bc99a2747f1fa",
+      "native_sim_cpp/static_v1/generator/steal_stack_atoms.inc": "94ff904f0b7b06acf41fe5fa0e770f1e6b9195aaeb801c97e1d62a67bec7c774",
+      "native_sim_cpp/static_v1/generator/strong_vampiric_source_atoms.inc": "6c00230a25eb3f91ec23d012288a148af58fbe8450d4adb8f7b446ba3efce860",
+      "native_sim_cpp/static_v1/generator/strong_vampiric_source_types.hpp": "43b2216f87788392cc52fa5503a919fdebb9de3d340b8bbbdf536dc3255350ea",
+      "native_sim_cpp/static_v1/generator/sustain_atoms.inc": "b2da7f0d8304e705d022de1c71581c5df98004585ec606aa44e3b4d51df0d910",
+      "native_sim_cpp/static_v1/generator/targeted_scalar_atoms.inc": "e22f8162cff429f233d784b60c95aa2c26e5c6ac55bfc87e379274cf729243fe",
+      "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc": "758af7214aba2bb058529c0d8ee460cb6bd9ca46e7cdefb91c2639e3fdfcda91",
+      "native_sim_cpp/static_v1/generator/thor_source_atoms.inc": "e97b6f6efa59ca23805b8c26e30cd19000fe7623d36601d474434eaebd69445e",
+      "native_sim_cpp/static_v1/generator/thunder_charge_atoms.inc": "1cec20ee88fa8007aa5f5170a9a30130f56684c94867ba30b91651d05e04ff0c",
+      "native_sim_cpp/static_v1/generator/thunder_count_atoms.inc": "d6e372ac9f6edbc28440a14305ad47d86a7033e1533e527485b4a2092ba7690e",
+      "native_sim_cpp/static_v1/generator/type_count_atoms.inc": "07b26bfd17060008b132c7862902056dd4fd138db83dfbef2e56c61234e1df55",
+      "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp": "9f869591f837d0ce8b045bbd3209eaa6df1991549d4e4d4a1e46277a4c964bb3",
+      "native_sim_cpp/static_v1/generator/typed_arrays.hpp": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218",
+      "native_sim_cpp/static_v1/generator/typed_dicts.hpp": "bc9052f7dd049ce8d18abafe0ca5fd4fd9dec62f12671bf6419e022c33a0997f",
+      "native_sim_cpp/static_v1/generator/wand_source_atoms.inc": "e0ef45dc2f1c9f4408fb5fac7d5fc603b0749976bd28f190e5370ec95a7c874c",
+      "native_sim_cpp/static_v1/generator/wand_source_types.hpp": "4dadc160ac7a75a7a633d46a8a4c39ef4ca56493bb7a36e5696fdf416e8175aa",
+      "native_sim_cpp/static_v1/generator/water_event_truth_atoms.inc": "52be76243f3ac54810fc432c04e9c9299c66e2638fb91c4ac25a98cc2bd15cda",
+      "native_sim_cpp/static_v1/kernel_api.cpp": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5",
+      "native_sim_cpp/static_v1/runtime/abi.hpp": "17fb9186e849add3f00b8ac17c7dc93d4c96bdbf5522a130d498dca98df2505e",
+      "native_sim_cpp/static_v1/runtime/active_storage.hpp": "a25c847d9bc04954baff6340b4d6590523c44d13db381d1176455e0a37529c69",
+      "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161",
+      "native_sim_cpp/static_v1/runtime/assembly_observation.hpp": "27b1f31bc936ef32fc107a1fc9c732c6c546e81000baa7773009359152d72b8d",
+      "native_sim_cpp/static_v1/runtime/assembly_schema.hpp": "62b49fb3566f506eb3348fc2eedef4c6fb913f5c8bc198029cca44be9189b020",
+      "native_sim_cpp/static_v1/runtime/battle_state.hpp": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5",
+      "native_sim_cpp/static_v1/runtime/buff_runtime.hpp": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16",
+      "native_sim_cpp/static_v1/runtime/compact_events.hpp": "f45a75e0bdb23ee1e09ead72e3dfecf32e74ba5d8f64dddb34a8e4996c303981",
+      "native_sim_cpp/static_v1/runtime/construction.hpp": "baadd95f798eeb3f4ccdfebc1115dc1e5db29cab623a8b84fa52e4cc7955cdac",
+      "native_sim_cpp/static_v1/runtime/core_frame.inc": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341",
+      "native_sim_cpp/static_v1/runtime/core_lifecycle.inc": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb",
+      "native_sim_cpp/static_v1/runtime/core_runtime.hpp": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab",
+      "native_sim_cpp/static_v1/runtime/damage_runtime.hpp": "941edb8f0710a2bfe59eeaaa52baea20d72cae7df30203da2cc68b27f1abeba4",
+      "native_sim_cpp/static_v1/runtime/debug_events.hpp": "5ab056355e0a835c9779988fe6da30a68eb1fce1a9504b2a0eca23c75fae5561",
+      "native_sim_cpp/static_v1/runtime/dynamic_type_ledger.hpp": "d2b66560d4c56c48df39923ac704fa7c2b3f906703438a19f76b9552b84e35f3",
+      "native_sim_cpp/static_v1/runtime/event_bus.hpp": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616",
+      "native_sim_cpp/static_v1/runtime/event_runtime.hpp": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43",
+      "native_sim_cpp/static_v1/runtime/frame_runtime.hpp": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5",
+      "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp": "7a0a34ca33ad2678f3e145f7ed27e88c579ebf96e33c1b031e0441bff24bbb28",
+      "native_sim_cpp/static_v1/runtime/growing_list.hpp": "59457187f877bca23e99273dc8a45effc65ef404d87a4e00605874508212a375",
+      "native_sim_cpp/static_v1/runtime/input_view.hpp": "eb36f09fc34997975b6e9481f772d73c609999a38f102c5316b43a816b5936b0",
+      "native_sim_cpp/static_v1/runtime/item_array_cache.hpp": "c6221eba8b6b94f135989d6bea5bd831b190ed7ce69bb59124be41718a0201d9",
+      "native_sim_cpp/static_v1/runtime/item_rules.hpp": "3a89a6d5a493dbac871d94cf45983b092b0b17c6559868fde6195e1594c66f10",
+      "native_sim_cpp/static_v1/runtime/kernel_result.hpp": "7f8415f6f46e747166a21804a313b96ed2aea8c0d43e1034d11ff55a45cfbca2",
+      "native_sim_cpp/static_v1/runtime/lifecycle.hpp": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a",
+      "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+      "native_sim_cpp/static_v1/runtime/numeric_value.hpp": "d279c9fc0045c555b9fd7fb5c8293cfbce272b85eb3483e82d71de099dfdc8a0",
+      "native_sim_cpp/static_v1/runtime/observation.hpp": "db9867357bd98b97e3d24db2cb4fb1506c3aa747074412789ebc2904350f4ed4",
+      "native_sim_cpp/static_v1/runtime/param_runtime.hpp": "c7f4b01b1370266538c5b9c1d62e4ad3bec3d7a608229098e15a80edd2adb7be",
+      "native_sim_cpp/static_v1/runtime/particle_draws_runtime.hpp": "b65526e2230229ababc51e8c7ff4b45cd9c1522cc4c7b8194ab05efa12bbb8b7",
+      "native_sim_cpp/static_v1/runtime/ranger_extension_geometry.hpp": "7c640d3dad58dcf1b6fd2b1c1e6a42a53628df8c477ce937c998328acbc4f1f5",
+      "native_sim_cpp/static_v1/runtime/replay_input.hpp": "e9757bd6773c685cbae4730f2672daea05fc679e62e6a3aa8b6e047abb6d2e7d",
+      "native_sim_cpp/static_v1/runtime/rng.hpp": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881",
+      "native_sim_cpp/static_v1/runtime/rule_timers.hpp": "1ba00d9d4a84bb4626bb2547b75a078a697b7d0307d32a036c4eb406aeea4a8d",
+      "native_sim_cpp/static_v1/runtime/startup_runtime.hpp": "f768a2b9f26e6709e80ef0dff6dd7ecd3cf759aea914ded1754de6ef41c9f0f3",
+      "native_sim_cpp/static_v1/runtime/types.hpp": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956",
+      "native_sim_cpp/static_v1/runtime/visual_runtime.hpp": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e",
+      "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+    },
+    "after_all_SHA_match": true
+  },
+  "kept_stage0": [
+    "native_sim_cpp/stage0/packed_input.hpp",
+    "native_sim_cpp/stage0/rng.hpp",
+    "native_sim_cpp/stage0/oracle_snapshot.hpp",
+    "native_sim_cpp/stage0/item_rules.hpp",
+    "native_sim_cpp/stage0/packed_input_tests.cpp",
+    "native_sim_cpp/stage0/rng_finite_tests.cpp",
+    "native_sim_cpp/stage0/rng_tests.cpp",
+    "native_sim_cpp/stage0/README.md"
+  ],
+  "kept_active_tools": [
+    "tools/build_native_runtime.py",
+    "tools/_cpp_verify_events.py",
+    "tools/prepare_native_stage0.py",
+    "tools/native_stage0_oracle.py",
+    "tools/static_assembly_observer_variants.py",
+    "tools/python_source_checks.py",
+    "tools/tests/test_native_stage0.py",
+    "tools/tests/test_cpp_verify_assembly.py"
+  ],
+  "source_only_output_support": {
+    "manifest": "output/_v1110/release_static519/force_add_support.txt",
+    "sha256": "dd4ca66f9ffae4b90c85ae1058b4a3f713eb637742ac988fd6a593bc46d53b30",
+    "count": 30,
+    "paths": [
+      "output/_v1110/check_native_corpus_gate.py",
+      "output/_v1110/compare_native_event_receipts.py",
+      "output/_v1110/damage_domain_prototype.py",
+      "output/_v1110/damage_replay_worker.py",
+      "output/_v1110/damage_state_prototype.py",
+      "output/_v1110/install_ordering_correctness.py",
+      "output/_v1110/measure_damage_independent_pairs.py",
+      "output/_v1110/measurement_platform.py",
+      "output/_v1110/native_build_storage.py",
+      "output/_v1110/native_ring_placement_input.py",
+      "output/_v1110/native_storage_hook/sitecustomize.py",
+      "output/_v1110/prepare_ordering_correctness.py",
+      "output/_v1110/run_native_managed.py",
+      "output/_v1110/static_v1/wave2/build_static_final.py",
+      "output/_v1110/static_v1/wave2/certify_final519_semantics.py",
+      "output/_v1110/static_v1/wave2/check_source_proofs.py",
+      "output/_v1110/static_v1/wave2/estimate_final519_load20.py",
+      "output/_v1110/static_v1/wave2/final_timing.py",
+      "output/_v1110/static_v1/wave2/final_timing_full200.py",
+      "output/_v1110/static_v1/wave2/final_timing_user_override.py",
+      "output/_v1110/static_v1/wave2/finalize_phase1_519_result.py",
+      "output/_v1110/static_v1/wave2/generate_source_batch.py",
+      "output/_v1110/static_v1/wave2/preflight_full_original_inputs.py",
+      "output/_v1110/static_v1/wave2/repair_run948_prepared_identity.py",
+      "output/_v1110/static_v1/wave2/resume_final519_validation.py",
+      "output/_v1110/static_v1/wave2/run_final519_validation.py",
+      "output/_v1110/static_v1/wave2/show_final519_resume_progress.py",
+      "output/_v1110/static_v1/wave2/source_contract_tools.py",
+      "output/_v1110/static_v1/wave2/test_build_static_final_text.py",
+      "output/_v1110/time_damage_domain_mirrored.py"
+    ],
+    "boundary": "Bareclone ordinaryunverified build only;fullPGO/corpus require localdata/runtime/reference/caches."
+  },
+  "protected_evidence_and_assets": [
+    "dist/backpack_battles_sim-0.6.1-cp314-cp314-win_amd64.whl",
+    "backpack_native/libgdcore.dll",
+    "backpack_native/gd_core_runtime.json",
+    "native_sim_cpp/versions/1.1.10",
+    "output/_v1110/static_v1/wave2/artifacts/final519_pgo",
+    "output/_v1110/static_v1/wave2/artifacts/final519_pgo_attempt2",
+    "output/_v1110/static_v1/wave2/artifacts/final519_validation_1",
+    "output/_v1110/static_v1/wave2/artifacts/final519_validation_resume1",
+    "output/_v1110/static_v1/wave2/artifacts/timing_final519",
+    "output/_v1110/static_v1/wave2/artifacts/final519_load20"
+  ],
+  "input_roots_keep": {
+    "cases_json": [
+      "output/_v1110/native_host_phases_observed_base_last_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_0_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_1_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_2_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_3_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_4_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_5_cpp/fixtures.json",
+      "output/_v1110/native_host_phases_reuse_6_cpp/fixtures.json",
+      "output/_v1110/native_host_rng_phases_new_expand_cpp/fixtures.json",
+      "output/_v1110/native_hot_verify_host_phases_observed_base_current/fixtures.json"
+    ],
+    "fights_root": [
+      "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\run948_prepared_identity_repair\\fights",
+      "output/_v1110/native_host_phases_observed_base_last_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_0_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_1_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_2_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_3_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_4_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_5_cpp/fights",
+      "output/_v1110/native_host_phases_reuse_6_cpp/fights",
+      "output/_v1110/native_host_rng_phases_new_expand_cpp/fights",
+      "output/_v1110/native_hot_verify_host_phases_observed_base_current/fights"
+    ],
+    "align_root": [
+      "output/_v1110/native_host_phases_observed_base_last_cpp/align",
+      "output/_v1110/native_host_phases_reuse_0_cpp/align",
+      "output/_v1110/native_host_phases_reuse_1_cpp/align",
+      "output/_v1110/native_host_phases_reuse_2_cpp/align",
+      "output/_v1110/native_host_phases_reuse_3_cpp/align",
+      "output/_v1110/native_host_phases_reuse_4_cpp/align",
+      "output/_v1110/native_host_phases_reuse_5_cpp/align",
+      "output/_v1110/native_host_phases_reuse_6_cpp/align",
+      "output/_v1110/native_host_rng_phases_new_expand_cpp/align",
+      "output/_v1110/native_hot_verify_host_phases_observed_base_current/align"
+    ],
+    "original_dir": [
+      "output/_v1110/native_corpus/expand",
+      "output/_v1110/native_host_observed_base/base",
+      "output/_v1110/native_host_observed_expand/expand",
+      "output/_v1110/native_shipping_base_pilot/base",
+      "output/_v1110/native_shipping_base_tail/base",
+      "output/_v1110/native_shipping_expand_live/expand",
+      "output/_v1110/native_shipping_r18",
+      "output/_v1110/native_shipping_round_reference",
+      "output/_v1110/native_winner_retry"
+    ]
+  },
+  "tests_pending": false,
+  "pure_tests": {
+    "modules": [
+      "tools.tests.test_bench_native_corpus",
+      "tools.tests.test_cpp_verify_assembly",
+      "tools.tests.test_cpp_verify_directed_affected",
+      "tools.tests.test_cpp_verify_directed_effects",
+      "tools.tests.test_cpp_verify_observer_variant",
+      "tools.tests.test_static_assembly_observer_variants",
+      "tools.tests.test_native_stage0",
+      "tools.tests.test_native_default_runtime",
+      "tools.tests.test_native_regeneration"
+    ],
+    "testsRun": 84,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "successful": false,
+    "native_DLL_and_subprocess_blocked": true,
+    "raw_output": "test_AA_envelope_can_block_positive_point_without_discarding_it (tools.tests.test_bench_native_corpus.CorpusPairTests.test_AA_envelope_can_block_positive_point_without_discarding_it) ... ok\ntest_AA_failure_retains_AB_no_point_subtraction (tools.tests.test_bench_native_corpus.CorpusPairTests.test_AA_failure_retains_AB_no_point_subtraction) ... ok\ntest_Tier2_two_sessions_and_original_calibration_criteria (tools.tests.test_bench_native_corpus.CorpusPairTests.test_Tier2_two_sessions_and_original_calibration_criteria) ... ok\ntest_gate_never_promotes_incomplete_Phase1 (tools.tests.test_bench_native_corpus.CorpusPairTests.test_gate_never_promotes_incomplete_Phase1) ... ok\ntest_group_normalization_and_smallN_CI_coverage (tools.tests.test_bench_native_corpus.CorpusPairTests.test_group_normalization_and_smallN_CI_coverage) ... ok\ntest_no_reduced_or_changed_protocol_is_admitted (tools.tests.test_bench_native_corpus.CorpusPairTests.test_no_reduced_or_changed_protocol_is_admitted) ... ok\ntest_pairs_spec_only_reads_and_does_not_start_a_worker (tools.tests.test_bench_native_corpus.CorpusPairTests.test_pairs_spec_only_reads_and_does_not_start_a_worker) ... ok\ntest_raw_arm_and_group_extremes_are_separate (tools.tests.test_bench_native_corpus.CorpusPairTests.test_raw_arm_and_group_extremes_are_separate) ... ok\ntest_retired_accounting_is_constant_and_pid_reuse_is_allowed (tools.tests.test_bench_native_corpus.CorpusPairTests.test_retired_accounting_is_constant_and_pid_reuse_is_allowed) ... ok\ntest_runner_roundtrip_counts_keeps_AA_AB_and_refuses_replay_PURE (tools.tests.test_bench_native_corpus.CorpusPairTests.test_runner_roundtrip_counts_keeps_AA_AB_and_refuses_replay_PURE) ... ok\ntest_source_pair_cost_cancels_log_drift_with_irregular_midpoints (tools.tests.test_bench_native_corpus.CorpusPairTests.test_source_pair_cost_cancels_log_drift_with_irregular_midpoints) ... ok\ntest_three_and_six_creation_orders_balance_positions (tools.tests.test_bench_native_corpus.CorpusPairTests.test_three_and_six_creation_orders_balance_positions) ... ok\ntest_unmanaged_timing_is_rejected_before_native_work (tools.tests.test_bench_native_corpus.CorpusPairTests.test_unmanaged_timing_is_rejected_before_native_work) ... ok\ntest_unresolved_clock_is_not_epsilon_repaired_or_sample_dropped (tools.tests.test_bench_native_corpus.CorpusPairTests.test_unresolved_clock_is_not_epsilon_repaired_or_sample_dropped) ... ok\ntest_whole200_schedule_balance_and_capacity (tools.tests.test_bench_native_corpus.CorpusPairTests.test_whole200_schedule_balance_and_capacity) ... ok\ntest_actual_inputs_and_published_certificate_are_rechecked (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_actual_inputs_and_published_certificate_are_rechecked) ... ok\ntest_additional_prior_whitelist_stamp_is_fingerprinted (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_additional_prior_whitelist_stamp_is_fingerprinted) ... ok\ntest_both_exact_prior_namespaces_reuse_and_selected_corruption_fails (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_both_exact_prior_namespaces_reuse_and_selected_corruption_fails) ... ok\ntest_container_subclasses_keep_original_strict_type_differences (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_container_subclasses_keep_original_strict_type_differences) ... ok\ntest_corrupt_existing_record_never_falls_back_to_native (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_corrupt_existing_record_never_falls_back_to_native) ... ok\ntest_exact_prior_comparison_is_reused_without_rewriting_or_native (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_exact_prior_comparison_is_reused_without_rewriting_or_native) ... ok\ntest_fixed_abi_equal_fast_path_and_original_difference_paths (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_fixed_abi_equal_fast_path_and_original_difference_paths) ... ok\ntest_hashes_witness_and_status_fail_closed (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_hashes_witness_and_status_fail_closed) ... ok\ntest_identity_dimensions_invalidate_and_case_name_alone_is_insufficient (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_identity_dimensions_invalidate_and_case_name_alone_is_insufficient) ... ok\ntest_immutable_legacy_import_uses_reference_not_old_candidate (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_immutable_legacy_import_uses_reference_not_old_candidate) ... ok\ntest_import_index_pins_complete_receipt_inventory (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_import_index_pins_complete_receipt_inventory) ... ok\ntest_local_reuse_hit_import_and_new_preserve_checks (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_local_reuse_hit_import_and_new_preserve_checks) ... ok\ntest_prior_comparison_compatibility_has_no_wildcard_dimensions (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_prior_comparison_compatibility_has_no_wildcard_dimensions) ... ok\ntest_prior_whitelist_values_change_identity_and_deny_inherited_compatibility (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_prior_whitelist_values_change_identity_and_deny_inherited_compatibility) ... ok\ntest_roundtrip_and_candidate_is_always_compared (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_roundtrip_and_candidate_is_always_compared) ... ok\ntest_strict_cache_json_and_comparison_identity (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_strict_cache_json_and_comparison_identity) ... ok\ntest_build_record_is_identity_only_and_must_match (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_build_record_is_identity_only_and_must_match) ... ok\ntest_disabled_path_never_calls_new_api_and_old_producers_unchanged (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_disabled_path_never_calls_new_api_and_old_producers_unchanged) ... ok\ntest_duplicates_status_mask_missing_phase_fail_closed (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_duplicates_status_mask_missing_phase_fail_closed) ... ok\ntest_gzip_is_durable_exclusive_and_not_embedded (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_gzip_is_durable_exclusive_and_not_embedded) ... ok\ntest_no_undefined_globals (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_no_undefined_globals) ... ok\ntest_reference_requires_result_events_and_old_phases (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_reference_requires_result_events_and_old_phases) ... ok\ntest_sort_preserves_complete_words_and_identities (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_sort_preserves_complete_words_and_identities) ... ok\ntest_partial_duplicate_order_and_empty_prefix_remain_valid (tools.tests.test_cpp_verify_assembly.DirectedStorageOrderTests.test_partial_duplicate_order_and_empty_prefix_remain_valid) ... ok\ntest_storage_edit_preserves_identity_order_and_other_side (tools.tests.test_cpp_verify_assembly.DirectedStorageOrderTests.test_storage_edit_preserves_identity_order_and_other_side) ... ok\ntest_all_selectors_use_pre_override_pack_snapshot (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_all_selectors_use_pre_override_pack_snapshot) ... ok\ntest_empty_span_and_geometry_selector_independent_meaning (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_empty_span_and_geometry_selector_independent_meaning) ... ok\ntest_existing_selector_free_handles_without_affected_fields_still_work (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_existing_selector_free_handles_without_affected_fields_still_work) ... ok\ntest_no_override_or_old_scalar_path_default_producer_and_reader_unchanged (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_no_override_or_old_scalar_path_default_producer_and_reader_unchanged) ... ok\ntest_only_two_physical_fields_change_and_same_side_source_stays_original (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_only_two_physical_fields_change_and_same_side_source_stays_original) ... ok\ntest_selector_pair_kind_type_range_and_unknown_fields_rejected (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_selector_pair_kind_type_range_and_unknown_fields_rejected) ... ok\ntest_apply_override_writes_real_count_and_saved_then_placement_payload_only (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_apply_override_writes_real_count_and_saved_then_placement_payload_only) ... ok\ntest_bad_descriptor_type_missing_field_and_wrong_offsets_reject (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_bad_descriptor_type_missing_field_and_wrong_offsets_reject) ... ok\ntest_canonical_and_legacy_produce_equivalent_actual_abi_bytes (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_canonical_and_legacy_produce_equivalent_actual_abi_bytes) ... ok\ntest_count_0_to_8_and_signed16_alias_accept_but_bad_counts_reject (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_count_0_to_8_and_signed16_alias_accept_but_bad_counts_reject) ... ok\ntest_existing_effect_schema_capacity_and_signed16_guards_remain (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_existing_effect_schema_capacity_and_signed16_guards_remain) ... ok\ntest_legacy_array_second_retrieval_persists_and_ignores_dynamic_attribute (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_legacy_array_second_retrieval_persists_and_ignores_dynamic_attribute) ... ok\ntest_all_three_reference_calls_forward_same_explicit_selection (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_all_three_reference_calls_forward_same_explicit_selection) ... ok\ntest_cli_errors_stop_before_native_or_run_entry (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_cli_errors_stop_before_native_or_run_entry) ... ok\ntest_critical_new_build_record_tampering_and_ambiguity_reject (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_critical_new_build_record_tampering_and_ambiguity_reject) ... ok\ntest_default_reader_and_strict_reference_equal_before_snapshot (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_default_reader_and_strict_reference_equal_before_snapshot) ... FAIL\ntest_old_cache_binding_is_identical_and_new_namespace_is_distinct (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_old_cache_binding_is_identical_and_new_namespace_is_distinct) ... ok\ntest_real_new_build_authentication_is_only_identity_not_semantics (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_real_new_build_authentication_is_only_identity_not_semantics) ... ok\ntest_real_variant_source_file_tampering_rejects_without_loading (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_real_variant_source_file_tampering_rejects_without_loading) ... ok\ntest_unknown_selectors_and_old_dll_bag_label_reject (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_unknown_selectors_and_old_dll_bag_label_reject) ... ok\ntest_default_is_exact_old_single_header_identity (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_default_is_exact_old_single_header_identity) ... ok\ntest_each_guard_failure_takes_unchanged_strict_callsite (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_each_guard_failure_takes_unchanged_strict_callsite) ... ok\ntest_file_tamper_or_missing_does_not_fallback (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_file_tamper_or_missing_does_not_fallback) ... ok\ntest_names_and_paths_fail_before_any_file_read (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_names_and_paths_fail_before_any_file_read) ... ok\ntest_old_header_schema_and_no_coercion_are_pinned (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_old_header_schema_and_no_coercion_are_pinned) ... ok\ntest_variant_composite_pins_header_and_auxiliary_independently (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_variant_composite_pins_header_and_auxiliary_independently) ... ok\ntest_variant_exact_two_hunks_and_old_generic_array_unchanged (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_variant_exact_two_hunks_and_old_generic_array_unchanged) ... ok\ntest_duplicate_activation_indices_are_rejected (tools.tests.test_native_stage0.ProjectionTests.test_duplicate_activation_indices_are_rejected) ... ok\ntest_effect_narrowing_is_rejected (tools.tests.test_native_stage0.ProjectionTests.test_effect_narrowing_is_rejected) ... ok\ntest_float_sign_and_payload_are_retained (tools.tests.test_native_stage0.ProjectionTests.test_float_sign_and_payload_are_retained) ... ok\ntest_gem_truncation_is_rejected (tools.tests.test_native_stage0.ProjectionTests.test_gem_truncation_is_rejected) ... ok\ntest_geometry_narrowing_is_rejected (tools.tests.test_native_stage0.ProjectionTests.test_geometry_narrowing_is_rejected) ... ok\ntest_null_socket_positions_are_preserved (tools.tests.test_native_stage0.ProjectionTests.test_null_socket_positions_are_preserved) ... ok\ntest_process_addresses_are_not_input_identity (tools.tests.test_native_stage0.ProjectionTests.test_process_addresses_are_not_input_identity) ... ok\ntest_socket_origin_uses_gem_identity_not_item_identity (tools.tests.test_native_stage0.ProjectionTests.test_socket_origin_uses_gem_identity_not_item_identity) ... ok\ntest_default_reads_adjacent_native_runtime (tools.tests.test_native_default_runtime.NativeDefaultRuntimeTests.test_default_reads_adjacent_native_runtime) ... ok\ntest_explicit_runtime_path_retains_previous_selection (tools.tests.test_native_default_runtime.NativeDefaultRuntimeTests.test_explicit_runtime_path_retains_previous_selection) ... ok\ntest_actual_changed_input_support_generator_and_patch_all_stop (tools.tests.test_native_regeneration.PreflightMutationTests.test_actual_changed_input_support_generator_and_patch_all_stop) ... ok\ntest_context_conflict_does_not_search_a_later_matching_copy (tools.tests.test_native_regeneration.StrictPatchTests.test_context_conflict_does_not_search_a_later_matching_copy) ... ok\ntest_entire_file_replacement_is_rejected (tools.tests.test_native_regeneration.StrictPatchTests.test_entire_file_replacement_is_rejected) ... ok\ntest_new_source_units_cannot_hide_outside_the_manifest (tools.tests.test_native_regeneration.StrictPatchTests.test_new_source_units_cannot_hide_outside_the_manifest) ... ok\ntest_paths_cannot_escape_recipe_root (tools.tests.test_native_regeneration.StrictPatchTests.test_paths_cannot_escape_recipe_root) ... ok\ntest_roundtrip_keeps_mixed_newline_contract_and_final_line (tools.tests.test_native_regeneration.StrictPatchTests.test_roundtrip_keeps_mixed_newline_contract_and_final_line) ... ok\ntest_typed_field_is_rejected_before_an_unrelated_patch_can_reset_it (tools.tests.test_native_regeneration.StrictPatchTests.test_typed_field_is_rejected_before_an_unrelated_patch_can_reset_it) ... ok\n\n======================================================================\nFAIL: test_default_reader_and_strict_reference_equal_before_snapshot (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_default_reader_and_strict_reference_equal_before_snapshot)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\文件资料\\学习\\自动背包AI\\tools\\tests\\test_cpp_verify_observer_variant.py\", line 56, in test_default_reader_and_strict_reference_equal_before_snapshot\n    self.assertEqual(self.V.assembly_reference_identity(self.strict_path),self.before['strict_reference'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'pat[291 chars]6': '2fe9b52633ad7bd7ae6cf537e1c882757e6728d3c[270 chars]alse} != {'pat[291 chars]6': 'a3eaebde3268c02687e2582f32158d906fb60ccee[270 chars]alse}\nDiff is 727 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 84 tests in 20.412s\n\nFAILED (failures=1)\n"
+  },
+  "deletion_counts": {
+    "safe_disposable_cache_files": {
+      "count": 245,
+      "bytes": 8870408
+    },
+    "legacy_stage0_test_retirement_candidates": {
+      "count": 22,
+      "bytes": 232119
+    },
+    "legacy_stage0_cpp_retirement_candidates": {
+      "count": 39,
+      "bytes": 556041
+    },
+    "legacy_stage0_tool_retirement_candidates": {
+      "count": 41,
+      "bytes": 982384
+    }
+  },
+  "modified_or_added_files": [
+    {
+      "path": "tools/python_source_checks.py",
+      "sha256": "7e35268a427e2e82a240c0bcf2db3ba5f8d62586fd7a41f95c39f95d28504a7f"
+    },
+    {
+      "path": "tools/tests/test_cpp_verify_assembly.py",
+      "sha256": "644eded5c9ae8fab983ab76a5d438c4df44acced4d9340d33a34123054b1f128"
+    },
+    {
+      "path": "tools/README.md",
+      "sha256": "807745a80ae79eb5bc34a4340801c79f92159e6c74d5b0bab0b9ac2d81c1289f"
+    },
+    {
+      "path": "docs/native_stage0_preflight.md",
+      "sha256": "436c2807d907da77812b9ee16e1692b651b88addc8e62cb48d9cb97adb380042"
+    },
+    {
+      "path": "native_sim_cpp/stage0/README.md",
+      "sha256": "6f918ffd71f5335dd156393273cd5ffd630eac4ab0afc6275791a9468668bb6b"
+    },
+    {
+      "path": "tools/tests/test_cpp_verify_observer_variant.py",
+      "sha256": "331f524e45917e558c885b3d5ca8d064697492d8d914dcb25d5d4384dc38507f"
+    }
+  ],
+  "release_verifier_readonly_review": {
+    "path": "tools/verify_native_release.py",
+    "sha256": "946249f418bcd513605cb17417496bae58b1e5076364c4a00baabdd9fdbb3565",
+    "scope": "New static_release branch read only;not main executed. Checks portableproof SHA/version/DLL/runtime,191source hashes,allcopiedreceipt bytes+SHA,full2604 semantics andcohortsum. Root performs actualpackage verification. No blocking discrepancy found in this addedsection;doesnot replace original2604receiptreview."
+  },
+  "pure_dependency_checks": {
+    "remaining_tools_and_test_AST_imports_no_retired_modules": true,
+    "permanent_checker_self_undefined_names_empty": true,
+    "permanent_checker_missing_name_fixture_rejected": true,
+    "no_runtime_or_Native_executed": true
+  },
+  "resolution": {
+    "reason": "Historicalstrict observer snapshot pinned wholemutablegate SHA;actual strictrecord and reader unchanged. Compare everyfield exceptgate_sha256 to oldsnapshot,independently hash currentstrictgate;explicit identity equalscurrentdefault. No verifier/oldgate/snapshot/cache changes.",
+    "test": "tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_reader_and_strict_record_survive_gate_metadata_evolution",
+    "updated_test_sha256": "331f524e45917e558c885b3d5ca8d064697492d8d914dcb25d5d4384dc38507f",
+    "first_failure_retained": true,
+    "test_run": {
+      "modules": [
+        "tools.tests.test_bench_native_corpus",
+        "tools.tests.test_cpp_verify_assembly",
+        "tools.tests.test_cpp_verify_directed_affected",
+        "tools.tests.test_cpp_verify_directed_effects",
+        "tools.tests.test_cpp_verify_observer_variant",
+        "tools.tests.test_static_assembly_observer_variants",
+        "tools.tests.test_native_stage0",
+        "tools.tests.test_native_default_runtime",
+        "tools.tests.test_native_regeneration"
+      ],
+      "testsRun": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "successful": true,
+      "native_and_subprocess_blocked": true,
+      "raw_output": "test_AA_envelope_can_block_positive_point_without_discarding_it (tools.tests.test_bench_native_corpus.CorpusPairTests.test_AA_envelope_can_block_positive_point_without_discarding_it) ... ok\ntest_AA_failure_retains_AB_no_point_subtraction (tools.tests.test_bench_native_corpus.CorpusPairTests.test_AA_failure_retains_AB_no_point_subtraction) ... ok\ntest_Tier2_two_sessions_and_original_calibration_criteria (tools.tests.test_bench_native_corpus.CorpusPairTests.test_Tier2_two_sessions_and_original_calibration_criteria) ... ok\ntest_gate_never_promotes_incomplete_Phase1 (tools.tests.test_bench_native_corpus.CorpusPairTests.test_gate_never_promotes_incomplete_Phase1) ... ok\ntest_group_normalization_and_smallN_CI_coverage (tools.tests.test_bench_native_corpus.CorpusPairTests.test_group_normalization_and_smallN_CI_coverage) ... ok\ntest_no_reduced_or_changed_protocol_is_admitted (tools.tests.test_bench_native_corpus.CorpusPairTests.test_no_reduced_or_changed_protocol_is_admitted) ... ok\ntest_pairs_spec_only_reads_and_does_not_start_a_worker (tools.tests.test_bench_native_corpus.CorpusPairTests.test_pairs_spec_only_reads_and_does_not_start_a_worker) ... ok\ntest_raw_arm_and_group_extremes_are_separate (tools.tests.test_bench_native_corpus.CorpusPairTests.test_raw_arm_and_group_extremes_are_separate) ... ok\ntest_retired_accounting_is_constant_and_pid_reuse_is_allowed (tools.tests.test_bench_native_corpus.CorpusPairTests.test_retired_accounting_is_constant_and_pid_reuse_is_allowed) ... ok\ntest_runner_roundtrip_counts_keeps_AA_AB_and_refuses_replay_PURE (tools.tests.test_bench_native_corpus.CorpusPairTests.test_runner_roundtrip_counts_keeps_AA_AB_and_refuses_replay_PURE) ... ok\ntest_source_pair_cost_cancels_log_drift_with_irregular_midpoints (tools.tests.test_bench_native_corpus.CorpusPairTests.test_source_pair_cost_cancels_log_drift_with_irregular_midpoints) ... ok\ntest_three_and_six_creation_orders_balance_positions (tools.tests.test_bench_native_corpus.CorpusPairTests.test_three_and_six_creation_orders_balance_positions) ... ok\ntest_unmanaged_timing_is_rejected_before_native_work (tools.tests.test_bench_native_corpus.CorpusPairTests.test_unmanaged_timing_is_rejected_before_native_work) ... ok\ntest_unresolved_clock_is_not_epsilon_repaired_or_sample_dropped (tools.tests.test_bench_native_corpus.CorpusPairTests.test_unresolved_clock_is_not_epsilon_repaired_or_sample_dropped) ... ok\ntest_whole200_schedule_balance_and_capacity (tools.tests.test_bench_native_corpus.CorpusPairTests.test_whole200_schedule_balance_and_capacity) ... ok\ntest_actual_inputs_and_published_certificate_are_rechecked (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_actual_inputs_and_published_certificate_are_rechecked) ... ok\ntest_additional_prior_whitelist_stamp_is_fingerprinted (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_additional_prior_whitelist_stamp_is_fingerprinted) ... ok\ntest_both_exact_prior_namespaces_reuse_and_selected_corruption_fails (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_both_exact_prior_namespaces_reuse_and_selected_corruption_fails) ... ok\ntest_container_subclasses_keep_original_strict_type_differences (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_container_subclasses_keep_original_strict_type_differences) ... ok\ntest_corrupt_existing_record_never_falls_back_to_native (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_corrupt_existing_record_never_falls_back_to_native) ... ok\ntest_exact_prior_comparison_is_reused_without_rewriting_or_native (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_exact_prior_comparison_is_reused_without_rewriting_or_native) ... ok\ntest_fixed_abi_equal_fast_path_and_original_difference_paths (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_fixed_abi_equal_fast_path_and_original_difference_paths) ... ok\ntest_hashes_witness_and_status_fail_closed (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_hashes_witness_and_status_fail_closed) ... ok\ntest_identity_dimensions_invalidate_and_case_name_alone_is_insufficient (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_identity_dimensions_invalidate_and_case_name_alone_is_insufficient) ... ok\ntest_immutable_legacy_import_uses_reference_not_old_candidate (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_immutable_legacy_import_uses_reference_not_old_candidate) ... ok\ntest_import_index_pins_complete_receipt_inventory (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_import_index_pins_complete_receipt_inventory) ... ok\ntest_local_reuse_hit_import_and_new_preserve_checks (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_local_reuse_hit_import_and_new_preserve_checks) ... ok\ntest_prior_comparison_compatibility_has_no_wildcard_dimensions (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_prior_comparison_compatibility_has_no_wildcard_dimensions) ... ok\ntest_prior_whitelist_values_change_identity_and_deny_inherited_compatibility (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_prior_whitelist_values_change_identity_and_deny_inherited_compatibility) ... ok\ntest_roundtrip_and_candidate_is_always_compared (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_roundtrip_and_candidate_is_always_compared) ... ok\ntest_strict_cache_json_and_comparison_identity (tools.tests.test_cpp_verify_assembly.AssemblyCacheTests.test_strict_cache_json_and_comparison_identity) ... ok\ntest_build_record_is_identity_only_and_must_match (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_build_record_is_identity_only_and_must_match) ... ok\ntest_disabled_path_never_calls_new_api_and_old_producers_unchanged (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_disabled_path_never_calls_new_api_and_old_producers_unchanged) ... ok\ntest_duplicates_status_mask_missing_phase_fail_closed (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_duplicates_status_mask_missing_phase_fail_closed) ... ok\ntest_gzip_is_durable_exclusive_and_not_embedded (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_gzip_is_durable_exclusive_and_not_embedded) ... ok\ntest_no_undefined_globals (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_no_undefined_globals) ... ok\ntest_reference_requires_result_events_and_old_phases (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_reference_requires_result_events_and_old_phases) ... ok\ntest_sort_preserves_complete_words_and_identities (tools.tests.test_cpp_verify_assembly.AssemblyTests.test_sort_preserves_complete_words_and_identities) ... ok\ntest_partial_duplicate_order_and_empty_prefix_remain_valid (tools.tests.test_cpp_verify_assembly.DirectedStorageOrderTests.test_partial_duplicate_order_and_empty_prefix_remain_valid) ... ok\ntest_storage_edit_preserves_identity_order_and_other_side (tools.tests.test_cpp_verify_assembly.DirectedStorageOrderTests.test_storage_edit_preserves_identity_order_and_other_side) ... ok\ntest_all_selectors_use_pre_override_pack_snapshot (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_all_selectors_use_pre_override_pack_snapshot) ... ok\ntest_empty_span_and_geometry_selector_independent_meaning (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_empty_span_and_geometry_selector_independent_meaning) ... ok\ntest_existing_selector_free_handles_without_affected_fields_still_work (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_existing_selector_free_handles_without_affected_fields_still_work) ... ok\ntest_no_override_or_old_scalar_path_default_producer_and_reader_unchanged (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_no_override_or_old_scalar_path_default_producer_and_reader_unchanged) ... ok\ntest_only_two_physical_fields_change_and_same_side_source_stays_original (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_only_two_physical_fields_change_and_same_side_source_stays_original) ... ok\ntest_selector_pair_kind_type_range_and_unknown_fields_rejected (tools.tests.test_cpp_verify_directed_affected.DirectedAffectedTests.test_selector_pair_kind_type_range_and_unknown_fields_rejected) ... ok\ntest_apply_override_writes_real_count_and_saved_then_placement_payload_only (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_apply_override_writes_real_count_and_saved_then_placement_payload_only) ... ok\ntest_bad_descriptor_type_missing_field_and_wrong_offsets_reject (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_bad_descriptor_type_missing_field_and_wrong_offsets_reject) ... ok\ntest_canonical_and_legacy_produce_equivalent_actual_abi_bytes (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_canonical_and_legacy_produce_equivalent_actual_abi_bytes) ... ok\ntest_count_0_to_8_and_signed16_alias_accept_but_bad_counts_reject (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_count_0_to_8_and_signed16_alias_accept_but_bad_counts_reject) ... ok\ntest_existing_effect_schema_capacity_and_signed16_guards_remain (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_existing_effect_schema_capacity_and_signed16_guards_remain) ... ok\ntest_legacy_array_second_retrieval_persists_and_ignores_dynamic_attribute (tools.tests.test_cpp_verify_directed_effects.DirectedEffectsTests.test_legacy_array_second_retrieval_persists_and_ignores_dynamic_attribute) ... ok\ntest_all_three_reference_calls_forward_same_explicit_selection (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_all_three_reference_calls_forward_same_explicit_selection) ... ok\ntest_cli_errors_stop_before_native_or_run_entry (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_cli_errors_stop_before_native_or_run_entry) ... ok\ntest_critical_new_build_record_tampering_and_ambiguity_reject (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_critical_new_build_record_tampering_and_ambiguity_reject) ... ok\ntest_old_cache_binding_is_identical_and_new_namespace_is_distinct (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_old_cache_binding_is_identical_and_new_namespace_is_distinct) ... ok\ntest_reader_and_strict_record_survive_gate_metadata_evolution (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_reader_and_strict_record_survive_gate_metadata_evolution) ... ok\ntest_real_new_build_authentication_is_only_identity_not_semantics (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_real_new_build_authentication_is_only_identity_not_semantics) ... ok\ntest_real_variant_source_file_tampering_rejects_without_loading (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_real_variant_source_file_tampering_rejects_without_loading) ... ok\ntest_unknown_selectors_and_old_dll_bag_label_reject (tools.tests.test_cpp_verify_observer_variant.VerifyObserverVariantTests.test_unknown_selectors_and_old_dll_bag_label_reject) ... ok\ntest_default_is_exact_old_single_header_identity (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_default_is_exact_old_single_header_identity) ... ok\ntest_each_guard_failure_takes_unchanged_strict_callsite (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_each_guard_failure_takes_unchanged_strict_callsite) ... ok\ntest_file_tamper_or_missing_does_not_fallback (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_file_tamper_or_missing_does_not_fallback) ... ok\ntest_names_and_paths_fail_before_any_file_read (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_names_and_paths_fail_before_any_file_read) ... ok\ntest_old_header_schema_and_no_coercion_are_pinned (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_old_header_schema_and_no_coercion_are_pinned) ... ok\ntest_variant_composite_pins_header_and_auxiliary_independently (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_variant_composite_pins_header_and_auxiliary_independently) ... ok\ntest_variant_exact_two_hunks_and_old_generic_array_unchanged (tools.tests.test_static_assembly_observer_variants.ObserverVariantsTests.test_variant_exact_two_hunks_and_old_generic_array_unchanged) ... ok\ntest_duplicate_activation_indices_are_rejected (tools.tests.test_native_stage0.ProjectionTests.test_duplicate_activation_indices_are_rejected) ... ok\ntest_effect_narrowing_is_rejected (tools.tests.test_native_stage0.ProjectionTests.test_effect_narrowing_is_rejected) ... ok\ntest_float_sign_and_payload_are_retained (tools.tests.test_native_stage0.ProjectionTests.test_float_sign_and_payload_are_retained) ... ok\ntest_gem_truncation_is_rejected (tools.tests.test_native_stage0.ProjectionTests.test_gem_truncation_is_rejected) ... ok\ntest_geometry_narrowing_is_rejected (tools.tests.test_native_stage0.ProjectionTests.test_geometry_narrowing_is_rejected) ... ok\ntest_null_socket_positions_are_preserved (tools.tests.test_native_stage0.ProjectionTests.test_null_socket_positions_are_preserved) ... ok\ntest_process_addresses_are_not_input_identity (tools.tests.test_native_stage0.ProjectionTests.test_process_addresses_are_not_input_identity) ... ok\ntest_socket_origin_uses_gem_identity_not_item_identity (tools.tests.test_native_stage0.ProjectionTests.test_socket_origin_uses_gem_identity_not_item_identity) ... ok\ntest_default_reads_adjacent_native_runtime (tools.tests.test_native_default_runtime.NativeDefaultRuntimeTests.test_default_reads_adjacent_native_runtime) ... ok\ntest_explicit_runtime_path_retains_previous_selection (tools.tests.test_native_default_runtime.NativeDefaultRuntimeTests.test_explicit_runtime_path_retains_previous_selection) ... ok\ntest_actual_changed_input_support_generator_and_patch_all_stop (tools.tests.test_native_regeneration.PreflightMutationTests.test_actual_changed_input_support_generator_and_patch_all_stop) ... ok\ntest_context_conflict_does_not_search_a_later_matching_copy (tools.tests.test_native_regeneration.StrictPatchTests.test_context_conflict_does_not_search_a_later_matching_copy) ... ok\ntest_entire_file_replacement_is_rejected (tools.tests.test_native_regeneration.StrictPatchTests.test_entire_file_replacement_is_rejected) ... ok\ntest_new_source_units_cannot_hide_outside_the_manifest (tools.tests.test_native_regeneration.StrictPatchTests.test_new_source_units_cannot_hide_outside_the_manifest) ... ok\ntest_paths_cannot_escape_recipe_root (tools.tests.test_native_regeneration.StrictPatchTests.test_paths_cannot_escape_recipe_root) ... ok\ntest_roundtrip_keeps_mixed_newline_contract_and_final_line (tools.tests.test_native_regeneration.StrictPatchTests.test_roundtrip_keeps_mixed_newline_contract_and_final_line) ... ok\ntest_typed_field_is_rejected_before_an_unrelated_patch_can_reset_it (tools.tests.test_native_regeneration.StrictPatchTests.test_typed_field_is_rejected_before_an_unrelated_patch_can_reset_it) ... ok\n\n----------------------------------------------------------------------\nRan 84 tests in 25.012s\n\nOK\n"
+    }
+  }
+}

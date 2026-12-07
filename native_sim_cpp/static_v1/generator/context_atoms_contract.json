@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "scope": "Optional Context/CoreRng singleton reference adapters;unmerged source-bound fragment",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_includes": [
+    "../generator/context_ref.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/context_atoms.inc"
+  ],
+  "views": {
+    "context": {
+      "cpp": "static_v1::ContextRef"
+    },
+    "core_rng": {
+      "cpp": "static_v1::CoreRngRef"
+    }
+  },
+  "fields": {
+    "gd_core/CoreItem.gd::ctx": {
+      "type": "context",
+      "cpp": "h.rule_item_context(self)",
+      "storage": "base",
+      "field_id": "core_ctx",
+      "phase": "after_setup",
+      "readonly": true,
+      "common_lifecycle_owned": true,
+      "do_not_reinitialize_in_ready": true,
+      "source_annotation": "",
+      "source_initializer_ast": null,
+      "emits_signals": []
+    }
+  },
+  "field_source_bindings": {
+    "gd_core/CoreItem.gd::ctx": {
+      "source": "gd_core/CoreItem.gd",
+      "field": "ctx",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "field_ast_sha256": "1664013aab0dddc17a72fd7044d4e998b2de0773e52ecf84b85ac1884463c067",
+      "source_initializer_ast": null,
+      "phase": "after_setup only;setup writes it before readyInit",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_setup": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1431,
+        "last_line": 1492,
+        "body_sha256": "6cc533f3c30f90044f23f7bae01e25fd4eaa7d39d1e76c8f9ed401f687d58ddb"
+      }
+    }
+  },
+  "attributes": {
+    "context::time": {
+      "type": "f64",
+      "cpp": "h.rule_context_time({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "context::combat_time": {
+      "type": "f64",
+      "cpp": "h.rule_context_combat_time({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "context::frame_counter": {
+      "type": "i64",
+      "cpp": "h.rule_context_frame_counter({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "context::cur_round": {
+      "type": "i64",
+      "cpp": "h.rule_context_round({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "context::player": {
+      "type": "character",
+      "cpp": "h.rule_context_player({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "context::opponent": {
+      "type": "character",
+      "cpp": "h.rule_context_opponent({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "context::rng": {
+      "type": "core_rng",
+      "cpp": "h.rule_context_rng({recv})",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attribute_source_bindings": {
+    "context::time": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "time",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "40871a5af9350150b47f80c176cf6d6663a0ca6ab5a8896687441e54ca12f65c",
+      "source_initializer_ast": {
+        "node": "LitExpr",
+        "kind": "float",
+        "val": 0.0
+      },
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "context::combat_time": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "combat_time",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "2d058b5ee17dbfa5a06cdf226b8176acc3d1ba433445bcc956c1ab8d3959d31f",
+      "source_initializer_ast": {
+        "node": "LitExpr",
+        "kind": "float",
+        "val": 0.0
+      },
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "context::frame_counter": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "frame_counter",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "0c843a63ebf3e79cd10059cd5d51275b067b469336bd495fcf98ebfc2022de7a",
+      "source_initializer_ast": {
+        "node": "LitExpr",
+        "kind": "int",
+        "val": 0
+      },
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "context::cur_round": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "cur_round",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "2bf38a1b4bf464075d9c9f263a8eedd1e5912b640a0b53e7efac08bf010a6c9c",
+      "source_initializer_ast": {
+        "node": "LitExpr",
+        "kind": "int",
+        "val": 0
+      },
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "context::player": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "player",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "2b9b12e0d3953d506a994e45ac1f615d35ade4936750157130a34331d400f994",
+      "source_initializer_ast": null,
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "context::opponent": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "opponent",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "4577aede5fb9a46eee745ab6e7e609d62c07f122139cf96a55c1e6ca66200b9c",
+      "source_initializer_ast": null,
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    },
+    "context::rng": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "rng",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "b35ae7792c8bccf0acfaddb5583ae9ee802c45baabed8cc67e94ce860aac81ae",
+      "source_initializer_ast": null,
+      "phase": "live source Context field;readonly exposure,not immutable value",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ]
+    }
+  },
+  "calls": {
+    "core_rng::bare_randf_range": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::randf_range": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randf_range({recv}, {arg0}, {arg1})",
+        "result": "f64",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::bare_randi_range": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::randi_range": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_randi_range({recv}, {arg0}, {arg1})",
+        "result": "i64",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::flip": [
+      {
+        "args": [],
+        "cpp": "h.rule_core_rng_flip({recv}, 0.5)",
+        "result": "bool",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_flip({recv}, {arg0})",
+        "result": "bool",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_flip({recv}, {arg0})",
+        "result": "bool",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_flip({recv}, {arg0})",
+        "result": "bool",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::flipPercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_flip_percent({recv}, {arg0})",
+        "result": "bool",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_flip_percent({recv}, {arg0})",
+        "result": "bool",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_flip_percent({recv}, {arg0})",
+        "result": "bool",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::roll": [
+      {
+        "args": [],
+        "cpp": "h.rule_core_rng_roll({recv}, 100.0)",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_roll({recv}, {arg0})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_roll({recv}, {arg0})",
+        "result": "f64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_roll({recv}, {arg0})",
+        "result": "f64",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::flipRound": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_core_rng_flip_round({recv}, {arg0})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_core_rng_flip_round({recv}, {arg0})",
+        "result": "i64",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_core_rng_flip_round({recv}, {arg0})",
+        "result": "i64",
+        "emits_signals": []
+      }
+    ],
+    "core_rng::bare_randf": [
+      {
+        "args": [],
+        "cpp": "h.rule_core_rng_bare_randf({recv})",
+        "result": "f64",
+        "emits_signals": []
+      }
+    ]
+  },
+  "source_bindings": {
+    "core_rng::bare_randf_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "bare_randf_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "826e7d81e5a9f77955959f9c52be136564c6393be5616f1f59b16428a1231bde",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1301,
+        "last_line": 1311,
+        "body_sha256": "1b80d15f3c67bc800098bc7e8c5d378429f57794c5046720e1c6ceb540b53d79"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::randf_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "randf_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "f59c36d6f0d72841f855e85cf8b0f633d16ca0cc3a5ea3c63d3fed30f0941799",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1330,
+        "last_line": 1344,
+        "body_sha256": "dac6f63211c50ecd0339f5ec7632636a523cb8929819b9afbd2a1825b9c52175"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::bare_randi_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "bare_randi_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "44c52fb22caf68f67f10df08fc36bf61d7dcce4c385411bec7e8b2e09428c40f",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1319,
+        "last_line": 1329,
+        "body_sha256": "10bebc85bd5fbf7ef416ef3c5d5369e90daee4c2593d14d0a75d4065a55e1fb1"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::randi_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "randi_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "fca1de58bdf965302fbf2770c7102deb35eebc07318dd0931d1d10fc5cce6ad5",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1345,
+        "last_line": 1359,
+        "body_sha256": "b1ac94549d25b8e911e40a4706420c2799b7ce26db67100308dd4b33ee5af4a9"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::flip": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "flip",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "ef400948859ee39690cfce15724141c908a1be2a2484b6f6ff0001e4d7861f29",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1185,
+        "last_line": 1200,
+        "body_sha256": "785ea11d0b826aebb7dc5520a1ed85d3ea3c27a2f407e191c8b8c17c7b61edfc"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::flipPercent": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "flipPercent",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "32b93f8521375496e86e2eed48dd07acabeb43723ff1a77a2ba694fe795e6ad7",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1201,
+        "last_line": 1207,
+        "body_sha256": "ce1fac9c6caa1041494ec9f179fb6f46560991f31d799e440faa716c5e90b042"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::roll": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "roll",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "e64ced40abf13cd2539197c8fe8b9b9ff5c8f9ad8a65740250450a106ef22d35",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1178,
+        "last_line": 1184,
+        "body_sha256": "befb3ff6cceb5899891e362a5229b551926377e0827bb3f2815afd423881ca19"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::flipRound": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "flipRound",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "e5869204825435bbaec1b2bc50c4eaa0de5d11e0097d65f62010ebce29d73f73",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1208,
+        "last_line": 1214,
+        "body_sha256": "7ead675b734ab116238263b2032d3ab3a79cdd2165174c091dad8b59c3d7444a"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    },
+    "core_rng::bare_randf": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "bare_randf",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "9ddf999396c1f3b165dd69481ac1f17dc400dd31f654a8a79eb3881577b4e462",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "first_line": 1312,
+        "last_line": 1318,
+        "body_sha256": "6ace4406f53d330da9601bf4beacc567df64fa333f44081dc05a1941a09cd321"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        }
+      ]
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreContext.gd": {
+        "repository_sha256": "02cf79c85ba5d4e50dbc4796e70c968ae96c51162b44c117da40b48aa8a46118",
+        "effective_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+        "adapted": true
+      },
+      "gd_core/CoreRng.gd": {
+        "repository_sha256": "110661a3ac8b4a233624a144365340e763d818c7c986cf9e99b25931365c5d80",
+        "effective_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+        "adapted": true
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/context_atoms.inc",
+    "sha256": "7dfe1cf1b6d4ef0aca171ae1d705c7eca5faa89ea0f64f60898c02c06672f051",
+    "reference_header": {
+      "path": "native_sim_cpp/static_v1/generator/context_ref.hpp",
+      "sha256": "bcde98fa79369e6f03ca20bb30ab22bcd8869af8d8b5cf860d9db06fc66383fc"
+    },
+    "requires": [
+      "ContextRef,CoreRngRef,I64,F64,EntityId,numeric::is_scalar/as_float/as_int/floor/add/le",
+      "s.time/combat_time/frame_counter/options.round_id",
+      "s.characters[0].opponent preserves pre-opponent Null",
+      "s.rng.core.randf/randi_range;uniform/flip use this same existing core stream",
+      "stop(Domain::numeric,921) on pre-existing unsupported randi_range status"
+    ]
+  },
+  "source_evidence": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+      "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+      "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+      "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+      "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+    },
+    {
+      "path": "native_sim_cpp/stage0/rng.hpp",
+      "sha256": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+      "sha256": "94bd21bd00fc2277774be6efdbfe72a12cf4a3022f197e0f0460d2014f67b6e4"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+      "sha256": "0ff398f0e2b727bedbaaf2ca67b3a803f29908e1db096c083db1dde9e73cf088"
+    }
+  ],
+  "semantics": {
+    "ctx_base_field": "CoreItem.ctx initializes Null then setup assigns the current BattleContext before readyInit. Only the resolved qualified Base field after_setup maps to ContextRef;local/derived ctx shadowing is not a singleton intrinsic. Readonly field expression returns const ContextRef so an accidental assignment cannot silently mutate a temporary.",
+    "reference_domain": "Tags refer only to the current already-constructed singleton. No pool/ownership/Variant/null reference/iteration/escape across battles. views supplies cpp_type only,without element or iteration claims.",
+    "context_live_fields": {
+      "time": "s.time live F64",
+      "combat_time": "s.combat_time live F64",
+      "frame_counter": "s.frame_counter I64",
+      "cur_round": "I64(s.options.round_id),set by wrapper before items",
+      "player": "Entity0 for every admitted after_setup item",
+      "opponent": "s.characters[0].opponent;no_entity during player ready when reseed_after_player_character is true;Entity1 after opponent setup",
+      "rng": "the current s.rng.core stream,never NativeSource math/global RNG"
+    },
+    "range_parameters": "Each actual source numeric annotation is applied in declaration order:from then to,before any draw. f64 range coerce_float;integer range coerce_int. N^2 overloads retain mixed I64/F64/Bool inputs.",
+    "randf_range": "Calls unchanged uniform/from core.randf_range,including source FP32 endpoint/difference/product/add sequence. bare and ordinary2arg methods have identical drawing/numeric behavior only in the admitted disabled-tracing domain.",
+    "bare_randf": "Calls s.rng.core.randf directly,not randf_range(0,1);proto0 consumes1 PCG output,otherwise2. Do not replace with fixed-discard or reconstruct/reseed.",
+    "randi_range": "Calls same raw core.randi_range;reversed/equal bounds still draw. Existing stream returns false for abs endpoint distance>INT64_MAX (frozen signed-subtraction UB domain);failure is explicit Domain::numeric921,no alternate backend or silent0.",
+    "flip": "Float-coerce chance then unchanged flip;unconditional randf and inclusive<=even0/negative/outside[0,1]. Default chance=.5.",
+    "roll": "Float-coerce maximum then uniform(0,maximum),default100.",
+    "flipPercent": "Float-coerce chance then roll100<=chance;DO NOT use Host.flip_percent(chance/100),which has different FP path.",
+    "flipRound": "Float-coerce chance;preserve nested Int(floor(chance)+Int(flip(fmod(chance,1.0)))) source expression,promotions and unconditional draw;no integer shortcut.",
+    "direct_signals": "All scalar/context accesses and RNG methods emit no Bus/Native signal directly;each overload has emits_signals=[].",
+    "native_tracing_domain": "Frozen CoreRng init_fields sets oracle_trace=false,_stacktrace=false,draw_seq=-1,debug_flip_tag empty;actual CPP OS.get_environment is empty,including _init. Standard CABI wrapper does not enable these flags. This adapter omits inactive trace/drawseq hooks only. It is not the NativeSource diagnostic tracing interface and does not certify later reflective writes/enabled trace/drawseq. Snapshot-oracle observers remain separate."
+  },
+  "remaining_interfaces": [
+    "T3/Root must merge these exact qualified field/attribute/call contracts and include files;this package does not edit compiler or declare native closure.",
+    "Literal3rd tag for ordinary randf_range/randi_range is not opened. Compiler must eventually prove/evaluate permitted literal tag through an explicit mechanism;do not add a generic string overload or erase effects.",
+    "CoreRng.raw rng property,state/seed/mutation,trace,draw_seq writes,weighted/random-element/container APIs are not covered.",
+    "Context setters,combat/bus/object-valued members other than listed7,Null-before-setup,external/injected contexts and cross-battle references remain unsupported.",
+    "Compiler must reject iteration over these reference tags:views has cpp only,no element/iteration contract.",
+    "Preserve source-owner/local shadow resolution and readonly admission;do not reinitialize source ctx during generated ready."
+  ],
+  "merge_obligations": [
+    "Finite numeric inputs,representable float-to-I64 coercions and flipRound return are entrance/type-domain obligations;no hot finite guards added.",
+    "Use the same current core RNG state/inc/seed and no duplicate seed/shuffle/adapter or math-RNG draw.",
+    "Audit any admitted source write that enables CoreRng tracing or changes ctx references;do not silently treat such writes as this singleton contract.",
+    "Root alone runs managed component and whole-fight RNG/FP/sixphase/400B validation before admission."
+  ]
+}

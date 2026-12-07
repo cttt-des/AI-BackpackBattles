@@ -1,0 +1,531 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "character::drainStamina": [
+      {
+        "args": [
+          "i64",
+          "item"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "item"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "item"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "null",
+          "item"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, F64{{0.0}}, {arg1})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "null",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_drain_stamina({recv}, F64{{0.0}}, {arg1}, {arg2})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "character"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ],
+    "gd_core/CoreItem.gd::drainStamina": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, {arg0})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, {arg0})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, {arg0})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, F64{{0.0}})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_drain_stamina({self}, F64{{0.0}}, {arg1})",
+        "dispatches": [
+          "opponent",
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ],
+    "gd_core/CoreItem.gd::getBaseChance2": {
+      "args": [],
+      "cpp": "h.rule_get_base_chance2({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "f64"
+    },
+    "item::getBaseChance2": {
+      "args": [],
+      "cpp": "h.rule_get_base_chance2({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "f64"
+    }
+  },
+  "closed_domain": {
+    "amounts": "Finite I64/Float/Bool;explicit literal Null is a compile-time selector ONLY here:gd_min(Float curStamina,Null.as_float()==+0.0). No generic numeric Null coercion.",
+    "chance2": "Reuse existing descriptor scalar/null/placeholder machinery;do not duplicate getMissingStamina.",
+    "defaults": "triggerEvent omitted or literal Null -> no_event;required amount/item omission not newly admitted.",
+    "fp_parameter_expression": "A volatile drained copy preserves runtime floor(drained*Int10)/Float10.0 evaluation;no FP control changes or approximate arithmetic.",
+    "method_name": "There is no loseStamina in the frozen program;the real callee is CoreCharacter.drainStamina.",
+    "negative_zero": "Use existing numeric min/sub/floor/mul/div order;no positive clamp,no abs,no skipped zero event.",
+    "null_item": "Event origin None and no staminaChanged body;nonnull item keeps actual virtual character() call.",
+    "order": [
+      "opponent getter",
+      "Float min",
+      "curStamina subtraction",
+      "create type14/target/stamina",
+      "log event",
+      "origin item character getter",
+      "metric11 plus drained"
+    ],
+    "rng": "No label or core/math RNG draw on the direct drain path;virtual getters retain their source behavior.",
+    "signals": "No synchronous signal on this source path;logEvent has no signal. Do not add used_stamina or character_stamina_changed.",
+    "tags": "curStamina annotation is Float;gd_min always returns Float in this callee. Metric update receives Float drained."
+  },
+  "cpp_member_includes": [
+    "stamina_atoms.inc"
+  ],
+  "dependency_source_bindings": {
+    "drain_event": {
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "createEvent_DrainStamina",
+      "method_ast_sha256": "2f1cad22a7f279e0d4ca3ee6bd795e9bce5c1579cd5a4d91057c9e6784737ef3",
+      "scope": "Type14,target,Float stamina=floor(drained*Int10)/Float10.0.",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "metric_index": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "getMultiMetricIndex",
+      "method_ast_sha256": "1a6c67bab98035ed0d6132e950f35beb3d78765d5c8e3e5e7e1296bb35209ab4",
+      "scope": "Stamina8+changeType3=11.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "metric_update": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "addMetric",
+      "method_ast_sha256": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c",
+      "scope": "Source current metric plus Float drained;native hook empty.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "stamina_metric": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "staminaChanged",
+      "method_ast_sha256": "5c8adae0e47416ffd9b3af49219b564e5105c599e6db23dd30abd995a2ab4011",
+      "scope": "Float amount/Int changeType;metric11;virtual character getter;empty snapshot hook.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "schema_version": 1,
+  "scope": "CoreItem/Character drainStamina plus self/external getBaseChance2;fixed native hook domain;no leaf rules",
+  "source_bindings": {
+    "character::drainStamina": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "drainStamina",
+      "method_ast_sha256": "829292639cc8a00d7351ca781ceecceb8af195d537cbe083d9b6ee2f8c244189",
+      "scope": "Float min/sub;event14 stamina floor*10/10;log then staminaChanged metric11;no emit/label/RNG.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreItem.gd::drainStamina": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "drainStamina",
+      "method_ast_sha256": "b174508404d097addae9aff6cf339a76906bdf391e6a2deb11445da8257b721b",
+      "scope": "One virtual opponent getter,then exact Character.drainStamina.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getBaseChance2": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "getBaseChance2",
+      "method_ast_sha256": "96ff19a78bc7599444426d19777869660299ab18d77012873af1392150aa961a",
+      "scope": "Readonly descriptor.chance2;after_setup fixed Float domain.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getBaseChance2": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "getBaseChance2",
+      "method_ast_sha256": "96ff19a78bc7599444426d19777869660299ab18d77012873af1392150aa961a",
+      "scope": "No frozen leaf override;external nullable scalar result is unsupported,not numeric zero.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_identity": {
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+  },
+  "validation": {
+    "compiled": false,
+    "compiler_source_bindings_checked": true,
+    "method_probes": [
+      {
+        "leaf": "gd_core_items/WoodenBuckler.gd",
+        "method": "afterBlock",
+        "status": "typed_method_closed"
+      },
+      {
+        "leaf": "gd_core_items/Exclusive/Twine.gd",
+        "method": "onTriggerItemActivated",
+        "status": "typed_method_closed"
+      }
+    ],
+    "native_calls": 0,
+    "scope": "Source/contract validation only;Root performs the sole Native gate",
+    "source_bindings_checked": 8,
+    "whole_catalog_scan": false
+  }
+}

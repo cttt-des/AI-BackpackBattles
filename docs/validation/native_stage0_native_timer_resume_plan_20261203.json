@@ -1,0 +1,314 @@
+{
+  "aa_gate": {
+    "abs_pooled_median_pct": {
+      "cpu_s": 1.0,
+      "wall_s": 1.0
+    },
+    "abs_session_median_pct": {
+      "cpu_s": 1.5,
+      "wall_s": 2.0
+    },
+    "bootstrap_blocks": [
+      2,
+      3
+    ],
+    "bootstrap_order_indices": [
+      250,
+      9749
+    ],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 2026120302,
+    "max_block95_halfwidth_pct": {
+      "cpu_s": 2.0,
+      "wall_s": 2.5
+    },
+    "method": "Same original circular moving-block bootstrap separately in each6-pair session;both block intervals contain0 andhalfwidth limits for everyvariant/CPU/wall cell. No relaxed threshold or AA-point subtraction;cycles auxiliary."
+  },
+  "ab_gate": {
+    "cells": 6,
+    "family_alpha": 0.05,
+    "interval": "Unchanged prespecified rank1,min/max of12 independent process-pair ratios,coverage>=.99951171875 per cell,conservative for family alpha.05/6. CPU andwall lower>=2.5 all3variants necessary,>=3target. No pooled rescue or selected narrower rank2. Population/common-median assumptions unchanged.",
+    "minimum_ratio_lower_ci": 2.5,
+    "target_ratio_lower_ci": 3.0
+  },
+  "additional_rewarm": {
+    "loop_count": 32,
+    "maximum_aggregations_each": 256,
+    "pairs": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "seconds_each": 120,
+    "worker_warmup_loop_count": 4,
+    "worker_warmup_variants": 3
+  },
+  "attempt_ledger_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native32x128_resume_v1_attempt.json",
+  "audit": {
+    "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native_timer_reuse_audit.json",
+    "sha256": "0576f8cf941d7e8f6f90ff5d2181b9a44d414c99a8e6c7b6806b80d927d8e72b"
+  },
+  "baseline_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+  "budget_scope": "AA cumulative4500 CPU/wall = original actual928.046875/1064.0192276999587 plus all new active scope work;AB4500 stage;whole cumulative9000. Inactive interruption gap is recorded separately,not fabricated as active worker time. No cap extension.",
+  "candidate_sha256": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac",
+  "dependencies": {
+    "docs/validation/native_stage0_native_timer_plan_20261203.json": "6b0b540471ef7b763d933eba8801939fbb1e182246d2a2e3ac86f8a3527d35bb",
+    "native_sim_cpp/stage0/native_timing_aggregate.cpp": "a428d373da2f3b1e1f3bd7246973af697bb6f2542715a861cdd3da5bca0baaa8",
+    "native_sim_cpp/stage0/native_timing_aggregate.hpp": "ffa8f5cb3ceae26f7fe3da82e2539d6dcbfdeead67771338f260e1f4fef62632",
+    "tools/stage0_aggregate_runtime.py": "33c0a299fd94c9ed725c64af4e05e0ea3c1386d29c6d561ca098a7973e97cfc4",
+    "tools/stage0_benchmark_native_timer.py": "f5b61a0810b141c2862b2a59e0309c37aca5c665f367e9d66b7422ae99fd351a",
+    "tools/stage0_observer_runtime.py": "ea47018a88aecb110fce3fdcd9f6299ec408aa9c4796ae7e02382ee9a9f54100"
+  },
+  "failfast": "After identity-only materialization,ROOT runs a separate prospective precheck on BOTH imported whole pairs using newly frozen per-pair CPU1.5%/wall2% limits. If any fails,write stopped_resume_guard/no_new_native,AA_complete=false/AB0 and collect nothing. This is a fixed AND-condition impossibility stop,not completed12pair AA or A-performance failure. No old costs analyzed by materialize.",
+  "gap_gate": {
+    "abs_pooled_median_pct": {
+      "cpu_s": 1.0,
+      "wall_s": 1.0
+    },
+    "abs_span_median_pct": {
+      "cpu_s": 1.5,
+      "wall_s": 2.0
+    },
+    "block_longer_than_span": "Circular indexing modulo that span length;take exactly original span length. Block3 on len2 is allowed and never crosses seam.",
+    "bootstrap_blocks": [
+      2,
+      3
+    ],
+    "bootstrap_order_indices": [
+      250,
+      9749
+    ],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 2026120302,
+    "imported_each_pair_abs_pct": {
+      "cpu_s": 1.5,
+      "wall_s": 2.0
+    },
+    "max_block95_halfwidth_pct": {
+      "cpu_s": 2.0,
+      "wall_s": 2.5
+    },
+    "n2_limitation": "Length2 blocks2/3 give a degenerate fixed multiset;this is only an additional sensitivity conditional on the two old pairs,not their independent95%CI or lag3 evidence.",
+    "necessary_in_addition_to_original_AA": true,
+    "no_new_thresholds_selected_by_cost": true,
+    "span_lengths": [
+      2,
+      4,
+      6
+    ],
+    "spans": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    ],
+    "within_span_only": true
+  },
+  "helper_sha256": "a3478cccd828ae466f9a9dfa1be41e098b76a1ed5f0f6b78654f6e34bf3bfac7",
+  "imported_battles": 196608,
+  "imported_measured_arms": 48,
+  "imported_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "input": {
+    "formal_loop_count": 32,
+    "formal_results_per_arm": 4096,
+    "n_per_public_call": 128,
+    "output_capacity_per_arm": 1638400,
+    "repetitions_per_formal_arm": 16,
+    "result_bytes": 400,
+    "seed_order": "Alternate the first128 andsecond128 halves32 times=the frozen256seed prefix repeated16. No new seeds or item/geometry reduction;actual PackedSide.health must be170/170,136/204,204/136.",
+    "transport": "Exact source-owned128 ctypes batches;all32 public calls write disjoint128*400B segments. Cache immutable inputs/reference bytes for verification only;never reuse assembly/results instead of simulation.",
+    "unique_seeds": 256,
+    "variants": [
+      "mirror_170_170",
+      "player136_opponent204",
+      "player204_opponent136"
+    ]
+  },
+  "input_manifest_sha256": "230a692b7a03db8eb573f3efd062713a9442c76766a2ca49c204c71dd430958d",
+  "materialization_ledger_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native32x128_resume_v1_materialization.json",
+  "new_AA_measured_arms": 240,
+  "new_AA_measured_battles": 983040,
+  "one_attempt": "Single prospective continuation. Complete merged12pair originalAA AND gapAA must pass before any full new AB. Startup failure/incomplete/failedAA are distinct. No further top-up/retry or selected pair replacement.",
+  "original_files": {
+    "aa.raw.jsonl": "9210e2f54e8dbbabc1e3404a3ebaed93784630a0e659d5700db2bf5ede133821",
+    "configuration.json": "8d6798e7d07ecd430c32b46d84595e2e4805a7df9c9c6a6c5e14fc1d310e37d1",
+    "plan.json": "593983c3742d2abcac3cb940f4d6d556cd2ab872c3a474aa80d238a3d88cfe60",
+    "receipt.json": "6853877fc2a861b5780c66f151236a21e4e1c93517b290f6b6ee52b0a81f0c53"
+  },
+  "original_plan_sha256": "593983c3742d2abcac3cb940f4d6d556cd2ab872c3a474aa80d238a3d88cfe60",
+  "original_scope": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native_timer",
+  "plan_id": "stage0_A_native32x128_chronology_resume_20261203_v1",
+  "precheck_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native32x128_resume_v1_precheck.json",
+  "prior_usage": {
+    "cpu_s": 928.046875,
+    "includes_excluded_pairs": true,
+    "no_synthetic_retired_worker_rows": true,
+    "receipt_sha256": "6853877fc2a861b5780c66f151236a21e4e1c93517b290f6b6ee52b0a81f0c53",
+    "wall_s": 1064.0192276999587
+  },
+  "protocol": {
+    "actual_work_accounting": "Original excluded34 measured arms=139264 known battles plus all original warmup/inflight work remain charged via full previous CPU/wall;not hidden by retained sample counts. New s0p2 rewarm adds120s beyond original protocol. Exact unknown interrupted work is not fabricated as verified results.",
+    "arms_per_window": 4,
+    "blocks_per_variant": 1,
+    "clocks": "Native helper CPU/QPC/threadcycle interval only;not Python clocks.Single positive window per32 real public128 calls.No q/gap/SMT subtraction.",
+    "estimate": "Original pair_cost/interpolation and 12 independent pairs in two sessions6 unchanged. Only audit-approved complete pre-exposure s0p0/1 are imported verbatim;new pairs s0p2..5 and s1p0..5 complete the original schedule. All three old failed scopes and exposed/partial pairs are forbidden. Additional gap/span/imported-pair guards AND original AA;no timing correction.",
+    "formal_loop_count": 32,
+    "global_warmup_max_calls_both_stages": 1280,
+    "global_warmup_max_calls_per_session": 256,
+    "global_warmup_seconds_both_stages": 600,
+    "global_warmup_seconds_per_session": 120,
+    "measured_battles_per_stage": 1179648,
+    "measured_calls_per_pair": 24,
+    "measured_calls_per_stage": 288,
+    "n_per_public_call": 128,
+    "normalization": "Each label/variant/pair16384 REAL battles;interpolated sum8192 battle-equivalent. Ratios unchanged;never divide macro by16384 for fps.",
+    "one_new_calibration_only": "Exactly one prospective interrupted-AA continuation with only chronology-approved2wholepairs. No old failed-scope samples or exposed/partial rows;no retry,selected replacement or further top-up. Complete original12pairAA and all new guards precede any full new AB.",
+    "ordering": "Same seeded2passes/3variant ABBA+BAAB,12fresh processpairs/two sessions6,balanced3AB/3BA creation. Same source schedule_seed2026120305;only native aggregation/actual work quantity changes.",
+    "original_nominal_global_warmup_seconds_both_stages": 480,
+    "original_retained_sample_nominal_fixed_battles_both_stages": 2433024,
+    "pairs_per_session": 6,
+    "passes_per_pair": 2,
+    "public_calls_per_measured_arm": 32,
+    "public_calls_per_stage": 9216,
+    "schedule_seed": 2026120305,
+    "sessions": 2,
+    "stages": [
+      "aa",
+      "ab"
+    ],
+    "warmup": "Each new worker three loop4x128 warmups,1536 fights. Fixed120s heat at new s0p2 and s1p0,cap256 full32 aggregations each. The imported s0p0 already had120s heat;the interruption adds120s beyond the original AA schedule. All old discarded/warmup/inflight work stays charged.",
+    "warmup_loop_count": 4,
+    "worker_processes_per_stage": 24,
+    "worker_warmup_battles": 1536,
+    "worker_warmup_battles_per_stage": 36864,
+    "worker_warmup_calls": 3,
+    "worker_warmup_public_calls": 12
+  },
+  "remaining_pairs": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ]
+  ],
+  "resources": {
+    "logical_cpu": 6,
+    "managed_temp_root": "D:/CodexNativeBuilds/work",
+    "maximum_worker_private_bytes": 1073741824,
+    "minimum_available_memory_bytes": 2147483648,
+    "native_compute_workers": 1,
+    "persistent_workers_at_once": 2,
+    "policy": "Existing authenticated managed launcher;ROOT serial native owner,1compute/2resident BelowNormal,CPU6 worker+coordinator/readers0/1,cached WinAPI/live-only CPU/retired constants asvalidated observer.2GiB reserve,1GiB worker,256MiB evidence,2s stop margin;all failed samples retained,no autoextension. Native aggregator repeats true128 calls andretains all4096 outputs in memory for complete post-timer validation;passed correctness raw24576 outputs andauthorities persist,disk per-arm output duplication is not timed.",
+    "priority": "BelowNormal",
+    "smt_sibling": 7,
+    "stage_cpu_seconds_hard_cap": 4500,
+    "stage_wall_seconds_hard_cap": 4500,
+    "stop_margin_seconds": 2,
+    "total_cpu_seconds_hard_cap": 9000,
+    "total_new_evidence_max_bytes": 268435456,
+    "total_wall_seconds_hard_cap": 9000
+  },
+  "schema_version": 1,
+  "scope": "Explicit continuation after documented external test exposure/interruption;not a failed-AA retry. Two complete pre-exposure pairs are imported unchanged by chronology,not costs. All prior consumption including excluded work remains charged. Old files/attempt/plan stay immutable. One continuation attempt only.",
+  "status": "frozen_template_not_materialized",
+  "worker_reuse": "Frozen original A.Worker entry/source,original materialized plan and original attempt hash remain read-only identities. New parent prospective ledger governs continuation before any new child;workers truthfully retain original source identity. No globals modified or old ledger reset."
+}

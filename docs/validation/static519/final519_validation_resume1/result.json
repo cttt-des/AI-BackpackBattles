@@ -1,0 +1,62 @@
+{
+  "status": "requested-strict-validation-passed",
+  "segmented_resume": true,
+  "candidate": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "full_jobs_sha256": "49fd3e2eb468a7a2affc568bcfb13e72f88de857c8b5b99f43bcc5170ff6970a",
+  "base_driver_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_driver_plan.json",
+    "sha256": "163087e5fb122605613898e08e5733789f129bcbc962f86333210c51530ced10"
+  },
+  "admission": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\admission.json",
+    "sha256": "30a01673eacb0a957ed1d75b38a64d640d6f936d36ff50c2708421da3ad8a5dd"
+  },
+  "groups": [
+    {
+      "name": "canonical",
+      "count": 2593,
+      "summary": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\canonical\\summary.json",
+        "sha256": "873d60f8a2c753d950ac6f1957094bdb20cd8b405c6f33532052740762c7c15f"
+      },
+      "records": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\canonical_records.json",
+        "sha256": "ab535502845698f7bccb14d2ba957ebcdbeaff60d283c06fdf2c13a25cd25edc"
+      }
+    },
+    {
+      "name": "stamina",
+      "count": 1,
+      "summary": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\stamina\\summary.json",
+        "sha256": "8331dcef0eac98fa9e109bd54003a8572a80bbdc6b7f45b0d773acb2ee7dbce2"
+      },
+      "record": {
+        "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\stamina\\rainbow360_opponent36_book37_existing_geometry.json",
+        "sha256": "83133b6c21dab3794fb593fb3c2a124365b1801af9cf04360c51258d2df7f3d5"
+      }
+    }
+  ],
+  "reused_records": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\reused_records_inventory.json",
+    "sha256": "bdd06c18f427f886d51783a0fa35579d3e664f3552671ce2f2ad53aaf3c764cf"
+  },
+  "reused_original_records": 11,
+  "new_requested_original_records": 2593,
+  "complete_original2604_this_invocation": false,
+  "complete_original2604_across_segments": true,
+  "original2604_ordered_ids_sha256": "3d901f3ca53c6e8a28306d7b129b9b650f2687221e33bb2aa237c063ca1bc98d",
+  "certificate": false,
+  "timing_samples": 0,
+  "original2604_union_records": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\original2604_union_records.json",
+    "sha256": "1de433bf77dc231a6375db7fcf68990503bf4edaecd7aee7f0d6c26dc38e789a"
+  },
+  "attempt_case_inventory": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_resume1\\attempt_case_inventory.json",
+    "sha256": "6e4020143f01d1284344bb8660ca090ca324c446d81ed47fff89dd7a7b60e079"
+  }
+}

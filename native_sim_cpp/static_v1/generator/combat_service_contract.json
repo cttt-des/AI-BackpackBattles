@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "views": {
+    "combat_service": {
+      "cpp": "static_v1::CombatServiceRef"
+    }
+  },
+  "attributes": {
+    "context::combat": {
+      "type": "combat_service",
+      "cpp": "h.rule_context_combat_ref({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attribute_source_bindings": {
+    "context::combat": {
+      "source": "gd_core/CoreContext.gd",
+      "field": "combat",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "field_ast_sha256": "1acd72ada295b557ac0a1d721e462ee3d3a0e04c747b86a4adf6788e5aa1171a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ],
+      "phase": "CABI installs one actual CoreCombat before Item setup/ready;no nullable service domain"
+    }
+  },
+  "calls": {
+    "combat_service::hasFatigueStarted": {
+      "args": [],
+      "result": "bool",
+      "cpp": "h.rule_combat_has_fatigue({recv})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "combat_service::advanceTime": [
+      {
+        "args": [
+          "i64"
+        ],
+        "result": "void",
+        "cpp": "h.rule_combat_advance_time({recv}, numeric::as_float({arg0}))",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "result": "void",
+        "cpp": "h.rule_combat_advance_time({recv}, numeric::as_float({arg0}))",
+        "phase": "after_setup",
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "result": "void",
+        "cpp": "h.rule_combat_advance_time({recv}, numeric::as_float({arg0}))",
+        "phase": "after_setup",
+        "emits_signals": []
+      }
+    ]
+  },
+  "source_bindings": {
+    "combat_service::hasFatigueStarted": {
+      "source": "gd_core/CoreCombat.gd",
+      "method": "hasFatigueStarted",
+      "effective_source_sha256": "7bd9a59d20abfb3c39bc56895c601920508ffa685e418f67caf984059b274f70",
+      "method_ast_sha256": "8af4bcdd70e35e0ad2799ea05c576efa318a8e550c21c77e565280525489ae7c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "hasFatigueStarted",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    },
+    "combat_service::advanceTime": {
+      "source": "gd_core/CoreCombat.gd",
+      "method": "advanceTime",
+      "effective_source_sha256": "7bd9a59d20abfb3c39bc56895c601920508ffa685e418f67caf984059b274f70",
+      "method_ast_sha256": "d815c6a26dc08c6e8ba960ec2721e772ce138be30669af7ead71ba8aca9ab036",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "advanceTime",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "_time",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    },
+    "gd_core/CoreCombat.gd::startFatigue": {
+      "source": "gd_core/CoreCombat.gd",
+      "method": "startFatigue",
+      "effective_source_sha256": "7bd9a59d20abfb3c39bc56895c601920508ffa685e418f67caf984059b274f70",
+      "method_ast_sha256": "461328248abbbbcd4d4b8af42485b975e233474c97c3657a15eb38b5234b8874",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "startFatigue",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    },
+    "gd_core/CoreHooks.gd::playFatigueAnimation": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "playFatigueAnimation",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "ef53497c51274885a6e9c0ad9ee6dcc464659065b5cafed9bfaf77e759297b02",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCombat.gd::startFatigue": {
+      "source": "gd_core/CoreCombat.gd",
+      "method": "startFatigue",
+      "effective_source_sha256": "7bd9a59d20abfb3c39bc56895c601920508ffa685e418f67caf984059b274f70",
+      "method_ast_sha256": "461328248abbbbcd4d4b8af42485b975e233474c97c3657a15eb38b5234b8874",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "startFatigue",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        }
+      ]
+    },
+    "gd_core/CoreHooks.gd::playFatigueAnimation": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "playFatigueAnimation",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "ef53497c51274885a6e9c0ad9ee6dcc464659065b5cafed9bfaf77e759297b02",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ]
+    }
+  },
+  "cpp_includes": [
+    "combat_service_ref.hpp"
+  ],
+  "cpp_member_includes": [
+    "combat_service_atoms.inc"
+  ],
+  "primitive_files": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/combat_service_ref.hpp",
+      "sha256": "95ce1250650e9fa95d9fddcc1f3c3c3ff49ed8d0a02c3eed2871c945816e5a44"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/generator/combat_service_atoms.inc",
+      "sha256": "bc8a3c350c45bb0512e0b7353dbaa9c91220be54f876c7b6c60f730fca915a53"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+      "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+      "sha256": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341"
+    }
+  ],
+  "runtime_functions": [
+    {
+      "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+      "marker": "inline bool has_fatigue_started(const FrameState& f)",
+      "sha256": "bc7e55d9fe6e62a004d8852bf6716c6924b0f4f84410608729e1261d6efe150b"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+      "marker": "template<class Host> void advance_time(Host& h,double amount) {",
+      "sha256": "3a773d8ee4e407ab200991e945301f747d95cefc4f80af44f3ccaa61f8ea9af6"
+    },
+    {
+      "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+      "marker": "template<class Host> void start_fatigue(Host& h) {",
+      "sha256": "fc67e11d78df87e321c3ddd484412bf88797b8e8db7f3193da01a2ce49392470"
+    }
+  ],
+  "semantics": {
+    "service": "One installed actual Context.combat;no new identity/null/equality or general combat reflection. Existing literal ctx.combat event emitter path unchanged.",
+    "hasFatigueStarted": "Live fatigue_counter>0. startFatigue sets fatigue_started true/counter0;query stays false until first damage tick.",
+    "advanceTime": "Provided RHS completes before Source Float argument conversion. Reuse frame::advance_time with preexisting finite domain guards,F32 timer read/write and actual startFatigue visual callback. No new state or scheduler.",
+    "unsupported": "Null/object time,nullable Combat and arbitrary Combat instances. Actual Owl/Moon whole-battle branches remain unvalidated."
+  }
+}

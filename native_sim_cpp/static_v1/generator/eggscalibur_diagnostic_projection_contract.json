@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Source-to-frozen-CABI diagnostic region alignment only; no generic String or trace suppression",
+  "automatic_admission": false,
+  "eggscalibur_diagnostic_projection": {
+    "enabled": true,
+    "domain": "frozen_cpp_trace_disabled_statement_region",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "postgen_patch": {
+      "after_sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34",
+      "before_sha256": "43c52408de96ff26750d572b31b72df4b26fbcdfbb0012f9ebd24f27ef6f5b67",
+      "patch": "postgen/gen/shards/shard_12.cpp.patch",
+      "patch_sha256": "82259763e399ed3102369304eb01e5e2bc7c12a66936bce7588af83b502633ba",
+      "path": "gen/shards/shard_12.cpp",
+      "provenance": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp"
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+        "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      }
+    ],
+    "consumer": {
+      "owner": "gd_core_items/Eggscalibur.gd",
+      "method": "onDealtDamage",
+      "effective_source_sha256": "32d640b87fee70ac77963ab86bdd8503201602d2241aec8ecad8373ae27c9af5",
+      "method_ast_sha256": "31b6e7783d554c7673b12d5a626bbefb0995dec81aa871101dea5fa08f4123fa",
+      "source_paths": [
+        "$.body[1].branches[0][1][2]",
+        "$.body[1].branches[0][1][3]",
+        "$.body[1].branches[0][1][4]"
+      ],
+      "lowering_paths": [
+        "$.body[1].branches[0].body[2]",
+        "$.body[1].branches[0].body[3]",
+        "$.body[1].branches[0].body[4]"
+      ],
+      "statement_ast_sha256": [
+        "71747cc47c5fb715c0db8ff40884ad85300b9242d9452ae271966541b92c077f",
+        "fbffe3d50403803eb0ce59e0d2b92f7fa275b8a144ffed00eba148ba360cba21",
+        "c03829f975856b0ebd56962cd9a26a2a6f9d1a344fedc1a1160945d74cc9b02c"
+      ]
+    },
+    "cpp_function_sha256": "67b906b9ba90a79b8e6137010650436672ec80d61f1cec7592ac6ef17f652582",
+    "cpp_region_sha256": "c45242c66b36c5474b8d2dcab0b359f8b8e8723e21eba17c9cda9d2647027754",
+    "proof": "Sealed fresh CABI constructs exact CoreContext/CoreRng; oracle_trace=false; _init overwrites _stacktrace with frozen empty-environment inequality=false. Replay and debug-event ABI do not write either field. Unknown/reflection or externally enabled trace is outside this domain. Actual CPP guards all three Source statements, including formatting ctx.time, while shuffle and real iteration remain outside."
+  }
+}

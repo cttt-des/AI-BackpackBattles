@@ -1,0 +1,146 @@
+{
+  "status": "519 Source generation explicitly reused;missing C++ foreach interface repaired;ordinary Native pending",
+  "body_kinds": 519,
+  "added_ids": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    87,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507
+  ],
+  "lost_ids": [],
+  "eligible_canonical_cases": 2604,
+  "whole_kind_report": "output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.json",
+  "whole_kind_report_sha256": "231b2be392be6ba0e6037a614c23e7ad70a459a00cadc121e1163949ca1212cc",
+  "prior_report": {
+    "path": "output\\_v1110\\static_v1\\wave2\\artifacts\\scan_card506.json",
+    "sha256": "6daec21555166d0076003a1443325743823f5491a36118e5135b3c71db6b11c5"
+  },
+  "prepared_jobs": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\corpus519_jobs.json",
+  "prepared_jobs_sha256": "68674fb871d08ee54b922e32676de43bded253256d83c78c93d50ada9b8bc578",
+  "prepared_jobs_reused": false,
+  "prepared_reader_preflight": {
+    "accepted": true,
+    "job_mapping": [
+      {
+        "reader_index": 0,
+        "original_job_index": 0,
+        "count": 8
+      },
+      {
+        "reader_index": 1,
+        "original_job_index": 1,
+        "count": 862
+      },
+      {
+        "reader_index": 2,
+        "original_job_index": 2,
+        "count": 785
+      },
+      {
+        "reader_index": 3,
+        "original_job_index": 3,
+        "count": 518
+      },
+      {
+        "reader_index": 4,
+        "original_job_index": 4,
+        "count": 264
+      },
+      {
+        "reader_index": 5,
+        "original_job_index": 5,
+        "count": 22
+      },
+      {
+        "reader_index": 6,
+        "original_job_index": 6,
+        "count": 1
+      },
+      {
+        "reader_index": 7,
+        "original_job_index": 7,
+        "count": 1
+      },
+      {
+        "reader_index": 8,
+        "original_job_index": 8,
+        "count": 19
+      },
+      {
+        "reader_index": 9,
+        "original_job_index": 9,
+        "count": 124
+      }
+    ],
+    "allowed_keys_only": true
+  },
+  "audit": {
+    "path": "output\\_v1110\\static_v1\\wave1\\artifacts\\corpus39_selection.json",
+    "sha256": "2bbbcfd71007cc32829989ca6c2dd83952ae1d08dd6ea6b6dfbb6cbb189d612e",
+    "cases": 2604,
+    "membership_verified": true
+  },
+  "generator_archive": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\generator_chess519_interfacefix.sources.zip",
+    "sha256": "244c9701a93c806750e1ac9016f647aecb2afc8674fdfdd91c0be1a7fc3f0cd8"
+  },
+  "contract_sha256": "6cea6ffdef14024f20aefe14205d16a04ea818f9fe56a48d8bd9f48714ee10d5",
+  "native_components": {
+    "chess_cells": {
+      "record": "01013d2444141d35a1fbdbbd1b6cd7ea72a16a689a64269f5bad3a27cae85485/attempt1",
+      "checks": 58587,
+      "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_cells-01013d2444141d35-attempt1.sources.zip",
+      "source_archive_sha256": "4c1eff63510d38e01ead4b00e656cefdfb0d26338c77d351f25f5d811d0c3e37"
+    },
+    "chess_spatial": {
+      "record": "966593a7cd1d0fc19b1fb981442509007c3a654bc18b61e05eb82a955fbbca17/attempt1",
+      "checks": 1040,
+      "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_spatial-966593a7cd1d0fc1-attempt1.sources.zip",
+      "source_archive_sha256": "3cb36abf5eb480d389f73f8c49518ebb2132ecfdeeeefe24be2db3c4af60d1ef"
+    },
+    "chess_protocol": {
+      "record": "37542448a0f47848370ba6f325ec66e684d50ee6c4161e42c6ddcb8c213b4c2f/attempt1",
+      "checks": 1939,
+      "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_protocol-37542448a0f47848-attempt1.sources.zip",
+      "source_archive_sha256": "edafe68645b8cb1247ef6faf2434ae6fa0d1ef5c2de26db66225c12dc85d5aab"
+    }
+  },
+  "freezer": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\freeze_static_batch.py",
+    "sha256": "e6afb4115193d42c6f1f83a38194eca9b6bde27a1baeef5449be5d05ae889446"
+  },
+  "full_2604_certificate": false,
+  "phase1_complete": false,
+  "timing_samples": 0,
+  "active_runtime_modified": false,
+  "generation_contract_sha256": "109ac905b8f632a3eabb7d7474c1adf0f3db78ca0310e3176bbefa5918dd6f8e",
+  "prior_source": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\source_chess519_game.json",
+    "sha256": "4a374e0e8d9684a3b09aec09bc92a9cc040105e5a52c649ee591ea26eecde276"
+  },
+  "interface_only_integration": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess_capture_alias_integration.json",
+    "sha256": "eeed9902bee965ba95565b53699855905a1d0d5526229e4b728d55667a799c97"
+  },
+  "proof_preflight": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_interfacefix_source_preflight.json",
+    "sha256": "fb1d1a22d056c5a01e7b783f63cf987b9e98388a63e19775bef764b798b0ac79"
+  },
+  "generation_reused_without_new_invocation": true,
+  "component_reuse_scope": "Spatial/protocol original receipts retain original identities. Added unused forwarding alias preserves every preexisting function;cells rerun exercises actual generated symbol.",
+  "interface_component": {
+    "record": "01013d2444141d35a1fbdbbd1b6cd7ea72a16a689a64269f5bad3a27cae85485/attempt1",
+    "checks": 58587,
+    "source_archive": "output/_v1110/static_v1/wave2/artifacts/chess_cells-01013d2444141d35-attempt1.sources.zip",
+    "source_archive_sha256": "4c1eff63510d38e01ead4b00e656cefdfb0d26338c77d351f25f5d811d0c3e37"
+  }
+}

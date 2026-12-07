@@ -1,0 +1,1217 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "tesla_source": {
+    "enabled": true,
+    "owner": "gd_core_items/Exclusive/TeslaCoil.gd",
+    "allowed_leaves": [
+      "gd_core_items/Exclusive/TeslaCoil.gd"
+    ],
+    "registered_kinds": [
+      460
+    ],
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "nodes": {
+      "integer": {
+        "method": "doCooldownEffect",
+        "compiler_path": "$.body[1]",
+        "walk_path": "$.body[1]",
+        "ast": "8c5222beb83e90316cc05c1b910cfb68f0b2800d45d571ac7f21144d59986261"
+      },
+      "while": {
+        "method": "advanceItem",
+        "compiler_path": "$.body[0]",
+        "walk_path": "$.body[0]",
+        "ast": "6638c61decb1a6435a484a38b12d5bace9d8a964542d2699c5b07f44634f4073"
+      },
+      "inert_if": {
+        "method": "onStateChanged",
+        "compiler_path": "$.body[0]",
+        "walk_path": "$.body[0]",
+        "ast": "1b1fe2cd136d2957b6c71195aeae0a0ee4aaf0bf46f0e5f1cb07dbb812c38175"
+      },
+      "null_cooldown": {
+        "method": "doCooldownEffect",
+        "compiler_path": "$.body[2]",
+        "walk_path": "$.body[2]",
+        "ast": "b4c13373e56025357f108f7667855e44353b8713ac36bbca710ebd1816ecebe8"
+      },
+      "null_shop": {
+        "method": "onShopEntered",
+        "compiler_path": "$.body[0]",
+        "walk_path": "$.body[0]",
+        "ast": "b4c13373e56025357f108f7667855e44353b8713ac36bbca710ebd1816ecebe8"
+      },
+      "inventory_for": {
+        "method": "onPrepare",
+        "compiler_path": "$.body[7]",
+        "walk_path": "$.body[7]",
+        "ast": "208dd8c4717fb93d1212d2d35ed274ba4d4cf19e6499fcd8ee47a4d9fbdc2022"
+      },
+      "inventory_seq": {
+        "method": "onPrepare",
+        "compiler_path": "$.body[7].seq",
+        "walk_path": "$.body[7].seq",
+        "ast": "86470f64d958979c625bee6d587b7948738449cf9a0fce06a0232b20000ffa33"
+      },
+      "zap": {
+        "method": "advanceItem",
+        "compiler_path": "$.body[0].body[3].branches[0].body[1].expr",
+        "walk_path": "$.body[0].body[3].branches[0][1][1].expr",
+        "ast": "d9742259d150e2a18f593f46cf1081738d1c8bbd264fa657efce2f884cad4ccf"
+      }
+    },
+    "fields": [
+      {
+        "node": "VarDecl",
+        "name": "itemsToAdvance",
+        "type_ann": "Array",
+        "init": null,
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "numCollectedCharges",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "advanceItemCounter",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "int",
+          "val": 0
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "collectCharges",
+        "type_ann": null,
+        "init": {
+          "node": "LitExpr",
+          "kind": "bool",
+          "val": true
+        },
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "cdAdvance",
+        "type_ann": null,
+        "init": null,
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "salesChance",
+        "type_ann": null,
+        "init": null,
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "engineerWeight",
+        "type_ann": null,
+        "init": null,
+        "is_const": false
+      },
+      {
+        "node": "VarDecl",
+        "name": "chargeCounter",
+        "type_ann": null,
+        "init": null,
+        "is_const": false
+      }
+    ],
+    "while": {
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "11b6f410b5233c9529d3a05d107ae87f669be5c29400e8240e5ef5f8c49e5703",
+      "loop_ast_sha256": "6638c61decb1a6435a484a38b12d5bace9d8a964542d2699c5b07f44634f4073",
+      "source_node_path": "$.body[0]",
+      "allowed_leaf": "gd_core_items/Exclusive/TeslaCoil.gd"
+    },
+    "normal_entry_order": [
+      "_readyInit",
+      "canActivate",
+      "canAffect",
+      "canAffect_lightning",
+      "canAffect_secondary",
+      "canAffect_tertiary",
+      "canApplyEffect",
+      "canBeEmpowered",
+      "canBlock",
+      "canDamage",
+      "canModifyChance",
+      "changeGemPower",
+      "character",
+      "chargedItemStatChange",
+      "combatEnd",
+      "combatStart",
+      "doCooldownEffect",
+      "gainsBuffs",
+      "getAffectedItems",
+      "getCooldown",
+      "getGemMode",
+      "getGemPower",
+      "getItem",
+      "getStaminaCost",
+      "getTriggerPriority",
+      "getTypeMultiplicity",
+      "hasCooldown",
+      "hasInventoryDuration",
+      "hasStartofBattle",
+      "hasType",
+      "inflictsDebuffs",
+      "isBag",
+      "isBattleRageItem",
+      "isGem",
+      "isNeutral",
+      "isOwnedByOpponent",
+      "isPlaced",
+      "isWeapon",
+      "onAddToInventory",
+      "onAffectedItemAdded",
+      "onAffectedItemInsideAdded",
+      "onAffectedItemInsideRemoved",
+      "onAffectedItemRemoved",
+      "onChargeEnteredCell",
+      "onChargeLeft",
+      "onChargeReceived",
+      "onCombatEnd",
+      "onCombatStart",
+      "onDealtDamage",
+      "onItemAdded",
+      "onItemRemoved",
+      "onPostCombatStart",
+      "onPreCombatStart",
+      "onPreDealDamage_early",
+      "onPreDealDamage_late",
+      "onPrepare",
+      "onStateChanged_bool",
+      "onStateChanged_f64",
+      "onStateChanged_i64",
+      "opponent",
+      "playActivationSound",
+      "postCombatStart",
+      "preCombatStart",
+      "prepare",
+      "trigger",
+      "triggerPotion",
+      "usesBuffs",
+      "setBagOfStones",
+      "emitCharge",
+      "onItemActivated_external",
+      "getTypes",
+      "reactToItemTypeChange",
+      "onItemTypeChanged",
+      "addBonusRandomBuffs",
+      "addBonusBlock",
+      "hasAttackEffect",
+      "gainsStack_truth",
+      "cacheAffectedItemsForCombat",
+      "setCraftedEffects",
+      "canUseStamina",
+      "consume",
+      "onChargeReceived_item",
+      "onChargeLeft_item",
+      "cardNotifyChainPosition",
+      "cardStartActivation",
+      "cardGetNext",
+      "cardCountDuplicates",
+      "cardRevealEffect",
+      "chessSetBoard",
+      "chessGetMoveCells",
+      "chessGetCaptureCells",
+      "chessCanBeBlocked",
+      "chessOnPieceMoved",
+      "chessOnPieceCaptured",
+      "chessOnEliminatedBy",
+      "chessOnStateChangedCell"
+    ],
+    "runtime_forward": {
+      "mode": "only_immediate_active_typed_entry_token_then_real_finalization",
+      "leaf": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "edges": {
+        "item::advanceCooldownSeconds": [
+          "trigger",
+          "character"
+        ],
+        "gd_core/CoreItem.gd::trigger": [
+          "doCooldownEffect"
+        ]
+      },
+      "entry_table": {
+        "_readyInit": {
+          "args": [],
+          "result": "void"
+        },
+        "canActivate": {
+          "args": [],
+          "result": "bool"
+        },
+        "canAffect": {
+          "args": [
+            "item"
+          ],
+          "native_truth_projection": "numeric_or_null",
+          "result": "bool"
+        },
+        "canAffect_lightning": {
+          "args": [
+            "item"
+          ],
+          "native_truth_projection": "numeric_or_null",
+          "result": "bool"
+        },
+        "canAffect_secondary": {
+          "args": [
+            "item"
+          ],
+          "native_truth_projection": "numeric_or_null",
+          "result": "bool"
+        },
+        "canAffect_tertiary": {
+          "args": [
+            "item"
+          ],
+          "native_truth_projection": "numeric_or_null",
+          "result": "bool"
+        },
+        "canApplyEffect": {
+          "args": [
+            "item"
+          ],
+          "native_truth_projection": "numeric_or_null",
+          "result": "bool"
+        },
+        "canBeEmpowered": {
+          "args": [],
+          "result": "bool"
+        },
+        "canBlock": {
+          "args": [],
+          "result": "bool"
+        },
+        "canDamage": {
+          "args": [],
+          "result": "bool"
+        },
+        "canModifyChance": {
+          "args": [],
+          "result": "bool"
+        },
+        "changeGemPower": {
+          "args": [
+            "f64"
+          ],
+          "result": "void"
+        },
+        "character": {
+          "args": [],
+          "result": "character"
+        },
+        "chargedItemStatChange": {
+          "args": [
+            "item",
+            "f64"
+          ],
+          "optional": true,
+          "result": "void"
+        },
+        "combatEnd": {
+          "args": [],
+          "result": "void"
+        },
+        "combatStart": {
+          "args": [],
+          "result": "void"
+        },
+        "doCooldownEffect": {
+          "args": [],
+          "result": "void"
+        },
+        "gainsBuffs": {
+          "args": [],
+          "result": "i64"
+        },
+        "getAffectedItems": {
+          "args": [
+            "i64"
+          ],
+          "result": "item_array"
+        },
+        "getCooldown": {
+          "args": [],
+          "result": "f64"
+        },
+        "getGemMode": {
+          "args": [],
+          "result": "i64"
+        },
+        "getGemPower": {
+          "args": [],
+          "result": "f64"
+        },
+        "getItem": {
+          "args": [],
+          "result": "item"
+        },
+        "getStaminaCost": {
+          "args": [],
+          "result": "f64"
+        },
+        "getTriggerPriority": {
+          "args": [],
+          "result": "i64"
+        },
+        "getTypeMultiplicity": {
+          "args": [
+            "i64"
+          ],
+          "result": "i64"
+        },
+        "hasCooldown": {
+          "args": [],
+          "result": "bool"
+        },
+        "hasInventoryDuration": {
+          "args": [],
+          "result": "bool"
+        },
+        "hasStartofBattle": {
+          "args": [],
+          "result": "bool"
+        },
+        "hasType": {
+          "args": [
+            "i64"
+          ],
+          "result": "bool"
+        },
+        "inflictsDebuffs": {
+          "args": [],
+          "result": "i64"
+        },
+        "isBag": {
+          "args": [],
+          "result": "bool"
+        },
+        "isBattleRageItem": {
+          "args": [],
+          "result": "bool"
+        },
+        "isGem": {
+          "args": [],
+          "result": "bool"
+        },
+        "isNeutral": {
+          "args": [],
+          "result": "bool"
+        },
+        "isOwnedByOpponent": {
+          "args": [],
+          "result": "bool"
+        },
+        "isPlaced": {
+          "args": [],
+          "result": "bool"
+        },
+        "isWeapon": {
+          "args": [],
+          "result": "bool"
+        },
+        "onAddToInventory": {
+          "args": [],
+          "result": "void"
+        },
+        "onAffectedItemAdded": {
+          "args": [
+            "item",
+            "i64"
+          ],
+          "result": "void"
+        },
+        "onAffectedItemInsideAdded": {
+          "args": [
+            "item"
+          ],
+          "result": "void"
+        },
+        "onAffectedItemInsideRemoved": {
+          "args": [
+            "item"
+          ],
+          "result": "void"
+        },
+        "onAffectedItemRemoved": {
+          "args": [
+            "item",
+            "i64"
+          ],
+          "result": "void"
+        },
+        "onChargeEnteredCell": {
+          "args": [
+            "charge",
+            "i64"
+          ],
+          "optional": true,
+          "result": "void"
+        },
+        "onChargeLeft": {
+          "args": [
+            "charge"
+          ],
+          "optional": true,
+          "result": "void"
+        },
+        "onChargeReceived": {
+          "args": [
+            "charge"
+          ],
+          "optional": true,
+          "result": "void"
+        },
+        "onCombatEnd": {
+          "args": [],
+          "result": "void"
+        },
+        "onCombatStart": {
+          "args": [],
+          "result": "void"
+        },
+        "onDealtDamage": {
+          "args": [
+            "damage_result"
+          ],
+          "result": "void"
+        },
+        "onItemAdded": {
+          "args": [
+            "item"
+          ],
+          "result": "void"
+        },
+        "onItemRemoved": {
+          "args": [
+            "item"
+          ],
+          "result": "void"
+        },
+        "onPostCombatStart": {
+          "args": [],
+          "result": "void"
+        },
+        "onPreCombatStart": {
+          "args": [],
+          "result": "void"
+        },
+        "onPreDealDamage_early": {
+          "args": [
+            "damage_result"
+          ],
+          "result": "void"
+        },
+        "onPreDealDamage_late": {
+          "args": [
+            "damage_result"
+          ],
+          "result": "void"
+        },
+        "onPrepare": {
+          "args": [],
+          "result": "void"
+        },
+        "onStateChanged_bool": {
+          "args": [
+            "bool"
+          ],
+          "dependency_only": true,
+          "method": "onStateChanged",
+          "result": "void"
+        },
+        "onStateChanged_f64": {
+          "args": [
+            "f64"
+          ],
+          "dependency_only": true,
+          "method": "onStateChanged",
+          "result": "void"
+        },
+        "onStateChanged_i64": {
+          "args": [
+            "i64"
+          ],
+          "dependency_only": true,
+          "method": "onStateChanged",
+          "result": "void"
+        },
+        "opponent": {
+          "args": [],
+          "result": "character"
+        },
+        "playActivationSound": {
+          "args": [],
+          "result": "void"
+        },
+        "postCombatStart": {
+          "args": [],
+          "result": "void"
+        },
+        "preCombatStart": {
+          "args": [],
+          "result": "void"
+        },
+        "prepare": {
+          "args": [],
+          "result": "void"
+        },
+        "trigger": {
+          "args": [],
+          "result": "void"
+        },
+        "triggerPotion": {
+          "args": [
+            "event"
+          ],
+          "optional": true,
+          "result": "void"
+        },
+        "usesBuffs": {
+          "args": [],
+          "result": "i64"
+        },
+        "setBagOfStones": {
+          "args": [],
+          "result": "void",
+          "optional": true
+        },
+        "emitCharge": {
+          "args": [
+            "f64"
+          ],
+          "optional": true,
+          "result": "void"
+        },
+        "onItemActivated_external": {
+          "method": "onItemActivated",
+          "args": [
+            "event"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "getTypes": {
+          "args": [],
+          "result": "i64_array"
+        },
+        "reactToItemTypeChange": {
+          "args": [
+            "item"
+          ],
+          "result": "bool"
+        },
+        "onItemTypeChanged": {
+          "args": [
+            "item"
+          ],
+          "result": "void"
+        },
+        "addBonusRandomBuffs": {
+          "args": [
+            "i64"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "addBonusBlock": {
+          "args": [
+            "i64"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "hasAttackEffect": {
+          "args": [],
+          "result": "bool"
+        },
+        "gainsStack_truth": {
+          "method": "gainsStack",
+          "args": [
+            "i64"
+          ],
+          "result": "bool",
+          "stack_truth_projection": "numeric_or_null"
+        },
+        "cacheAffectedItemsForCombat": {
+          "args": [],
+          "result": "void"
+        },
+        "setCraftedEffects": {
+          "args": [
+            "packed_ring_effect_view"
+          ],
+          "result": "void"
+        },
+        "canUseStamina": {
+          "args": [],
+          "result": "bool"
+        },
+        "consume": {
+          "args": [
+            "damage_result",
+            "bool"
+          ],
+          "result": "void"
+        },
+        "onChargeReceived_item": {
+          "method": "onChargeReceived",
+          "args": [
+            "item"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "onChargeLeft_item": {
+          "method": "onChargeLeft",
+          "args": [
+            "item"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "cardNotifyChainPosition": {
+          "method": "notifyChainPosition",
+          "args": [
+            "item",
+            "i64",
+            "i64"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "cardStartActivation": {
+          "method": "startActivation",
+          "args": [],
+          "result": "void",
+          "optional": true
+        },
+        "cardGetNext": {
+          "method": "getNextCard",
+          "args": [],
+          "result": "item",
+          "optional": true
+        },
+        "cardCountDuplicates": {
+          "method": "countDuplicates",
+          "args": [
+            "i64"
+          ],
+          "result": "i64",
+          "optional": true
+        },
+        "cardRevealEffect": {
+          "method": "doRevealEffect",
+          "args": [],
+          "result": "void",
+          "optional": true
+        },
+        "chessSetBoard": {
+          "method": "setBoard",
+          "args": [
+            "item"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "chessGetMoveCells": {
+          "method": "getMoveCells",
+          "args": [],
+          "result": "chess_cells",
+          "optional": true
+        },
+        "chessGetCaptureCells": {
+          "method": "getCaptureCells",
+          "args": [],
+          "result": "chess_cells",
+          "optional": true
+        },
+        "chessCanBeBlocked": {
+          "method": "canBeBlocked",
+          "args": [],
+          "result": "bool",
+          "optional": true
+        },
+        "chessOnPieceMoved": {
+          "method": "onPieceMoved",
+          "args": [
+            "chess_cell_choice"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "chessOnPieceCaptured": {
+          "method": "onPieceCaptured",
+          "args": [
+            "item",
+            "event"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "chessOnEliminatedBy": {
+          "method": "onEliminatedBy",
+          "args": [
+            "item",
+            "event"
+          ],
+          "result": "void",
+          "optional": true
+        },
+        "chessOnStateChangedCell": {
+          "method": "onStateChanged",
+          "args": [
+            "chess_cell_choice"
+          ],
+          "result": "void",
+          "optional": true,
+          "dependency_only": true
+        }
+      },
+      "not_supported": "arbitrary artificial starting entry order;plain Source recursion;global key-based forward permission"
+    },
+    "integer": "positive I64->I64(uint32(n)),else0;capture once;only successful defined frozen materialization;referenceOOM/UB not successes",
+    "null": "only inventory For.seq private borrowedNull view;no ordinary API change;only exact inert callback/passNullcalls projected",
+    "ordinary": "all Source arrays/duplicate/2Engine shuffles/append/liveness/seconds advance/zap2draws/miniActivate/consumed/afterEffect/activate unchanged",
+    "zap": {
+      "args": [
+        "f64",
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_thunder_zap_rng({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "marker": "GdVal gd_iter_seq_slow(",
+        "sha256": "b196434504d5ced3e4cf6572d6c90c961bdc51bc500a5a41d45d921a91addb87"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "marker": "void GdArr::push_back(",
+        "sha256": "88114798a9aa5ee04d36b2cf3b57fb5c6fb83e53dbc65a4d847f4368be64e1b9"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+        "marker": "void rule_cooldown_more_advance(",
+        "sha256": "48007ccef93028d6be15f14c59ceb7c662df2586311bf7c307ae60c2f6d11621"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+        "marker": "void rule_external_cooldown_more_advance(",
+        "sha256": "d209bae5da5d74138be90d16a1bd93ab79bb658b6b558538e192750911c0541e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void rule_base_trigger(",
+        "sha256": "d327bbacfe8f10b9e7578d5cee0c040e041f75daa5ee159c5c1d3eea2c85f622"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void trigger(",
+        "sha256": "5482c322df89c0bdf4db7e1e5555547177d5eeb95a4b9ca2f1ac436a62f16e0f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc",
+        "marker": "RuleItemView rule_inventory_iteration_items(",
+        "sha256": "ccf2d033f24c330f2669c3d6775e9ee5d7b534ef1a80353156887f9d029a27a7"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_canAffect(",
+        "sha256": "52e0cbc27ef42aa45ce016e9a4908d5ea473c119cf60b1d37720666f543a7bbb"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_onPrepare(",
+        "sha256": "1f618d6f8a512a4f508d134a051021c66a76201f827e71920ea160232105c8cb"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_onChargeReceived(",
+        "sha256": "e3dfe75d5cd2b7dbf03bfa812155f464ec5f88f88a228ce04477510f0b9bb18d"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_doCooldownEffect(",
+        "sha256": "857a1de77c66f846fac2cb3bed8602ce0710a95ac12be7b43226e119a285ca6b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_advanceItem(",
+        "sha256": "e66681d0f58d2f68ce8fa67c4add3a4102b8d4117f60418c3451752ae6ef024d"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_onStateChanged(",
+        "sha256": "a43a1a8bfa3c825cfa5ad6d2ba19eda9bb3a3c02489199c843f6eeadd46b2bc8"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_onShopEntered(",
+        "sha256": "e2226b16f0c07827776c6b4f40d41d723500907c9a75ccf285d4ceb5c3f653d2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_onSaleRoll(",
+        "sha256": "89d92db5f342e16de472f1624afdcbc289782b00b6693191c1587f6f48458dc2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn_onItemRoll(",
+        "sha256": "a23e3684a06d411e681dce18a05695a5ca27d634872e270b1913d9e6a17b60d3"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__TeslaCoil::fn__readyInit(",
+        "sha256": "022a82d2c9ed80bd015cb19d6247076cc5852c3e99c8d470b7947ce5fd745cf6"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/thunder_charge_atoms.inc",
+        "marker": "void rule_thunder_zap_rng(",
+        "sha256": "05f5ac89423e83272224d9e6af7be095e3e493f49fc62636acc58f1181c21c25"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/context_atoms.inc",
+        "marker": "F64 rule_core_rng_randf_range(",
+        "sha256": "219c8db248ace47284e737b7fd8c51afef6c2a5bfa06c19b4561f21b7fc27a22"
+      }
+    ],
+    "files": {
+      "native_sim_cpp/versions/1.1.10/gd_rt.cpp": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "native_sim_cpp/versions/1.1.10/gd_rt.hpp": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e",
+      "native_sim_cpp/static_v1/generator/array_atoms.inc": "27f8ed9f925f8897091fe6e731a898a81dea7818cab6053068de212bb7e4a0ce",
+      "native_sim_cpp/static_v1/generator/typed_arrays.hpp": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218",
+      "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc": "d7bde8a7aa6bd6b1ba700af89995e369dce8c74d3ae58c91bf388d546150509b",
+      "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc": "1ece097c3d82498114564d21165d4117070dd04e214c8354260df2ff1d5cafd7",
+      "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc": "daa4bae463829e741d4bd1a9a8c26dee802e48524c40f83ea7b126caea7abbba",
+      "native_sim_cpp/static_v1/runtime/core_frame.inc": "108993c247df6e246655a7aad2e62c6cdc8a2bd86475e3481c786a416512e341",
+      "native_sim_cpp/static_v1/runtime/rng.hpp": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881",
+      "backpack_native/gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+      "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0",
+      "native_sim_cpp/static_v1/generator/thunder_charge_atoms.inc": "1cec20ee88fa8007aa5f5170a9a30130f56684c94867ba30b91651d05e04ff0c",
+      "native_sim_cpp/static_v1/generator/context_atoms.inc": "7dfe1cf1b6d4ef0aca171ae1d705c7eca5faa89ea0f64f60898c02c06672f051"
+    },
+    "emitter": {
+      "expr": "34d6df46780de6af2461fa7ecb019b806d5b9f0ad7fca53d4f4897485938006b",
+      "statements": "d13bf02c36a8d2cc1ba30163898435806353cef91131d352d20eecd84f271dc1"
+    },
+    "native_passed": false,
+    "pending": "Root exact hooks+existingProgram factory/pure/real finite460 slots and further blocked nodes;not whole460 closure"
+  },
+  "source_bindings": {
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "48796e773095449829844560938e6f08e615f561c4d748ac0ba2c9d37f2162d2"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "85c8a4d7016be77c1c8be001bc58b69832d5702704d4975c7619e27454da8c8f"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::onChargeReceived": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "onChargeReceived",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "7ee512a886024e2551b4bfd317fd6213924a064f4220926cd112ace9c216911e"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "afe5a9441ee49779c01da53267c946a4f255499c9aa3ae7dd04feb2d02d0b34c"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::advanceItem": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "advanceItem",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "11b6f410b5233c9529d3a05d107ae87f669be5c29400e8240e5ef5f8c49e5703"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::onStateChanged": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "onStateChanged",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "8ed007c1ea8997a82894f1dd865d364e6aaee3b2c6de45785889a96da5ef36c4"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::onShopEntered": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "onShopEntered",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "21ea8299a4b1f5184e3f5ff80fa8b4d6570d86d28992e46d97d138f2c0f9bece"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::onSaleRoll": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "onSaleRoll",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "d12b0d044bcaf658cd34d396a9198986be8b00a852702499767fb54eafc177d5"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::onItemRoll": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "onItemRoll",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "043d94b1c90273fa240155505cc36b9d62b6d93cae428160a623feb166057661"
+    },
+    "tesla_source::gd_core_items/Exclusive/TeslaCoil.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/TeslaCoil.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "a0d98a10233841a190fcce5195bf9b684c7c9f7e98769c915d7d8a9feb456d41",
+      "method_ast_sha256": "442c81982d1c31c79111af12d80b61efbda4f8d8f652529bf9d307fb423b18f8"
+    },
+    "tesla_source::gd_core_items/Item.gd::_readyInit": {
+      "source": "gd_core_items/Item.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca"
+    },
+    "tesla_source::gd_core_items/Item.gd::onShopEntered": {
+      "source": "gd_core_items/Item.gd",
+      "method": "onShopEntered",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "4aee2bd1ac59ecf4d1514eb93d31408e4c438825693929edf192e5448c3318f7"
+    },
+    "tesla_source::gd_core/CoreItem.gd::setup": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setup",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e"
+    },
+    "tesla_source::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "tesla_source::gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "tesla_source::gd_core/CoreItem.gd::isPlaced": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isPlaced",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8fd49ab4f7ce2d4d38fa396788e8f05e17501bca3cd1786b9f406cb0ee2b3a11"
+    },
+    "tesla_source::gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+    },
+    "tesla_source::gd_core/CoreItem.gd::getSpeed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getSpeed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8d7a28b0b9b78268bd366e832d07ebe9c3bebf5ff26998ec742ea4f4e3809ca1"
+    },
+    "tesla_source::gd_core/CoreItem.gd::hasCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "85c0b2818d818506e690b2a27a318e1ce9f8d128ce9d480f010158afb7fddd56"
+    },
+    "tesla_source::gd_core/CoreItem.gd::isCooldownActive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isCooldownActive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "1a05bf873aa71fe7b872b0be3c113f4ffee41acee4b384c86c573044cd22130c"
+    },
+    "tesla_source::gd_core/CoreItem.gd::deactivateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "deactivateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "421f4ad6665eca62d9cb2ee184254cc0dd4365dbe51f30baacad9ec327e69521"
+    },
+    "tesla_source::gd_core/CoreItem.gd::adjustCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "adjustCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "14b8a18dd0d86e84443fda5f287430c7ad806a1e8c485a8fe1514674e4f3ae8e"
+    },
+    "tesla_source::gd_core/CoreItem.gd::cacheAffectedItemsForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "cacheAffectedItemsForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bef16772cd15f1601e3fea67673089a96a29e5697016e71ef0e9ea9f7eb72c3d"
+    },
+    "tesla_source::gd_core/CoreItem.gd::prepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "prepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd"
+    },
+    "tesla_source::gd_core/CoreItem.gd::onPrepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "877708f66abf326a7097400352da5b36f42bc3e6b107b5b5bb076412b6e13779"
+    },
+    "tesla_source::gd_core/CoreItem.gd::_readyInit": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "tesla_source::gd_core/CoreItem.gd::trigger": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "trigger",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ce1026a63373684d1ddaf1d2b97a8a676a7310fdddfb04af865ca6c7d0bfda02"
+    },
+    "tesla_source::gd_core/CoreItem.gd::doCooldownEffect": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "660ee3e9cedead60483a5d1e0bb9e169b3e436a132ef5769911e06fb08aa3d67"
+    },
+    "tesla_source::gd_core/CoreItem.gd::onAfterEffectFinished": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onAfterEffectFinished",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "423f5f5360f4c6e64981f4b9b525dac91dd9ad48ddc4648756589ee72b078419"
+    },
+    "tesla_source::gd_core/CoreItem.gd::advanceCooldownSeconds": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownSeconds",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2a4fa62a4f009a2706913bb98b0c0d0ae201b91b8ce6ba31aa245b82ef0d300a"
+    },
+    "tesla_source::gd_core/CoreItem.gd::activate": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activate",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f6d824bac3275fdb4f6f29a0aa33a6210de0e85746892f7ad9a7fc04d99e6cbe"
+    },
+    "tesla_source::gd_core/CoreItem.gd::getP": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+    },
+    "tesla_source::gd_core/CoreItem.gd::getP_m": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP_m",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "31b97934d42c23ac50db940b2cf9be8bf352825517225bd75e3dfdf462c4dff5"
+    },
+    "tesla_source::gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3"
+    },
+    "tesla_source::gd_core/CoreItem.gd::canAffect": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "71452c8126306c4226399582881e5ba004b8e5d86e78582cbc61f59022b1d9c2"
+    },
+    "tesla_source::gd_core/CoreItem.gd::canAffect_secondary": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_secondary",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "4a443b04056361f9b3a4fc8fe9da1c5fc084a95c0dd1281d5d9f3df9685fc1b2"
+    },
+    "tesla_source::gd_core/CoreItem.gd::canAffect_tertiary": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_tertiary",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d2048107298955b8bcb5461da8a0ecefb1e733f9c423271fa149899fdebd01d9"
+    },
+    "tesla_source::gd_core/CoreItem.gd::canAffect_lightning": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_lightning",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "45c911597028dfd8db544f22f9a094b518dd925c567a096f603e9ec0c4e8005b"
+    },
+    "tesla_source::gd_core/CoreItem.gd::canAffect_color": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect_color",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7ff50836f1825aa99f90e96ccb1dee0bf0a769eaa3ae732ef9f1062f463ccf28"
+    },
+    "tesla_source::gd_core/CoreItem.gd::consume": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "consume",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0d788f2686f49c2ee443bbd95e661fc9c60dbfc7696f5e2b8446e416ea7d5219"
+    },
+    "tesla_source::gd_core/CoreItem.gd::setState": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setState",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e6f7fe092ab795240874b04e01eadbf6700d0cb255e494d525992ba3973eeca4"
+    },
+    "tesla_source::gd_core/CoreItem.gd::onStateChanged": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onStateChanged",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8fbacd9ce747b9313fe2a8fe3b2f70bf00b93d114b13f44a0d995fcd8117d472"
+    },
+    "tesla_source::gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getOwnOrPlayerInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8"
+    },
+    "tesla_source::gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+    },
+    "tesla_source::gd_core/CoreItem.gd::miniActivate": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "miniActivate",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "308eea9f956542dc9167fb474b16abf2dfbbb963999e64a28e7298dce47b9091"
+    },
+    "tesla_source::gd_core/CoreRng.gd::randf_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "randf_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "f59c36d6f0d72841f855e85cf8b0f633d16ca0cc3a5ea3c63d3fed30f0941799"
+    },
+    "tesla_source::gd_core/CoreRng.gd::shuffleEngine": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "shuffleEngine",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "362b2d3d9bec4e0d12f378ae2f89af29ef13510f7c50c7f24742ba869aa0948b"
+    }
+  },
+  "integration": [
+    "C unconditionalguard/enabledvalidate/report/private prelower/skip_statement",
+    "C both nullable+Array For-seq preanalysis path recovery",
+    "T I64 foreach consumes sequence+view;T require_source_while exactauthorize before existing checks",
+    "C require_host_dependencies Tesla-only authorize_runtime_forward OR old certified-key test;only immediate active table token gets pending;all real finalize slots still required"
+  ],
+  "native_passed": false,
+  "pending": "factory/pure/normal finite460 and Native Root only;no whole leaf claim"
+}

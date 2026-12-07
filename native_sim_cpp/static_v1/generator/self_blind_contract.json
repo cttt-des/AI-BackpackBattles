@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "scope": "CoreItem.selfInflictBlind actual self Character + Blind109;three original numeric tags and omitted/nullable Event parent",
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/self_blind_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::selfInflictBlind": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_self_inflict_blind({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_self_inflict_blind({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_self_inflict_blind({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_self_inflict_blind({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_self_inflict_blind({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_self_inflict_blind({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::selfInflictBlind": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "selfInflictBlind",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "17f38ce4f7eccba197c42fa5874003c0d071549a4639063d19540462b517fcee",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "selfInflictBlind",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "triggerEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::giveStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03"
+    }
+  },
+  "enum_binding": {
+    "source": "gd_core/CoreConst.gd",
+    "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+    "enum": "EventType",
+    "Blind": 109,
+    "Poison": 108
+  },
+  "original_cpp_function": {
+    "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+    "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_selfInflictBlind(",
+    "function_sha256": "928633f505625748f6729605900f54d21d5aa099a50818d01992a812334a9b7a"
+  },
+  "caller_evidence": {
+    "gd_core_items/Exclusive/MoltenSpear2.gd::_readyInit": {
+      "effective_source_sha256": "cc0ac5d320c91bf83f8d6a92a2945f2c8bf4a4f86778d03e3e450f0763119ab1",
+      "method_ast_sha256": "513cea3c29d3bb7ecb086f40f6dbd5061fd53b063bd2c4f2961cc229540a4208"
+    },
+    "gd_core_items/Exclusive/MoltenSpear2.gd::onPreDealDamage_early": {
+      "effective_source_sha256": "cc0ac5d320c91bf83f8d6a92a2945f2c8bf4a4f86778d03e3e450f0763119ab1",
+      "method_ast_sha256": "b6625a1f4af6f5429e1513e0f98d1576b34f0a7af2684284651e94e10df757d0"
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/self_blind_atoms.inc",
+    "sha256": "4d95e0f275d9d0ab3551230c58b34b43579744aa748ac9ccb5046ebb2ae2de65"
+  },
+  "support_implementation_sha256": {
+    "native_sim_cpp/static_v1/generator/random_stack_atoms.inc": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0",
+    "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+  },
+  "source_semantics": {
+    "target": "selfInflictBlind returns giveStacks(character(),EventType.Blind,amount,parent). Resolve actual virtual character exactly once BEFORE giveStacks checks amount>0,even amount0/negative. Never use opponent or109-as-Poison.",
+    "numeric": "Unannotated original I64/F64/Bool amount reaches existing rule_random_stack_give unchanged. Its positive guard precedes Float buff_power multiplication then round;Character Int conversion occurs only after Null target handling. No eager int cast,positive/finite extra guard,or RNG draw.",
+    "null": "Amount Null/object is not opened. The existing complete same-CPP Host join may visit an already-proven int_float operand as its active I64/F64 scalar;this package adds no union or Null transport mechanism. Explicit Null/omitted Event parent uses the existing nullable EventId sentinel. Actual Null Character still observes positive amount multiplication/round before returning no_event,matching giveStacks argument evaluation.",
+    "effects": "Shared Buff runtime owns resist/amplification/reflection/temp/logging and character_blind_changed synchronous callbacks. Preserve self Item origin and supplied Event parent. Returned event remains nullable.",
+    "scope": "Qualified Source common method only;no new external Item receiver path,manual leaf body,mutable source/result,or global dispatch fallback."
+  },
+  "merge_obligations": [
+    "Merge calls/source_bindings/dependency_source_bindings and include helper after random_stack_atoms.inc.",
+    "Combined target290/291 checks must include damage_hit fragment;Root manages Native component/directeds."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "plan_id": "stage0_B1_only_timing_prepare_20261203_v1",
+  "status": "prepared_template_not_native_frozen",
+  "scope": "Prospective B1-only alternative if complete original statistics admit B1 but reject B2. This pure preparation tool cannot run native code; ROOT must freeze a reviewed observer/cache runner and new scope.",
+  "authority": "ROOT requested this subset before B statistics results. It keeps the original A_off/B1_on interpretation and thresholds; it never removes B2 rows from the complete statistical report.",
+  "parent_tool": {
+    "path": "tools/stage0_des_benchmark.py",
+    "sha256": "419b913c52bb102cdf0ae4773b13c508eebc779ffe12b55789b1a7bd4537503a"
+  },
+  "parent_plan": {
+    "path": "docs/validation/native_stage0_des_timing_plan_20261203.json",
+    "sha256": "5a15dbc02724a3a9851fcf27e97fea00266eae71d2ffe1d657c973eefb67a96f"
+  },
+  "conditions": {
+    "A_off": {
+      "mode": 0,
+      "emit_events": 0
+    },
+    "B1_on": {
+      "mode": 1,
+      "emit_events": 1
+    },
+    "B1_off": {
+      "mode": 1,
+      "emit_events": 0
+    }
+  },
+  "comparisons": {
+    "A_over_B1_events_on": [
+      "A_off",
+      "B1_on"
+    ],
+    "B1_on_over_off": [
+      "B1_on",
+      "B1_off"
+    ]
+  },
+  "input": {
+    "batch_size": 256,
+    "variants": [
+      "mirror_170_170",
+      "player136_opponent204",
+      "player204_opponent136"
+    ],
+    "seed_source": "Unchanged first256 of original fixed32768 seed schedule, all full inventory/socket/geometry inputs preserved."
+  },
+  "prerequisites": {
+    "full_statistics": "Exactly393216 rows and every original B1/B2/A/v063 interval/coverage cell from the one complete fixed statistical evaluation. B1 must independently pass both references/all variants/metrics. B2 failure neither waives B1 nor forces B1 rejection.",
+    "required_gates": [
+      "strict_A",
+      "B1_deterministic",
+      "B1_log_fidelity",
+      "source_audit"
+    ],
+    "log_fidelity": "Actual first256 seeds x all3 variants B1 off/on400B, complete business state, both RNG streams and MXCSR; every full event codec field roundtrip exact. No substituted short batch or hash-only semantic proof.",
+    "route_stop": "B1 statistical rejection/inconclusive stops B1 before any native work. Incomplete statistics or missing observer/inputs is blocked evidence, not route rejection. Complete B2 rejection removes only continuous-time comparisons. If B1 and B2 both pass, this conditional fallback declines eligibility and directs ROOT to the complete five-comparison scope.",
+    "before_timing": "ROOT source-binds the observer/cache API and all native dependencies, preserves the original full statistical report and original failed scope, and freezes a new complete B1-only scope without peeking at B1 timing."
+  },
+  "protocol": {
+    "sessions": 2,
+    "pairs_per_session": 6,
+    "passes_per_pair": 2,
+    "patterns": [
+      "ABBA",
+      "BAAB"
+    ],
+    "batch_size": 256,
+    "measured_calls_aa": 864,
+    "measured_calls_ab": 576,
+    "measured_battles_both_stages": 368640,
+    "worker_processes_both_stages": 48,
+    "worker_warmup_calls_per_worker": 9,
+    "worker_warmup_battles_both_stages": 110592,
+    "fixed_battles_both_stages": 479232,
+    "global_warmup_seconds_total": 240,
+    "global_warmup_max_calls_total": 8192,
+    "identity": "Creation-order balance, original schedule seed, pair interpolation, per-session bootstrap, warmup rules and CPU/wall envelope inherited unchanged from parent. New same-condition A/A for all3 conditions, then AB only after every applicable AA cell passes."
+  },
+  "performance": {
+    "minimum_des_increment": 1.2,
+    "maximum_logging_overhead": 0.1,
+    "family_alpha": 0.05,
+    "original_family_cells": 30,
+    "active_cells": 12,
+    "independent_pairs": 12,
+    "comparisons": [
+      "A_over_B1_events_on",
+      "B1_on_over_off"
+    ],
+    "alpha": "Keep original.05/30 simultaneous-cell alpha; no reduced-family relaxation. Same original stats.median_interval; twelve independent process-pair estimates per variant/comparison/CPU-or-wall cell.",
+    "thresholds": "All variants/CPU/wall A_off-time/B1_on-time lowerCI>=1.20 AND B1_on-time/B1_off-time upperCI<=1.10. No pooled rescue, AA-point subtraction, CPU-only acceptance or treating no-evidence as a pass.",
+    "excluded_comparisons": [
+      "A_over_B2_events_on",
+      "B2_on_over_off",
+      "B2_over_B1_events_on"
+    ],
+    "excluded_interpretation": "No B2 speed/log-overhead or continuous/grid ratio is produced here. Use complete statistical B2 rejection as its route reason; do not invent a timing ratio or claim B1 completed full-five-comparison timing.",
+    "phase0_accepted": false
+  },
+  "observer": {
+    "status": "required_interface_pending_independent_review",
+    "required_excluded_cpus": [
+      6,
+      7
+    ],
+    "required_cache_flags": {
+      "cached_GetProcessTimes": true,
+      "retired_worker_cpu_is_constant": true,
+      "live_process_enumeration_in_measured_arms": false
+    },
+    "required_source_contract": "Passed, source-bound artifact with runner_api and cache_api.prepare/poll_cached/retire names, hashes of every relevant observer/runner/cache source, actual nonempty coordinator/watchdog affinities excludingCPU6/7. Future runtime transcript must enforce this, not only a declared flag.",
+    "native_executor": "This tool never invokes the old five-condition Worker, run_stage, run, ctypes.CDLL or a subprocess. It emits prepared binding data only; external reviewed runner integration is required before ROOT can freeze a native run."
+  },
+  "resource_policy": "New managed-only scope with ROOT sole native owner, no compilation/diagnostics/statistical workers alongside formal timing. Keep parent numeric RAM/CPU/wall/disk caps and cleanup reserve unless a separate prospective resource revision is explicitly frozen. Warm cached process handles before timing; retain exited workers' final CPU as immutable constants; coordinator and watchdog excludeCPU6/SMT7. Preserve all samples and abort on identity/input/result/sink/cap/quantization/observer failure; no retries/top-up/selection.",
+  "run_status": {
+    "native_started": false,
+    "native_timing_calls": 0,
+    "phase0_accepted": false
+  }
+}

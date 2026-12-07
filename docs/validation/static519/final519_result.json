@@ -1,0 +1,110 @@
+{
+  "status": "Source519 and finalPGO2604 semantics completed;formal performance stopped by frozen AA gate",
+  "source_closed_kinds": 519,
+  "source": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\source_chess519_interfacefix.json",
+    "sha256": "d903229e023e801dfb8e42ac521a6074db53a35dc4688a04c5578da3c1de4bff"
+  },
+  "candidate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "final_pgo_lto": true,
+  "build": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\build_receipt.json",
+    "sha256": "7f3373a27ca016897b3bab45066d9b515fe44ea9982fd5f5dcf22b5804b12d27"
+  },
+  "semantic_certificate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_acceptance.json",
+    "sha256": "a9e2b44fa77f34c47244b8d70220c0c2a9e18dd3be4b5ee58462ec527d0a827d"
+  },
+  "semantic_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_semantics_root_review.json",
+    "sha256": "23fe4cf4e44c6188a664049bf8c0bb2e939e377846d415ed5e1a613f32aab310"
+  },
+  "full2604": true,
+  "passed_originals": 2604,
+  "directed_stamina_passed": 1,
+  "raw_event_rows": 3076132,
+  "segmented_resume": true,
+  "reused_originals": 11,
+  "new_originals": 2593,
+  "AA": {
+    "passed": false,
+    "independent_pairs": 12,
+    "sessions": 2,
+    "all_samples_retained": true,
+    "gate": {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_gate.json",
+      "sha256": "23c8984b4b6bfcf882aebd45be01f44ccef1ba564e7aac990915448608d43503"
+    },
+    "independent_review": {
+      "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_aa_stop.json",
+      "sha256": "7d3de87cb7b3083b4366b3c64684b32f4dead75ccd5fa978ddce4c2f99490b01"
+    },
+    "reduction_percentage_points_median_minimum_maximum": {
+      "cpu_s": {
+        "median": 0.931221972770746,
+        "minimum": -3.529679345427672,
+        "maximum": 4.582766531830728,
+        "block2_95": [
+          -0.14899884241261763,
+          1.9808192102628186
+        ],
+        "block3_95": [
+          0.11728958836266234,
+          1.3653310241586059
+        ]
+      },
+      "wall_s": {
+        "median": 0.10702361293725149,
+        "minimum": -1.1361327163068813,
+        "maximum": 2.2741184808284354,
+        "block2_95": [
+          -0.14504836427655654,
+          0.5149908337387155
+        ],
+        "block3_95": [
+          -0.13033581603492106,
+          0.5087186582715564
+        ]
+      },
+      "cycles": {
+        "median": 0.12463871123152837,
+        "minimum": -1.0443630084179922,
+        "maximum": 1.0045518463562053,
+        "block2_95": [
+          -0.3057599454618143,
+          0.36839264966205265
+        ],
+        "block3_95": [
+          -0.2548898107035513,
+          0.36839264966205265
+        ]
+      }
+    },
+    "failure": "CPU block3 interval excludes zero",
+    "same_production_DLL_on_both_arms": true
+  },
+  "AB": {
+    "started": false,
+    "independent_pairs": 0,
+    "candidate_speedup_median": null,
+    "candidate_speedup_minimum": null,
+    "candidate_speedup_maximum": null
+  },
+  "credible_net_benefit": null,
+  "phase1_semantics_complete": true,
+  "phase1_complete": false,
+  "performance_acceptance": false,
+  "active_runtime_modified": false,
+  "published": false,
+  "phase2A_started": false,
+  "scope": "All frozen2604 originals and necessary stamina fixture. No unknown-input/all-mutable-state proof. Chess pieces cannot carry gems.",
+  "stop_rule": "No AA resampling,AB samples,threshold changes or production replacement after failed control.",
+  "protected": {
+    "backpack_native/libgdcore.dll": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "backpack_native/gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "tools/_cpp_verify_events.py": "4da611c303ca01d1150f7c547404ac3abf323a0d9f15c42ea17f342530091268"
+  }
+}

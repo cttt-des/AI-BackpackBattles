@@ -1,3 +1,11 @@
+# Native simulator sources
+
+Current game1.1.10 release: `static_v1/` (519 typed item kinds, final PGO+LTO DLL). See [release evidence](../docs/validation/native_static519_release.json) and [workflow](../docs/native_simulator_workflow.md).
+
+`versions/1.1.10/` and `generation/1.1.10/` retain the v0.6.3 dynamic kernel and its replay recipe as the independent historical reference. Their source manifest is unchanged. `stage0/` retains shared packed ABI/RNG/catalog and diagnostic contracts required by static-v1 and its Oracle.
+
+The following original bundle notes describe the older portable runtime, not the current Windows static release.
+
 # Native C++20 Backpack Battles Simulator (`native_sim`)
 
 Standalone bundle extracted from `AI-BackpackBattles-0.5.0`.

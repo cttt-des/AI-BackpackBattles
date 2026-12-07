@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "automatic_admission": false,
+  "native_passed": false,
+  "scope": "Three Source-unannotated Int/Float fields and one explicitly bound ProtectivePurse totalBlock local;no Null/Bool/general Variant or automatic whole-item admission. Main contract defaults off without explicit policy.",
+  "numeric_evolution": {
+    "enabled": true,
+    "domain": "source_unannotated_int_float_fields",
+    "same_cpp_host_joins": true,
+    "fields": {
+      "gd_core_items/Exclusive/BismuthCube.gd::buffCounter": {
+        "effective_source_sha256": "b89f92363c5547e2e8b1d618a98eed00c0b03089813d91ac5c43476b54e63a84",
+        "field_ast_sha256": "31549d085a2d2579a2827961b524db60e759f3b2a447d4e7ad1dbf0faebb327a",
+        "writers": {
+          "gd_core_items/Exclusive/BismuthCube.gd::onPrepare": {
+            "method_ast_sha256": "be44078ce7e43098bead5dc59a14ddac1f15c020d408e00776b2ab192bbad2a9",
+            "writes": [
+              "1568610e70af6b34f88604b69af16dfec149e9ff35acaa05fcfd15083cb19226"
+            ]
+          },
+          "gd_core_items/Exclusive/BismuthCube.gd::onBuffsChanged": {
+            "method_ast_sha256": "ef0ccd5dc5cccba85f405f7463e8b4161304e41535b798e343e07628ad580736",
+            "writes": [
+              "4c6effbdb1573f74b24e7f518770e8293a523f2199973069174d5cfa39450a87",
+              "5cd95478edbc13039375bbd2b0e1bce36a1cf9f2329b9733b11215bebc574e10"
+            ]
+          }
+        },
+        "scope": "Explicit two-tag representation only;every reachable RHS and lifecycle must still compile."
+      },
+      "gd_core_items/Exclusive/ArmoredWisdomPuppy.gd::bonusBlock": {
+        "effective_source_sha256": "0772d64f98321f94cc17443cb169ed80b73115dbf6035be85689961dfa4922fe",
+        "field_ast_sha256": "283fff2896ebd1d1b59569570c0bc6ef80f3d0006309611b1b633084f3330fce",
+        "writers": {
+          "gd_core_items/Exclusive/ArmoredWisdomPuppy.gd::onPrepare": {
+            "method_ast_sha256": "281903d7a0e2b97981b9925544f2058dc915400acc1125511bdb63ea83753ed9",
+            "writes": [
+              "eb1af090ade683a7ca22f16080b4efd0e5ca77b234025991b5430bbbaced651c"
+            ]
+          },
+          "gd_core_items/Exclusive/ArmoredWisdomPuppy.gd::doCooldownEffect": {
+            "method_ast_sha256": "f66f8934564483e34766a19b84990e62bef409e8f8e3d93e9e85e92f33248962",
+            "writes": [
+              "0e3a27a6c2b049e7059323e0e845895c7aae811a97ad4279803ebd9134f3b039"
+            ]
+          }
+        },
+        "scope": "Explicit two-tag representation only;every reachable RHS and lifecycle must still compile."
+      },
+      "gd_core_items/Exclusive/PineProtector.gd::damblockIncrease": {
+        "effective_source_sha256": "9f1d5ad6693fe10fa14e15e400d66aa795dd62847c9581e9c6e47a3c0eebf8fc",
+        "field_ast_sha256": "19ec61610f63f453ff62d58764ff4511faebfe89c66ce420bb3fd0ef60bc8a78",
+        "writers": {
+          "gd_core_items/Exclusive/PineProtector.gd::onPrepare": {
+            "method_ast_sha256": "7ea99ba215c1eab90a23af05f8e992cecbc0b88fce3ac6ae9573661f7e89e110",
+            "writes": [
+              "7c39d859abd94b2c6dd0eda5b890e7919e3323f4b914053214b9011c21276c07"
+            ]
+          },
+          "gd_core_items/Exclusive/PineProtector.gd::onItemActivated": {
+            "method_ast_sha256": "fd6ba5e1aa8db063b65591880c8f487fc4fa99d79c0e82f585fadd8257ca7874",
+            "writes": [
+              "b3fa0faf9fe1a035c7e1520c1d835475f1c78feccc37a166b8908725d9a8176a"
+            ]
+          }
+        },
+        "scope": "Explicit two-tag representation only;every reachable RHS and lifecycle must still compile."
+      }
+    },
+    "locals": {
+      "gd_core_items/ProtectivePurse.gd::onCombatStart::totalBlock": {
+        "initial_type": "i64",
+        "effective_source_sha256": "ee630fb62d75c727f14c2197d0317677a1d3cdbbcbbe9ee7232b344be86ba64e",
+        "method_ast_sha256": "c93ddae681d1b704d9cd3a9402c3f9b66f60936b07f8301a840051b61a5ee514",
+        "declaration_ast_sha256": "617d63dc7ef84cbc20b6e32012cd72ade284b22f19cd835b4a4a4da9c0d0406e",
+        "writers": [
+          "30642025450011e5f3a8e2734e8d6bb3efdf64037eac2abe0a84ff7d6275bb66"
+        ],
+        "scope": "Source-local only:initial getBlock Int;conditional Float addition stores Float;untaken branch retains Int;post-join giveBlock visits its complete unchanged Int/Float Host overloads. Not general phi inference."
+      }
+    }
+  },
+  "cpp_includes": [
+    "../runtime/numeric_value.hpp"
+  ],
+  "source_dependencies": {
+    "input_identity": {
+      "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+      "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+      "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      }
+    ]
+  },
+  "integration_obligations": [
+    "Keep write_type_closed and ready/lifecycle proofs;candidate metadata is not a proof.",
+    "Only complete unique I/F overload matrices with identical CPP/result/effects/dispatch can join.",
+    "Bismuth while/map/Buff-fanout remain independent blockers.",
+    "No Num-null,Num-bool field,identity/container,unknown-method fallback or unannotated Float coercion.",
+    "ProtectivePurse local opt-in is bound to its complete Source method/declaration/writers and initial i64 Host result;untaken branch must not execute Float conversion or retag initial Int."
+  ],
+  "prior_runtime_component": {
+    "reported_by_root": "10112 checks,16 MXCSR modes,active tags against frozen numeric primitives",
+    "dll_differential": false,
+    "runtime_sha256": "d279c9fc0045c555b9fd7fb5c8293cfbce272b85eb3483e82d71de099dfdc8a0",
+    "tests_sha256": "f37e4b474ee65b5d93b945e35d6a2fa69636369b1e9c41567172873c4268a37d"
+  }
+}

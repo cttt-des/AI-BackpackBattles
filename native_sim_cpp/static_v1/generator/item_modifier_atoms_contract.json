@@ -1,0 +1,1516 @@
+{
+  "automatic_admission": false,
+  "blocked": {
+    "getAffectedGoldValue": {
+      "reason": "Actual body always calls getAffectedItems_nocache then per-item getPrice. Existing rule_base_affected_items switches to currentAffected cache after prepare,so it is not an equivalent substitute. Nocache path computes dynamic getAffectedPoints\u2192getAffectedCellsInInventory\u2192getOwnOrPlayerInventory,including noRotate and unplaced player/emptyGrid fallback. This fragment does not establish those general geometry/phase paths or copy an arbitrary cached view.",
+      "required_minimum": "A separate source-bound immutable nocache view with live predicate calls and exact ordered candidate snapshot;then raw Int getPrice sum. New geometry/view broadening is outside this small package.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::addAccuracy": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_add_accuracy({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_add_accuracy({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_add_accuracy({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::addBonusDamageFactor": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_add_damage_factor({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_add_damage_factor({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_add_damage_factor({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::canHealOrLifesteal": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_can_heal_or_lifesteal({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "bool"
+      }
+    ],
+    "gd_core/CoreItem.gd::getPrice": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_price({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getRarity": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_rarity({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getShopChance": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_shop_chance({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getTypeMultiplicity": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_base_type_multiplicity({self}, {arg0})",
+        "dispatches": [
+          "hasType"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::hasTag": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_has_tag({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_has_tag({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_has_tag({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_modifier_has_tag({self}, I64{{0}})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::reduceBonusDamageFactor": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_reduce_damage_factor({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_reduce_damage_factor({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_reduce_damage_factor({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::addAccuracy": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_add_accuracy({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_add_accuracy({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_add_accuracy({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::addBonusDamageFactor": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_add_damage_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_add_damage_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_add_damage_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::canHealOrLifesteal": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_can_heal_or_lifesteal({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "bool"
+      }
+    ],
+    "item::getPrice": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_price({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "item::getRarity": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_rarity({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "item::getShopChance": [
+      {
+        "args": [],
+        "cpp": "h.rule_modifier_shop_chance({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "item::getTypeMultiplicity": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_type_multiplicity({recv}, {arg0})",
+        "emits_signals": [],
+        "external_entry_required": [
+          "getTypeMultiplicity"
+        ],
+        "phase": "after_setup",
+        "result": "i64"
+      }
+    ],
+    "item::hasTag": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_has_tag({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_has_tag({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_has_tag({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_modifier_has_tag({recv}, I64{{0}})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "item::reduceBonusDamageFactor": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_modifier_reduce_damage_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_modifier_reduce_damage_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_modifier_reduce_damage_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": {
+      "cpp_method_range": {
+        "first_line": 1365,
+        "last_line": 1403,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp"
+      },
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotItemTooltipStat",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "gd_core/CoreHooks.gd::snapshotItemTooltipStat": {
+      "cpp_method_range": {
+        "first_line": 710,
+        "last_line": 718,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotItemTooltipStat",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedCellsInInventory": {
+      "cpp_method_range": {
+        "first_line": 5048,
+        "last_line": 5053,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getAffectedCellsInInventory",
+      "method_ast_sha256": "0a89743a74ec5d80c449d6f2207307e5dc08d350ded0100c5f121cd2741da03f",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedGoldValue": {
+      "cpp_method_range": {
+        "first_line": 5986,
+        "last_line": 6000,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getAffectedGoldValue",
+      "method_ast_sha256": "b5d8aa858ffb9480928ef18aabf52fc2446ee41b0f94db8f73ed8f67ffdece41",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedItems_nocache": {
+      "cpp_method_range": {
+        "first_line": 5123,
+        "last_line": 5140,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getAffectedItems_nocache",
+      "method_ast_sha256": "77b17580b68987b9983cef481b35083631d51ce870f8d140bf428203cffb347a",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getAffectedPoints": {
+      "cpp_method_range": {
+        "first_line": 5042,
+        "last_line": 5047,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getAffectedPoints",
+      "method_ast_sha256": "dc0868762099839156a402fcfb4ea55755bf4189765083f2925b69953adaf065",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getItemsInAffectedCells": {
+      "cpp_method_range": {
+        "first_line": 5141,
+        "last_line": 5146,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getItemsInAffectedCells",
+      "method_ast_sha256": "0d1b01b317032961e23c7cc3175681f9547ec99b15473bd7582b484f716c1018",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+      "cpp_method_range": {
+        "first_line": 4948,
+        "last_line": 4958,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getOwnOrPlayerInventory",
+      "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::hasType": {
+      "cpp_method_range": {
+        "first_line": 1523,
+        "last_line": 1529,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasType",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9",
+      "scope": "Source-bound body;leaf AST overrides remain generated,not replaced by this common atom.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItemData.gd::getPrice": {
+      "cpp_method_range": {
+        "first_line": 5226,
+        "last_line": 5230,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getPrice",
+      "method_ast_sha256": "0830d381bf15a218ec19a32e626b300bb8aee56ca1663bbe8cae8d7d093b94fd",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core/CoreItemData.gd::getRarity": {
+      "cpp_method_range": {
+        "first_line": 5151,
+        "last_line": 5155,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getRarity",
+      "method_ast_sha256": "0fd3f50193d59b54ce407bac5fa8f2f0fcc9898e8fe38ce6abd4e28422581e07",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core/CoreItemData.gd::getShopChance": {
+      "cpp_method_range": {
+        "first_line": 5156,
+        "last_line": 5160,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getShopChance",
+      "method_ast_sha256": "2421616c0418caa2a368f37e01901b2fcbc9c24b39480c4bb74b13e3ebe1843f",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core/CoreItemData.gd::hasParam": {
+      "cpp_method_range": {
+        "first_line": 5102,
+        "last_line": 5107,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasParam",
+      "method_ast_sha256": "6e96ad75c62d996fb416f92112ebd12a15d57caa34ffb74a1b2fc817a6e8bd56",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core/CoreItemData.gd::hasTag": {
+      "cpp_method_range": {
+        "first_line": 5130,
+        "last_line": 5135,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "1e166d913af3ba6b58f5b33a40d8f85e66b0ead03f02c682b18fd91fb046c4c6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasTag",
+      "method_ast_sha256": "0a1d329e88d74f354c7197009a8e23fd9a5e5ad55cc206fbbff5367c042439a4",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItemData.gd"
+    },
+    "gd_core_items/Exclusive/MoltenGreatsword.gd::getTypeMultiplicity": {
+      "cpp_method_range": {
+        "first_line": 5530,
+        "last_line": 5541,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "4c74d1183cef8d47f6414d5ae943b79c420692151ee6deea8e9eb7b4a4a292d9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getTypeMultiplicity",
+      "method_ast_sha256": "d83203382b91a0dadbad9be07a773ed89da9868bf942b549996887b2c56306ec",
+      "scope": "Source-bound body;leaf AST overrides remain generated,not replaced by this common atom.",
+      "source": "gd_core_items/Exclusive/MoltenGreatsword.gd"
+    },
+    "gd_core_items/Exclusive/MoltenSpear2.gd::getTypeMultiplicity": {
+      "cpp_method_range": {
+        "first_line": 3312,
+        "last_line": 3323,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp"
+      },
+      "effective_source_sha256": "cc0ac5d320c91bf83f8d6a92a2945f2c8bf4a4f86778d03e3e450f0763119ab1",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+          "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getTypeMultiplicity",
+      "method_ast_sha256": "d83203382b91a0dadbad9be07a773ed89da9868bf942b549996887b2c56306ec",
+      "scope": "Source-bound body;leaf AST overrides remain generated,not replaced by this common atom.",
+      "source": "gd_core_items/Exclusive/MoltenSpear2.gd"
+    },
+    "gd_core_items/Exclusive/Phoenix2.gd::getTypeMultiplicity": {
+      "cpp_method_range": {
+        "first_line": 5601,
+        "last_line": 5612,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "141f7981b9c2b4e053f5187e334d38e306e75ab37a4aec1bafdca1c2a35dbc4e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getTypeMultiplicity",
+      "method_ast_sha256": "d83203382b91a0dadbad9be07a773ed89da9868bf942b549996887b2c56306ec",
+      "scope": "Source-bound body;leaf AST overrides remain generated,not replaced by this common atom.",
+      "source": "gd_core_items/Exclusive/Phoenix2.gd"
+    }
+  },
+  "entry_points": {
+    "getTypeMultiplicity": {
+      "args": [
+        "i64"
+      ],
+      "result": "i64"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside kernel::Runtime after descriptor_atoms.inc and services_atoms.inc",
+    "path": "native_sim_cpp/static_v1/generator/item_modifier_atoms.inc",
+    "requires": [
+      "rule_item_descriptor + source-bound DescriptorRef null/full/placeholder semantics",
+      "rule_descriptor_scalar<&catalog::ItemMetadata member>",
+      "catalog::ParamGroup::heal/lifesteal and actual per-item group presence",
+      "rule_log_snapshot_tooltip(CombatLogRef{},item,IntStat,true)",
+      "source common Float bonus_damage_factor/bonus_accuracy fields;numeric::add/sub/as_float/as_int",
+      "rule_has_type exact virtual entry",
+      "generated::dispatch_getTypeMultiplicity with all active kinds cold-closed"
+    ],
+    "sha256": "bf4464375218186ac1f4575641b620f560446f9d8087945ca373af5b17270a9e"
+  },
+  "merge_obligations": [
+    "Root merges only this fragment;no Native/full-catalog closure/admission claim from its schema.",
+    "Retain descriptor registration immutability/source defaults;do not substitute ItemState.tags/wirekind before setup.",
+    "Keep virtual character closure for snapshot helpers and their two calls;do not re-enable arbitrary custom native hook/trace observer.",
+    "Preserve raw I64 hasTag result,not its misleading GD bool annotation. Existing sources that assume Bool solely by annotation must use explicit truth conversion.",
+    "Managed directed verification should cover two factor snapshots,negative/fractional factor,descriptor-vs-instance tag mismatch,Null receiver noop vs fixed scalar rejection,and zero-valued heal-group presence.",
+    "Add getTypeMultiplicity Int->Int entry table before compiling this fragment;preserve all three leaf AST overrides and existing virtual hasType. Do not publish partial table slots for active kinds."
+  ],
+  "native_passed": false,
+  "null_and_default_contract": {
+    "defaults": "No optional getP fallback,parent,event or amount defaults invented.",
+    "hasTag_mask": "Required I64/F64/Bool or explicitNull (source gd_bitand coercion proof). Missing argument remains unsupported,even though dynamic source would produceNull.",
+    "numeric_mutator_amount": "Required I64/F64/Bool only. ExplicitNull is NOT amount0:source FloatOld+Null becomes Null then Float0;this distinct path intentionally remains blocked rather than silently preserving old value.",
+    "query_receivers": "Nonnull constructed item after setup only for fixed result getters;Null rejection explicit."
+  },
+  "override_audit": {
+    "definitions": {
+      "addAccuracy": [
+        "gd_core/CoreItem.gd"
+      ],
+      "addBonusDamageFactor": [
+        "gd_core/CoreItem.gd"
+      ],
+      "canHealOrLifesteal": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getAffectedGoldValue": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getPrice": [
+        "gd_core/CoreItem.gd",
+        "gd_core/CoreItemData.gd"
+      ],
+      "getRarity": [
+        "gd_core/CoreItem.gd",
+        "gd_core/CoreItemData.gd"
+      ],
+      "getShopChance": [
+        "gd_core/CoreItem.gd",
+        "gd_core/CoreItemData.gd"
+      ],
+      "getTypeMultiplicity": [
+        "gd_core/CoreItem.gd",
+        "gd_core_items/Exclusive/MoltenGreatsword.gd",
+        "gd_core_items/Exclusive/MoltenSpear2.gd",
+        "gd_core_items/Exclusive/Phoenix2.gd"
+      ],
+      "hasTag": [
+        "gd_core/CoreItem.gd",
+        "gd_core/CoreItemData.gd"
+      ],
+      "reduceBonusDamageFactor": [
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "dependency": "Descriptor methods are fixed CoreItemData,not mutable per-instance Item tags or live subclass query flags.",
+    "leaf_item_overrides_found": true,
+    "scope": "663 effective class method definitions,not 519 closure compilation",
+    "virtual_overrides_preserved": {
+      "getTypeMultiplicity": [
+        "gd_core_items/Exclusive/MoltenGreatsword.gd",
+        "gd_core_items/Exclusive/MoltenSpear2.gd",
+        "gd_core_items/Exclusive/Phoenix2.gd"
+      ]
+    }
+  },
+  "pure_validation": {
+    "compilation": false,
+    "dependency_bindings": 17,
+    "directed_model_checks": 15,
+    "directed_models": [
+      {
+        "case": "exact eight common methods and external receiver aliases",
+        "expected": 16
+      },
+      {
+        "case": "34 overloads only",
+        "expected": 34
+      },
+      {
+        "case": "hasTag raw mask remains Int rather than bool",
+        "expected": 6
+      },
+      {
+        "case": "Float mask truncates at gd_bitand conversion",
+        "expected": 6
+      },
+      {
+        "case": "Bool mask becomes Int1",
+        "expected": 0
+      },
+      {
+        "case": "explicit Null mask is source as_int Null0",
+        "expected": true
+      },
+      {
+        "case": "mask reads descriptor tags despite different instance tags",
+        "expected": {
+          "descriptor": 2,
+          "instance": 0
+        }
+      },
+      {
+        "case": "damage factor add is additive without percent divide",
+        "expected": 1.25
+      },
+      {
+        "case": "damage factor reduction has no clamp",
+        "expected": -1.0
+      },
+      {
+        "case": "present heal group with numeric zero still passes",
+        "expected": true
+      },
+      {
+        "case": "no Null mutator amount overload admitted",
+        "expected": true
+      },
+      {
+        "case": "Gold value has no admitted call binding",
+        "expected": true
+      },
+      {
+        "case": "factory source snapshots evaluate virtual character",
+        "expected": 1
+      },
+      {
+        "case": "base multiplicity is Int1/0 rather than raw mask/array count",
+        "expected": [
+          1,
+          0
+        ]
+      },
+      {
+        "case": "all three multiplicity overrides retained as source AST",
+        "expected": [
+          "gd_core_items/Exclusive/MoltenGreatsword.gd",
+          "gd_core_items/Exclusive/MoltenSpear2.gd",
+          "gd_core_items/Exclusive/Phoenix2.gd"
+        ]
+      }
+    ],
+    "limitations": "Only Python source/domain/template/models;not C++/FP/RNG execution or wholefight correctness/performance evidence.",
+    "native_calls": 0,
+    "source_bindings": 18,
+    "typed_overloads": 36,
+    "whole_catalog_scan": false
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Nine source-bound CoreItem modifiers/queries plus exact item receiver aliases;getTypeMultiplicity uses actual leaf dispatch;GoldValue remains unsupported.",
+  "semantics": {
+    "FP": "Common old fields are Float;numeric add/sub preserves original scalar tag until mixed operation and coerces field after operation. No reassociation,percent scaling,f32 round,finite guards or missingNull-as-zero mutation. Float mask requires representable as_int at source gd_bitand point.",
+    "Null_receiver": "Void mutators on actualNull skip field arithmetic and snapshots after caller argument effects have run. Fixed scalar/bool getters have no nullable result transport and fail explicit unsupported;failure payload is not acceptance.",
+    "addAccuracy": "Common Float bonusAccuracy += original numeric amount,then Float field coercion;NO snapshot,clamp,label,event or random draw.",
+    "addBonusDamageFactor": "Common Float factor += original I64/F64/Bool,then Float field coercion;two snapshotItemTooltipStat calls in Min0,Max1 order. Each evaluates actual virtual character(self) through existing service helper. No clamp/percent conversion/label/event/RNG.",
+    "canHealOrLifesteal": "Bool short-circuit descriptor.hasParam(heal) || hasParam(lifesteal),using actual BASE/group membership,not named numeric value or raw full-key presence. Missing params/real placeholder false;actual Null method receiver rejected in fixed Bool result domain.",
+    "getTypeMultiplicity": "Type:Int input;Core base returns Int1/Int0 from virtual hasType(self,type),not descriptor array count. Three leaf Fire-counter overrides remain original AST. External item call dispatches actual receiver kind;every admitted active kind must close this new entry and hasType. Fixed Int result rejects actualNull receiver;only Int type overload admitted.",
+    "getters": "Rarity/Price raw Int and ShopChance Float through actual item.descriptor after setup. Full descriptor uses existing readonly registration-bound catalog,Book placeholder uses exact default Int0/Float0,actual Null fixed scalar result rejects through shared helper rather than fabricating accepted0.",
+    "hasTag": "Source CoreItem\u2192descriptor.hasTag\u2192gd_bitand gives raw I64 despite GD bool annotations. Descriptor tags AND mask.as_int();I64 retains full width,Float truncates,Bool0/1,explicitNull.as_int=0. Never ItemState.tags or normalized Bool.",
+    "phase": "All bindings after_setup;constructor descriptorNull/init_fields use remains blocked. A cold wholefight admission and actual handle producer own range/type domains,no per-call foreign id/finite scan.",
+    "reduceBonusDamageFactor": "Same with subtraction;negative result and signed zero retained. Do not turn into division or clamp.",
+    "signals_rng": "emits_signals[] is exact for these bodies. Damage factor snapshots have virtual character dependency,which must be leaf-closed;existing empty Native hook adds no signal/RNG. No leaf implementation copied."
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::addAccuracy": {
+      "cpp_method_range": {
+        "first_line": 2648,
+        "last_line": 2653,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addAccuracy",
+      "method_ast_sha256": "5f5cd1c54593f0eae82d7608323af095b954dcfe24e0513fb58c6171a49a3342",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::addBonusDamageFactor": {
+      "cpp_method_range": {
+        "first_line": 3667,
+        "last_line": 3674,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addBonusDamageFactor",
+      "method_ast_sha256": "a1878952069bbe58165777d59ae2966feaaf586cb16826cb2eb83a850be3f4f3",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::canHealOrLifesteal": {
+      "cpp_method_range": {
+        "first_line": 3590,
+        "last_line": 3594,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canHealOrLifesteal",
+      "method_ast_sha256": "2586a6116d0c9527ca37bf9377a1b81775f2df3039a4d3dd2b41746caf182a21",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getPrice": {
+      "cpp_method_range": {
+        "first_line": 4899,
+        "last_line": 4903,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getPrice",
+      "method_ast_sha256": "ba11d2ad75c584c173de718d5fb5031a9f7644afae203f36e90348309b58bdd1",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getRarity": {
+      "cpp_method_range": {
+        "first_line": 3138,
+        "last_line": 3142,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getRarity",
+      "method_ast_sha256": "523bda77608b27b61c8b3dd78b4d75fdcad6718c0abe491adc5af74b90a35f38",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getShopChance": {
+      "cpp_method_range": {
+        "first_line": 3143,
+        "last_line": 3147,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getShopChance",
+      "method_ast_sha256": "a550e061586ea2fd5974de56c5e9e10f0343c44f7decacf2e2bd4f87f528cb7e",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getTypeMultiplicity": {
+      "cpp_method_range": {
+        "first_line": 1530,
+        "last_line": 1536,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getTypeMultiplicity",
+      "method_ast_sha256": "6ec9286809a7da1ec540c42867b5ea4df3536d89a18afe2bc6d2610244addff4",
+      "scope": "Source-bound body;leaf AST overrides remain generated,not replaced by this common atom.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::hasTag": {
+      "cpp_method_range": {
+        "first_line": 1537,
+        "last_line": 1542,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasTag",
+      "method_ast_sha256": "346cec7f04f90d2bd4bd63208c103c6b95f14b37e910803088e547090e6eb797",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::reduceBonusDamageFactor": {
+      "cpp_method_range": {
+        "first_line": 3675,
+        "last_line": 3682,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceBonusDamageFactor",
+      "method_ast_sha256": "5517e274d1d64f29972d56d4a53e3c7345b5f2161635b28f75d56137b002954a",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::addAccuracy": {
+      "cpp_method_range": {
+        "first_line": 2648,
+        "last_line": 2653,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addAccuracy",
+      "method_ast_sha256": "5f5cd1c54593f0eae82d7608323af095b954dcfe24e0513fb58c6171a49a3342",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::addBonusDamageFactor": {
+      "cpp_method_range": {
+        "first_line": 3667,
+        "last_line": 3674,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addBonusDamageFactor",
+      "method_ast_sha256": "a1878952069bbe58165777d59ae2966feaaf586cb16826cb2eb83a850be3f4f3",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::canHealOrLifesteal": {
+      "cpp_method_range": {
+        "first_line": 3590,
+        "last_line": 3594,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canHealOrLifesteal",
+      "method_ast_sha256": "2586a6116d0c9527ca37bf9377a1b81775f2df3039a4d3dd2b41746caf182a21",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getPrice": {
+      "cpp_method_range": {
+        "first_line": 4899,
+        "last_line": 4903,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getPrice",
+      "method_ast_sha256": "ba11d2ad75c584c173de718d5fb5031a9f7644afae203f36e90348309b58bdd1",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getRarity": {
+      "cpp_method_range": {
+        "first_line": 3138,
+        "last_line": 3142,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getRarity",
+      "method_ast_sha256": "523bda77608b27b61c8b3dd78b4d75fdcad6718c0abe491adc5af74b90a35f38",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getShopChance": {
+      "cpp_method_range": {
+        "first_line": 3143,
+        "last_line": 3147,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getShopChance",
+      "method_ast_sha256": "a550e061586ea2fd5974de56c5e9e10f0343c44f7decacf2e2bd4f87f528cb7e",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getTypeMultiplicity": {
+      "cpp_method_range": {
+        "first_line": 1530,
+        "last_line": 1536,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getTypeMultiplicity",
+      "method_ast_sha256": "6ec9286809a7da1ec540c42867b5ea4df3536d89a18afe2bc6d2610244addff4",
+      "scope": "Source-bound body;leaf AST overrides remain generated,not replaced by this common atom.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::hasTag": {
+      "cpp_method_range": {
+        "first_line": 1537,
+        "last_line": 1542,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "hasTag",
+      "method_ast_sha256": "346cec7f04f90d2bd4bd63208c103c6b95f14b37e910803088e547090e6eb797",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::reduceBonusDamageFactor": {
+      "cpp_method_range": {
+        "first_line": 3675,
+        "last_line": 3682,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceBonusDamageFactor",
+      "method_ast_sha256": "5517e274d1d64f29972d56d4a53e3c7345b5f2161635b28f75d56137b002954a",
+      "scope": "Exact common Item method;no leaf override found in authenticated effective source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  }
+}

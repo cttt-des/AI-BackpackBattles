@@ -1,0 +1,1144 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "bewitchment_source": {
+    "enabled": true,
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "source_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+    "nodes": {
+      "count_prepare": {
+        "method": "onPrepare",
+        "path": "$.body[0].val",
+        "lower_path": "$.body[0].val",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      "count_description": {
+        "method": "getDescription",
+        "path": "$.body[2].val",
+        "lower_path": "$.body[2].val",
+        "ast_sha256": "c4d71159e791c406438f0019d17b77a51296160ae5de71270f0b49e4591ae00d"
+      },
+      "least": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][1].init",
+        "lower_path": "$.body[0].branches[0].body[1].init",
+        "ast_sha256": "c0b7297bad8ae5edb2a4e28e1cc6fbf76866baddb2210194597efa5fe97d25d5"
+      },
+      "loop": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][5]",
+        "lower_path": "$.body[0].branches[0].body[5]",
+        "ast_sha256": "f4a7f3c42235d1a4389f794acbdf281bc81c11441a2a2de06f12732515a796d1"
+      },
+      "roll0": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][2].branches[0][0]",
+        "lower_path": "$.body[0].branches[0].body[2].branches[0].condition",
+        "ast_sha256": "7126cfec321a38eef5645df9aa9c3a4a1412a1e0ac01f88534d389dfde6b6d80"
+      },
+      "add0": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][2].branches[0][1][0].expr",
+        "lower_path": "$.body[0].branches[0].body[2].branches[0].body[0].expr",
+        "ast_sha256": "c903d649526bf9fc7e5a1f5fe715aeb988b0dd64a60b4d8fef6e484ff1415dca"
+      },
+      "roll1": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][3].branches[0][0]",
+        "lower_path": "$.body[0].branches[0].body[3].branches[0].condition",
+        "ast_sha256": "d08b3654a4b050758635a2b65cd7905c856ad3ef080062f675a1ca00ed9e4de6"
+      },
+      "add1": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][3].branches[0][1][0].expr",
+        "lower_path": "$.body[0].branches[0].body[3].branches[0].body[0].expr",
+        "ast_sha256": "0f3933c4a8dff263d90735f999158cfac33f293b50dc3b386fd00ce331c089d3"
+      },
+      "roll2": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][4].branches[0][0]",
+        "lower_path": "$.body[0].branches[0].body[4].branches[0].condition",
+        "ast_sha256": "700f0688f45b84e7426fc246f06823c7e82f9b36d65913b9a0812cf4690f16bd"
+      },
+      "add2": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][4].branches[0][1][0].expr",
+        "lower_path": "$.body[0].branches[0].body[4].branches[0].body[0].expr",
+        "ast_sha256": "7dcf1d0e446ca199aba37e40291daf1259a7b7d6a60a2be26c0b01831aa22cbc"
+      },
+      "index": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][5].body[0].expr.args[2]",
+        "lower_path": "$.body[0].branches[0].body[5].body[0].expr.args[2]",
+        "ast_sha256": "1704f7c587f749735788d754bfd924096981af2b20fa6b82991672efa3ed2e86"
+      },
+      "give": {
+        "method": "doCooldownEffect",
+        "path": "$.body[0].branches[0][1][5].body[0].expr",
+        "lower_path": "$.body[0].branches[0].body[5].body[0].expr",
+        "ast_sha256": "0fb9eb09202489af48f232c327bfec1def65daa4be4da02ea1a225a5854e0eed"
+      }
+    },
+    "field": "gd_core_items/Exclusive/Bewitchment.gd::typesDict",
+    "families": [
+      "bewitchment_counts",
+      "bewitchment_picks"
+    ],
+    "counts_initial": "real Null via Counts.present=false,not present zeros",
+    "parent_ready_bindings": [
+      [
+        "calls",
+        "gd_core_items/Item.gd::_readyInit",
+        {
+          "args": [],
+          "cpp": "h.rule_base_ready({self})",
+          "result": "void"
+        }
+      ],
+      [
+        "calls",
+        "gd_core/CoreItem.gd::_readyInit",
+        {
+          "args": [],
+          "cpp": "h.rule_base_ready({self})",
+          "result": "void"
+        }
+      ]
+    ],
+    "power_and_buff_writer_inventory": {
+      "gd_core/CoreCharacter.gd::_init": {
+        "method_ast_sha256": "6c406b9c2a0ebce7b81b73eafbe5135a12ea13dc88c5d22668b7910a86532e05",
+        "references": [
+          [
+            "$.body[16].body[4]",
+            "eb0b85910d42c6d264aee1729e37a3ed7183985b4675493479c93f251ea72dc1"
+          ]
+        ]
+      },
+      "gd_core/CoreGrid.gd::changeBuffPower_allItems": {
+        "method_ast_sha256": "4081473ea8cc96af55f8b4d835f908583777d031f25888780b03af9188c43961",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "471b6cf61abe861ee6a532deac8d3f08550538ee892b1890e065aa18c909883a"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::setup": {
+        "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+        "references": [
+          [
+            "$.body[8].body[0].target.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::resetCombatState": {
+        "method_ast_sha256": "a596dc6c681013d77780e9ccd695fb408d40bebf8605ea4809ab242f2845eacd",
+        "references": [
+          [
+            "$.body[7].seq",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ],
+          [
+            "$.body[7].body[0].target.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::giveStacks": {
+        "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+        "references": [
+          [
+            "$.body[0].branches[0][1][0].expr.args[1].args[0].right.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::giveStacksTemporary": {
+        "method_ast_sha256": "63338b5b807e2a24ff9c25c0abaaa02e3e294828ae03be20b179fcd980976da0",
+        "references": [
+          [
+            "$.body[0].branches[0][1][0].expr.args[1].args[0].right.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::giveBuffPower": {
+        "method_ast_sha256": "3cf012263729c6878bfb481d903860a0c530a73d439eac62c5ba76d4bf6bdb98",
+        "references": [
+          [
+            "$.body[0].target.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::giveMana_capped": {
+        "method_ast_sha256": "3e641421aa43f1108753009376853ae18a662f469ed75ecd2f281d02ea933633",
+        "references": [
+          [
+            "$.body[0].val.args[0].right.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/CoreItem.gd::getMostStacks": {
+        "method_ast_sha256": "888bf62738b09823a10773b15ee154372bd228699fc514f3c0968535e630ce7b",
+        "references": [
+          [
+            "$.body[1].body[0]",
+            "8e085e3acfbb1bb67cc4e4880073644990ab36ab21aa2500b84b566d16735417"
+          ]
+        ]
+      },
+      "gd_core/DeathScythe.gd::onPrepare": {
+        "method_ast_sha256": "afb99d830091dcc7f50849eb1e40e2916a679c20e72a198d2b9ef46f025002b7",
+        "references": [
+          [
+            "$.body[2].body[0].expr",
+            "c14196b942a3c685b0b7b4a0bad3f146cfa81325699cec4ae1e76ccdbd90cc8b"
+          ]
+        ]
+      },
+      "gd_core/Item.gd::shopEntered": {
+        "method_ast_sha256": "eec396582e76f14acddca38644569a941b71966e1d7e5a45d8e5dcbd9c0d0d67",
+        "references": [
+          [
+            "$.body[7].seq",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ],
+          [
+            "$.body[7].body[0].target.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core/MoonShield.gd::onPrepare": {
+        "method_ast_sha256": "2bcb76bd79ba3fca412807aade920e7dabdacd458afe8ad31b9a91aac4fe0e2b",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "05400619f951319bad8d66ad045289200b4914597003f0a3946c4b7e5b09f7f4"
+          ]
+        ]
+      },
+      "gd_core/ShieldofValor.gd::onPrepare": {
+        "method_ast_sha256": "89ca02131ecbd3273f90cd367475c3d6587281e91ff8ab83d3c24742f17da759",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "40d37b26e7e2b88c89b565bc00f41c207ae94a70342f1122a7f3db166484a644"
+          ]
+        ]
+      },
+      "gd_core/VampiricScythe.gd::onPrepare": {
+        "method_ast_sha256": "b7e112e354dc9b883b97d68ef53f9270724964dd79e46655c04c7730b8f96668",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "1bea2c275b5882a5fa43fcb76cfcdd8088b76979952ef1da480208157fe5bb51"
+          ]
+        ]
+      },
+      "gd_core_items/DeathScythe.gd::onPrepare": {
+        "method_ast_sha256": "afb99d830091dcc7f50849eb1e40e2916a679c20e72a198d2b9ef46f025002b7",
+        "references": [
+          [
+            "$.body[2].body[0].expr",
+            "c14196b942a3c685b0b7b4a0bad3f146cfa81325699cec4ae1e76ccdbd90cc8b"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/FullBodyProtection.gd::onPrepare": {
+        "method_ast_sha256": "a7b7f7b0118682b4db99f743ae8c6cbe64d6d4fb64a2978f61d7a0156445ec86",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "35fcd4aac3b181594adea5137c25f9d7d12a18ef263de2a96a6ac3df3d96ea23"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/Halberd.gd::onPrepare": {
+        "method_ast_sha256": "b210210e227b5d6bd3873d7fd0cb7f6fc164943949d95d958a669a001810b325",
+        "references": [
+          [
+            "$.body[1].body[0].expr",
+            "40d37b26e7e2b88c89b565bc00f41c207ae94a70342f1122a7f3db166484a644"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/HeartShield.gd::onPrepare": {
+        "method_ast_sha256": "f136005393e8d5b756a3cb01a4275ca7b1a10447503371e73dcf576dd85128b5",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "40d37b26e7e2b88c89b565bc00f41c207ae94a70342f1122a7f3db166484a644"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/SteelDragon.gd::onPrepare": {
+        "method_ast_sha256": "89ca02131ecbd3273f90cd367475c3d6587281e91ff8ab83d3c24742f17da759",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "40d37b26e7e2b88c89b565bc00f41c207ae94a70342f1122a7f3db166484a644"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/WarScythe.gd::onPrepare": {
+        "method_ast_sha256": "e2004235af6c9a669d6e107b269450aea3098a73ca3f93148d07af04e3c0ca9f",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "c14196b942a3c685b0b7b4a0bad3f146cfa81325699cec4ae1e76ccdbd90cc8b"
+          ]
+        ]
+      },
+      "gd_core_items/Exclusive/Whetstone3.gd::onPrepare": {
+        "method_ast_sha256": "89ca02131ecbd3273f90cd367475c3d6587281e91ff8ab83d3c24742f17da759",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "40d37b26e7e2b88c89b565bc00f41c207ae94a70342f1122a7f3db166484a644"
+          ]
+        ]
+      },
+      "gd_core_items/Item.gd::shopEntered": {
+        "method_ast_sha256": "eec396582e76f14acddca38644569a941b71966e1d7e5a45d8e5dcbd9c0d0d67",
+        "references": [
+          [
+            "$.body[7].seq",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ],
+          [
+            "$.body[7].body[0].target.recv",
+            "7803a6747abc81830658ffb7e46c463e10efd7f61fe6d1f495031bd989bd01b0"
+          ]
+        ]
+      },
+      "gd_core_items/MoonShield.gd::onPrepare": {
+        "method_ast_sha256": "2bcb76bd79ba3fca412807aade920e7dabdacd458afe8ad31b9a91aac4fe0e2b",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "05400619f951319bad8d66ad045289200b4914597003f0a3946c4b7e5b09f7f4"
+          ]
+        ]
+      },
+      "gd_core_items/ShieldofValor.gd::onPrepare": {
+        "method_ast_sha256": "89ca02131ecbd3273f90cd367475c3d6587281e91ff8ab83d3c24742f17da759",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "40d37b26e7e2b88c89b565bc00f41c207ae94a70342f1122a7f3db166484a644"
+          ]
+        ]
+      },
+      "gd_core_items/VampiricScythe.gd::onPrepare": {
+        "method_ast_sha256": "b7e112e354dc9b883b97d68ef53f9270724964dd79e46655c04c7730b8f96668",
+        "references": [
+          [
+            "$.body[0].body[0].expr",
+            "1bea2c275b5882a5fa43fcb76cfcdd8088b76979952ef1da480208157fe5bb51"
+          ]
+        ]
+      }
+    },
+    "local_keys": "closed11Int100..110+realNull;insertion order;unique local value/noescape",
+    "description": "actual Source second writer/three reads pinned;getDescription is NOT an admitted public CABI entry",
+    "null_probability": "outer getChance once;Null product then raw getBaseChance fallback;no general NullableProbability",
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/bewitchment_ref.hpp",
+        "sha256": "f51924fb40cf569cb0e42ee4b1cdfe5c38bce2ccfe4f693ec27b7aed275f60c6"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/bewitchment_atoms.inc",
+        "sha256": "5b7246312e2b9d7e1d7a67af4cb494b83e5a5cab175363b22740f445041f5031"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp",
+        "sha256": "9f869591f837d0ce8b045bbd3209eaa6df1991549d4e4d4a1e46277a4c964bb3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_atoms.inc",
+        "sha256": "07b26bfd17060008b132c7862902056dd4fd138db83dfbef2e56c61234e1df55"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+        "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/nullable_i64.hpp",
+        "sha256": "3a8bf8dbafb71c10c4187090b9040155a70f65b8152650e06c611a235cd6ae4e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/scalar_views.hpp",
+        "sha256": "9932e97fb9d6f09a55ce61a3b9a3fdf21a2994190385544c7e5b3f27432ad76c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+        "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+      }
+    ],
+    "frozen_functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 8447,
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Bewitchment::fn_doCooldownEffect(",
+        "sha256": "2004bf3a31636fc3fe20e79381d0a8c08fb5bff7f7f908897e19adc5702b2047"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 4307,
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_getLeastStacks(",
+        "sha256": "2d2885fe9ed31b629da5125232582f55a58b6157c145b700f7d2ff4fa2176961"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 2580,
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_getChance(",
+        "sha256": "6fdd8f108d867534a00105aee93e27649c8531c186c907bff182a064734bbbcc"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 2598,
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_rollChance(",
+        "sha256": "bcc01de3e5b2c497ad2f88457f6edcc8730e15e223e93088b5acd831d1d5848c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 2818,
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_giveStacks(",
+        "sha256": "81566ad123474816399aba6b5c9494711bf6fa82299f296d1570572a16dc301c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "line": 3798,
+        "marker": "gd::GdVal Gd__gd_core__CoreCharacter::fn_gainStacks(",
+        "sha256": "47efb5ed3789700b3a8bf63df491ef103e30296c89e8b954867ccbe03eebd979"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "line": 6493,
+        "marker": "gd::GdVal Gd__gd_core__CoreBuff::fn_gainStacks(",
+        "sha256": "ffc8838f32bb16ef6cdaa007ae2061d35889ae928313ed3019e5ba94b88af378"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "line": 1360,
+        "marker": "gd::GdVal Gd__gd_core__CoreRng::fn_pickRandomElement(",
+        "sha256": "fb9a1879f41cf5af313b85588e58bd4c813e7c93563e4e1935c9acb6edc2539e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "line": 551,
+        "marker": "GdVal gd_mul_slow(",
+        "sha256": "1821b3fbf7d7424f9f5dc14fccd61077bd4740f70f48d94d12569fa6dc0b245e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "line": 624,
+        "marker": "GdVal gd_round(",
+        "sha256": "b98f5c0faa9c32df05358f35c1bd7dc57ee5699327ee5d1063ce3ca4222b6eeb"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "line": 1065,
+        "marker": "GdVal GdDict::get(",
+        "sha256": "7056b3fc714b0d5135ebedf2965f9224bd9195bde1868ca351efc5bb2476bca0"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "line": 1650,
+        "marker": "GdVal call_method(BattleCtx& ctx,",
+        "sha256": "97ab5803e442f761b541c3ef5a27e13129854bc89d5e33646462d8deb4ae0230"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "line": 1518,
+        "marker": "static bool valid_replay_buffs(",
+        "sha256": "10cddccfc6879d462e7c2dfee83441ac586643a63e1f4e45970bf06d1ca83b89"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "F64 rule_base_get_chance(",
+        "sha256": "ea264fc180644a1fbb6d821248726c93979be39837fbd68aa583ca1d0862accf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "template<class N> bool rule_roll_chance(",
+        "sha256": "8df2798967bdc6ab84d1509f87564e39a43f314c88756389eb363748afb1356e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "bool rule_roll_chance(EntityId self)",
+        "sha256": "99f3d3d0baf41f45627446fcc7024e04202bf0328394b9bf7d3d3b37e6fc980f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+        "marker": "EventId rule_random_stack_give(",
+        "sha256": "c5bdce8d4ee41b92568203e4ff8fc7b93da4ca761a00167ee0420efc3365af63"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/type_count_atoms.inc",
+        "marker": "type_counts::Snapshot rule_count_types_snapshot(",
+        "sha256": "30274f153c1656f5a37f8c35cbfdf4866531cdec0263ee29707abbe604b1e0c0"
+      }
+    ],
+    "field_obligations": "canonical declaring-state field;all6ownedfields/no Host aliases;two Source publishers;no general field hints",
+    "pending": "normal Compiler/finite/whole/Native not proved by this Source policy"
+  },
+  "source_bindings": {
+    "bewitchment_source::gd_core_items/Exclusive/Bewitchment.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/Bewitchment.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+      "method_ast_sha256": "f7a35e877cb70415a574899b6a28281597ac9e870574c367af9fcbc81c6b6d8f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core_items/Exclusive/Bewitchment.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/Bewitchment.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+      "method_ast_sha256": "8da08bb717c1aae6775565b40b1a461d57184032781bfa3e5311b0e4cfefff32",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core_items/Exclusive/Bewitchment.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/Bewitchment.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+      "method_ast_sha256": "d886736b7b9b8f075c5a846aba45a658db62f82ac3a3b6f26f82afb1a34591c8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core_items/Exclusive/Bewitchment.gd::getDescription": {
+      "source": "gd_core_items/Exclusive/Bewitchment.gd",
+      "method": "getDescription",
+      "effective_source_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+      "method_ast_sha256": "b255e719f405905f6e082f01764f4d16eea1d8f6d77fe6c13e2554dec90610ff",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core_items/Exclusive/Bewitchment.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/Bewitchment.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "55504c3790f74028f21ca5c2cdd87b928439915a2ea23a8229c734717706accb",
+      "method_ast_sha256": "237d3215f4c3127099ed7ec44c09ae07a27b8a507c969223525738dc7eea9388",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::getLeastStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getLeastStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "19522e7ceea4acd6eaa6bf0f1d7c8a7a3946a18c923b3c83dbf7cafa3891a0be",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::countTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "countTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "68e9fa68d9cffd022e734ac148565ef2698008d7d50b97eee31cf0067f35baf2",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::getChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b53936ed7277bd10d096923cd065b8d7f9e20192bce672ff6a4dd902802b93a1",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::getBaseChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a0b0f95fdfe7051a2f2512932b99465f924866785c8ba09665c8eefd5a096f68",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::applyBonusChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "applyBonusChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "07527c91e0de833c4b6d6e7c244e6f104ae6deeeea9a8cff54e5f71ccf3b2dcb",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::rollChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "rollChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c3d77346e193b613fc28d80b197c84cd8523b67772b1a236e021665dfc3a5d23",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::giveStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::giveBuffPower": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveBuffPower",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3cf012263729c6878bfb481d903860a0c530a73d439eac62c5ba76d4bf6bdb98",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreItem.gd::setup": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setup",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreCharacter.gd::gainStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreCharacter.gd::getStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreBuff.gd::gainStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "c2e245fdeb798162e4e087c2f4b0b2c75fc41bb8f29ab820052031480ebfa13d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreBuff.gd::gainTemporary": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "gainTemporary",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "5ed069ee6f325dd04badedacef666364d2ecb62f2eb6f8b23dc5783e53d6a320",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreConst.gd::getDebuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getDebuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreConst.gd::getStacks": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "4efa5bb5b7a42da799c28dac25a963320c05e7aacec957e9ae8a73852b1155c1",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreUtil.gd::dictAdd": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "dictAdd",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "064b28c4c83858dc430ca16d77a934880377f478c1cd05f2c1533f4d1c41329c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    },
+    "bewitchment_source::gd_core/CoreRng.gd::pickRandomElement": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ]
+    }
+  },
+  "views": {
+    "bewitchment_picks": {
+      "cpp": "static_v1::bewitchment::Picks",
+      "element": "i64_choice",
+      "length_cpp": "{view}.size()",
+      "element_cpp": "{view}[{index}]",
+      "immutable_elements": true,
+      "iteration": "snapshot_length",
+      "private_source_policy": "bewitchment_source"
+    }
+  },
+  "private_value_fields": {
+    "gd_core_items/Exclusive/Bewitchment.gd::typesDict": {
+      "type": "bewitchment_counts",
+      "cpp": "bewitchment::Counts",
+      "initializer": "bewitchment::Counts{}",
+      "Source_initial": "Null"
+    }
+  },
+  "component": {
+    "path": "native_sim_cpp/static_v1/tests/bewitchment_tests.cpp",
+    "sha256": "3d5a198bc96ed1a5044f1a54787d2632e7003a042be7ee1d60dbe5a830412a77",
+    "compiled": false,
+    "ran": false
+  },
+  "integration": {
+    "C": "unconditional guard_contract before any Host entry/binding;enabled validate/cache once. lower expression prehook and lower_statement for the three exact ExprStmt updates. No custom leaf body/no while authorization outside private selector.",
+    "T_S": "Register private COUNT cpp bewitchment::Counts as stored value with SourceNull initializer Counts{}, canonical field_candidate only. Register PICKS cpp bewitchment::Picks with exact VIEW(element i64_choice). No public annotations/nullable probability/dictionary/field hints. Canonical field binding lookup must not revalidate auto-enriched cfg as user Main.",
+    "Host": "global include bewitchment_ref.hpp and scalar_views.hpp;member include atoms after existing countTypes,random_stack and chance helpers. No new Runtime pool/reset/deferred/entry/table.",
+    "dictAdd": "Before generic ExprStmt lowering call lower_statement;returned local=copyAdd(value,key,bonus) replaces the unique local value. Never mutate a temporary reference. All enclosing branches/foreach/caller remain standard generated Source.",
+    "views": "foreach uses original generated loop over copied private value;keys are I64Choice,not fakeInt0/-1. Exact index and give wrappers consume only original Source key nodes.",
+    "pending": "factory/pure/finite/whole/Native await Root managed schedule;no Source acceptance claim from draft"
+  }
+}

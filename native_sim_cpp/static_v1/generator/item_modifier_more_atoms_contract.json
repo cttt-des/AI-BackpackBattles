@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "scope": "Two Source Item scalar modifier methods;actual external I64 buffType+F64 chance and F64 healAmp only",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/item_modifier_more_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::changeAmplificiationChancePercent": {
+      "args": [
+        "i64",
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_item_single_amplification({self}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "item::changeAmplificiationChancePercent": {
+      "args": [
+        "i64",
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_item_single_amplification({recv}, {arg0}, {arg1})",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::changeHealAmp": {
+      "args": [
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_item_change_heal_amp({self}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "item::changeHealAmp": {
+      "args": [
+        "f64"
+      ],
+      "result": "void",
+      "cpp": "h.rule_item_change_heal_amp({recv}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::changeAmplificiationChancePercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "changeAmplificiationChancePercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c94f9b7dd335cab2f9cab09e2571ef4e31387119534431c104a918e9ad73ecca",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeAmplificiationChancePercent",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "buffType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "chance",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2770,
+        "last_line": 2776,
+        "body_sha256": "6d60441e22bdd166aea82e8f72d0eb574e905682ca7277fa1c9120b900fe7b83"
+      }
+    },
+    "item::changeAmplificiationChancePercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "changeAmplificiationChancePercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c94f9b7dd335cab2f9cab09e2571ef4e31387119534431c104a918e9ad73ecca",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeAmplificiationChancePercent",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "buffType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "chance",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2770,
+        "last_line": 2776,
+        "body_sha256": "6d60441e22bdd166aea82e8f72d0eb574e905682ca7277fa1c9120b900fe7b83"
+      }
+    },
+    "gd_core/CoreItem.gd::changeHealAmp": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "changeHealAmp",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "51bdbffab48f264427e4e576ae9730b70a6eb5d097e996b61179386bb16a7715",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeHealAmp",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3652,
+        "last_line": 3658,
+        "body_sha256": "64d5b23e8599f2ec4d425c9917fec86ad1674ebed1f07bd56c6f564e2acedcb4"
+      }
+    },
+    "item::changeHealAmp": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "changeHealAmp",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "51bdbffab48f264427e4e576ae9730b70a6eb5d097e996b61179386bb16a7715",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "changeHealAmp",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3652,
+        "last_line": 3658,
+        "body_sha256": "64d5b23e8599f2ec4d425c9917fec86ad1674ebed1f07bd56c6f564e2acedcb4"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::modifyParam": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "modifyParam",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8efa51030c36106794a6364878e534e74185519929b906a0d533135ec818f97d",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "modifyParam",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "paramName",
+            "type_ann": "String",
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": "float",
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2733,
+        "last_line": 2740,
+        "body_sha256": "fe488fce373bb9ed8dd3742af42b82b18040944b323821ae5bb5929cc91028cc"
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc",
+    "sha256": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919",
+    "requires": [
+      "ItemState.buff_amplification[11] source setup/prepare Float0",
+      "existing template modify_param<catalog::ParamGroup>(EntityId,F64)",
+      "authenticated actual-kind ParamGroup layout and sparse absent-group writes"
+    ]
+  },
+  "dependency_implementation_sha256": {
+    "native_sim_cpp/static_v1/runtime/param_runtime.hpp": "ab63a12956bc7a4c86f0a8273a4b7f9846a2d330fe0ab630260df4d4e22fe4d5",
+    "native_sim_cpp/static_v1/runtime/battle_state.hpp": "9bf14f04f92ba9355e98f7cc1ae10402565581ce39cf643e7db4cc3520eba738",
+    "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+    "native_sim_cpp/static_v1/catalog/catalog.hpp": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+  },
+  "frozen_support_source": [
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+      "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+    },
+    {
+      "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+      "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+    }
+  ],
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core_items/Exclusive/ScholarBag.gd": {
+        "repository_sha256": "52e91beb836d6e34f088ebcf4fe797fc9cf6980928c1d3c4c9814e9e733f87f6",
+        "effective_sha256": "52e91beb836d6e34f088ebcf4fe797fc9cf6980928c1d3c4c9814e9e733f87f6",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/PuzzlebagL.gd": {
+        "repository_sha256": "29e9fec8ef43332feacaed5d44d912599c1a291747c525e7dd631cfce6c7eff0",
+        "effective_sha256": "29e9fec8ef43332feacaed5d44d912599c1a291747c525e7dd631cfce6c7eff0",
+        "adapted": false
+      }
+    }
+  },
+  "source_semantics": {
+    "single_amp": "Source unannotated buffType/chance;open only actual I64 keys and F64 chance. Known slots100..110 are Float0 after setup/prepare and Float additions preserve their tag. Modify exactly one slot;no percent conversion,allBuff loop,limit,roll,event or hook.",
+    "unknown_key": "Unknown I64 key is Source missing Null+Float=>Null then a Null dictionary entry. Dictionary membership/enumeration/reflection and foreign-key nonnull writes are not admitted;closed buff consumers use100..110. Omitting the unobservable Null entry does not turn it into a real zero slot or perform an FP addition.",
+    "heal_amp": "Source changeHealAmp unannotated amount calls modifyParam(heal,amount) then modifyParam(lifesteal,amount),both with Float annotation. Only already-F64 amount is opened;reuse those two compile-time ParamGroup writes in exactly that order. Do not divide by100 again or mutate descriptor raw params.",
+    "mutable_params": "Use existing actual-count mutable layout/sparse absent groups. Each addition consumes previous rounded value even absent from target descriptor;never ignore absent writes/fold getP_m to catalog/overwrite cached ready fields. Future reads keep existing (base+add)*mult and per-item paramBases mapping.",
+    "null": "External Item Null is a void no-op only after caller operands finish. Required chance/amount are not defaultFloat0;no Bool/Num/Null amount/key overload,Event parent,or return Event is supplied.",
+    "emits_rng": "Both method bodies have no synchronous dispatch/log/label/snapshot/RNG. Caller getChance and bag predicates remain AST,including any numeric/virtual work before entry.",
+    "phase": "after_setup active lifecycle only;common source reset order remains owned by Root. No source declaration initializer/constructor admission is added."
+  },
+  "override_audit": {
+    "changeAmplificiationChancePercent": [
+      "gd_core/CoreItem.gd"
+    ],
+    "changeHealAmp": [
+      "gd_core/CoreItem.gd"
+    ],
+    "modifyParam": [
+      "gd_core/CoreItem.gd"
+    ],
+    "fixed_effective_sources_checked": 663,
+    "method_name_only": true,
+    "whole_item_codegen_scan": false
+  },
+  "caller_evidence": [
+    {
+      "source": "gd_core_items/Exclusive/ScholarBag.gd",
+      "method": "onPrepare",
+      "shape": "getAffectedItemsInside loop;literal EventType.Mana I64,getChance F64;character protection follows and remains AST"
+    },
+    {
+      "source": "gd_core_items/Exclusive/PuzzlebagL.gd",
+      "method": "onPrepare",
+      "shape": "getAffectedItemsInside loop;healamp ready cache is raw getP(healamp)/Float100;both param groups live"
+    }
+  ],
+  "merge_obligations": [
+    "Add four new Core lexical/item:: call rows;no existing matching active call key was replaced. Preserve differently named allBuff/allDebuff APIs.",
+    "Require mutable_param_layout_authenticated=true and actual sparse absent-group storage before enabling healAmp;include inside Runtime after existing API declarations.",
+    "Keep all receiver kinds under real body/lifecycle closure;this is not ScholarBag/Puzzlebag Native or corpus acceptance.",
+    "Do not open unknown-key dictionary enumeration/getter as successful fixed Float,arbitrary amp dictionary writes,non-F64 amounts,or generic OriginRef as Item."
+  ],
+  "pure_validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_codegen_scan": false,
+    "source_binding_and_model_checks": 44,
+    "compiler_source_binding_validation": true,
+    "typed_method_probes": [
+      "actual ScholarBag.onPrepare",
+      "actual PuzzlebagL.onPrepare"
+    ],
+    "negative_probes": [
+      "Float buffType rejected",
+      "Int healAmp rejected"
+    ]
+  }
+}

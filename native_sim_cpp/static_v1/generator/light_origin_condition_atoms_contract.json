@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "scope": "Light exact If-condition Source-call truth projection;not generic Origin methods or callback provenance",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "cpp_member_includes": [
+    "../generator/light_origin_condition_atoms.inc"
+  ],
+  "light_origin_condition": {
+    "enabled": true,
+    "execution_domain": "sealed_public_cabi_light_origin_condition",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "consumer": {
+      "owner": "gd_core_items/Exclusive/AmuletofLight.gd",
+      "method": "onItemActivated",
+      "condition_ast_path": "$.body[0].branches[0][0]",
+      "lowering_path": "$.body[0].branches[0].condition",
+      "parameter": "event",
+      "argument_symbol": "CoreConst.Type.Holy",
+      "argument_i64": 22,
+      "projection": "source_call_result_truth",
+      "origin_domain": "none_entity_stack",
+      "nonitem_result": false,
+      "item_dispatch": "hasType"
+    },
+    "condition_ast_sha256": "8c97d16a985c65f16b80dd4b7ee14be19ba060b104c339fd0f0946e83ce8b965",
+    "source_methods": {
+      "gd_core_items/Exclusive/AmuletofLight.gd::onItemActivated": {
+        "effective_source_sha256": "13912f069b43b927f99f5d5bb1df2d7c5271196220b1e74047b1388497d10d36",
+        "method_ast_sha256": "9cd462d31b63e64907495e904a21a7c2cadaf1bd7d718d98213604734ffb0912"
+      },
+      "gd_core/CoreItem.gd::hasType": {
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+      },
+      "gd_core_items/Exclusive/MagicRing.gd::hasType": {
+        "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "method_ast_sha256": "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e"
+      },
+      "gd_core/CoreEvent.gd::getOrigin": {
+        "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "d014297ce83ad9374a459d1db6cc045d93611aa4eddda57170ece573d55b2f8f"
+      },
+      "gd_core/CoreEvent.gd::_init": {
+        "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "ff7b95504c1b22e2e4c60ef8477de1019d18225a6435bb590ea5b4a2ae3ea74e"
+      },
+      "gd_core/CoreItem.gd::activate": {
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "f6d824bac3275fdb4f6f29a0aa33a6210de0e85746892f7ad9a7fc04d99e6cbe"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent": {
+        "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "method_ast_sha256": "401c1f6a744438ac90fd80c2a993492f7ae470a7fb1dcc1767a099d0a6c68101"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent_Activation": {
+        "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "method_ast_sha256": "cd108633b69b0893f703d5dcd4fd8b99e6ceb096dfedea52f3de80727f87cdd0"
+      },
+      "gd_core_items/Exclusive/SlimeTime.gd::canAffect_global": {
+        "effective_source_sha256": "437f7e95b432f10382718cc44305fe1558ee30c72457da276f7b14d7d064cef2",
+        "method_ast_sha256": "56378ace33e207b68de1b058025c46570db60fefa71db88ad392dc57011c49b0"
+      },
+      "gd_core_items/Exclusive/SlimeTime.gd::doCooldownEffect": {
+        "effective_source_sha256": "437f7e95b432f10382718cc44305fe1558ee30c72457da276f7b14d7d064cef2",
+        "method_ast_sha256": "1799e09baa2a3135d08ccd5c1eb12739fd5fff935305a45d165fd72a2420abc6"
+      }
+    },
+    "enum_source": {
+      "source": "gd_core/CoreConst.gd",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "enum_ast_sha256": "1429869fa2ac19aac87304341b7a7c66a9843967b0a245b6034a374e3041a42f"
+    },
+    "character_missing_method": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "hasType",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15"
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+        "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/hdrs/Gd__gd_core__CoreCharacter.hpp",
+        "sha256": "0f68f644e9cbe6523d8bf87fcfc917f956fe0e5351a2ff6893ea74fdc01f1b14"
+      }
+    ],
+    "runtime_cpp": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_ref.hpp",
+        "sha256": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_atoms.inc",
+        "sha256": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/light_origin_condition_atoms.inc",
+        "sha256": "99741036b9716e2d144ab856e40d786e7eb9ba9d2d364e94419ba5255ff1ecea"
+      }
+    ]
+  },
+  "semantics": {
+    "null_or_int_or_character": "Source hasType call is Null;Boolean consumer yields false. Null Event origin is None and original else still runs. No skipped RNG/effects.",
+    "item": "Live actual-kind virtual hasType(Holy22),including dynamic types/MagicRing;never descriptor-only or cached at producer.",
+    "evaluation": "The Source _ca constant I64 Holy argument is authenticated/evaluated before reading event.origin. Constant has no runtime effect;original getter occurs once.",
+    "external_alias": "Same body supports nullable EventId/no_event faithfully,without borrowing activated-only provenance. Unknown raw Origin call/result escape remains unsupported.",
+    "producer_evidence": "CoreItem.activate passes self to createEvent_Activation and same event into activated payload. Both native_event_kernel and ordinary factory branches retain item origin. This evidence does not replace explicit Null behavior.",
+    "origin_mutation": "The frozen dynamic CoreEvent does expose origin setter;only admitted readonly Origin transport is certified here. No claim of globally immutable event objects."
+  },
+  "validation": {
+    "native_calls": 0,
+    "whole_rule_scan": false,
+    "cpp_compiled": false,
+    "source_ir_tests_only": true
+  }
+}

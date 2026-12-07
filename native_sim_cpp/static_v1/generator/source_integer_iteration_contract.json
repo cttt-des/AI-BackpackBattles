@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scope": "three exact owned Bow I64 foreach nodes;not general numeric loops",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "source_integer_iteration": {
+    "enabled": true,
+    "domain": "sealed_bow_i64_sequence_nodes",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "loops": {
+      "gd_core_items/BowandArrow.gd::onWeaponAttacked": {
+        "effective_source_sha256": "16012402a163686ea41725dd2ce3adb87f81b48eaa1797184ecf1911635ca25b",
+        "method_ast_sha256": "79ef88665f7b91fec47dc543afa6e0cac88b06790f8f5b7998b58dee5a6be0c2",
+        "loop_ast_sha256": "84e712948460c572e27810b2e154f21af5d5ed8606c376102a1a06d19006b4f9",
+        "source_node_path": "$[0].branches[0][1][2]",
+        "count_ast_sha256": "310220bddd6d37f1bda251fad5f64193374d6f3042975f217500b2efd5469e38"
+      },
+      "gd_core_items/PoisonBow.gd::onWeaponAttacked": {
+        "effective_source_sha256": "73b4caf2914764f8003f20b9348e5ed9cac341576a7bdd43abfb2ce73f569fee",
+        "method_ast_sha256": "1474977053cba404b93f55936e08e8f206e58f7a72e0f83bd4020b8e9e216398",
+        "loop_ast_sha256": "b8c6b8369b57259b4a6703da905ffd4937500e86d2c8a3f2d1411502d8f22cf1",
+        "source_node_path": "$[0].branches[0][1][1]",
+        "count_ast_sha256": "310220bddd6d37f1bda251fad5f64193374d6f3042975f217500b2efd5469e38"
+      },
+      "gd_core_items/ThornBow.gd::onWeaponAttacked": {
+        "effective_source_sha256": "271a9260a1c73cf4ee7642bb1f48adccaeb2de8aebce7f8033e9051db0def533",
+        "method_ast_sha256": "1abfe0caa1da95fd05e3ba8d6b39c5a300c90133d1b9d54f847552881422dcd7",
+        "loop_ast_sha256": "a7877d25f858168b1343d63e05741e507cc7650ee2db3856ffd424414328c611",
+        "source_node_path": "$[0].branches[0][1][1]",
+        "count_ast_sha256": "310220bddd6d37f1bda251fad5f64193374d6f3042975f217500b2efd5469e38"
+      }
+    },
+    "count_producer": {
+      "source": "gd_core/CoreItem.gd",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c48bfdc2fd60afe98de0c12f4fb075cad09d205269dcd4b73882b713c598dd83",
+      "range": [
+        1,
+        2
+      ],
+      "reason": "original Int1 + gd_coerce_int(CoreRng.flip Bool) once before loop"
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      }
+    ],
+    "semantics": "capture I64 bound once;nonpositive empty;I64 indices0..n-1;body cannot alter bound;existing break/continue/reused-local semantics",
+    "scope": "three exact owned callbacks only;no general I64/Bool/Float iteration or fabricated fixed Array"
+  },
+  "merge_actions": [
+    "Merge only source_integer_iteration policy;no Host/Runtime/S/container change",
+    "Keep existing loop IR for_view and readiness/mutation traversal;only exact signed snapshot emission differs"
+  ]
+}

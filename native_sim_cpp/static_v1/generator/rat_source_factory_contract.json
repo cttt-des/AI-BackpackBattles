@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "scope": "Rat363 exact one ready-owned factory through actual virtual initRat; RatChef364 pass override preserved",
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "rat_source_factory": {
+    "enabled": true,
+    "domain": "exact_rat_ready_virtual_init_single_self_source",
+    "kind": 363,
+    "owner": "gd_core_items/Exclusive/Rat.gd",
+    "helper": "initRat",
+    "ratchef_kind": 364,
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "lineages": {
+      "gd_core_items/Exclusive/Rat.gd": [
+        "gd_core_items/Exclusive/Rat.gd",
+        "gd_core_items/Exclusive/ForestFriend.gd",
+        "gd_core_items/Item.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "gd_core_items/Exclusive/RatChef.gd": [
+        "gd_core_items/Exclusive/RatChef.gd",
+        "gd_core_items/Exclusive/Rat.gd",
+        "gd_core_items/Exclusive/ForestFriend.gd",
+        "gd_core_items/Item.gd",
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "sources": {
+      "gd_core_items/Exclusive/Rat.gd": "bf1a20ee332503bcfad51e8bccad75561141e2a52af50b8d616ba2eafefec509",
+      "gd_core_items/Exclusive/RatChef.gd": "47f237590b8f1033a7d550f5cf728fbff7f2a2aa935e47b0a47855dcfc0113f0",
+      "gd_core_items/Exclusive/ForestFriend.gd": "7c73bc6f17821c9ff0110770e7ed4d45b65dac4b07c5b6cdfc8d8e1d01ba38f0",
+      "gd_core_items/Item.gd": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "gd_core/CoreItem.gd": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e"
+    },
+    "ready_methods": {
+      "gd_core_items/Exclusive/Rat.gd::_readyInit": "849333822fded8402fc6a3f9d2841828be827c415b73b64b621c72c2ba519674",
+      "gd_core_items/Exclusive/RatChef.gd::_readyInit": "25ebdb39dee03e5a390f86430db4c80216dd9d76afacb8ae1a92c8e493a547c5",
+      "gd_core_items/Exclusive/ForestFriend.gd::_readyInit": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093",
+      "gd_core_items/Item.gd::_readyInit": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca",
+      "gd_core/CoreItem.gd::_readyInit": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "helper_ast_sha256": "7d3a900cc69ca7f3ce2cd058c41cb835c869c9f576d3d54ac6aa440d611fdb6e",
+    "ratchef_helper_ast_sha256": "d30b96b7bc0258d06d1cfe2a397dcc9b2dc64eb3ed38f15343dce996ea6d2156",
+    "factory_assignment_ast_sha256": "ddc8d173e2461e506234f9a0c07e978198e60bb52dd0bcf1a036f29e4d7f36b1",
+    "caller_ast_sha256": "4dc5dbc4e2326cd85e2cd2c2f00585a4c6f19f6575c0b77f538c4fcb49e159e0",
+    "mention_sources": {
+      "gd_core_items/Exclusive/Rat.gd": "bf1a20ee332503bcfad51e8bccad75561141e2a52af50b8d616ba2eafefec509",
+      "gd_core_items/Exclusive/RatChef.gd": "47f237590b8f1033a7d550f5cf728fbff7f2a2aa935e47b0a47855dcfc0113f0"
+    },
+    "references": [
+      {
+        "owner": "gd_core_items/Exclusive/Rat.gd",
+        "method": "_readyInit",
+        "path": "$.body[1].expr.callee",
+        "node_ast_sha256": "2da343b6d4ba4f284f1a57d7305e99eb5ad4284c5bcc74329366ef35b9afca43"
+      }
+    ],
+    "factory_binding": {
+      "args": [],
+      "cpp": "h.rule_create_damage_source({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "owned_source_only_no_scalar_read",
+      "restriction": "single_self_damage_source_assignment",
+      "result": "damage_source"
+    },
+    "set_item_binding": {
+      "args": [
+        "item"
+      ],
+      "cpp": "h.rule_set_damage_source_item({recv}, {arg0})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "owned_source_from_common_ready_fields",
+      "result": "damage_source"
+    },
+    "common_field_binding": {
+      "field_id": "damage_source",
+      "initial_cpp": "no_damage",
+      "storage": "base",
+      "type": "damage_source"
+    },
+    "cpp_functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Rat::fn_initRat(",
+        "sha256": "2b1b0fcf46936669d9c970bf9852250041a1477a1d25b268c63ccabcd5ca4454"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__Rat::fn__readyInit(",
+        "sha256": "b4703cb707294a08a21cf3b35c01374cf119443e7d195495eb306d7d811e5b5f"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__RatChef::fn_initRat(",
+        "sha256": "ccbe70b3e8c31910c9d220dea6bcc4b2a81e33cd45d0218e3d30c7c77fba9e36"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "DamageId rule_create_damage_source(EntityId self) {",
+        "sha256": "afecfba06ae36e97a911a9159b23655e7d2fd549be3a64ebebb1aadf795953f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "DamageId rule_set_damage_source_item(DamageId handle,EntityId self) {",
+        "sha256": "396896da283b92b27338a577292054f2a11c3dcbb956e6b98a89d1ab419323ad"
+      }
+    ],
+    "cpp_refs": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      }
+    ],
+    "proof": "Only actual Rat363 initRat reached by the single active Rat ready body may allocate its one existing self-owned Source. The helper remains generated Source AST in source order,with its only caller and all ready ancestors authenticated. No helper entry,callback,reflection,other receiver,extra Source or allocation pool is admitted. RatChef364 keeps virtual dispatch to its actual Pass override and allocates no Rat Source."
+  }
+}

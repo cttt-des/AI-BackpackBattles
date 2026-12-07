@@ -1,6 +1,7 @@
 {
   "complete": true,
-  "dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+  "scope": "Final static519 semantic acceptance on frozen2604, not calibrated performance acceptance",
+  "dll_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {
@@ -20,8 +21,12 @@
       "pending": {}
     }
   },
-  "host_observed_plan_sha256": "68c67c74f30af79e12b35a188a28078ddca72bee9002c702f2cf8df87b774f17",
-  "ring_placement_lineups_sha256": {
-    "run948_r18": "d24dd45b68ca626b77e97105bf8653e61996a4bf417bd7d660c245353d3bd844"
+  "static_release": {
+    "path": "docs/validation/native_static519_release.json",
+    "sha256": "96d9371af7f8aa63a9bdc060cc5fc78e736fe6597e521a0b5272331bc5973e44"
+  },
+  "historical_v063_gate": {
+    "path": "docs/validation/native_1_1_10_v063_gate.json",
+    "sha256": "9c18052e945d2347219f7ee57554d5323a102aac6a764f2cd5c8577f38da82e4"
   }
 }

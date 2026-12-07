@@ -1,0 +1,55 @@
+{
+  "calls": {
+    "damage_result::applyDamageReduction": [
+      {
+        "args": [
+          "f64",
+          "item"
+        ],
+        "cpp": "h.rule_damage_apply_reduction({recv}, {arg0}, {arg1})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "dependency_source_bindings": {
+    "CoreItem.addMetric": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "addMetric",
+      "method_ast_sha256": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "schema_version": 1,
+  "scope": "Only CoreDamageResult.applyDamageReduction scalar synchronous body",
+  "source_bindings": {
+    "damage_result::applyDamageReduction": {
+      "effective_source_sha256": "4624d0d2b8b3b78eedd778cdd8bddbc2048d27a45cc86c3e8a7a314b7ed4eb1b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ],
+      "method": "applyDamageReduction",
+      "method_ast_sha256": "d678c181f2dae6bace8b70a734d195d6415d936ae3c125884731249278374809",
+      "source": "gd_core/CoreDamageResult.gd"
+    }
+  },
+  "source_boundary": {
+    "arithmetic": "max(Int0,Intdamage-Intreduction),min(original amount,left),metric before Int-coerced old reduction+original amount. No pre-truncation or clamping original amount.",
+    "excluded": "I64/Bool reduction amounts and arbitrary large integer metric arithmetic are unbound;hidden status alone does not prove their FP work.",
+    "metric": "Only actual F64 amount call closure opened:Shield/getDamageBlock(getP_m),BadgerRune(round),FullBodyProtection(getP),all return Float. First nonzero metric addition therefore promotes source Int0 to Float;no general I64/Bool reduction amount binding or metric-read API.",
+    "result": "Sealed stable native result handle,Null void call no-op;no repeated forged-handle guard."
+  }
+}

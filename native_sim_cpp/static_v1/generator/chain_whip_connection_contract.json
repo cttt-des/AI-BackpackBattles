@@ -1,0 +1,896 @@
+{
+  "chain_whip_opponent_buffs": {
+    "enabled": true,
+    "owner": "gd_core_items/Exclusive/ChainWhip.gd",
+    "allowed_leaves": [
+      "gd_core_items/Exclusive/ChainWhip.gd"
+    ],
+    "registered_kinds": [
+      82
+    ],
+    "method": "onPrepare",
+    "compiler_call_path": "$.body[1].expr",
+    "walk_call_path": "$[1].expr",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+    "classes": {
+      "gd_core_items/Exclusive/ChainWhip.gd": "29dc5a1eaa097a4097afc9f893654c77cf952d56308110a9b650081c84caa47c",
+      "gd_core_items/Exclusive/EvilHat.gd": "e2811a724924799a54160aaac24ca883a548ff509a9b357c450cf43f7fa62438",
+      "gd_core_items/Weapon.gd": "66c3e9d4b4fbd229c66b740b121ddb05fe7e81208e82c0ef2acaaf23696eb1b6",
+      "gd_core_items/Item.gd": "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972",
+      "gd_core/CoreItem.gd": "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23",
+      "gd_core/CoreConst.gd": "dfd5ae7bfcccdd77cdc4de8013902d3aab81bc40608ca8d641ddd9a21cf77bc2",
+      "gd_core/CoreCharacter.gd": "3812f22d04ed8f95cfdd85cb9c1357c63dde523a459f1737533394ed30845d91",
+      "gd_core/CoreBuff.gd": "99e17dfa3a7debcabf03a0d609d265187e967d8c5d81e3c0ac03181680467acf",
+      "gd_core/CoreEvent.gd": "88999cd3e7b166b59ab223fb7017597e52e185a70344cd476d537c5739993ee7",
+      "gd_core/CoreEventBus.gd": "1470cd4ecca67ffed200667b1146d5368a267010b9d52fa2a07574805ccb6bcc",
+      "gd_core/CoreCombatLog.gd": "668a2ce97900d2d85eb92a831b2ea45ca17098ca2e4e55e7626cb7466996ccbb",
+      "gd_core_items/Gems/Gem.gd": "a50942ea6ecf296fdfdf77dd9bdbb13b64d963419dd015693b99904495df9914"
+    },
+    "call_ast_sha256": "c1dccf98c8c724165f621a9ca1bd4a50bf4d299836589802e657e4f07cd9fded",
+    "prepare_ast_sha256": "54500f9b1f38a8f545f6974db135f447e0608d6d8d0413d2e67c82d5c33551ab",
+    "callback_ast_sha256": "5dc299accb70d18555334153c0e0bf0bf99109cb8e264f3309f1bfa5f3f0b8c8",
+    "methods": {
+      "gd_core_items/Exclusive/ChainWhip.gd::onPrepare": {
+        "source": "gd_core_items/Exclusive/ChainWhip.gd",
+        "method": "onPrepare",
+        "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+        "method_ast_sha256": "54500f9b1f38a8f545f6974db135f447e0608d6d8d0413d2e67c82d5c33551ab"
+      },
+      "gd_core_items/Exclusive/ChainWhip.gd::onOpponentBuffsChanged": {
+        "source": "gd_core_items/Exclusive/ChainWhip.gd",
+        "method": "onOpponentBuffsChanged",
+        "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+        "method_ast_sha256": "5dc299accb70d18555334153c0e0bf0bf99109cb8e264f3309f1bfa5f3f0b8c8"
+      },
+      "gd_core_items/Exclusive/ChainWhip.gd::onPreDealDamage_early": {
+        "source": "gd_core_items/Exclusive/ChainWhip.gd",
+        "method": "onPreDealDamage_early",
+        "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+        "method_ast_sha256": "d5249d5fea5b899e58f163f28582dda72efeba25c42580e5eb7c51896006659f"
+      },
+      "gd_core_items/Exclusive/ChainWhip.gd::_readyInit": {
+        "source": "gd_core_items/Exclusive/ChainWhip.gd",
+        "method": "_readyInit",
+        "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+        "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+      },
+      "gd_core_items/Weapon.gd::attack": {
+        "source": "gd_core_items/Weapon.gd",
+        "method": "attack",
+        "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+        "method_ast_sha256": "4e21d87de19553039c873d0f5a3e5fdec8193b5b40fcf4db8fa0074f6b51c219"
+      },
+      "gd_core_items/Weapon.gd::doCooldownEffect": {
+        "source": "gd_core_items/Weapon.gd",
+        "method": "doCooldownEffect",
+        "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+        "method_ast_sha256": "c6c601caeadea0314aabffe7307e27fc686fd788c1382c3be9b52c865b83a4b5"
+      },
+      "gd_core_items/Weapon.gd::_readyInit": {
+        "source": "gd_core_items/Weapon.gd",
+        "method": "_readyInit",
+        "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+        "method_ast_sha256": "61e5e103277c07f4a1ab4f9ef7798c5379bdb5db419c83f4d0d5d2d568705486"
+      },
+      "gd_core/CoreItem.gd::connectToOpponentBuffs": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "connectToOpponentBuffs",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "2e72be7a5dfcd99a314bd1bc0531e21d85891a6f4f9ada6918aafec970e11559"
+      },
+      "gd_core/CoreItem.gd::connectForCombat": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "connectForCombat",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+      },
+      "gd_core/CoreItem.gd::opponent": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "opponent",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+      },
+      "gd_core/CoreItem.gd::character": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "character",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+      },
+      "gd_core/CoreItem.gd::addBonusDamage": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "addBonusDamage",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "7f671f6fde295368f6a18eecfa50b3fa4d4abaa41a2650db2a7c5fbc62ff9098"
+      },
+      "gd_core/CoreItem.gd::removeRandomBuffs": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "removeRandomBuffs",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "0f9d73696ee2cbd6b051dd7153c04fbbf9239d9b3970bc3053aa3b18c01cc537"
+      },
+      "gd_core/CoreItem.gd::getP1": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "getP1",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "04215fe8fabe42517909231e732ff62747cfe917358924c8e39213c7e74ddcca"
+      },
+      "gd_core/CoreItem.gd::getP3": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "getP3",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "7a89dd7962b2b739720e6396fe46c31525c22f18fbf17c86a75a8ddaf67ad0f3"
+      },
+      "gd_core/CoreItem.gd::getP": {
+        "source": "gd_core/CoreItem.gd",
+        "method": "getP",
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+      },
+      "gd_core/CoreConst.gd::getBuffs": {
+        "source": "gd_core/CoreConst.gd",
+        "method": "getBuffs",
+        "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+        "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09"
+      },
+      "gd_core/CoreEvent.gd::_init": {
+        "source": "gd_core/CoreEvent.gd",
+        "method": "_init",
+        "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "ff7b95504c1b22e2e4c60ef8477de1019d18225a6435bb590ea5b4a2ae3ea74e"
+      },
+      "gd_core/CoreEvent.gd::getOrigin": {
+        "source": "gd_core/CoreEvent.gd",
+        "method": "getOrigin",
+        "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+        "method_ast_sha256": "d014297ce83ad9374a459d1db6cc045d93611aa4eddda57170ece573d55b2f8f"
+      },
+      "gd_core/CoreBuff.gd::init": {
+        "source": "gd_core/CoreBuff.gd",
+        "method": "init",
+        "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "method_ast_sha256": "4889015c1f917c82db012b9619278e80e164116a079ae884d9d16a660c6138ab"
+      },
+      "gd_core/CoreBuff.gd::gainStacks": {
+        "source": "gd_core/CoreBuff.gd",
+        "method": "gainStacks",
+        "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "method_ast_sha256": "c2e245fdeb798162e4e087c2f4b0b2c75fc41bb8f29ab820052031480ebfa13d"
+      },
+      "gd_core/CoreBuff.gd::loseStacks": {
+        "source": "gd_core/CoreBuff.gd",
+        "method": "loseStacks",
+        "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "method_ast_sha256": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132"
+      },
+      "gd_core/CoreEventBus.gd::emitEvent": {
+        "source": "gd_core/CoreEventBus.gd",
+        "method": "emitEvent",
+        "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+        "method_ast_sha256": "ec4bc7cefb6ccaad06b0b73843fa6546fc334a856555823ae2f8abba3f44aabb"
+      },
+      "gd_core/CoreEventBus.gd::flushLoggingQueue": {
+        "source": "gd_core/CoreEventBus.gd",
+        "method": "flushLoggingQueue",
+        "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+        "method_ast_sha256": "8175828cbbf2027c380be45400c1d5fb38f019e34998ead74fb3b8ea4fb472da"
+      }
+    },
+    "counter_writers": [
+      [
+        "gd_core_items/Exclusive/ChainWhip.gd",
+        "onPrepare",
+        "$[0]",
+        "961f0fb508d5b8667f814150136598100ff40ecab1d3cd9977c1e47cdf05726a"
+      ],
+      [
+        "gd_core_items/Exclusive/ChainWhip.gd",
+        "onOpponentBuffsChanged",
+        "$[0].branches[0][1][0].branches[0][1][0]",
+        "bf4c77d82df2fc46462b44b31c8e5a930754361f09a9b15c046fcbc48f1af4d8"
+      ]
+    ],
+    "all_actual_fanout_callers": [
+      [
+        "gd_core_items/Exclusive/ChainWhip.gd",
+        "onPrepare",
+        "$[1].expr",
+        "c1dccf98c8c724165f621a9ca1bd4a50bf4d299836589802e657e4f07cd9fded"
+      ],
+      [
+        "gd_core_items/Exclusive/EvilHat.gd",
+        "onPrepare",
+        "$[4].expr",
+        "c1dccf98c8c724165f621a9ca1bd4a50bf4d299836589802e657e4f07cd9fded"
+      ]
+    ],
+    "event_origin_writer_inventory": [
+      [
+        "gd_core/CoreEvent.gd",
+        "_init",
+        "$[3]",
+        "db51799689e9173c31d871f44930e460e78a4ac55006017ee5b432f49b3f6ae2"
+      ]
+    ],
+    "fanout": {
+      "source_method": "gd_core/CoreItem.gd::connectToOpponentBuffs",
+      "ordered_types": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "ordered_signals": [
+        "character_lucky_changed",
+        "character_regeneration_changed",
+        "character_vampirism_changed",
+        "character_spikes_changed",
+        "character_mana_changed",
+        "character_empower_changed",
+        "character_heat_changed"
+      ],
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "getter_entry": "opponent",
+      "execution_domain": "prepare_nonnull_signal_owner",
+      "phase": "after_setup",
+      "forbidden_during_ready": true,
+      "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+          "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+        }
+      ]
+    },
+    "parameter_protocol": {
+      "canonical_rows": [
+        [
+          "literal_methods",
+          "descriptor::getP",
+          {
+            "cpp": "h.template rule_descriptor_param<catalog::ParamKey::{key}>({recv})",
+            "keys": {
+              "acc": "acc",
+              "accuracy": "accuracy",
+              "activations": "activations",
+              "advance": "advance",
+              "ampbonus": "ampbonus",
+              "attackspeed": "attackspeed",
+              "attackst": "attackst",
+              "bagweight": "bagweight",
+              "basecd": "basecd",
+              "blind": "blind",
+              "blind_self": "blind_self",
+              "block": "block",
+              "block2": "block2",
+              "blockbonus": "blockbonus",
+              "blockfactor": "blockfactor",
+              "blockfordam": "blockfordam",
+              "blockpercard": "blockpercard",
+              "blockperhealth": "blockperhealth",
+              "blockremoval": "blockremoval",
+              "blockt": "blockt",
+              "bonus_damblock": "bonus_damblock",
+              "bonuschance": "bonuschance",
+              "bonusdam": "bonusdam",
+              "bonusdur": "bonusdur",
+              "bonusspeed": "bonusspeed",
+              "bonusvalue": "bonusvalue",
+              "bookchance": "bookchance",
+              "buff": "buff",
+              "buffedcd": "buffedcd",
+              "buffedstam": "buffedstam",
+              "buffremoval": "buffremoval",
+              "buffs": "buffs",
+              "buffs2": "buffs2",
+              "buffs_amulet": "buffs_amulet",
+              "buffst": "buffst",
+              "buffsteal": "buffsteal",
+              "cards": "cards",
+              "cd": "cd",
+              "cdadvance": "cdadvance",
+              "cdadvance_base": "cdadvance_base",
+              "cdadvance_bonus": "cdadvance_bonus",
+              "cdincrease": "cdincrease",
+              "chance": "chance",
+              "chance_vamp": "chance_vamp",
+              "charges": "charges",
+              "cleanse": "cleanse",
+              "cleanses": "cleanses",
+              "cold": "cold",
+              "cold2": "cold2",
+              "coldonhit": "coldonhit",
+              "coldresist": "coldresist",
+              "coldt": "coldt",
+              "crit": "crit",
+              "critchance": "critchance",
+              "critdam": "critdam",
+              "crits": "crits",
+              "dam": "dam",
+              "dam_blind": "dam_blind",
+              "dam_empower": "dam_empower",
+              "dam_flat": "dam_flat",
+              "dam_perm": "dam_perm",
+              "dam_spikes": "dam_spikes",
+              "dam_temp": "dam_temp",
+              "dam_tile": "dam_tile",
+              "damagegain": "damagegain",
+              "damagereduction": "damagereduction",
+              "damblock": "damblock",
+              "damblock2": "damblock2",
+              "dambonus": "dambonus",
+              "dambuff": "dambuff",
+              "damfactor": "damfactor",
+              "damforpoison": "damforpoison",
+              "damincrease": "damincrease",
+              "dampercard": "dampercard",
+              "damperdebuff": "damperdebuff",
+              "damperheat": "damperheat",
+              "damperspike": "damperspike",
+              "damreduction": "damreduction",
+              "damresistance": "damresistance",
+              "damt": "damt",
+              "darkspeed": "darkspeed",
+              "debuffs": "debuffs",
+              "debufft": "debufft",
+              "delay": "delay",
+              "dmgreduction": "dmgreduction",
+              "dodge": "dodge",
+              "dur": "dur",
+              "dur_1": "dur_1",
+              "dur_base": "dur_base",
+              "dur_blind": "dur_blind",
+              "dur_bonus": "dur_bonus",
+              "dur_cold": "dur_cold",
+              "dur_dmgreduction": "dur_dmgreduction",
+              "dur_invu": "dur_invu",
+              "dur_rage": "dur_rage",
+              "dur_resist": "dur_resist",
+              "dur_self_stun": "dur_self_stun",
+              "dur_speed": "dur_speed",
+              "dur_stun": "dur_stun",
+              "dur_stun_amulet": "dur_stun_amulet",
+              "dur_stunself": "dur_stunself",
+              "dur_unhealing": "dur_unhealing",
+              "effects": "effects",
+              "empower": "empower",
+              "empower_holy": "empower_holy",
+              "empowerdam": "empowerdam",
+              "empowert": "empowert",
+              "fatigue": "fatigue",
+              "fatiguemana": "fatiguemana",
+              "fire": "fire",
+              "flatsteal": "flatsteal",
+              "foodspeed": "foodspeed",
+              "gain": "gain",
+              "gained": "gained",
+              "gempower": "gempower",
+              "gold": "gold",
+              "gold1": "gold1",
+              "gold2": "gold2",
+              "goldvalue": "goldvalue",
+              "hatch": "hatch",
+              "heal": "heal",
+              "heal_bonus": "heal_bonus",
+              "heal_dark": "heal_dark",
+              "heal_food": "heal_food",
+              "heal_regen": "heal_regen",
+              "healamp": "healamp",
+              "healingreduction": "healingreduction",
+              "healreduction": "healreduction",
+              "health": "health",
+              "healthamp": "healthamp",
+              "healthreduction": "healthreduction",
+              "healtht": "healtht",
+              "healtht_opp": "healtht_opp",
+              "heat": "heat",
+              "heat1": "heat1",
+              "heat2": "heat2",
+              "heatt": "heatt",
+              "heatt1": "heatt1",
+              "heatt2": "heatt2",
+              "heatt3": "heatt3",
+              "hits": "hits",
+              "insideitems": "insideitems",
+              "lifesteal": "lifesteal",
+              "lifesteal_factor": "lifesteal_factor",
+              "lifesteal_scaling": "lifesteal_scaling",
+              "lifesteal_weapon": "lifesteal_weapon",
+              "luck": "luck",
+              "luck2": "luck2",
+              "luckneeded": "luckneeded",
+              "luckt": "luckt",
+              "lucky": "lucky",
+              "mana": "mana",
+              "mana1": "mana1",
+              "mana2": "mana2",
+              "manacost": "manacost",
+              "manaforblock": "manaforblock",
+              "manaonhit": "manaonhit",
+              "manat": "manat",
+              "manat1": "manat1",
+              "manat2": "manat2",
+              "manat3": "manat3",
+              "max": "max",
+              "max1": "max1",
+              "max2": "max2",
+              "max_regen": "max_regen",
+              "maxblock": "maxblock",
+              "maxhealth": "maxhealth",
+              "maxhealth_base": "maxhealth_base",
+              "maxhealth_bonus": "maxhealth_bonus",
+              "maxhealth_item": "maxhealth_item",
+              "maxhealth_spell": "maxhealth_spell",
+              "maxhealth_use": "maxhealth_use",
+              "maxspeed": "maxspeed",
+              "maxspikes": "maxspikes",
+              "maxspikes_food": "maxspikes_food",
+              "maxstamina": "maxstamina",
+              "missdam": "missdam",
+              "num": "num",
+              "opphpt": "opphpt",
+              "ownhpt": "ownhpt",
+              "penalty": "penalty",
+              "petspeed": "petspeed",
+              "poison": "poison",
+              "poison2": "poison2",
+              "poisononhit": "poisononhit",
+              "poisonperspike": "poisonperspike",
+              "poisonpierce": "poisonpierce",
+              "poisont": "poisont",
+              "pos": "pos",
+              "potions": "potions",
+              "purge": "purge",
+              "ragedamreduction": "ragedamreduction",
+              "ragespeed": "ragespeed",
+              "reflect": "reflect",
+              "refund": "refund",
+              "refund_buffs": "refund_buffs",
+              "refund_stamina": "refund_stamina",
+              "regen": "regen",
+              "regen_holy": "regen_holy",
+              "regeneration": "regeneration",
+              "regent": "regent",
+              "reincarnate_health": "reincarnate_health",
+              "remove": "remove",
+              "resist": "resist",
+              "revealspeed": "revealspeed",
+              "round1": "round1",
+              "round2": "round2",
+              "sale": "sale",
+              "sales": "sales",
+              "scale1": "scale1",
+              "scale2": "scale2",
+              "scale3": "scale3",
+              "scale4": "scale4",
+              "selfdam": "selfdam",
+              "skillround": "skillround",
+              "slow": "slow",
+              "speed": "speed",
+              "speed2": "speed2",
+              "speed3": "speed3",
+              "speed_blind": "speed_blind",
+              "speed_cold": "speed_cold",
+              "speed_dark": "speed_dark",
+              "speed_rage": "speed_rage",
+              "speedbonus": "speedbonus",
+              "speedbuff": "speedbuff",
+              "speedincrease": "speedincrease",
+              "speedperspike": "speedperspike",
+              "speedreduction": "speedreduction",
+              "spikedam": "spikedam",
+              "spikes": "spikes",
+              "spikest": "spikest",
+              "stamina": "stamina",
+              "stamina2": "stamina2",
+              "staminacost": "staminacost",
+              "staminaregen": "staminaregen",
+              "staminat": "staminat",
+              "staminat1": "staminat1",
+              "staminat2": "staminat2",
+              "steal": "steal",
+              "time": "time",
+              "unhealing": "unhealing",
+              "unhealing2": "unhealing2",
+              "uniques": "uniques",
+              "uniquest": "uniquest",
+              "use": "use",
+              "used": "used",
+              "value": "value",
+              "vamp": "vamp",
+              "vampirism": "vampirism",
+              "vampirism2": "vampirism2",
+              "weight": "weight"
+            },
+            "phase": "after_setup",
+            "ready_effect": "readonly_no_dispatch",
+            "result": "f64"
+          }
+        ],
+        [
+          "fields",
+          "gd_core/CoreItem.gd::descriptor",
+          {
+            "common_lifecycle_owned": true,
+            "cpp": "h.rule_item_descriptor(self)",
+            "do_not_reinitialize_in_ready": true,
+            "field_id": "core_descriptor",
+            "phase": "after_setup",
+            "readonly": true,
+            "storage": "base",
+            "type": "descriptor"
+          }
+        ],
+        [
+          "attributes",
+          "item::descriptor",
+          {
+            "cpp": "h.rule_item_descriptor({recv})",
+            "phase": "after_setup",
+            "readonly": true,
+            "type": "descriptor"
+          }
+        ]
+      ],
+      "producers": {
+        "param_pos": "catalog::param(h.rule_kind({self}), static_cast<std::size_t>({index}))",
+        "param_named": "catalog::param<catalog::ParamKey::{key}>(h.rule_kind({self}))",
+        "param_modified": "h.template modified_param<catalog::ParamKey::{key}>({self})",
+        "mutable_param_layout_authenticated": true
+      },
+      "forbidden_new_Host_names": [
+        "getP",
+        "getP1",
+        "getP3"
+      ]
+    },
+    "function_pins": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "marker": "void rule_connect_character_buff(",
+        "sha256": "e4e3f3595da7cf75761e6bb8ceb63345bfd870bedd1c6234588182c1ca4e2f89"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_connect_for_combat(",
+        "sha256": "158b46d9a0f97c418673e6140a929d0cb35c4d90736bd9f861d93036261ca3ac"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_entity_emitter(",
+        "sha256": "be6797726cc5216e8a0c7b27ba724881d890634943cde88b1505bb0fbe9d518b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_connectToOpponentBuffs(",
+        "sha256": "656062412576222412ad0501a0ae541f3c6c52c7b03e918a29b8220285cef598"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__ChainWhip::fn_onOpponentBuffsChanged(",
+        "sha256": "98a593e990374dfb17785a073bcbb03dca910b2dfdefc6b69d73ece7f1cf277d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "catalog::ItemKind rule_kind(EntityId self) const",
+        "sha256": "82bdfc6e59641471994f2d9a7efb4f05f98115c8835e2ca782084055078820eb"
+      }
+    ],
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+        "sha256": "e6f794d79c3a1e72052a92671f9686cea83fddcfbf0fe2c8fd43b566dd736ffb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+        "sha256": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signals.py",
+        "sha256": "7ad36530c500271ca9a292b1ab1b9c1e38e9a5fdbd0c38036f3b2751c2fc88c2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+        "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+        "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+      }
+    ],
+    "callback_lowering": "ordinary Source in full;amount<0 then actual Event Origin Item guard;no property or whole body replacement",
+    "fanout_scope": "Seven immediate ordered connects;two fresh virtual opponent getters per row;first Null uses reserved emitter,second Null strictly rejects851. Duplicate prepare appends,not dedup.",
+    "remaining_obligation": "Source validator shared branch must admit exact preset/getBuffs/opponent/runtime_cpp;existing validator currently rejects new key. Shared bonus label FP failure remains unresolved by this module;not whole82 acceptance."
+  },
+  "literal_callback_fanouts": {
+    "gd_core/CoreItem.gd::connectToOpponentBuffs": {
+      "source_method": "gd_core/CoreItem.gd::connectToOpponentBuffs",
+      "ordered_types": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "ordered_signals": [
+        "character_lucky_changed",
+        "character_regeneration_changed",
+        "character_vampirism_changed",
+        "character_spikes_changed",
+        "character_mana_changed",
+        "character_empower_changed",
+        "character_heat_changed"
+      ],
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "getter_entry": "opponent",
+      "execution_domain": "prepare_nonnull_signal_owner",
+      "phase": "after_setup",
+      "forbidden_during_ready": true,
+      "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+          "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+        }
+      ]
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::connectToOpponentBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToOpponentBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2e72be7a5dfcd99a314bd1bc0531e21d85891a6f4f9ada6918aafec970e11559"
+    },
+    "chain_whip_dependency::gd_core_items/Exclusive/ChainWhip.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/ChainWhip.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+      "method_ast_sha256": "54500f9b1f38a8f545f6974db135f447e0608d6d8d0413d2e67c82d5c33551ab"
+    },
+    "chain_whip_dependency::gd_core_items/Exclusive/ChainWhip.gd::onOpponentBuffsChanged": {
+      "source": "gd_core_items/Exclusive/ChainWhip.gd",
+      "method": "onOpponentBuffsChanged",
+      "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+      "method_ast_sha256": "5dc299accb70d18555334153c0e0bf0bf99109cb8e264f3309f1bfa5f3f0b8c8"
+    },
+    "chain_whip_dependency::gd_core_items/Exclusive/ChainWhip.gd::onPreDealDamage_early": {
+      "source": "gd_core_items/Exclusive/ChainWhip.gd",
+      "method": "onPreDealDamage_early",
+      "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+      "method_ast_sha256": "d5249d5fea5b899e58f163f28582dda72efeba25c42580e5eb7c51896006659f"
+    },
+    "chain_whip_dependency::gd_core_items/Exclusive/ChainWhip.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/ChainWhip.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "95638c094ee6d554bc9db59f02d5c183da5556d15951ac4c4054ec5caee22243",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "chain_whip_dependency::gd_core_items/Weapon.gd::attack": {
+      "source": "gd_core_items/Weapon.gd",
+      "method": "attack",
+      "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+      "method_ast_sha256": "4e21d87de19553039c873d0f5a3e5fdec8193b5b40fcf4db8fa0074f6b51c219"
+    },
+    "chain_whip_dependency::gd_core_items/Weapon.gd::doCooldownEffect": {
+      "source": "gd_core_items/Weapon.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+      "method_ast_sha256": "c6c601caeadea0314aabffe7307e27fc686fd788c1382c3be9b52c865b83a4b5"
+    },
+    "chain_whip_dependency::gd_core_items/Weapon.gd::_readyInit": {
+      "source": "gd_core_items/Weapon.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "f15591b225af053342e0f79a1e2867fb0f05c429bd0095c3137a324b4c30fcde",
+      "method_ast_sha256": "61e5e103277c07f4a1ab4f9ef7798c5379bdb5db419c83f4d0d5d2d568705486"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::addBonusDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addBonusDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7f671f6fde295368f6a18eecfa50b3fa4d4abaa41a2650db2a7c5fbc62ff9098"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::removeRandomBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeRandomBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0f9d73696ee2cbd6b051dd7153c04fbbf9239d9b3970bc3053aa3b18c01cc537"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::getP1": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP1",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "04215fe8fabe42517909231e732ff62747cfe917358924c8e39213c7e74ddcca"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::getP3": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP3",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7a89dd7962b2b739720e6396fe46c31525c22f18fbf17c86a75a8ddaf67ad0f3"
+    },
+    "chain_whip_dependency::gd_core/CoreItem.gd::getP": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+    },
+    "chain_whip_dependency::gd_core/CoreConst.gd::getBuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getBuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09"
+    },
+    "chain_whip_dependency::gd_core/CoreEvent.gd::_init": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "_init",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "ff7b95504c1b22e2e4c60ef8477de1019d18225a6435bb590ea5b4a2ae3ea74e"
+    },
+    "chain_whip_dependency::gd_core/CoreEvent.gd::getOrigin": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getOrigin",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "d014297ce83ad9374a459d1db6cc045d93611aa4eddda57170ece573d55b2f8f"
+    },
+    "chain_whip_dependency::gd_core/CoreBuff.gd::init": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "init",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "4889015c1f917c82db012b9619278e80e164116a079ae884d9d16a660c6138ab"
+    },
+    "chain_whip_dependency::gd_core/CoreBuff.gd::gainStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "c2e245fdeb798162e4e087c2f4b0b2c75fc41bb8f29ab820052031480ebfa13d"
+    },
+    "chain_whip_dependency::gd_core/CoreBuff.gd::loseStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "loseStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132"
+    },
+    "chain_whip_dependency::gd_core/CoreEventBus.gd::emitEvent": {
+      "source": "gd_core/CoreEventBus.gd",
+      "method": "emitEvent",
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "method_ast_sha256": "ec4bc7cefb6ccaad06b0b73843fa6546fc334a856555823ae2f8abba3f44aabb"
+    },
+    "chain_whip_dependency::gd_core/CoreEventBus.gd::flushLoggingQueue": {
+      "source": "gd_core/CoreEventBus.gd",
+      "method": "flushLoggingQueue",
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "method_ast_sha256": "8175828cbbf2027c380be45400c1d5fb38f019e34998ead74fb3b8ea4fb472da"
+    }
+  },
+  "integration_required": {
+    "validator_getBuffs_keys": [
+      "gd_core/CoreItem.gd::connectToCharacterBuffs",
+      "gd_core/CoreItem.gd::connectToOpponentBuffs"
+    ],
+    "validator_runtime_bridge_keys": [
+      "gd_core/CoreItem.gd::connectToCharacterBuffs",
+      "gd_core/CoreItem.gd::connectToCharacterDebuffs",
+      "gd_core/CoreItem.gd::connectToOpponentBuffs"
+    ],
+    "authorize_before_preset_lookup": true,
+    "callback_must_use_ordinary_source": true
+  },
+  "validation": {
+    "Program_created": 0,
+    "Native": 0,
+    "target": 0,
+    "whole": 0,
+    "shared_validator_acceptance": false,
+    "shared_bonus_label_FP": "known failed153;requires independent shared fix;not claimed passing"
+  }
+}

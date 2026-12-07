@@ -1,0 +1,55 @@
+{
+  "event_duration_param": {
+    "enabled": true,
+    "domain": "exact_extra_angy_duration_int0",
+    "source": "gd_core_items/Exclusive/ExtraAngy.gd",
+    "method": "onBattleRageStarted",
+    "effective_source_sha256": "a680420108776e762aa460f8915f8c851a49434b8a904c1c8edc229fea989eba",
+    "call_ast_sha256": "a4ea4638bad7614f88b38ddfe0cd44aebedd54fbe3ab8f80895e6c986654dea3",
+    "getter_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+    "getter_method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13",
+    "member_fragment": {
+      "path": "native_sim_cpp/static_v1/generator/event_duration_atoms.inc",
+      "sha256": "11032be6483669460c61838144ac0773ca94133eb283b65046f4d77dec89b361"
+    },
+    "runtime_cpp": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      }
+    ]
+  },
+  "source_bindings": {
+    "event::getParam_duration_int0": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getParam",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "duration_source::ExtraAngy": {
+      "source": "gd_core_items/Exclusive/ExtraAngy.gd",
+      "method": "onBattleRageStarted",
+      "effective_source_sha256": "a680420108776e762aa460f8915f8c851a49434b8a904c1c8edc229fea989eba",
+      "method_ast_sha256": "94d65af7d7d8c648be6b279aec2d05d3345debf2db138af60062a5cb8fd69e32",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ]
+    }
+  },
+  "semantics": {
+    "scope": "Only actual ExtraAngy callback duration/defaultInt0 read;not a params Map API",
+    "tags": "Absent Int0;present duration preserves original Int/Float tag;only actual Float field assignment converts",
+    "null": "Source Null Event is rejected by this fixed numeric result contract;only valid current-battle EventIds are internal inputs.",
+    "cost": "One EventStore lookup and actual payload presence/tag selection;no params allocation or dynamic lookup"
+  },
+  "native_passed": false
+}

@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed foreign setBagOfStones actual receiver optional table;Stone/derived field write remains Source AST",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/bag_stones_atoms.inc"
+  ],
+  "entry_points": {
+    "setBagOfStones": {
+      "args": [],
+      "result": "void",
+      "optional": true
+    }
+  },
+  "calls": {
+    "item::setBagOfStones": {
+      "args": [],
+      "cpp": "h.rule_external_set_bag_of_stones({recv})",
+      "result": "void",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "external_entry_required": [
+        "setBagOfStones"
+      ]
+    }
+  },
+  "source_bindings": {
+    "item::setBagOfStones": {
+      "source": "gd_core_items/Stone.gd",
+      "method": "setBagOfStones",
+      "effective_source_sha256": "a36b43839762bbc29dd96204ae0ed24deb373d5811dc8f0a3cf45c65f28b3ab3",
+      "method_ast_sha256": "9ae1fe706230a895b468ee50f9df6803ac952373041ba6002af8988e4fbbaf66",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setBagOfStones",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "first_line": 217,
+        "last_line": 221,
+        "body_sha256": "a5cac80d8d862156316a4af02b89b691828c27ce277392045259f000d8c781a7"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/Stone.gd::setBagOfStones": {
+      "source": "gd_core/Stone.gd",
+      "method": "setBagOfStones",
+      "effective_source_sha256": "a36b43839762bbc29dd96204ae0ed24deb373d5811dc8f0a3cf45c65f28b3ab3",
+      "method_ast_sha256": "9ae1fe706230a895b468ee50f9df6803ac952373041ba6002af8988e4fbbaf66",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setBagOfStones",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 2376,
+        "last_line": 2380,
+        "body_sha256": "8b7b17a8fa28dff3e44ac71709a0511df10770a574d04e3475060191304d0bf1"
+      }
+    },
+    "gd_core_items/BagofStones.gd::onPrepare": {
+      "source": "gd_core_items/BagofStones.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+      "method_ast_sha256": "4ec8ee3766f7f8f1964d969f53f359b99932e9fb1a68439e8e9142d67a02e7cc",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onPrepare",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+        "first_line": 1412,
+        "last_line": 1424,
+        "body_sha256": "a7f846bc0a77c81d73bc12abcdcfbd2448751c01092862b7bd3059f6d6104132"
+      }
+    },
+    "gd_core/BagofStones.gd::onPrepare": {
+      "source": "gd_core/BagofStones.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+      "method_ast_sha256": "4ec8ee3766f7f8f1964d969f53f359b99932e9fb1a68439e8e9142d67a02e7cc",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "onPrepare",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "first_line": 174,
+        "last_line": 186,
+        "body_sha256": "a822da3c8874778a14141acb9d040d162bbb79b829aa71e5da3f13d8c5cc0b24"
+      }
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/Item.gd": {
+        "repository_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+        "effective_sha256": "d4faa2067b7a8eb0908858188d5343efbb57f6105e0ee67882973bb0f586fd0b",
+        "adapted": false
+      },
+      "gd_core/Stone.gd": {
+        "repository_sha256": "a36b43839762bbc29dd96204ae0ed24deb373d5811dc8f0a3cf45c65f28b3ab3",
+        "effective_sha256": "a36b43839762bbc29dd96204ae0ed24deb373d5811dc8f0a3cf45c65f28b3ab3",
+        "adapted": false
+      },
+      "gd_core/BagofStones.gd": {
+        "repository_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+        "effective_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+        "adapted": false
+      },
+      "gd_core_items/Item.gd": {
+        "repository_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "effective_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+        "adapted": false
+      },
+      "gd_core_items/Stone.gd": {
+        "repository_sha256": "a36b43839762bbc29dd96204ae0ed24deb373d5811dc8f0a3cf45c65f28b3ab3",
+        "effective_sha256": "a36b43839762bbc29dd96204ae0ed24deb373d5811dc8f0a3cf45c65f28b3ab3",
+        "adapted": false
+      },
+      "gd_core_items/BagofStones.gd": {
+        "repository_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+        "effective_sha256": "fbce37f2fcbc1391b39a556524aa457c438667e98fa6c2824bf66f4809481979",
+        "adapted": false
+      },
+      "gd_core_items/ArtifactStoneHeat.gd": {
+        "repository_sha256": "3e7dbef4216762b3f9048a700e8637fe5833b9326fb299e09e5c4834e8f21e97",
+        "effective_sha256": "3e7dbef4216762b3f9048a700e8637fe5833b9326fb299e09e5c4834e8f21e97",
+        "adapted": false
+      },
+      "gd_core_items/ArtifactStoneCold.gd": {
+        "repository_sha256": "f8557fe50df80f473232af1be652201ea6e4e97eb9747d8ac86b33046d86c82b",
+        "effective_sha256": "f8557fe50df80f473232af1be652201ea6e4e97eb9747d8ac86b33046d86c82b",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/ArtifactStoneDeath.gd": {
+        "repository_sha256": "ccf038c659461dbbe088c92de62f55d26120b685e540d4383cb08d61fc8eda7c",
+        "effective_sha256": "ccf038c659461dbbe088c92de62f55d26120b685e540d4383cb08d61fc8eda7c",
+        "adapted": false
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/bag_stones_atoms.inc",
+    "sha256": "b4d750fb3f83a4a0e8f3cf729c5aae0c3b3cfc6e1ea39ab2e01020561ee9adef",
+    "pattern": "existing rule_external_trigger_potion actual-kind optional entry pattern",
+    "requires": [
+      "new generated::dispatch_setBagOfStones<Runtime> optional entry",
+      "cold source-bound registry and body admission for every actual scene kind",
+      "existing per-derived composite ScalarStorage for declaring Stone.ammunition"
+    ]
+  },
+  "source_semantics": {
+    "body": "Stone.setBagOfStones no parameters;ammunition:Int=Int9000;implicitNull return. No parent,event,RNG,FP,timer,cooldown,signal or label. Host does not implement this state write.",
+    "receiver": "BagofStones.onPrepare loops the existing ordered affected view. Lookup by ACTUAL affected receiver.item_id and invoke receiver EntityId;never dispatch by caller Bag self.",
+    "present": "Four registered Stone/ArtifactStoneHeat/ArtifactStoneCold/ArtifactStoneDeath scripts inherit the items/Stone body;normal AST optional entry preserves declaring field in each most-specific composite.",
+    "missing": "Known non-definers have nullptr optional entries and discard the fixed-name Source Null result;Null Item receiver is also void noop. This is not a generic unknown-method or reflection fallback.",
+    "phase": "after_setup;actual Bag call onPrepare follows construction/ready. Stone annotation initiallyInt0,_readyInit sets1,setBag sets9000,combatEnd resets1 through existing AST/lifecycle.",
+    "identity": "Fixed850d runtime scripts and exact-source cold registration;dynamic types/tags can affect selection but cannot replace item script. set_script,foreign registry/class mutation and reflection remain unbound.",
+    "null": "No scalar args/returns. Original receiver expression is evaluated once in AST;Null receiver reads no fields or table."
+  },
+  "override_audit": {
+    "definitions": [
+      {
+        "source": "gd_core/Stone.gd",
+        "line": 10,
+        "declaration": "func setBagOfStones():"
+      },
+      {
+        "source": "gd_core_items/Stone.gd",
+        "line": 10,
+        "declaration": "func setBagOfStones():"
+      }
+    ],
+    "registered_receivers": [
+      {
+        "item_id": 22,
+        "name": "Artifact Stone Cold",
+        "script": "gd_core_items/ArtifactStoneCold.gd",
+        "resolved_owner": "gd_core_items/Stone.gd"
+      },
+      {
+        "item_id": 23,
+        "name": "Artifact Stone Death",
+        "script": "gd_core_items/Exclusive/ArtifactStoneDeath.gd",
+        "resolved_owner": "gd_core_items/Stone.gd"
+      },
+      {
+        "item_id": 24,
+        "name": "Artifact Stone Heat",
+        "script": "gd_core_items/ArtifactStoneHeat.gd",
+        "resolved_owner": "gd_core_items/Stone.gd"
+      },
+      {
+        "item_id": 439,
+        "name": "Stone",
+        "script": "gd_core_items/Stone.gd",
+        "resolved_owner": "gd_core_items/Stone.gd"
+      }
+    ],
+    "selected_lineages": {
+      "gd_core_items/Stone.gd": [
+        "gd_core_items/Stone.gd",
+        "gd_core_items/Item.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "gd_core_items/ArtifactStoneHeat.gd": [
+        "gd_core_items/ArtifactStoneHeat.gd",
+        "gd_core_items/Stone.gd",
+        "gd_core_items/Item.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "gd_core_items/ArtifactStoneCold.gd": [
+        "gd_core_items/ArtifactStoneCold.gd",
+        "gd_core_items/Stone.gd",
+        "gd_core_items/Item.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "gd_core_items/Exclusive/ArtifactStoneDeath.gd": [
+        "gd_core_items/Exclusive/ArtifactStoneDeath.gd",
+        "gd_core_items/Stone.gd",
+        "gd_core_items/Item.gd",
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "inheritance_mentions": [
+      {
+        "source": "gd_core/ArtifactStoneCold.gd",
+        "line": 1,
+        "text": "extends \"res://gd_core_items/Stone.gd\""
+      },
+      {
+        "source": "gd_core/ArtifactStoneHeat.gd",
+        "line": 1,
+        "text": "extends \"res://gd_core_items/Stone.gd\""
+      },
+      {
+        "source": "gd_core_items/ArtifactStoneCold.gd",
+        "line": 1,
+        "text": "extends \"res://gd_core_items/Stone.gd\""
+      },
+      {
+        "source": "gd_core_items/ArtifactStoneHeat.gd",
+        "line": 1,
+        "text": "extends \"res://gd_core_items/Stone.gd\""
+      },
+      {
+        "source": "gd_core_items/Exclusive/ArtifactStoneDeath.gd",
+        "line": 1,
+        "text": "extends \"res://gd_core_items/Stone.gd\""
+      }
+    ],
+    "scope": "663 source name/inheritance audit;only10 selected source ASTs,not519 body scan"
+  },
+  "merge_obligations": [
+    "Add global optional entry_points.setBagOfStones and the single item:: call row. Do not Host-bind Stone::setBagOfStones:generate its actual AST ammunition write.",
+    "Do not add caller binding.dispatches:setBagOfStones. external_entry_required is a table obligation;global optional entry must be evaluated for every actual kind,not only caller kind.",
+    "Keep absence as nullptr only for known source non-definers;never write a generic ammunition field or mark unsupported kind admitted.",
+    "Retain ordered affected view,predicate/geometry and complete source lifecycle gates.",
+    "Only discarded Null/void result is open;no successful value-domain/reflective/unknown name operation."
+  ],
+  "pure_validation": {
+    "status": "passed",
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_scan": false,
+    "selected_program_sources": 10,
+    "source_binding_and_target_checks": 16,
+    "compiler_source_binding_validation": true,
+    "actual_derived_entry_probe": {
+      "gd_core_items/Stone.gd": {
+        "cpp_name": "rule_Stone_76e745d8a5__setBagOfStones",
+        "field": "gd_core_items/Stone.gd::ammunition",
+        "source_owner": "gd_core_items/Stone.gd"
+      },
+      "gd_core_items/ArtifactStoneHeat.gd": {
+        "cpp_name": "rule_ArtifactStoneHeat_9dc27b8fad__setBagOfStones",
+        "field": "gd_core_items/Stone.gd::ammunition",
+        "source_owner": "gd_core_items/Stone.gd"
+      },
+      "gd_core_items/ArtifactStoneCold.gd": {
+        "cpp_name": "rule_ArtifactStoneCold_dd1e9275da__setBagOfStones",
+        "field": "gd_core_items/Stone.gd::ammunition",
+        "source_owner": "gd_core_items/Stone.gd"
+      },
+      "gd_core_items/Exclusive/ArtifactStoneDeath.gd": {
+        "cpp_name": "rule_ArtifactStoneDeath_81ced941f6__setBagOfStones",
+        "field": "gd_core_items/Stone.gd::ammunition",
+        "source_owner": "gd_core_items/Stone.gd"
+      }
+    },
+    "bag_onPrepare_foreign_receiver_probe": "local affected-item receiver;not caller self;no caller dispatches"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "status": "Root exact archive-delta review passed;ordinary Native prerequisite pending",
+  "source": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\source_chess519_interfacefix.json",
+    "sha256": "d903229e023e801dfb8e42ac521a6074db53a35dc4688a04c5578da3c1de4bff"
+  },
+  "independent_source_review": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_source.json",
+    "sha256": "1efbc14fa68be8a59ed9cff91bb36c71a6ebe09b7a3d1fda32f78878d85d540f"
+  },
+  "changed_generator_files": [
+    "native_sim_cpp/static_v1/generator/chess_cells_types.hpp",
+    "native_sim_cpp/static_v1/generator/chess_protocol_contract.json",
+    "native_sim_cpp/static_v1/generator/chess_protocol_policy.py",
+    "native_sim_cpp/static_v1/generator/host_contract.json",
+    "native_sim_cpp/static_v1/generator/test_chess_spatial.py"
+  ],
+  "metadata_SHA_only_changes": [
+    {
+      "location": "native_sim_cpp/static_v1/generator/chess_protocol_contract.json/chess_protocol/files/native_sim_cpp/static_v1/generator/chess_cells_types.hpp",
+      "before": "b469d1df3e40820b56857d91157c2dfe96551149ecff77275fd3c09c5047a64e",
+      "after": "5512c6ec7d4483ceeca10422236f7a28cb9d83a5d5ce60b5ebafc4b2f0a926d6"
+    },
+    {
+      "location": "native_sim_cpp/static_v1/generator/host_contract.json/chess_protocol/files/native_sim_cpp/static_v1/generator/chess_cells_types.hpp",
+      "before": "b469d1df3e40820b56857d91157c2dfe96551149ecff77275fd3c09c5047a64e",
+      "after": "5512c6ec7d4483ceeca10422236f7a28cb9d83a5d5ce60b5ebafc4b2f0a926d6"
+    }
+  ],
+  "generated_cpp_unchanged": true,
+  "Source_and_compiler_algorithms_unchanged": true,
+  "sole_runtime_change": "Add missing inline foreach symbol by forwarding to existing unchanged captured_at",
+  "source_closed_kinds": 519,
+  "source_prerequisite_passed": true,
+  "ordinary_semantics_pending": true,
+  "full2604": false,
+  "final_pgo_lto": false,
+  "timing_samples": 0
+}

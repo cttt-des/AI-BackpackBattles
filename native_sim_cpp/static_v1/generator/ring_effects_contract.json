@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "MagicRing stable effect identity, shared EffectArray and fixed four-key presence map only; callbacks remain Source-generated",
+  "cpp_member_includes": [
+    "ring_effects_atoms.inc"
+  ],
+  "cpp_header_includes": [
+    "ring_effects.hpp"
+  ],
+  "source_bindings": {
+    "gd_core_items/Exclusive/MagicRing.gd::hasCooldown": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "hasCooldown",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "c4252d09274799f1b24f6d6fdf225399153df1d27c7bca3f644852c6af022c08",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::hasStartofBattle": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "hasStartofBattle",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "ab23c2accef22c5ec07f18e1cab78a8717ca420e89922cb8620ad66a2252d399",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "33aef4c028dd4decc4bd0af9b3d49b5d195130b590b2dac3bed8e4217e3d01d5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::onCombatStart": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "onCombatStart",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "eb9f8ca1c6ddb6735cb2bf7d337ce8646d366b3fe88b9bcf4530ae952ac2b0be",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "aa61231723872093dd6aa54df907d4bdfe5f294f3525c5af832d41cc4ae60a83",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::onDamaged": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "onDamaged",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "8df252a360737061ec8812dc19f95fa817c682ded706d128dc5ad779bf61e75f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::onOppoDamaged": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "onOppoDamaged",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "0254e15df752423accf54010ffa844ef0b14b533bac3b12425bee53d2828bb98",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::giveStacksFromEffect": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "giveStacksFromEffect",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "85dd51cfa5fbd2c98d6a0bcaa7961b76fea8ea99c496830b8e436561c07b9ddd",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::sortEffects": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "sortEffects",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "d0853128ec5f9daf0ce795bab621ede213e21f88f09838f84364ecd374ad67e6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::randEffects": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "randEffects",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "e299c759d5a475f94a023f2cc3830653afceb4a5dd0eb345847880ae386fffd9",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::setCraftedEffects": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "setCraftedEffects",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "ddd6ac36ff2af19421789589a295c94df16edaecd5e090bb1fc5dff9016e3623",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::onCraftedFrom": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "onCraftedFrom",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "cd252762eac0bcfe47e8327b1aad679c996532616f56a0a0ea114b33a49d8449",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "method_ast_sha256": "e945f98102e58944a587441a2549e0ecd808d80d87647d51d914ab5ccaf648b6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "gd_core/CoreUtil.gd::dictAppend": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "dictAppend",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "5fce9e14f72e803a8605b1aa5aa19469f08f98a406ce71f0e9085631844c8297",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    }
+  },
+  "attributes": {
+    "effect_ref::stackType": {
+      "type": "i64",
+      "cpp": "h.rule_ring_effect_stack({recv})",
+      "phase": "any",
+      "readonly": false,
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true,
+      "write": {
+        "coerce": "i64",
+        "cpp": "h.rule_ring_effect_set_stack({recv}, {value})",
+        "emits_signals": [],
+        "null_receiver": "evaluated typed argument; Null void receiver does not write"
+      }
+    },
+    "effect_ref::triggerType": {
+      "type": "i64",
+      "cpp": "h.rule_ring_effect_trigger({recv})",
+      "phase": "any",
+      "readonly": false,
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "requires_nonnull_numeric_result": true,
+      "write": {
+        "coerce": "i64",
+        "cpp": "h.rule_ring_effect_set_trigger({recv}, {value})",
+        "emits_signals": [],
+        "null_receiver": "evaluated typed argument; Null void receiver does not write"
+      }
+    }
+  },
+  "attribute_source_bindings": {
+    "effect_ref::stackType": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd::RingEffect",
+      "field": "stackType",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "field_ast_sha256": "af701a3c98c506d3efa5e0f43c5c4d727161e40819f01d35238bbfc59556d5dd",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    },
+    "effect_ref::triggerType": {
+      "source": "gd_core_items/Exclusive/MagicRing.gd::RingEffect",
+      "field": "triggerType",
+      "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+      "field_ast_sha256": "964a218e15b1e9ccfc43226ac221380c9462efefa4be83cb9c1e5c33b4c33315",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+          "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+          "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+          "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+          "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+        }
+      ]
+    }
+  },
+  "ring_effects": {
+    "enabled": true,
+    "domain": "exact_magic_ring_effect_records_arrays_four_trigger_map",
+    "source": "gd_core_items/Exclusive/MagicRing.gd",
+    "inner_class": "gd_core_items/Exclusive/MagicRing.gd::RingEffect",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "field_declarations": {
+      "gd_core_items/Exclusive/MagicRing.gd::effects": {
+        "source": "gd_core_items/Exclusive/MagicRing.gd",
+        "field": "effects",
+        "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "field_ast_sha256": "4d5b07424b9450676e9b64c5be918a724a397696b5b54c55460f6abccd2d277e",
+        "declaration": {
+          "node": "VarDecl",
+          "name": "effects",
+          "type_ann": "Array",
+          "init": null,
+          "is_const": false
+        }
+      },
+      "gd_core_items/Exclusive/MagicRing.gd::effectDict": {
+        "source": "gd_core_items/Exclusive/MagicRing.gd",
+        "field": "effectDict",
+        "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "field_ast_sha256": "a4a8eb30704ce98bbc8b071da0ad894efc9e829212e2044af99e84a79df15c3c",
+        "declaration": {
+          "node": "VarDecl",
+          "name": "effectDict",
+          "type_ann": "Dictionary",
+          "init": null,
+          "is_const": false
+        }
+      },
+      "gd_core_items/Exclusive/MagicRing.gd::ringTypes": {
+        "source": "gd_core_items/Exclusive/MagicRing.gd",
+        "field": "ringTypes",
+        "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "field_ast_sha256": "f039d1a8aea4763b979356ccce780447aeb09c57fef156813cff6e9bda60c984",
+        "declaration": {
+          "node": "VarDecl",
+          "name": "ringTypes",
+          "type_ann": "Array",
+          "init": null,
+          "is_const": false
+        }
+      },
+      "gd_core_items/Exclusive/MagicRing.gd::RingEffect::stackType": {
+        "source": "gd_core_items/Exclusive/MagicRing.gd::RingEffect",
+        "field": "stackType",
+        "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "field_ast_sha256": "af701a3c98c506d3efa5e0f43c5c4d727161e40819f01d35238bbfc59556d5dd",
+        "declaration": {
+          "node": "VarDecl",
+          "name": "stackType",
+          "type_ann": "int",
+          "init": null,
+          "is_const": false
+        }
+      },
+      "gd_core_items/Exclusive/MagicRing.gd::RingEffect::triggerType": {
+        "source": "gd_core_items/Exclusive/MagicRing.gd::RingEffect",
+        "field": "triggerType",
+        "effective_source_sha256": "7a2cfb2d6f15657873dc96c274f593c09b8c4d173db85ebe8eff272d9b72dee3",
+        "field_ast_sha256": "964a218e15b1e9ccfc43226ac221380c9462efefa4be83cb9c1e5c33b4c33315",
+        "declaration": {
+          "node": "VarDecl",
+          "name": "triggerType",
+          "type_ann": "int",
+          "init": null,
+          "is_const": false
+        }
+      }
+    },
+    "effect_record_fields": [
+      "stackType",
+      "triggerType"
+    ],
+    "typed_names": {
+      "effect_ref": "ring_effects::EffectRef",
+      "effect_array": "ring_effects::EffectArray",
+      "effect_map": "ring_effects::EffectMap"
+    },
+    "default_fields": {
+      "stackType": 0,
+      "triggerType": 0
+    },
+    "map_key_domain": {
+      "tag": "i64",
+      "inclusive_min": 0,
+      "inclusive_max": 3,
+      "invalid": "key_domain failure; no clamp/modulo/alias"
+    },
+    "map_get_absent": "successful typed Null EffectArray; presence still false",
+    "present_null_bucket": "legal storage distinction; presence true; dictAppend calls Null append without replacing header",
+    "null_foreach": "capture(EffectArray Null) succeeds length0 only; size/empty still null_result; no change to IntArray capture",
+    "foreach": "capture stable header and length once; re-read current physical slot by value across callback; clear/remove retain initialized old tail",
+    "clear": "outer map removes keys/references only; prior bucket arrays/effect objects survive until workspace reset",
+    "effect_identity": "uint32 arena-local ID, UINT32_MAX Null; ID0 valid; two-field equality does not merge identities",
+    "lifecycle": "all refs/captures expire at battle reset; reset maps then arrays then records; no cross-battle/foreign/thread/public-reflection handles",
+    "limits": "independent constructor Limits records/arrays/maps/elements_per_array; explicit resource status; no silent truncation or fallback",
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/ring_effects.hpp",
+        "sha256": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc",
+        "sha256": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+        "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      }
+    ],
+    "record_property_domain": "Numeric getters require nonNull same-workspace effect refs; Null getter returns null_result and stops rather than Int0. Void setters retain Source Null no-op after argument evaluation; this does not make a later numeric Null read supported."
+  },
+  "interface": {
+    "fields": [
+      "generated_ring_effect_records",
+      "generated_ring_effect_arrays",
+      "generated_ring_effect_maps"
+    ],
+    "reset": "h.rule_ring_effects_reset() before any current-battle typed fields/captures are produced",
+    "factory": "h.rule_ring_effect_new() -> EffectRef; two Int0 fields",
+    "array": [
+      "rule_ring_effect_array_empty()",
+      "rule_ring_effect_array_duplicate(EffectArray)",
+      "rule_ring_effect_array_append(EffectArray,EffectRef)",
+      "rule_ring_effect_array_append_array(EffectArray,EffectArray)",
+      "rule_ring_effect_array_remove(EffectArray,I64)",
+      "rule_ring_effect_array_clear(EffectArray)",
+      "rule_ring_effect_array_at(EffectArray,I64)",
+      "rule_ring_effect_array_size(EffectArray)",
+      "rule_ring_effect_array_empty_test(EffectArray)",
+      "rule_ring_effect_array_contains(EffectArray,EffectRef)",
+      "rule_ring_effect_array_capture(EffectArray)"
+    ],
+    "foreach_read": "ring_effects::captured_at_assume_in_range(Capture,uint32) -> EffectRef",
+    "map": [
+      "rule_ring_effect_map_empty()",
+      "rule_ring_effect_map_contains(EffectMap,I64)",
+      "rule_ring_effect_map_get(EffectMap,I64)",
+      "rule_ring_effect_map_clear(EffectMap)",
+      "rule_ring_effect_dict_append(EffectMap,I64,EffectRef)"
+    ]
+  },
+  "budget": {
+    "record_bytes": 16,
+    "effect_ref_bytes": 4,
+    "array_ref_bytes_win64": 8,
+    "map_ref_bytes_win64": 8,
+    "capture_bytes_win64": 16,
+    "array_header_bytes_expected_win64": 32,
+    "map_header_bytes_expected_win64": 40,
+    "hot_operations": "ID load/store O(1); four-key in/get/set/clear O(1); append amortized O(1); remove/append_array/copy linear in live elements; no per-effect allocation or refcount work",
+    "storage": "16*record_vector_capacity + sum(32+4*slot_vector_capacity) per retained Array header +40 per retained map header +owning pointer vector capacities and three Store objects; actual vector capacities, not live lengths, determine retained bytes",
+    "lifecycle_conditional_bound": "If certified entry has at most one placement setter, one ready randomization and one saved setter per ring, record count <=3+placement_count+saved_count<=11 per ring under current combined8 ABI. Arrays <=1+4*3=13 per ring, maps1. These are conditional admission bounds, not a limit inferred from observed2/3 saved rows.",
+    "limits_not_fixed_to_two_or_three_effects": true,
+    "repeated_sort": "each clear/rebuild allocates new nonempty bucket headers, retaining old alias storage. No reclaim during battle. Extra sort/helper entries require an explicit larger budget or rejection."
+  },
+  "integration_obligations": [
+    "Mandatory: prove each numeric RingEffect property getter receives a nonNull current-battle constructor result or an element of a certified live array of those results before admission; effect_ref type alone does not prove nonNull. Void Null property setters preserve their Source no-op after typed argument evaluation.",
+    "Root must opt in new typed families, property Null-domain rules, factory ownership and initial fresh Array/Map fields; this fragment alone does not close/admit273/459.",
+    "All original ready RNG, factory write order, sort gainedStacks/ringTypes/inventory notification and combat callbacks remain generated from actual Source.",
+    "Placement/addItem/gem-ready/saved lifecycle and finite dynamic stack/scale keys remain Root work; no result hardcoding or leaf implementation in these primitives.",
+    "Open only exact CoreUtil.dictAppend call shape (EffectMap,I64,EffectRef) for the Ring Source context; do not globally replace its other dictionary uses.",
+    "Do not carry a raw Record/slot pointer or element reference over callbacks; copy EffectRef values and re-resolve ID/header.",
+    "Cold input proof must validate trigger0..3 and admitted stack key domain; typed Record setters themselves preserve full I64 and do not clamp.",
+    "No Source map iteration/equality/key snapshots or arbitrary fields/methods are implemented.",
+    "No actual source callbacks, native DLL, battle, RNG/FP equivalence or performance acceptance claimed by these files."
+  ],
+  "component": {
+    "path": "native_sim_cpp/static_v1/tests/ring_effects_tests.cpp",
+    "sha256": "ea4ba2a186f377bdae7330fb10f9205b313af4c2d7526eb4ba2f08bdc2afbca4",
+    "execution": "not_run; Root managed serial Native component queue",
+    "mock_boundary": "Runtime stop/Domain only; nested callback is a directed harness action, not the generated MagicRing callback/stack/RNG chain"
+  }
+}

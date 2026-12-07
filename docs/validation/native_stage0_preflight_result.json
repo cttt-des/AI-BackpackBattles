@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-02",
+  "status": "baseline_and_input_preparation_completed_with_explicit_open_prototype_gates",
+  "scope": "Stage 0 pre-work only; no static prototype, compilation, timing, statistical equivalence claim or deployment",
+  "entrypoint": "tools/prepare_native_stage0.py",
+  "preflight_contract": "docs/native_stage0_preflight.md",
+  "semantics_contract": "docs/native_stage0_semantics.md",
+  "fixture_selection": "docs/validation/native_stage0_fixture_selection.json",
+  "local_bundle": "output/_v1110/track3_stage0",
+  "receipt_sha256": "5780ab3f7d8c0c7a78dfa39af5e1f296d9682235eb854ecf9c2e128e30617612",
+  "baseline": {
+    "head": "240df3609112fa60152a41b350708ddc2ac3c441",
+    "dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "source_files_verified": 714,
+    "runtime_canonical_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
+    "Git_index_unchanged": true,
+    "HEAD_unchanged": true
+  },
+  "fixture": {
+    "case_id": "run1519_r11",
+    "complete_sides": 2,
+    "unique_items_and_gems": 19,
+    "top_level_instances": 54,
+    "inheritance_classes": 25,
+    "full_call_graph_closure_proved": false,
+    "mirror_match": true
+  },
+  "validation": {
+    "existing_accepted_replay_result_hash_matched": true,
+    "replay_events": 594,
+    "replay_ticks": 1710,
+    "replay_repetitions_equal": 2,
+    "training_seeds": [
+      42,
+      20261202
+    ],
+    "training_repetitions_equal": 2,
+    "strict_item_origins": 500,
+    "strict_gem_origins": 8,
+    "read_only_bundle_verify": "passed",
+    "unit_checks": 8,
+    "unit_checks_passed": 8
+  },
+  "observed_event_evidence": {
+    "Time_Melting_Heat_107": 2,
+    "Sapphire_Cold_110": 4,
+    "Snake_Poison_108": 24,
+    "Storage_Coffin_Poison_108": 17,
+    "Poison_periodic_damage_type1_origin_i108": 23,
+    "scope": "Event evidence only; not proof of all internal paths, boundary behavior, speed recalculation or rule equivalence"
+  },
+  "open_gates": [
+    "Implement complete shared-rule and initialization call closure for all 19 kinds; no dynamic fallback",
+    "Directed insufficient-stamina, exact-threshold, timer-boundary and asymmetric-order checks; training smoke has zero out_of_stamina_count",
+    "Final two-RNG state and floating-environment observation needs isolated directed fixture; existing public debug exports do not provide that proof",
+    "Calibrate and freeze the small-workload timing protocol before candidate measurement; strict A 2.5x necessary, 3.0x target",
+    "Freeze B seed sets, variants, equivalence margins, power/sample budget, multi-metric decision and minimum incremental gain before statistical/timing samples"
+  ],
+  "review": {
+    "source": "Codex primary plus three parallel Codex agents; no Gemini review",
+    "latest_independent_review": "No open P1/P2 within the preflight-reference scope; reviewed actual receipt, case, ABI and input identity"
+  },
+  "harness_failure_retained": {
+    "first_attempt": "Rejected event 153 because raw socket origin o:item:...#7 was misclassified as an ordinary item",
+    "correction": "Use the existing _cmp_events.py socket classification; added regression checking required gem metadata",
+    "candidate_timing_affected": false,
+    "successful_attempts": 1
+  },
+  "resource_usage": {
+    "native_threads": 1,
+    "priority": "BelowNormal",
+    "builds": 0,
+    "timing_samples": 0,
+    "bundle_bytes": 396619,
+    "no_source_or_runtime_modification": true
+  },
+  "not_completed": [
+    "Stage 0-A/B1/B2 implementation",
+    "Stage 0 decision gate",
+    "full-library AST lowering",
+    "2604 new-candidate acceptance",
+    "performance or DES equivalence proof"
+  ]
+}

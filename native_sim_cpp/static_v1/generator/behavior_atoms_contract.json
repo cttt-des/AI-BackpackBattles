@@ -1,0 +1,101 @@
+{
+  "calls": {
+    "gd_core/CoreItem.gd::hasStartofBattle": {
+      "args": [],
+      "cpp": "h.rule_base_has_start_of_battle({self})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "gd_core/CoreItem.gd::reactsToCharges": {
+      "args": [],
+      "cpp": "h.rule_reacts_to_charges({self})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "item::hasStartofBattle": {
+      "args": [],
+      "cpp": "h.rule_has_start_of_battle({recv})",
+      "dispatch_entry": "hasStartofBattle",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    },
+    "item::reactsToCharges": {
+      "args": [],
+      "cpp": "h.rule_reacts_to_charges({recv})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    }
+  },
+  "entry_points": {
+    "hasStartofBattle": {
+      "args": [],
+      "result": "bool"
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp\\static_v1\\generator\\behavior_atoms.inc",
+    "sha256": "70a95e6651876f010b215c46bdc874001f02614db35c19d80c175031e0f39a55"
+  },
+  "native_passed": 0,
+  "schema_version": 1,
+  "scope": "Sealed behavior existence queries with live hasStartofBattle overrides;Event truth in giveBlock second argument",
+  "source_bindings": {
+    "gd_core/CoreItem.gd::hasStartofBattle": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "hasStartofBattle",
+      "method_ast_sha256": "8fbbd449c92da0d1c4a3ed0b41b75c7f5ea55090104a1c80546044e6c84bd8ec",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::reactsToCharges": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "reactsToCharges",
+      "method_ast_sha256": "3882e52341893c35aa48c7390ce0045caa35e17d1a4465a17e45c1e677a60ac0",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::hasStartofBattle": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "hasStartofBattle",
+      "method_ast_sha256": "8fbbd449c92da0d1c4a3ed0b41b75c7f5ea55090104a1c80546044e6c84bd8ec",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::reactsToCharges": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "reactsToCharges",
+      "method_ast_sha256": "3882e52341893c35aa48c7390ce0045caa35e17d1a4465a17e45c1e677a60ac0",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_boundary": {
+    "giveBlock": "Source second canTriggerEffects is unannotated truth context,not triggerEvent. Sapphire passes Event there;nonnull truth enables gave_block with parent still defaultNull. An explicit third Event remains parent. Stable event identity truth may evaluate before nested gain without changing state/RNG/FP.",
+    "hasStartofBattle": "Qualified Core uses actual generated onCombatStart method existence,including MagicRing. Live virtual override remains separate;common combatStart dispatches hasStartofBattle before onCombatStart. Foreign behavior installation not exposed.",
+    "reacts": "Ready common flags match source behavior method presence;no source writes opened for these flags."
+  }
+}

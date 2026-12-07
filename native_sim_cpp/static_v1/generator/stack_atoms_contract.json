@@ -1,0 +1,3773 @@
+{
+  "schema_version": 1,
+  "scope": "Optional source-bound CoreItem stack wrappers;22 base methods,132 scalar/parent overloads;unmerged fragment only",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/stack_atoms.inc",
+    "sha256": "f0b5c0c5384f034073b2d306e5196013aef1cc928b1cbf2053fa70b116a7334a",
+    "include_scope": "inside kernel::Runtime after host_methods.inc;no global/leaf copied implementation",
+    "requires": [
+      "I64,F64,EntityId,EventId,no_entity,no_event",
+      "numeric::is_scalar/as_int/ge/min",
+      "rule_character(self),rule_opponent(self): generated virtual leaf dispatch",
+      "rule_character_stack(character,type100..110):I64",
+      "stacks.use/lose,Outcome.status/event",
+      "stop(Domain::unsupported/Domain::buff,code,self)"
+    ]
+  },
+  "calls": {
+    "gd_core/CoreItem.gd::useBlock": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_block({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_block({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_block({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_block({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_block({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_block({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::useLucky": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_lucky({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_lucky({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_lucky({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_lucky({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_lucky({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_lucky({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::useRegeneration": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_regeneration({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_regeneration({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_regeneration({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_regeneration({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_regeneration({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_regeneration({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::useVampirism": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_vampirism({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_vampirism({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_vampirism({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_vampirism({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_vampirism({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_vampirism({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::useSpikes": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_spikes({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_spikes({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_spikes({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_spikes({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_spikes({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_spikes({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::useMana": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_mana({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_mana({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_mana({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_mana({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_mana({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_mana({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::useHeat": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_use_heat({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_heat({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_use_heat({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_heat({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_use_heat({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_use_heat({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::loseBlock": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_lose_block({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_block({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_lose_block({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_block({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_lose_block({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_block({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_block_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::loseLucky": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_lose_lucky({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_lucky({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_lose_lucky({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_lucky({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_lose_lucky({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_lucky({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::loseSpikes": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_lose_spikes({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_spikes({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_lose_spikes({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_spikes({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_lose_spikes({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_spikes({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::loseVampirism": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_lose_vampirism({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_vampirism({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_lose_vampirism({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_vampirism({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_lose_vampirism({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_vampirism({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::loseHeat": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_lose_heat({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_heat({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_lose_heat({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_heat({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_lose_heat({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_heat({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_heat_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::loseEmpower": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_lose_empower({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_empower_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_empower({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_empower_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_lose_empower({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_empower_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_empower({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_empower_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_lose_empower({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_empower_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_lose_empower({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_empower_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::removeMana": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_remove_mana({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_mana({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_remove_mana({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_mana({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_remove_mana({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_mana({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_mana_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::removeLucky": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_remove_lucky({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_lucky({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_remove_lucky({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_lucky({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_remove_lucky({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_lucky({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::removeSpikes": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_remove_spikes({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_spikes({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_remove_spikes({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_spikes({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_remove_spikes({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_spikes({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_spikes_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::removeVampirism": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_remove_vampirism({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_vampirism({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_remove_vampirism({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_vampirism({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_remove_vampirism({self}, {arg0}, no_event)",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_vampirism({self}, {arg0}, {arg1})",
+        "result": "void",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_vampirism_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::removeRegeneration": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_remove_regeneration({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_regeneration({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_remove_regeneration({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_regeneration({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_remove_regeneration({self}, {arg0}, no_event)",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_remove_regeneration({self}, {arg0}, {arg1})",
+        "result": "event",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_regeneration_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::tryUseLucky": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_try_use_lucky({self}, {arg0}, no_event)",
+        "result": "bool",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_try_use_lucky({self}, {arg0}, {arg1})",
+        "result": "bool",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_try_use_lucky({self}, {arg0}, no_event)",
+        "result": "bool",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_try_use_lucky({self}, {arg0}, {arg1})",
+        "result": "bool",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_try_use_lucky({self}, {arg0}, no_event)",
+        "result": "bool",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_try_use_lucky({self}, {arg0}, {arg1})",
+        "result": "bool",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::cleansePoison": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_cleanse_poison({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_poison({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_cleanse_poison({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_poison({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_cleanse_poison({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_poison({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::cleanseBlind": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_cleanse_blind({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_blind({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_cleanse_blind({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_blind({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_cleanse_blind({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_blind({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_blind_changed"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::cleanseCold": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_stack_cleanse_cold({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_cold({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_stack_cleanse_cold({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_cold({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_stack_cleanse_cold({self}, {arg0}, no_event)",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_cold_changed"
+        ]
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_stack_cleanse_cold({self}, {arg0}, {arg1})",
+        "result": "i64",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_cold_changed"
+        ]
+      }
+    ]
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::useBlock": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useBlock",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8ad0db8e927de248284aeb67fc79435f7ff58a40b7b229f1fe64933beaa2dccc",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2890,
+        "last_line": 2896,
+        "body_sha256": "f4b5c5faaac3e7292aa8d978598ea946826cb10ecb6fbdb17aebbfe22568526e"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 100
+    },
+    "gd_core/CoreItem.gd::useLucky": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useLucky",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "21d5b117368f8f6a6d22fd896c321f35e1c2c17ca7d62e0f06b0da4936ebc196",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4156,
+        "last_line": 4162,
+        "body_sha256": "901a915a564a67ae79aafd9d26d07fdc180e4911eb456f4cfdbd7da7b3564b27"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 101
+    },
+    "gd_core/CoreItem.gd::useRegeneration": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useRegeneration",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "66f6efad0517dd63f5718bb5ad3a7cb7aeb3b678a19f032422008c353a2bf570",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4122,
+        "last_line": 4128,
+        "body_sha256": "8155d7c551aab7ef530289a3269b829219fc504e7cbc8215bd106705145a7e76"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 102
+    },
+    "gd_core/CoreItem.gd::useVampirism": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useVampirism",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5db8843094763e5ebf6cf2ba736848bb393a17c41aecfc8c834851f5ca78090b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4066,
+        "last_line": 4072,
+        "body_sha256": "0cef9cea514495342c36c30fdb20b5f3645bd62cd604f2d709640fc06039ebf1"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 103
+    },
+    "gd_core/CoreItem.gd::useSpikes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useSpikes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "207cfaae51966f99fb23ccc2a4c2e1eaf452284663fb3117ce83e64a376c44b7",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4045,
+        "last_line": 4051,
+        "body_sha256": "7cca8c1d318619ddaa641f6c4c313409ed02a4911381faaa65d21137f926093d"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 104
+    },
+    "gd_core/CoreItem.gd::useMana": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useMana",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f037bf254760091a4f30e641f2d6b8a501e15926f77adc53b4ff86cea5b0cae6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 3993,
+        "last_line": 3999,
+        "body_sha256": "e6053b5de3686236a3044a951c832dd10781f0cf61a7c697a9d1ff8999ecb1e2"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useMana",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 105
+    },
+    "gd_core/CoreItem.gd::useHeat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "useHeat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a7859f18198e4153604623737620c6229a6b6b065521f92964c620cee94d1b7b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4191,
+        "last_line": 4197,
+        "body_sha256": "66692d19168f02a8e114a71571cc29dcd5e7629df08b9ddedca50d968122aa6f"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 107
+    },
+    "gd_core/CoreItem.gd::loseBlock": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "loseBlock",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5c3cd808bc866e9b79a9a57c20ef14fa7ea12d91d0374c721fd1330270b5f39a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2883,
+        "last_line": 2889,
+        "body_sha256": "373414b56e589ac7ac1b13ea9226019568a72ee03648152b400c9fefddfa7771"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 100
+    },
+    "gd_core/CoreItem.gd::loseLucky": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "loseLucky",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b408b26068caed4f485911c4279047dc49f7c8ad71d507cd98528d299f464d24",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4142,
+        "last_line": 4148,
+        "body_sha256": "d4263aac4e7cfc104afdafa9ca8df5ef96cc93363711dc13257a024f69e2dfda"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 101
+    },
+    "gd_core/CoreItem.gd::loseSpikes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "loseSpikes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8f4a1c5a559b4d74a1c6eb1eb2e6e06730bfe4f8d7a81e9a94a529329bc93940",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4052,
+        "last_line": 4058,
+        "body_sha256": "e32cbc5d04bc4e83e0f40bdb2243a403bc276f92232d2536aa6e053ba3b721e4"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 104
+    },
+    "gd_core/CoreItem.gd::loseVampirism": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "loseVampirism",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "62376b25cccb448af3b757e67e094190767fea731c5c9ae578bd749fc0eae8fb",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4073,
+        "last_line": 4079,
+        "body_sha256": "b6fc8e563da7d6b5b67acbaa05912b0df8f77a4cd9bc10c4b1745909210cc9aa"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 103
+    },
+    "gd_core/CoreItem.gd::loseHeat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "loseHeat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d6faebe6c7138535e1de153530012a590f020472d1f96980ee51decfa961ccae",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4184,
+        "last_line": 4190,
+        "body_sha256": "37469b9288c626449184472a61187b3c3c4bbc260fa418cad35dcec9ce1f0b5d"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 107
+    },
+    "gd_core/CoreItem.gd::loseEmpower": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "loseEmpower",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5aecf9e9ce203820445d197caa984db1ba6ab991c6f8e90baacde2f374a0fc1f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4198,
+        "last_line": 4204,
+        "body_sha256": "0ea9513f4215b76aeb74593c2913acb0a2f4b5133cc7597ede5827bf5e9b51ed"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 106
+    },
+    "gd_core/CoreItem.gd::removeMana": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeMana",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e5f5e48b3b07d417ffac6ff39fae95dfa87cda7da7e47fb3321bae8cc0aa1e17",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4013,
+        "last_line": 4019,
+        "body_sha256": "4eb9a4158f6d51544307cf0ca0fd9143a3a7526c87b34cb8138b1fa43c9c0691"
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 105
+    },
+    "gd_core/CoreItem.gd::removeLucky": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeLucky",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0fe7f7b7afa4cc7c4d41eb945d4f34ea50798072938c2fa0147db145bbe38424",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4149,
+        "last_line": 4155,
+        "body_sha256": "468052562273e77f7c0fb3a31429e9f6f36c393b95658ef0217c1cfaa7cd7c83"
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 101
+    },
+    "gd_core/CoreItem.gd::removeSpikes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeSpikes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "66d4d59abe020f3ddad3ac17bf8d07dbc246df2f6ceccaea089f638f4c6aa8a1",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4038,
+        "last_line": 4044,
+        "body_sha256": "7d3ff2c4616cfeb7edf7291209935786929df97c52ea1a60bbb4ae49b70cd3ee"
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 104
+    },
+    "gd_core/CoreItem.gd::removeVampirism": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeVampirism",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "4e0a6fb91f27598657073c4a0ef564f4e8f93d43e0991864e8208d9f9a85a29c",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4059,
+        "last_line": 4065,
+        "body_sha256": "afcb65e5824ba1409ca62c125f85178d3f3f70c537c7c0fafdc49bb1d44a206a"
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "void",
+      "fixed_stack_type": 103
+    },
+    "gd_core/CoreItem.gd::removeRegeneration": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "removeRegeneration",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "21d7c3f44bc58ba5ae0cf77e77423e28123654b748df0bc24517df3b186e0df8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4115,
+        "last_line": 4121,
+        "body_sha256": "ee928d2500639274560830df2c291d65fb1d601e1d3d1f1044513996e731c036"
+      },
+      "dependencies": [
+        "CoreItem.opponent",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "event",
+      "fixed_stack_type": 102
+    },
+    "gd_core/CoreItem.gd::tryUseLucky": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "tryUseLucky",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "56ef928cb065300ab16965f9465d86a725af2038b8990b6df7a20fa943e4a4de",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4129,
+        "last_line": 4141,
+        "body_sha256": "151a6bacf974890bd2efc80e9200dd9f6c395f7128d2a684aa80ec52a37b7656"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.getLucky",
+        "CoreItem.useLucky",
+        "CoreCharacter.useStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "required unannotated source scalar; i64/f64/bool only",
+      "default_parent": "Null -> no_event",
+      "result": "bool",
+      "fixed_stack_type": 101
+    },
+    "gd_core/CoreItem.gd::cleansePoison": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "cleansePoison",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f29add951d88d668203feecf81ea78d9d510f5f49e7784fa4a2d096eb6505e8b",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4080,
+        "last_line": 4093,
+        "body_sha256": "b74f6de3907c02b2ac08d7d710ec5ca279cf9770c9a964d46d46ce8c562b234e"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.getPoison",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "source Int annotation; input i64/f64/bool coerced before first receiver/getter",
+      "default_parent": "Null -> no_event",
+      "result": "i64",
+      "fixed_stack_type": 108
+    },
+    "gd_core/CoreItem.gd::cleanseBlind": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "cleanseBlind",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0daece630e873d0324667e894fbc883f87db1d03930c78b95655af6248d465b8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4101,
+        "last_line": 4114,
+        "body_sha256": "8c41b1be33f14144f078a8c7f2b883884dec8f6e5dca709f0f56a8ee5f7d9d6b"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.getBlind",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "source Int annotation; input i64/f64/bool coerced before first receiver/getter",
+      "default_parent": "Null -> no_event",
+      "result": "i64",
+      "fixed_stack_type": 109
+    },
+    "gd_core/CoreItem.gd::cleanseCold": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "cleanseCold",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6a205ed748d7e6280601cb06ecbaebf1911ad18de40b716f36b30e2f0e8b69ae",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4170,
+        "last_line": 4183,
+        "body_sha256": "6de922775be38bc9c816db3d34cbc76afe46c1d4fbe2f2791ae3e80da00bc0ef"
+      },
+      "dependencies": [
+        "CoreItem.character",
+        "CoreCharacter.getCold",
+        "CoreCharacter.loseStacks",
+        "CoreBuff.loseStacks",
+        "CoreBuff.changeCurrentLogShowLabel"
+      ],
+      "amount_type": "source Int annotation; input i64/f64/bool coerced before first receiver/getter",
+      "default_parent": "Null -> no_event",
+      "result": "i64",
+      "fixed_stack_type": 110
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCharacter.gd::getStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3714,
+        "last_line": 3730,
+        "body_sha256": "40b4ce6fa9d765d925f6ae679d3b3edfeb560aa6ec5e04c76f6555994b561b37"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3823,
+        "last_line": 3832,
+        "body_sha256": "5f0c69b084847910d53aa86a61c5c73d602783dcb73153ae70864483dcf00ae0"
+      }
+    },
+    "gd_core/CoreCharacter.gd::useStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "useStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "9dcd564f930cc3b36ba320154312d89c9c1628c06717a2625f0aed41aa200a36",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3833,
+        "last_line": 3842,
+        "body_sha256": "5fcbc81551e616abadc97f18893f88761e1cd8da1f5b7e4e05a0ec45d8bcdd58"
+      }
+    },
+    "gd_core/CoreCharacter.gd::useMana": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "useMana",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "24431b001bf03057dd391c4b7045aa253b21d40c30244abe106221f7db9de12d",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4648,
+        "last_line": 4657,
+        "body_sha256": "6c65d9909007b08c6ef854d904560325a0fb82649e5f55ae2b2f1cee69866745"
+      }
+    },
+    "gd_core/CoreCharacter.gd::getLucky": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getLucky",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7e9514783ff48ab2b110c428cc8783682f95de910a97b404c0d4cf82425c756e",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4020,
+        "last_line": 4024,
+        "body_sha256": "0ceb71bc4d2f763580d54ac29aee843dbdab6ad29954b56b16cfc7fa9e91e58c"
+      }
+    },
+    "gd_core/CoreCharacter.gd::getPoison": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getPoison",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "d236eba7b885cb119ac7993bbc921837084c211866a38bb16a8b898b101a46b0",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3958,
+        "last_line": 3962,
+        "body_sha256": "872655a9fb2387216c2619d1b10ca43ca3fd3d6c495694cad9a627d4970dec0d"
+      }
+    },
+    "gd_core/CoreCharacter.gd::getBlind": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getBlind",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "8ab81c9c1d18c386cb2f5c45a3fe1fb40d701b28285f396d67b1699851fa9056",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4049,
+        "last_line": 4053,
+        "body_sha256": "e8359e02e3f471d3715376617f1f3b335f17786778bccd2e4a6f07a78638c87e"
+      }
+    },
+    "gd_core/CoreCharacter.gd::getCold": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getCold",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "7fafbe7cd34ec7b622f5c0501f5695fc8342299279c5ba507fe777960d7c472c",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4165,
+        "last_line": 4169,
+        "body_sha256": "b46d2f38af1dc06243af55c26562cf5d24d87fd257859d58a724c00b2c5485cb"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseBlock": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseBlock",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "6387dea3dd548b96d88fa0d9a7bccd6134e6eecb4e5d7a7c837db9f20bad6af1",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3892,
+        "last_line": 3899,
+        "body_sha256": "ab6e3c948bae01f5bd555dee36353137219b57266749523c107dbb388dfbe883"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseLucky": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseLucky",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "587ff56bcda0a215e2acd73ff247611aa278d52a228097a030419c47718ff683",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4041,
+        "last_line": 4048,
+        "body_sha256": "04c4c31903ae1762a1f85383ee98dbd2990b5b387ef5447cff20e788163b92da"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseSpikes": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseSpikes",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "068877e6bf1791c47cc37b36b3702f5edcedf520d85128a719735bd28514a281",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3921,
+        "last_line": 3928,
+        "body_sha256": "52cf15dc82c6f8dd5c654648e427ea76ad00fae4c68b46a00855faf93c053368"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseVampirism": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseVampirism",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "afb5e4caa47b7153b9dc75b2fa4ffffd839db6df4e3400173c380c4f48c9cae9",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3950,
+        "last_line": 3957,
+        "body_sha256": "3063b235235b9b839c2e4cc7a0f922c21102c5f91301b3c3621c1cbc7c8942fa"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseHeat": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseHeat",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "83d11e9bada19e336908c57791c2a33992a60f9238aff0192f9fd47627613b88",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4157,
+        "last_line": 4164,
+        "body_sha256": "a58d6b57ad4798b2055fb9105dc645563fb7fccaa8ebbbc5922803df8861340b"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseEmpower": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseEmpower",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "b12f9d9a9b0aae66f57365ce0438b444757a83ee7e73d365a8387a04949191b9",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4128,
+        "last_line": 4135,
+        "body_sha256": "2eccf72a14a8b011342fb5a16122ce15acf20a2355b5b392277d04ccec42da1e"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseMana": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseMana",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e56ed938b498d6e9b78dec5c190e9c93c260a4c20fbfff63360eb99139bfbf49",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4099,
+        "last_line": 4106,
+        "body_sha256": "06259ad2d2fac43810029479e8b2f36f5d04c6dc01186b6be34a43b479dcf923"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseRegeneration": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseRegeneration",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e58ae2937fa99a6af5ad1659aa18bbd5194859b52fb20f2a971ea51d925db937",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4012,
+        "last_line": 4019,
+        "body_sha256": "8480a7da502d030c79dfa1285e924076539764eb27476d4b083931d33dd803d4"
+      }
+    },
+    "gd_core/CoreCharacter.gd::losePoison": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "losePoison",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "1480e79a5ef6239a43eaeae8c0ed78ff7c3cd615cb5d443ecd1709640918c3b1",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 3983,
+        "last_line": 3990,
+        "body_sha256": "c3608dca9f75b2f21ee647a9d8ae9e825db7c1d600644d8bb1959cdf6968dee3"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseBlind": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseBlind",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "b24403f87db31faaa3c616042642e928bda578bbf060751deb8d76466513dd1d",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4070,
+        "last_line": 4077,
+        "body_sha256": "e502e0e26548c69d20fac4aef80a0a4943d683552bed615d04928fff1e0414cc"
+      }
+    },
+    "gd_core/CoreCharacter.gd::loseCold": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "loseCold",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "6e4428330e77e24b5f87f2048823ad7bb6501bd1d38ee494aa12209ccde7ade4",
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "first_line": 4186,
+        "last_line": 4193,
+        "body_sha256": "fa8b91ff1179e000abfde880198642b9fca06e8797c523dca3bb5bd3859ff06f"
+      }
+    },
+    "gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "gd_core/CoreBuff.gd::loseStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "loseStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132"
+    },
+    "gd_core/CoreBuff.gd::changeCurrentLogShowLabel": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "changeCurrentLogShowLabel",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "54ce63553b4796111e5e36559dbfc96f48ad85fcf951b5e4c1e09d087f32c09a"
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreCharacter.gd": {
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6",
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "adapted": true
+      },
+      "gd_core/CoreBuff.gd": {
+        "repository_sha256": "fc37ca3390aa9480e058fb3e50aeb4eab000f833133dfcb519a06662fbfbf526",
+        "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "adapted": true
+      }
+    }
+  },
+  "override_audit": {
+    "gd_definitions": {
+      "useBlock": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "8ad0db8e927de248284aeb67fc79435f7ff58a40b7b229f1fe64933beaa2dccc"
+        }
+      ],
+      "useLucky": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "21d5b117368f8f6a6d22fd896c321f35e1c2c17ca7d62e0f06b0da4936ebc196"
+        }
+      ],
+      "useRegeneration": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "66f6efad0517dd63f5718bb5ad3a7cb7aeb3b678a19f032422008c353a2bf570"
+        }
+      ],
+      "useVampirism": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "5db8843094763e5ebf6cf2ba736848bb393a17c41aecfc8c834851f5ca78090b"
+        }
+      ],
+      "useSpikes": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "207cfaae51966f99fb23ccc2a4c2e1eaf452284663fb3117ce83e64a376c44b7"
+        }
+      ],
+      "useMana": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "24431b001bf03057dd391c4b7045aa253b21d40c30244abe106221f7db9de12d"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "f037bf254760091a4f30e641f2d6b8a501e15926f77adc53b4ff86cea5b0cae6"
+        }
+      ],
+      "useHeat": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "a7859f18198e4153604623737620c6229a6b6b065521f92964c620cee94d1b7b"
+        }
+      ],
+      "loseBlock": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "6387dea3dd548b96d88fa0d9a7bccd6134e6eecb4e5d7a7c837db9f20bad6af1"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "5c3cd808bc866e9b79a9a57c20ef14fa7ea12d91d0374c721fd1330270b5f39a"
+        }
+      ],
+      "loseLucky": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "587ff56bcda0a215e2acd73ff247611aa278d52a228097a030419c47718ff683"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "b408b26068caed4f485911c4279047dc49f7c8ad71d507cd98528d299f464d24"
+        }
+      ],
+      "loseSpikes": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "068877e6bf1791c47cc37b36b3702f5edcedf520d85128a719735bd28514a281"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "8f4a1c5a559b4d74a1c6eb1eb2e6e06730bfe4f8d7a81e9a94a529329bc93940"
+        }
+      ],
+      "loseVampirism": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "afb5e4caa47b7153b9dc75b2fa4ffffd839db6df4e3400173c380c4f48c9cae9"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "62376b25cccb448af3b757e67e094190767fea731c5c9ae578bd749fc0eae8fb"
+        }
+      ],
+      "loseHeat": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "83d11e9bada19e336908c57791c2a33992a60f9238aff0192f9fd47627613b88"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "d6faebe6c7138535e1de153530012a590f020472d1f96980ee51decfa961ccae"
+        }
+      ],
+      "loseEmpower": [
+        {
+          "owner": "gd_core/CoreCharacter.gd",
+          "source": "gd_core/CoreCharacter.gd",
+          "method_ast_sha256": "b12f9d9a9b0aae66f57365ce0438b444757a83ee7e73d365a8387a04949191b9"
+        },
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "5aecf9e9ce203820445d197caa984db1ba6ab991c6f8e90baacde2f374a0fc1f"
+        }
+      ],
+      "removeMana": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "e5f5e48b3b07d417ffac6ff39fae95dfa87cda7da7e47fb3321bae8cc0aa1e17"
+        }
+      ],
+      "removeLucky": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "0fe7f7b7afa4cc7c4d41eb945d4f34ea50798072938c2fa0147db145bbe38424"
+        }
+      ],
+      "removeSpikes": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "66d4d59abe020f3ddad3ac17bf8d07dbc246df2f6ceccaea089f638f4c6aa8a1"
+        }
+      ],
+      "removeVampirism": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "4e0a6fb91f27598657073c4a0ef564f4e8f93d43e0991864e8208d9f9a85a29c"
+        }
+      ],
+      "removeRegeneration": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "21d7c3f44bc58ba5ae0cf77e77423e28123654b748df0bc24517df3b186e0df8"
+        }
+      ],
+      "tryUseLucky": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "56ef928cb065300ab16965f9465d86a725af2038b8990b6df7a20fa943e4a4de"
+        }
+      ],
+      "cleansePoison": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "f29add951d88d668203feecf81ea78d9d510f5f49e7784fa4a2d096eb6505e8b"
+        }
+      ],
+      "cleanseBlind": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "0daece630e873d0324667e894fbc883f87db1d03930c78b95655af6248d465b8"
+        }
+      ],
+      "cleanseCold": [
+        {
+          "owner": "gd_core/CoreItem.gd",
+          "source": "gd_core/CoreItem.gd",
+          "method_ast_sha256": "6a205ed748d7e6280601cb06ecbaebf1911ad18de40b716f36b30e2f0e8b69ae"
+        }
+      ]
+    },
+    "cpp_definitions": {
+      "useBlock": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 2890
+        }
+      ],
+      "useLucky": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4156
+        }
+      ],
+      "useRegeneration": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4122
+        }
+      ],
+      "useVampirism": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4066
+        }
+      ],
+      "useSpikes": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4045
+        }
+      ],
+      "useMana": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 3993
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 4648
+        }
+      ],
+      "useHeat": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4191
+        }
+      ],
+      "loseBlock": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 2883
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 3892
+        }
+      ],
+      "loseLucky": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4142
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 4041
+        }
+      ],
+      "loseSpikes": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4052
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 3921
+        }
+      ],
+      "loseVampirism": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4073
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 3950
+        }
+      ],
+      "loseHeat": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4184
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 4157
+        }
+      ],
+      "loseEmpower": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4198
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "class": "Gd__gd_core__CoreCharacter",
+          "line": 4128
+        }
+      ],
+      "removeMana": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4013
+        }
+      ],
+      "removeLucky": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4149
+        }
+      ],
+      "removeSpikes": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4038
+        }
+      ],
+      "removeVampirism": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4059
+        }
+      ],
+      "removeRegeneration": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4115
+        }
+      ],
+      "tryUseLucky": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4129
+        }
+      ],
+      "cleansePoison": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4080
+        }
+      ],
+      "cleanseBlind": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4101
+        }
+      ],
+      "cleanseCold": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4170
+        }
+      ]
+    },
+    "effective_gd_count": 663,
+    "frozen_cpp_inventory_contract": {
+      "source_manifest": "docs/validation/native_1_1_10_source.json",
+      "sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+      "source_inventory_expected_files": 714,
+      "method_definitions_scanned_shards": 16,
+      "class_parent_entries": 674
+    },
+    "leaf_overrides_found": false,
+    "leaf_gd_overrides": [],
+    "leaf_cpp_overrides": [],
+    "fixed_input_domain": "Only recipe-bound663 effective GD sources and the frozen714 source inventory;external injected classes remain unsupported."
+  },
+  "method_effects": {
+    "useBlock": {
+      "stack_type": 100,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_block_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "useLucky": {
+      "stack_type": 101,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_lucky_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "useRegeneration": {
+      "stack_type": 102,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_regeneration_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "useVampirism": {
+      "stack_type": 103,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_vampirism_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "useSpikes": {
+      "stack_type": 104,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_spikes_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "useMana": {
+      "stack_type": 105,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_mana_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "useHeat": {
+      "stack_type": 107,
+      "result": "event",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_heat_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "loseBlock": {
+      "stack_type": 100,
+      "result": "void",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_block_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "loseLucky": {
+      "stack_type": 101,
+      "result": "void",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_lucky_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "loseSpikes": {
+      "stack_type": 104,
+      "result": "void",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_spikes_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "loseVampirism": {
+      "stack_type": 103,
+      "result": "void",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_vampirism_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "loseHeat": {
+      "stack_type": 107,
+      "result": "void",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_heat_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "loseEmpower": {
+      "stack_type": 106,
+      "result": "void",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_empower_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "removeMana": {
+      "stack_type": 105,
+      "result": "void",
+      "receiver": "opponent",
+      "used": false,
+      "opponent": true,
+      "direct_possible_signal": "character_mana_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "removeLucky": {
+      "stack_type": 101,
+      "result": "void",
+      "receiver": "opponent",
+      "used": false,
+      "opponent": true,
+      "direct_possible_signal": "character_lucky_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "removeSpikes": {
+      "stack_type": 104,
+      "result": "void",
+      "receiver": "opponent",
+      "used": false,
+      "opponent": true,
+      "direct_possible_signal": "character_spikes_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "removeVampirism": {
+      "stack_type": 103,
+      "result": "void",
+      "receiver": "opponent",
+      "used": false,
+      "opponent": true,
+      "direct_possible_signal": "character_vampirism_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "removeRegeneration": {
+      "stack_type": 102,
+      "result": "event",
+      "receiver": "opponent",
+      "used": false,
+      "opponent": true,
+      "direct_possible_signal": "character_regeneration_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "tryUseLucky": {
+      "stack_type": 101,
+      "result": "bool",
+      "receiver": "character",
+      "used": true,
+      "opponent": false,
+      "direct_possible_signal": "character_lucky_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "cleansePoison": {
+      "stack_type": 108,
+      "result": "i64",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_poison_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "cleanseBlind": {
+      "stack_type": 109,
+      "result": "i64",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_blind_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    },
+    "cleanseCold": {
+      "stack_type": 110,
+      "result": "i64",
+      "receiver": "character",
+      "used": false,
+      "opponent": false,
+      "direct_possible_signal": "character_cold_changed",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emitter": "resolved target character",
+      "delegated_to_shared_Buff": true,
+      "custom_emit_or_RNG_in_fragment": false
+    }
+  },
+  "semantics": {
+    "use_wrappers": "Resolve character;Null returns no_event before any amount Int coercion. Otherwise coerce once at the source CoreCharacter boundary and stacks.use(Type,count,self,parent). No amount>0 guard or buff-power scaling.",
+    "lose_wrappers": "Resolve character;Null skips callee Int conversion. Otherwise stacks.lose(Type,count,self,parent,false);discard Event and return void.",
+    "remove_wrappers": "Resolve opponent and lose on that target. Only removeRegeneration forwards Event/null;the other four return void. removeBlock is deliberately absent:its countDamage path needs a separate contract.",
+    "tryUseLucky": "Resolve first character,getLucky I64,and compare ORIGINAL amount with numeric::ge (source double relational comparison even Int/Int). Null current makes >= false. Success re-resolves character through useLucky and returns Bool true regardless Event/null or actual loss;negative/zero amounts are not filtered.",
+    "cleanse": "FIRST coerce amount to Int;then virtual character/getDebuff. Only nonnull Int current==0 returns0 early. Nonnull current/nonzero uses Int/Int min. Null current is distinct from Int0 and follows gd_min Float(Null.as_float=+0,Int.as_float) then annotated Int conversion. Re-resolve character before lose;return that requested min even if protection/callback changes net loss.",
+    "FP": "Typed operations retain source branches/operation order. Null-current uses numeric::min(F64{0.0},requested),not integer min(0,requested);preserves potentially inexact I64->F64 conversion and truncation back. No float serialization,MXCSR rewrite,epsilon,or per-call finite check. Native bit/flags validation remains pending.",
+    "origin_parent": "Original self remains the Buff origin;omitted parent maps Null/no_event,explicit Event forwarded unchanged. No fabricated activation/parent event.",
+    "signals": "Each overload declares its one fixed character_<stack>_changed producer with payload(I64 delta,EventId);actual conditional emission,Event/log order,label/sound/protection RNG and synchronous callbacks remain owned by existing shared Buff Host. No emitted signal is manually duplicated.",
+    "defaults": "Every amount is required. No getP/getP_m fallback or omitted amount overload. Existing generated caller expression order and live parameter reads remain unchanged."
+  },
+  "null_and_default_contract": {
+    "amount_null_or_missing": "No such overload admitted,including annotated cleanse. Do not invent0/default parameters;future Null amount calls require explicit lowering contract.",
+    "parent_default_and_explicit_null": "Omitted default is no_event;explicit parent is EventId/no_event through source-bound argument lowering.",
+    "null_receiver": "Implemented separately from stack Int0,including the cleanse mixed-min path. Null does not enter character-level Int coercion for unannotated wrappers.",
+    "nonnull_receiver_identity": "Entity0/1 only;other identities stop Domain::unsupported911/912/913,never index arbitrary state."
+  },
+  "merge_obligations": [
+    "T3/Root merge only after independent review;do not mark Host closure/admission/native pass from fragment metadata.",
+    "Preserve all source bindings and per-overload fixed emit metadata for readiness/listener proofs.",
+    "Finite numeric inputs and representable float-to-I64 conversions are entrance/type-domain obligations;no hot guards introduced.",
+    "Shared Buff implementation must retain negative/zero/protection/temporary/recursive/synchronous listener/log-RNG behavior.",
+    "Character/opponent are virtual dependencies;do not replace with char_side/opposite or infer unplaced-Gem character semantics.",
+    "Root runs managed directed parent/origin,negative/zero,fractional sufficiency,protected cleanse,Null receiver sequencing and large-I64 Null-min FP fixtures before admission."
+  ],
+  "unmerged_receiver_aliases": "Only source-qualified self method keys proposed;arbitrary item::method aliases require separate receiver/lifecycle closure."
+}

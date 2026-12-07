@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "accepted_for_defined_resume_scope;actualPGO2604pending",
+  "driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\resume_final519_validation.py",
+    "sha256": "09878dfc3bf9310d44b8228518772eebff56b103d81f57570157b6aebd569543"
+  },
+  "plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_resume_plan.json",
+    "sha256": "86ce036eea7d3becb4fde9c7fddc4823040c023298e245f1bc1d994bc2bc04af"
+  },
+  "base_driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\run_final519_validation.py",
+    "sha256": "9df670fe55edf9924944d6ac1e2ccd877c98e661ed01bd2d0c418356467d980e"
+  },
+  "base_driver_plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_driver_plan.json",
+    "sha256": "163087e5fb122605613898e08e5733789f129bcbc962f86333210c51530ced10"
+  },
+  "independent_old11_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_paused_prefix.json",
+    "sha256": "81ea882110b32331c14b9e37a35479afca58457ac2e77c937205edf190055709"
+  },
+  "candidate_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+  "scope": "Independent text/schema/real-old-evidence review of one fixed userpause11+2593 resumption. Not a genericrecursive/retry protocol;no futureNativeoutput created or executed.",
+  "checks": [
+    {
+      "area": "oldprefix authority",
+      "result": "Plan hardlocks exactoldinitialdirectory,pause,baseDriver9df/baseplan163,initialresult/admission/inventory/command/log/plan/pause SHA plus402review81ea. source_segment checksactualoldresultfailed/admission/fulljobs/candidate/PGO,firstfullselectedorder,no existingstamina,no segmentedprior;alloldJSON accounted. Everyreusedpass mustmatchpause+inventorySHA andbasecheck_record. Missing/partial/nonpass cannotbe inferredsuccess;exact11firstfullids required."
+    },
+    {
+      "area": "current admission andremaining",
+      "result": "Actual frozenfulljobs49fd contain2604unique;realoldinventory isexactfirst11,remaining2593disjoint. Codecalls originalfrozen_inputs andpgo_candidate beforeadmission,verifiescandidate9aa/frozenorderedIDhash andbaseplan. Itfilters originaljobs inoriginalorder,asserts flattenedorder exactlyremaining;allotherjobfields preserved. No packing or inputedits or priorpass replay."
+    },
+    {
+      "area": "strictnewoutputs",
+      "result": "Sameactualverifier/flags/oracle/referencecache/assemblygate asbase;canonicalcall requestsremaining2593 only. Newsummary actual2593counts/strict400B/raworigins/6phase/assembly checked plusbasecheck_record pereverynewcase. Canonicalrecordinventory carriesactualpaths/SHA;no artificialfull2604summary."
+    },
+    {
+      "area": "union andstamina",
+      "result": "Reused11andfresh2593 mapmusthave2604uniqueexactfullset. Orderedunioninventory usesfullids andrealold/newrefs;complete_original2604_this_invocation=False,complete_original2604_across_segments=True onlyafterunion. Stamina1runsoriginalfixture onlyaftercanonicalcompletion,usingbase strictrecordhelper;no ChessGem/Bagmatrix or inputchanges."
+    },
+    {
+      "area": "lifecycle andfailure",
+      "result": "Managedbaseentry required,freshoutput+perpause-result exclusivelock preserveoriginalfailure/records. FinallypreservesnewcompletedSHAinventory evenonfailure;deepfrozen_inputs+pgo_candidate re-run checksfullinput/actualPGOleaves,comparesGitHEAD/index withownbeforestate,selfcode+resumeplan identities andalloldresources/reusedhashes. Anotherpause requiresnewRootadmission,notrecursiveautomaticreplay."
+    },
+    {
+      "area": "certificate interface",
+      "result": "Resumeadmission.driver_plan isnewplanwhose driver is{path,sha256};base_driver_plan remainsoldprotectedplan. Resultgroupcanonical.summary/records actualnew2593,reused_recordsold11,original2604_union_recordsordered2604 andsegmentedflags alignRootbranch. ReportedRootcertifieroldunconditionaldriver_sha256 key isaseparateknownfix;thisaccepteddriverreceipt doesnotapproveunfixedcertifier."
+    }
+  ],
+  "evidence_identity": {
+    "pause": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\phase1_user_pause_20261207_after_pgo.json",
+      "sha256": "3bc99b89e67aec10400e8b3bd814b41cfeb8e87b5c3849011b76ea297df004d5"
+    },
+    "old_admission": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\admission.json",
+      "sha256": "960438973563845a21b002abd7a3cb393debac646df88f37a598432e2bac57e2"
+    },
+    "old_result": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\result.json",
+      "sha256": "411dd70c781177eab876f5a9aa4ca7fee5465a3c0d56922aa2769ae1c57efd0b"
+    },
+    "old_inventory": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_validation_1\\attempt_case_inventory.json",
+      "sha256": "4036d8edd19b8989c621348689b3f8d2431d29314db25ccb40d5fbc85af5584c"
+    },
+    "full_jobs": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\chess519_usable_jobs.json",
+      "sha256": "49fd3e2eb468a7a2affc568bcfb13e72f88de857c8b5b99f43bcc5170ff6970a",
+      "ordered_ids_sha256": "3d901f3ca53c6e8a28306d7b129b9b650f2687221e33bb2aa237c063ca1bc98d",
+      "count": 2604,
+      "partitions": 11,
+      "run948_repair": "explicit existing11th partition;membership equal canonical2604 by unique exact IDs;all input repair bytes remain unchanged"
+    },
+    "old11_count": 11,
+    "new_requested_count": 2593,
+    "total_union_expected": 2604,
+    "ordered_ids_sha256": "3d901f3ca53c6e8a28306d7b129b9b650f2687221e33bb2aa237c063ca1bc98d"
+  },
+  "reuse_not_reexecution": "402 independentlycheckedold11;authoroneactualpurepreflightand3identitynegatives are reused. Thisreviewreadsrealmetadata andcode/AST,doesnotrerunold11stricthelper/fullPGOpreflight oranyNative.",
+  "pending": [
+    "Actual2593newcanonicalpassandactualstamina1",
+    "Rootcertificatebranchschemakeyfixandfinalreview",
+    "Rootactualunion2604receiptnumerical/raw/origin/RNGFP/assemblyaudit",
+    "Formalperformancestillseparate"
+  ],
+  "operations": {
+    "Native": 0,
+    "Program_or_Compiler": 0,
+    "resume_driver_executed": false,
+    "future_outputs_fabricated": 0,
+    "old_evidence_modified": 0,
+    "writes": "Onlythisreviewreceipt;noSource/driver/plan/gateedit"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "entry_points": {
+    "cacheAffectedItemsForCombat": {
+      "args": [],
+      "result": "void"
+    }
+  },
+  "calls": {
+    "item::canStartNewRecipe": {
+      "args": [],
+      "result": "bool",
+      "cpp": "h.rule_item_can_start_new_recipe({recv})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::getItemsInAffectedCells_cached": {
+      "args": [],
+      "result": "item_array",
+      "cpp": "h.rule_items_in_affected_cells_cached({self})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attributes": {
+    "item::bondedBaseItem": {
+      "type": "item",
+      "cpp": "h.rule_item_bonded_base_ref({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "source_bindings": {
+    "item::canStartNewRecipe": {
+      "source": "gd_core_items/Item.gd",
+      "method": "canStartNewRecipe",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "32ca4e31a98b5369d57c1b42d0663cd53db0b5ad8c9a4856ee7f36f0697a215d",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "canStartNewRecipe",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::getItemsInAffectedCells_cached": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getItemsInAffectedCells_cached",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getItemsInAffectedCells_cached",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "color",
+            "type_ann": null,
+            "default": {
+              "node": "AttrExpr",
+              "recv": {
+                "node": "AttrExpr",
+                "recv": {
+                  "node": "IdentExpr",
+                  "name": "CoreConst"
+                },
+                "attr": "Affected"
+              },
+              "attr": "Primary"
+            }
+          }
+        ],
+        "ret_type": "Array"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::isBaseItem": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isBaseItem",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "85502245a6d610b9b92c55e2ba6080902676babd920b92aad2bcfbe72c9faed0",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isBaseItem",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    },
+    "gd_core/CoreItem.gd::isAvailableForCrafting": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isAvailableForCrafting",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0ac041d15c6ef0bac66547f7c4fa7872f8ca26475d9c4556370670e2afa8f91d",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isAvailableForCrafting",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ]
+    }
+  },
+  "attribute_source_bindings": {
+    "item::bondedBaseItem": {
+      "source": "gd_core_items/Item.gd",
+      "field": "bondedBaseItem",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "field_ast_sha256": "b0c512f3ccf79971232e6e94debe8fe8c2e21c7625bce5ccf673aa9dedaa54e5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    }
+  },
+  "cpp_member_includes": [
+    "recombobulator_atoms.inc"
+  ],
+  "native_passed": false,
+  "runtime_integration_required": "Core prepare binding.dispatches=[cacheAffectedItemsForCombat,onPrepare];rule_base_prepare dispatches actual cache entry before existing good/RNG/gem/onPrepare sequence.",
+  "recombobulator_cache_projection": {
+    "enabled": true,
+    "domain": "exact_recombobulator_super_raw_query_primary_publish",
+    "kinds": [
+      432,
+      486
+    ],
+    "owner": "gd_core_items/Exclusive/Recombobulator.gd",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "declaration_inventory": {
+      "canStartNewRecipe": {
+        "gd_core/Item.gd": "32ca4e31a98b5369d57c1b42d0663cd53db0b5ad8c9a4856ee7f36f0697a215d",
+        "gd_core_items/Item.gd": "32ca4e31a98b5369d57c1b42d0663cd53db0b5ad8c9a4856ee7f36f0697a215d"
+      },
+      "bondedBaseItem": {
+        "gd_core/Item.gd": "b0c512f3ccf79971232e6e94debe8fe8c2e21c7625bce5ccf673aa9dedaa54e5",
+        "gd_core_items/Item.gd": "b0c512f3ccf79971232e6e94debe8fe8c2e21c7625bce5ccf673aa9dedaa54e5"
+      }
+    },
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "methods": {
+      "gd_core_items/Exclusive/Recombobulator.gd::cacheAffectedItemsForCombat": "deb9b26804e1dac7a2cdb6cf7e5b08b2a7450f37ded7115b41f355d538a1fee5",
+      "gd_core_items/Exclusive/Recombobulator.gd::canAffect": "6eec69c00d4504a7072ed71fd4c1e648c3f030cdde8400474fd1332932f3be82",
+      "gd_core_items/Exclusive/Recombobulator.gd::doCooldownEffect": "38d5026af94263cf87cbcdfa75c7eede4da8026a106c7588f84c7fb0246c72f9",
+      "gd_core_items/Exclusive/Recombobulator.gd::getCounterValue": "62d765d964202696c98087fd8b5c55a253fadff418d5f202dbe3e07c00853497",
+      "gd_core_items/Item.gd::canStartNewRecipe": "32ca4e31a98b5369d57c1b42d0663cd53db0b5ad8c9a4856ee7f36f0697a215d",
+      "gd_core/CoreItem.gd::isBaseItem": "85502245a6d610b9b92c55e2ba6080902676babd920b92aad2bcfbe72c9faed0",
+      "gd_core/CoreItem.gd::isAvailableForCrafting": "0ac041d15c6ef0bac66547f7c4fa7872f8ca26475d9c4556370670e2afa8f91d",
+      "gd_core/CoreItem.gd::cacheAffectedItemsForCombat": "bef16772cd15f1601e3fea67673089a96a29e5697016e71ef0e9ea9f7eb72c3d",
+      "gd_core/CoreItem.gd::prepare": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd",
+      "gd_core/CoreItem.gd::getItemsInAffectedCells_cached": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a",
+      "gd_core/CoreItem.gd::getAffectedCellsInInventory_cached": "7695467e6b7e592de4baa05228fae8992d389992ebb0a69f744ea3b75f495053",
+      "gd_core/CoreItem.gd::getAffectedItems": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0",
+      "gd_core/CoreItem.gd::getAffectedGoldValue": "b5d8aa858ffb9480928ef18aabf52fc2446ee41b0f94db8f73ed8f67ffdece41",
+      "gd_core/CoreGrid.gd::getItemsInCells": "69f5a85dc617719154e9e4fa5f321d6998d9430b7e5f1dd4d144e851c4f38752"
+    },
+    "field_ast_sha256": "33e679f5d6c074b69254dede0d1f0e85954c14c63cf7301e1106d63c5d9ca504",
+    "bonded_field_ast_sha256": "b0c512f3ccf79971232e6e94debe8fe8c2e21c7625bce5ccf673aa9dedaa54e5",
+    "publish_binding": {
+      "args": [
+        "item_array"
+      ],
+      "result": "void",
+      "cpp": "h.rule_recomb_publish_primary({self}, {arg0})",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "contract_bindings": {
+      "entry_points": {
+        "cacheAffectedItemsForCombat": {
+          "args": [],
+          "result": "void"
+        }
+      },
+      "calls": {
+        "item::canStartNewRecipe": {
+          "args": [],
+          "result": "bool",
+          "cpp": "h.rule_item_can_start_new_recipe({recv})",
+          "phase": "after_setup",
+          "ready_effect": "readonly_no_dispatch",
+          "emits_signals": []
+        },
+        "gd_core/CoreItem.gd::getItemsInAffectedCells_cached": {
+          "args": [],
+          "result": "item_array",
+          "cpp": "h.rule_items_in_affected_cells_cached({self})",
+          "phase": "after_setup",
+          "ready_effect": "readonly_no_dispatch",
+          "emits_signals": []
+        },
+        "gd_core/CoreItem.gd::cacheAffectedItemsForCombat": {
+          "args": [],
+          "cpp": "h.rule_cache_affected_items_for_combat({self})",
+          "result": "void",
+          "emits_signals": []
+        }
+      },
+      "attributes": {
+        "item::bondedBaseItem": {
+          "type": "item",
+          "cpp": "h.rule_item_bonded_base_ref({recv})",
+          "readonly": true,
+          "phase": "after_setup",
+          "ready_effect": "readonly_no_dispatch",
+          "emits_signals": []
+        }
+      }
+    },
+    "cache_base_cpp_sha256": "26a6d264ad59a67a60e20fc48d14a3522d7e784fbdd3946f4c2b9cd722723dc2",
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/recombobulator_atoms.inc",
+        "sha256": "7eed6fae7b380fa32c7ec37788906038442882ce1f83617bc10bc3acfe13539e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp",
+        "sha256": "7a0a34ca33ad2678f3e145f7ed27e88c579ebf96e33c1b031e0441bff24bbb28"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp",
+        "sha256": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_arrays.hpp",
+        "sha256": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/abi.hpp",
+        "sha256": "17fb9186e849add3f00b8ac17c7dc93d4c96bdbf5522a130d498dca98df2505e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp",
+        "sha256": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1"
+      }
+    ],
+    "proof": "Core recipe predicates are actual unoverridden false methods;the inherited Item bond field is SourceNull with no Source write/reflection key or sealed CABI input. The real override remains super then fresh cached-cell raw query then Primary publication,without canAffect filtering. Other colors retain their individual base headers;replacement never mutates old aliases. Repeated prepare publishes four new base arrays then one new raw Primary array. getAffectedGoldValue remains an independent fresh query with canAffect filtering. Runtime base_prepare MUST dispatch the actual cache entry before RNG reset/gems/onPrepare;pure generation is not runtime acceptance."
+  }
+}

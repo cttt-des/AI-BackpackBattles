@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "scope": "Typed Item is five exact Source classes,not a subtype/Origin method bridge",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_includes": [
+    "../generator/source_item_classes.hpp"
+  ],
+  "cpp_member_includes": [
+    "../generator/source_item_class_atoms.inc"
+  ],
+  "source_item_classes": {
+    "enabled": true,
+    "scope": "registered_item_is_five_source_classes",
+    "classes": {
+      "ChessPiece": "gd_core_items/Exclusive/Chess/ChessPiece.gd",
+      "Card": "gd_core_items/Card.gd",
+      "DragonEgg": "gd_core_items/DragonEgg.gd",
+      "Dagger": "gd_core_items/Dagger.gd",
+      "Goobert": "gd_core_items/Goobert.gd"
+    },
+    "header": {
+      "path": "native_sim_cpp/static_v1/generator/source_item_classes.hpp",
+      "sha256": "27b4b20f8dab19d41130ebe05a1a2ee98353aedfa71910fa78d0074e12b49a69"
+    },
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "mask_sha256": "73036a63efc6b199f92f2703809c9eb6e03d1712667bf68d5b5bccd43a05b64b",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "class_ast_sha256": {
+      "ChessPiece": "7f776559fdcd4df159f70567d0199a8d2d5680870f73e0bdaf23a94fd4c55db0",
+      "Card": "5850c131b26b89111d0a6ffeb853f5e7ee0dfe9e8e176a80e951fa76726139fc",
+      "DragonEgg": "3185680eff9369c61ab7c918c2cf4d1abc79c72d7559dc25dd0b7ba7571b8bc1",
+      "Dagger": "17280a2115f1dc8486141a61772ce63007be5dc8a045750cf9adf8a04ab4610c",
+      "Goobert": "7cc80aec5e867c29f89c0cf48fe6509b9fb2e9ada97e29ca5f7a3e7a64996044"
+    },
+    "class_source_sha256": {
+      "ChessPiece": "d421aab50bdafb1a9a8425a4ef3684837a6858738471877d6c054aeebe8306c5",
+      "Card": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "DragonEgg": "6529edf3d33028661bda869b30ea48ca4150c3f796cc01b989f0a4260f84ba88",
+      "Dagger": "fa56307cc45d9fe413a86753710c50817647f66b09c24ca3bbf8a14614142fa4",
+      "Goobert": "e8d5daac7947a88954a8f9369beb29c81de37ca0016e5f8da6754474514704d1"
+    },
+    "cpp_sha256": {
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_08.cpp": "bfbd1a4917aa381b4b2beb973b837873e9a8d7d0397e0d88b16748d4de6986b1",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7",
+      "native_sim_cpp/versions/1.1.10/gd_rt.hpp": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "native_sim_cpp/versions/1.1.10/gd_rt.cpp": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15",
+      "native_sim_cpp/versions/1.1.10/native_resolved_dispatch.hpp": "db355016294525f370993ec1c76ed8dfce6955e66f244808c5c94a707c3729bb"
+    }
+  },
+  "generator": {
+    "source": "native_sim_cpp/static_v1/generator/typed_pass.py::source_item_classes_header",
+    "method": "runtime registration insertion order->Source script lineage->independent frozen CPP meta parent agreement->u8 mask",
+    "registered_kind_count": 519,
+    "source_item_class_data_verified": 519,
+    "rule_bodies_codegen_scanned": 0,
+    "frozen_fast_type_masks_verified": 519,
+    "sha256": "83f87f925973bd0c7d8ddefd7e5e12a6fa731e5c2da2380bdf6b010890349842"
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/source_item_class_atoms.inc",
+    "sha256": "470194c86e7cb9182406ad04eabf30f8290484d9c4eb9fb21d84a19d83dfcbc5"
+  },
+  "positive_kind_ids": {
+    "ChessPiece": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507
+    ],
+    "Card": [
+      0,
+      125,
+      227,
+      239,
+      373,
+      461,
+      462,
+      508
+    ],
+    "DragonEgg": [
+      3,
+      152,
+      378,
+      381
+    ],
+    "Dagger": [
+      50,
+      117,
+      120,
+      121,
+      288,
+      326,
+      416
+    ],
+    "Goobert": [
+      47,
+      66,
+      79,
+      86,
+      89,
+      115,
+      206,
+      207,
+      245,
+      256,
+      328,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      438,
+      476
+    ]
+  },
+  "source_semantics": {
+    "identity": "Frozen gd_rt.cpp1376/native_inline_dispatch.hpp369 use actual subclass metadata parent chains;no types/tags/name heuristic. Internal item_id is the registry wire index,not descriptor.itemIndex.",
+    "class_resolution": "Only five specified class_name declarations. Require exact Source/class AST,global by_name and lexical-tree resolution;actual frozen IsExpr references choose gd_core_items metadata including Card. Reject current/future locals/params,fields,consts,inner and named/anonymous enum shadows across lexical/base/outer/actual-leaf scopes.",
+    "null": "Typed Item Null returns Boolfalse. Character/Origin/scalar/container values do not enter Item branch. Existing Origin is Item path and its narrowing proof remain unchanged.",
+    "phase": "Object metadata exists during constructors. Root internal item_id is assigned before generated own init_fields;predicate reads no descriptor/ready cache.",
+    "effects": "No FP/RNG/Bus/logging. Fixed typed Item objects exclude generic native timer observer/watch/reflection APIs.",
+    "cold_domain": "Wholefight entrance validates all kind and EntityId producers;no runtime strings,metadata walk,kind-range scan or foreign-handle guard per predicate."
+  },
+  "merge_obligations": [
+    "Merge explicit source_item_classes policy plus global/member includes. Runtime consumes template<source_item_classes::Class> rule_source_item_is(EntityId).",
+    "No subtype method API/general Origin narrowing,other Source classes or builtin is tags are opened.",
+    "Rebuild header with T.source_item_classes_header(program);never hand-edit519 mask rows or only update hash.",
+    "No wholekind/corpus/Native acceptance follows."
+  ],
+  "validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "rule_codegen_full_scan": false,
+    "registered_source_cpp_lineages_compared": 519,
+    "status": "pure_checks_passed",
+    "registered_fast_cpp_masks_compared": 519,
+    "python_tests": 6,
+    "python_tests_seconds": 17.589,
+    "actual_method_probes": [
+      {
+        "leaf": "gd_core_items/Exclusive/DragonNest.gd",
+        "method": "canAffect",
+        "status": "local_method_passed"
+      },
+      {
+        "leaf": "gd_core_items/Exclusive/KnifetoMeetYou.gd",
+        "method": "canAffect",
+        "status": "local_method_passed"
+      },
+      {
+        "leaf": "gd_core_items/Exclusive/SlimeTime.gd",
+        "method": "canAffect_global",
+        "status": "local_method_passed"
+      },
+      {
+        "leaf": "gd_core_items/DeckofCards.gd",
+        "method": "onItemAdded",
+        "status": "still_blocked",
+        "reason": "$.body[0].body[0].expr:unbound static call:item::notifyChainPosition"
+      },
+      {
+        "leaf": "gd_core_items/Exclusive/ChessBoard.gd",
+        "method": "onItemAdded",
+        "status": "still_blocked",
+        "reason": "$.body[1].branches[0].body[0].expr:unbound static call:item::setBoard"
+      }
+    ],
+    "Native_class_admissions": 0,
+    "regression_tests": {
+      "origin_and_i64_choice": 14,
+      "seconds": 2.361,
+      "passed": true
+    }
+  }
+}

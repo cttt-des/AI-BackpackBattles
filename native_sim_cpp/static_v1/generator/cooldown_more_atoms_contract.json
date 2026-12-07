@@ -1,0 +1,1434 @@
+{
+  "schema_version": 1,
+  "scope": "One family:seven shared CoreItem cooldown methods;existing frame/trigger/adjust/visual/snapshot mechanisms reused",
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "cpp_member_includes": [
+    "../generator/cooldown_more_atoms.inc"
+  ],
+  "calls": {
+    "gd_core/CoreItem.gd::setBaseCooldown": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_cooldown_more_set_base({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "getCooldown",
+          "character"
+        ],
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_cooldown_more_set_base({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "getCooldown",
+          "character"
+        ],
+        "emits_signals": []
+      }
+    ],
+    "item::setBaseCooldown": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_external_cooldown_more_set_base({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "getCooldown",
+          "character"
+        ],
+        "emits_signals": []
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_external_cooldown_more_set_base({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "getCooldown",
+          "character"
+        ],
+        "emits_signals": []
+      }
+    ],
+    "gd_core/CoreItem.gd::updateBaseCooldown": {
+      "args": [],
+      "cpp": "h.rule_cooldown_more_update_base({self})",
+      "result": "void",
+      "phase": "after_setup",
+      "dispatches": [
+        "getCooldown",
+        "character"
+      ],
+      "emits_signals": []
+    },
+    "item::updateBaseCooldown": {
+      "args": [],
+      "cpp": "h.rule_external_cooldown_more_update_base({recv})",
+      "result": "void",
+      "phase": "after_setup",
+      "dispatches": [
+        "getCooldown",
+        "character"
+      ],
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::resetBaseCooldown": {
+      "args": [],
+      "cpp": "h.rule_cooldown_more_reset_base({self})",
+      "result": "void",
+      "phase": "after_setup",
+      "dispatches": [
+        "getCooldown",
+        "character"
+      ],
+      "emits_signals": []
+    },
+    "item::resetBaseCooldown": {
+      "args": [],
+      "cpp": "h.rule_external_cooldown_more_reset_base({recv})",
+      "result": "void",
+      "phase": "after_setup",
+      "dispatches": [
+        "getCooldown",
+        "character"
+      ],
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::advanceCooldownSeconds": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_cooldown_more_advance<false>({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_cooldown_more_advance<false>({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      }
+    ],
+    "item::advanceCooldownSeconds": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_external_cooldown_more_advance<false>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_external_cooldown_more_advance<false>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::advanceCooldownPercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_cooldown_more_advance<true>({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_cooldown_more_advance<true>({self}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      }
+    ],
+    "item::advanceCooldownPercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_external_cooldown_more_advance<true>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_external_cooldown_more_advance<true>({recv}, {arg0})",
+        "result": "void",
+        "phase": "after_setup",
+        "dispatches": [
+          "trigger",
+          "character"
+        ]
+      }
+    ],
+    "gd_core/CoreItem.gd::activateCooldown": {
+      "args": [],
+      "cpp": "h.rule_cooldown_more_activate({self})",
+      "result": "void",
+      "phase": "after_setup",
+      "dispatches": [],
+      "emits_signals": []
+    },
+    "item::activateCooldown": {
+      "args": [],
+      "cpp": "h.rule_external_cooldown_more_activate({recv})",
+      "result": "void",
+      "phase": "after_setup",
+      "dispatches": [],
+      "emits_signals": []
+    },
+    "gd_core/CoreItem.gd::getBaseCooldown": {
+      "args": [],
+      "cpp": "h.rule_cooldown_more_get_base({self})",
+      "result": "f64",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": [],
+      "requires_nonnull_numeric_result": true
+    },
+    "item::getBaseCooldown": {
+      "args": [],
+      "cpp": "h.rule_external_cooldown_more_get_base({recv})",
+      "result": "f64",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": [],
+      "requires_nonnull_numeric_result": true
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::setBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a477b5cc9aed030fabad662aa9fe942dd965e59021149ade05e115539f15ba93",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setBaseCooldown",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "newBaseCd",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1749,
+        "last_line": 1755,
+        "body_sha256": "f9ffacf695f89dd8be3820ba6046e493dba5c5e483dffceba173efc94878ed79"
+      }
+    },
+    "item::setBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a477b5cc9aed030fabad662aa9fe942dd965e59021149ade05e115539f15ba93",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setBaseCooldown",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "newBaseCd",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1749,
+        "last_line": 1755,
+        "body_sha256": "f9ffacf695f89dd8be3820ba6046e493dba5c5e483dffceba173efc94878ed79"
+      }
+    },
+    "gd_core/CoreItem.gd::updateBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "updateBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "de8136b8f4ec42e4d45bc130ff59ee243bdfbc3647dbfababb556f456258b066",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "updateBaseCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1761,
+        "last_line": 1769,
+        "body_sha256": "ddeff908bb474c0ad983a2d9bd0acb924cbfe0e94715b8e5df88bf38ae09e7db"
+      }
+    },
+    "item::updateBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "updateBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "de8136b8f4ec42e4d45bc130ff59ee243bdfbc3647dbfababb556f456258b066",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "updateBaseCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1761,
+        "last_line": 1769,
+        "body_sha256": "ddeff908bb474c0ad983a2d9bd0acb924cbfe0e94715b8e5df88bf38ae09e7db"
+      }
+    },
+    "gd_core/CoreItem.gd::resetBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "resetBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bedcfcb7d2efb43082e848a567b5dbfa8bbdb92bc05413d6c999e06672b423a3",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "resetBaseCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1756,
+        "last_line": 1760,
+        "body_sha256": "c7c89cba18ed1e566d1347252dd2d71947b5dea0dd4f05e54a11a38406fea3d3"
+      }
+    },
+    "item::resetBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "resetBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bedcfcb7d2efb43082e848a567b5dbfa8bbdb92bc05413d6c999e06672b423a3",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "resetBaseCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1756,
+        "last_line": 1760,
+        "body_sha256": "c7c89cba18ed1e566d1347252dd2d71947b5dea0dd4f05e54a11a38406fea3d3"
+      }
+    },
+    "gd_core/CoreItem.gd::advanceCooldownSeconds": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownSeconds",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2a4fa62a4f009a2706913bb98b0c0d0ae201b91b8ce6ba31aa245b82ef0d300a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "advanceCooldownSeconds",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2323,
+        "last_line": 2339,
+        "body_sha256": "9508f8ccb5eeda9e9739ee416a338c883b848d8e2af0bb54996b48f9a78cb408"
+      }
+    },
+    "item::advanceCooldownSeconds": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownSeconds",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2a4fa62a4f009a2706913bb98b0c0d0ae201b91b8ce6ba31aa245b82ef0d300a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "advanceCooldownSeconds",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2323,
+        "last_line": 2339,
+        "body_sha256": "9508f8ccb5eeda9e9739ee416a338c883b848d8e2af0bb54996b48f9a78cb408"
+      }
+    },
+    "gd_core/CoreItem.gd::advanceCooldownPercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownPercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "54681a9a861f67c4c3ccad6d2bf8148d1e51e177fefb8fb17ca0ba5f1c492346",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "advanceCooldownPercent",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2305,
+        "last_line": 2322,
+        "body_sha256": "2d7edddf15634548633f5ceeae02a0baedc91a1ed28b104c981704c27fc99e14"
+      }
+    },
+    "item::advanceCooldownPercent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "advanceCooldownPercent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "54681a9a861f67c4c3ccad6d2bf8148d1e51e177fefb8fb17ca0ba5f1c492346",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "advanceCooldownPercent",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "amount",
+            "type_ann": null,
+            "default": null
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2305,
+        "last_line": 2322,
+        "body_sha256": "2d7edddf15634548633f5ceeae02a0baedc91a1ed28b104c981704c27fc99e14"
+      }
+    },
+    "gd_core/CoreItem.gd::activateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c0e10d9b6d329271adfccba058baf49156f83c509643b2aae69bacbee92f9114",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "activateCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1664,
+        "last_line": 1668,
+        "body_sha256": "bbe425332ff110fc1cfde6cdc30e0c22de818977fc1d81ad0417a6874edb0d77"
+      }
+    },
+    "item::activateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c0e10d9b6d329271adfccba058baf49156f83c509643b2aae69bacbee92f9114",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "activateCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1664,
+        "last_line": 1668,
+        "body_sha256": "bbe425332ff110fc1cfde6cdc30e0c22de818977fc1d81ad0417a6874edb0d77"
+      }
+    },
+    "gd_core/CoreItem.gd::getBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d369900042fb96e0d9a83ec9272426ff3d75707cc53f74830ac06b1e30ab983b",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getBaseCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1674,
+        "last_line": 1678,
+        "body_sha256": "eec38dfb2c9d017f61d7c97f1cc3833897ea7230839bca6fed2f41a852723703"
+      }
+    },
+    "item::getBaseCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d369900042fb96e0d9a83ec9272426ff3d75707cc53f74830ac06b1e30ab983b",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getBaseCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1674,
+        "last_line": 1678,
+        "body_sha256": "eec38dfb2c9d017f61d7c97f1cc3833897ea7230839bca6fed2f41a852723703"
+      }
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreItem.gd::adjustCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "adjustCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "14b8a18dd0d86e84443fda5f287430c7ad806a1e8c485a8fe1514674e4f3ae8e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "adjustCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1737,
+        "last_line": 1748,
+        "body_sha256": "cf5f6f3deb334dd3d55ec90521ab2aba55396bbbe5669b0db0c305369f3196ae"
+      }
+    },
+    "gd_core/CoreItem.gd::getCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "9c04a1165fbb191837834d642441da1ec0014ae214e89f3167e9e2464f07de3a",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getCooldown",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1691,
+        "last_line": 1699,
+        "body_sha256": "4730b8723a46bb60f98fd008eac667b05a8fcd7940eca574045adf13006e4733"
+      }
+    },
+    "gd_core/CoreItem.gd::getSpeed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getSpeed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8d7a28b0b9b78268bd366e832d07ebe9c3bebf5ff26998ec742ea4f4e3809ca1",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getSpeed",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1604,
+        "last_line": 1626,
+        "body_sha256": "561d74fbd8925a916d91ed571695ad31a1ba86b5dd786fcb0ca314bb26944f9c"
+      }
+    },
+    "gd_core/CoreItem.gd::hasCharacter": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasCharacter",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "7f3b1d4934ad6a456db751de15979779095011123c409f553997067187842f41",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "hasCharacter",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1493,
+        "last_line": 1497,
+        "body_sha256": "1fca41dcb8832c04e94ae9abdca165273d886a94caca59103e5a457f4789f4d3"
+      }
+    },
+    "gd_core/CoreItem.gd::getStackSpeedMods": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getStackSpeedMods",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f6902e39e32aff549b7c60a1a70b349f7cc4d8053e6fa2c666c2a972c1f6b2f6",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getStackSpeedMods",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1632,
+        "last_line": 1637,
+        "body_sha256": "533b37ebfa11a3be1138a8017c4dfeb84be5b37d2f624f34e4457d74cdff8814"
+      }
+    },
+    "gd_core/CoreItem.gd::speed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "speed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f9862b5db12fbc7cce9915862853febc365bb89d8ca5d1f8db70e08adeabf00e",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "speed",
+        "is_static": false,
+        "params": [],
+        "ret_type": "float"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1627,
+        "last_line": 1631,
+        "body_sha256": "f256a345aff311f973428b5938479be777784e8e0009eb58170e65c70400b71a"
+      }
+    },
+    "gd_core/CoreItem.gd::isCooldownActive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "isCooldownActive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "1a05bf873aa71fe7b872b0be3c113f4ffee41acee4b384c86c573044cd22130c",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "isCooldownActive",
+        "is_static": false,
+        "params": [],
+        "ret_type": "bool"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1643,
+        "last_line": 1647,
+        "body_sha256": "445c6b693e1fefc46f79a0b031c49173cd5f7021d3618b817cb749f0a8d30850"
+      }
+    },
+    "gd_core/CoreItem.gd::setCooldownActive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setCooldownActive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "6aa91fc06da557034bd87c489803091c4d89855979d6db962ea53c96092d1b63",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "setCooldownActive",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "active",
+            "type_ann": "bool",
+            "default": null
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 1648,
+        "last_line": 1663,
+        "body_sha256": "7907849720cad6db7ce439bab025ef2b8dcd6d7527a7a392c6804b1e9da2eeb0"
+      }
+    },
+    "gd_core/CoreItem.gd::trigger": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "trigger",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ce1026a63373684d1ddaf1d2b97a8a676a7310fdddfb04af865ca6c7d0bfda02",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "trigger",
+        "is_static": false,
+        "params": [],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 2268,
+        "last_line": 2284,
+        "body_sha256": "522d85b75e02913bffb50e9dcd12bb07b73bdcaa61c24f275878945e80790469"
+      }
+    },
+    "gd_core/CoreItem.gd::getNextFreeLabelPosition": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getNextFreeLabelPosition",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "34a1764f90bbd02162b833027efcb85f81c57cdc174e79923f8c617b928eee20",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "getNextFreeLabelPosition",
+        "is_static": false,
+        "params": [],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "first_line": 4771,
+        "last_line": 4799,
+        "body_sha256": "b43808d05c078a4d83a96ea48838381766066c9f5b68a941a24f1e2bd5f7ac65"
+      }
+    },
+    "gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotItemTooltipStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "statType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": null
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "first_line": 1365,
+        "last_line": 1403,
+        "body_sha256": "f672e2d0c386431d2704f25745c1bb75bf88d035d9eb8b3135770f895393c5ec"
+      }
+    },
+    "gd_core/CoreHooks.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154",
+      "signature": {
+        "node": "FuncDecl",
+        "name": "snapshotItemTooltipStat",
+        "is_static": false,
+        "params": [
+          {
+            "node": "ParamDecl",
+            "name": "item",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "statType",
+            "type_ann": null,
+            "default": null
+          },
+          {
+            "node": "ParamDecl",
+            "name": "playerId",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "withNextEvent",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "bool",
+              "val": false
+            }
+          },
+          {
+            "node": "ParamDecl",
+            "name": "event",
+            "type_ann": null,
+            "default": {
+              "node": "LitExpr",
+              "kind": "null",
+              "val": null
+            }
+          }
+        ],
+        "ret_type": "void"
+      },
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        }
+      ],
+      "cpp_method_range": {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+        "first_line": 710,
+        "last_line": 718,
+        "body_sha256": "a9c280edada202bba1623d8759ca313947beb0ea01b4f16ceb6a068817967e65"
+      }
+    }
+  },
+  "host_implementation": {
+    "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc",
+    "sha256": "1ece097c3d82498114564d21165d4117070dd04e214c8354260df2ff1d5cafd7",
+    "requires": [
+      "activate_cooldown/set_cooldown_active existing native epoch bridge",
+      "rule_adjust_cooldown using live getCooldown entry then original owner/below-master Core RNG",
+      "trigger actual generated leaf table",
+      "get_speed for placed objects only;thin selector retains no-character Source Float1/override3",
+      "visuals.item_label and retain_visual_rng existing policy",
+      "rule_log_snapshot_tooltip(CombatLogRef,item,stat,true),including default virtual character lookup",
+      "good() sticky failure propagation,not normal-path cooldown limit"
+    ]
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620",
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreItem.gd": {
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d",
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "adapted": true
+      },
+      "gd_core/CoreCombatLog.gd": {
+        "repository_sha256": "dcd7b3bfecc64d6bb4b65bf3a35bb3fb11a1babdabc9f7de12552ecad000a8be",
+        "effective_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+        "adapted": true
+      },
+      "gd_core/CoreHooks.gd": {
+        "repository_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+        "effective_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+        "adapted": false
+      },
+      "gd_core_items/Greatsword.gd": {
+        "repository_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+        "effective_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/BustedBlade.gd": {
+        "repository_sha256": "3adb85430d69ac87e07bdccf8115158b302974acda5dc0fc82929ae4229fb129",
+        "effective_sha256": "3adb85430d69ac87e07bdccf8115158b302974acda5dc0fc82929ae4229fb129",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/StoneGolem.gd": {
+        "repository_sha256": "012a2a606d2101276f3489d79b1d05ba845b293c9b92643fc0db88e2768befcb",
+        "effective_sha256": "012a2a606d2101276f3489d79b1d05ba845b293c9b92643fc0db88e2768befcb",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/Robodog.gd": {
+        "repository_sha256": "ffb1b97a12decb6149fac2b5b2d2bac15bd96a5e29edb5a018dadc57fac05859",
+        "effective_sha256": "ffb1b97a12decb6149fac2b5b2d2bac15bd96a5e29edb5a018dadc57fac05859",
+        "adapted": false
+      },
+      "gd_core_items/Exclusive/ElephantRune.gd": {
+        "repository_sha256": "223c6d91c2cfd5ceec0acb213d9e1a22481c9b59aae81b084d7705b03c7efc82",
+        "effective_sha256": "223c6d91c2cfd5ceec0acb213d9e1a22481c9b59aae81b084d7705b03c7efc82",
+        "adapted": false
+      }
+    }
+  },
+  "source_semantics": {
+    "setBaseCooldown": "Source argument is unannotated;assignment to Float baseCooldownOverride coerces at this exact point before updateBaseCooldown. I64/F64 only opened;no arbitrary Null/Bool input claimed.",
+    "updateBaseCooldown": "Read old Float triggerTime/iterationCooldown with no zero guard;then adjustCooldown(getCooldown before one Core range draw;owner3+below_master .975..1.05,otherwise .95..1.05);store Float iteration;old ratio*new iteration;then snapshots9 and4. Volatile ratio retains independent FP evaluation before RNG. Never substitute descriptor.cd,newbase denominator,or ratio1.",
+    "resetBaseCooldown": "Read exact installed own descriptor.cd F64 then existing set/update sequence,not a raw base field reset. after_setup only;pre-setup descriptor Null unsupported.",
+    "activateCooldown": "Delegate existing activate_cooldown\u2192set_cooldown_active bridge,retaining intra-pass membership epoch. No direct bool write bypass.",
+    "advancePercent": "After active short-circuit evaluate amount/Float100 then *iterationCooldown then triggerTime subtraction. Materialize intermediates to prevent FMA/reassociation.",
+    "advanceSeconds": "After active short-circuit call actual source-equivalent getSpeed before amount*speed and subtraction. getSpeed override3 truth precedes hasCharacter;unplaced actual objects return Float1,placed objects reuse existing frame implementation. All CABI setup objects have nonnull character_.",
+    "advanceLoop": "while triggerTime<=0,invoke real trigger table;after synchronous callback inspect active again and immediately return if false. Never cache triggerTime/active across callback,replace trigger with Core,cap iterations,clamp amount/progress or check fightEnded as a new business guard. Sticky Runtime failure abort is operational only.",
+    "tail": "Only if loop completes and still active:existing next_item_label_position exactly2Core draws with live timestamp slot update,then snapshot9. Early inactive/trigger-deactivated return consumes neither label draws nor snapshot.",
+    "snapshot": "Use existing service helper,not empty snapshot_cooldown,so default-player virtual character evaluation remains at both original sites;remaining Int/identity locals and installed NativeHook have no FP/RNG effects.",
+    "returns_parent": "Original six mutating methods return implicitNull/void;getBaseCooldown returns the live F64 slot. No family method accepts a parent or extra argument.",
+    "null_receiver": "Only external typed Item Null is a void no-op after AST operand evaluation;no field lookup,coercion,RNG or callback. Unknown OriginRef cannot masquerade as Item.",
+    "getBaseCooldown": "Read LIVE base_cooldown_override F64 only,with no arithmetic/getter dispatch/RNG or descriptor/display fallback. Source CoreItem394 and CPP1674 return the same Float instance VarDecl;BustedBlade assignment to itself must not be interpreted as reset to descriptor.cd. after_setup initialization and mutable Float writes remain original lifecycle.",
+    "getBaseCooldown_Null": "Core lexical self is an admitted item. External typed Item no_entity represents source Null result:reject via existing sticky unsupported domain;returned Float0 is failure-only,not a successful fallback."
+  },
+  "override_audit": {
+    "definitions": [
+      {
+        "source": "gd_core/Card.gd",
+        "line": 103,
+        "declaration": "func trigger():"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 343,
+        "declaration": "func getSpeed() -> float:"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 384,
+        "declaration": "func isCooldownActive() -> bool:"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 399,
+        "declaration": "func activateCooldown() -> void :"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 419,
+        "declaration": "func getCooldown() -> float:"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 452,
+        "declaration": "func adjustCooldown():"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 467,
+        "declaration": "func setBaseCooldown(newBaseCd):"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 472,
+        "declaration": "func resetBaseCooldown():"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 476,
+        "declaration": "func updateBaseCooldown():"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 890,
+        "declaration": "func trigger():"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 937,
+        "declaration": "func advanceCooldownPercent(amount):"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 953,
+        "declaration": "func advanceCooldownSeconds(amount):"
+      },
+      {
+        "source": "gd_core_items/Card.gd",
+        "line": 103,
+        "declaration": "func trigger():"
+      },
+      {
+        "source": "gd_core_items/Exclusive/HogusBogus.gd",
+        "line": 10,
+        "declaration": "func trigger():"
+      },
+      {
+        "source": "gd_core_items/Exclusive/Laboratory.gd",
+        "line": 46,
+        "declaration": "func trigger():"
+      },
+      {
+        "source": "gd_core_items/Exclusive/Sloth.gd",
+        "line": 29,
+        "declaration": "func trigger():"
+      },
+      {
+        "source": "gd_core/CoreItem.gd",
+        "line": 407,
+        "declaration": "func getBaseCooldown() -> float:"
+      }
+    ],
+    "actual_trigger_overrides": [
+      "gd_core/Card.gd",
+      "gd_core_items/Card.gd",
+      "gd_core_items/Exclusive/HogusBogus.gd",
+      "gd_core_items/Exclusive/Laboratory.gd",
+      "gd_core_items/Exclusive/Sloth.gd"
+    ],
+    "scope": "663 effective Source method declarations audit;not reflection/dynamic class mutation proof",
+    "seven_shared_override_count": 0
+  },
+  "caller_evidence": [
+    {
+      "source": "gd_core_items/Greatsword.gd",
+      "method": "empowerChanged",
+      "effective_source_sha256": "82128d50ab5daa0008b098cebf4a99b201e09d5f1f2f6aa10253f256c79201ed",
+      "method_ast_sha256": "b55516376d7ba6808af21963c2d1962e5217aa8bb1ea554fb17f51c3e3fb1e9d"
+    },
+    {
+      "source": "gd_core_items/Exclusive/BustedBlade.gd",
+      "method": "onBattleRageStarted",
+      "effective_source_sha256": "3adb85430d69ac87e07bdccf8115158b302974acda5dc0fc82929ae4229fb129",
+      "method_ast_sha256": "f06effae6a4513a82b3ae7283e477d495c476b663e6c7937e825c49d0ec8f988"
+    },
+    {
+      "source": "gd_core_items/Exclusive/BustedBlade.gd",
+      "method": "onBattleRageEnded",
+      "effective_source_sha256": "3adb85430d69ac87e07bdccf8115158b302974acda5dc0fc82929ae4229fb129",
+      "method_ast_sha256": "a10e408d76a781c2660292f83c1fb37c2ab4fd95f525f5bb53d758cacafc2141"
+    },
+    {
+      "source": "gd_core_items/Exclusive/StoneGolem.gd",
+      "method": "onRegenChanged",
+      "effective_source_sha256": "012a2a606d2101276f3489d79b1d05ba845b293c9b92643fc0db88e2768befcb",
+      "method_ast_sha256": "94b9237768347d8d72358b311cc19b301354823c49f96a1252c1eb42f5ccd455"
+    },
+    {
+      "source": "gd_core_items/Exclusive/Robodog.gd",
+      "method": "onChargeReceived",
+      "effective_source_sha256": "ffb1b97a12decb6149fac2b5b2d2bac15bd96a5e29edb5a018dadc57fac05859",
+      "method_ast_sha256": "0cf0d6b47fc97d6aba654c3ca7ad985abeb0bfb3f8579223386103d413e608d5"
+    },
+    {
+      "source": "gd_core_items/Exclusive/Robodog.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "ffb1b97a12decb6149fac2b5b2d2bac15bd96a5e29edb5a018dadc57fac05859",
+      "method_ast_sha256": "8d18ba1d8cd430dbe291141b04211dde1245539fccf9efb60992ceac1a98718d"
+    }
+  ],
+  "prior_target_status": {
+    "scan_path": "output/_v1110/static_v1/wave2/artifacts/scan_origin_potions_stamina.json",
+    "scan_sha256": "f6a46d4e30b5e3864eb45bb6c210d8873723fadf93c3fc50ac07266dc0beb923",
+    "body_closed_count": 283,
+    "items": [
+      {
+        "item_id": 75,
+        "name": "Busted Blade",
+        "script": "gd_core_items/Exclusive/BustedBlade.gd",
+        "blocked": [
+          {
+            "entry": "getStaminaCost",
+            "node_path": "gd_core/CoreItem.gd::statDisplayOverrides",
+            "reason": "base/identity field requires an explicit Host storage binding"
+          },
+          {
+            "entry": "onPrepare",
+            "node_path": "gd_core/CoreItem.gd::updateBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          },
+          {
+            "entry": "prepare",
+            "node_path": "gd_core/CoreItem.gd::updateBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          }
+        ]
+      },
+      {
+        "item_id": 208,
+        "name": "Greatsword",
+        "script": "gd_core_items/Greatsword.gd",
+        "blocked": [
+          {
+            "entry": "getStaminaCost",
+            "node_path": "gd_core/CoreItem.gd::statDisplayOverrides",
+            "reason": "base/identity field requires an explicit Host storage binding"
+          },
+          {
+            "entry": "onPrepare",
+            "node_path": "gd_core/CoreItem.gd::setBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          },
+          {
+            "entry": "prepare",
+            "node_path": "gd_core/CoreItem.gd::setBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          }
+        ]
+      },
+      {
+        "item_id": 289,
+        "name": "Molten Greatsword",
+        "script": "gd_core_items/Exclusive/MoltenGreatsword.gd",
+        "blocked": [
+          {
+            "entry": "getStaminaCost",
+            "node_path": "gd_core/CoreItem.gd::statDisplayOverrides",
+            "reason": "base/identity field requires an explicit Host storage binding"
+          },
+          {
+            "entry": "onPrepare",
+            "node_path": "gd_core/CoreItem.gd::setBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          },
+          {
+            "entry": "prepare",
+            "node_path": "gd_core/CoreItem.gd::setBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          }
+        ]
+      },
+      {
+        "item_id": 375,
+        "name": "Robodog",
+        "script": "gd_core_items/Exclusive/Robodog.gd",
+        "blocked": [
+          {
+            "entry": "doCooldownEffect",
+            "node_path": "gd_core/CoreItem.gd::setBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          },
+          {
+            "entry": "onChargeReceived",
+            "node_path": "gd_core/CoreItem.gd::resetBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          },
+          {
+            "entry": "trigger",
+            "node_path": "gd_core/CoreItem.gd::setBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          }
+        ]
+      },
+      {
+        "item_id": 443,
+        "name": "Stone Golem",
+        "script": "gd_core_items/Exclusive/StoneGolem.gd",
+        "blocked": [
+          {
+            "entry": "onPrepare",
+            "node_path": "gd_core/CoreItem.gd::updateBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          },
+          {
+            "entry": "prepare",
+            "node_path": "gd_core/CoreItem.gd::updateBaseCooldown",
+            "reason": "nontrivial core method needs explicit typed Host atom"
+          }
+        ]
+      }
+    ],
+    "claim": "Removes only the named common-method obstruction. Greatsword/Busted remaining statDisplayOverrides/getStaminaCost type obstruction is separate;no new body closure asserted."
+  },
+  "merge_obligations": [
+    "The seven Core keys and item:: keys extend the family;new getBaseCooldown Core/item keys have no prior active binding. Merge exact zero-arg F64 rows;do not replace existing adjust/getCooldown/trigger/deactivate helpers or generated leaf bodies.",
+    "Keep trigger/getCooldown/character dependencies closed for every admitted nonnull actual receiver kind. Do not omit dependencies to bypass recursion or ready proof.",
+    "Current compiler forward Runtime-table dependency policy is charge-only. If legitimate trigger\u2192advance\u2192trigger reentry hits its recursion guard,keep that method blocked until a separate Source-bound dependency extension;do not add an uncertified runtime_table_dependencies row here.",
+    "Retain ready initialization proof. after_setup is not a claim that nonzero iterationCooldown exists:Source division-by-zero FP semantics remain unguarded.",
+    "All actual Item pools remain stable during admitted callbacks;runtime entity construction/grid mutation is not opened.",
+    "Source aliases are Item handles;external Null guard does not alter original argument evaluation.",
+    "Common reset writes/state pools/phase ordering/Timer pass remain unchanged.",
+    "No Native/whole-item/whole-corpus correctness or performance result follows from this fragment.",
+    "getBaseCooldown is not getBaseCooldownIndex(0) or resetBaseCooldown:getter must return live instance base override,never metadata or display override. Preserve external Null result failure domain."
+  ],
+  "explicitly_unsupported": [
+    "Bool/Num/Null nonliteral amount/newbase or missing required amount",
+    "Arbitrary descriptor mutation/reflection or pre-setup descriptor read",
+    "New trigger implementation,frame driver,DES,rewritten leaf rule or general iterator",
+    "Full-source diagnostic trace/stacktrace mode outside existing Native-mode configuration"
+  ],
+  "pure_validation": {
+    "native_calls": 0,
+    "compiled": false,
+    "whole_item_scan": false,
+    "selected_ast_sources": 8,
+    "source_binding_and_overload_checks": 96,
+    "compiler_source_binding_validation": true,
+    "getBaseCooldown_extension_checks": 9,
+    "getBaseCooldown_compiler_source_binding_validation": true,
+    "extension_native_calls": 0,
+    "extension_compiled": false,
+    "extension_whole_item_scan": false
+  },
+  "getBaseCooldown_field_evidence": {
+    "source": "gd_core/CoreItem.gd",
+    "field": "baseCooldownOverride",
+    "field_ast_sha256": "5c0d006712ce1af4203c5dc616810270ae1e86cb0a5e310f88058741f0382269",
+    "declaration": {
+      "node": "VarDecl",
+      "name": "baseCooldownOverride",
+      "type_ann": "float",
+      "init": {
+        "node": "LitExpr",
+        "kind": "float",
+        "val": 0.0
+      },
+      "is_const": false
+    },
+    "runtime_member": "battle::ItemState.base_cooldown_override",
+    "initialization": "Core Float0 init;setup/reset assigns descriptor.cd Float;setBaseCooldown and generated source field writes preserve Float assignment;getter never substitutes metadata."
+  },
+  "getBaseCooldown_call_sites": [
+    {
+      "source": "gd_core/CoreItem.gd",
+      "line": 1867,
+      "text": "var baseCd = getBaseCooldown()"
+    },
+    {
+      "source": "gd_core_items/Exclusive/BustedBlade.gd",
+      "line": 26,
+      "text": "baseCooldownOverride = getBaseCooldown()"
+    },
+    {
+      "source": "gd_core_items/Exclusive/ElephantRune.gd",
+      "line": 57,
+      "text": "stunCd = getBaseCooldown()"
+    }
+  ]
+}

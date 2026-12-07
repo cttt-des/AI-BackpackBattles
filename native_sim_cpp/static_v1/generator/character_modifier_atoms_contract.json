@@ -1,0 +1,532 @@
+{
+  "calls": {
+    "character::addFatigueDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_character_add_fatigue_damage({recv}, {arg0})",
+        "emits_signals": [
+          "fatigue_damage_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_character_add_fatigue_damage({recv}, {arg0})",
+        "emits_signals": [
+          "fatigue_damage_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_character_add_fatigue_damage({recv}, {arg0})",
+        "emits_signals": [
+          "fatigue_damage_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "character::changeBuffNullifyChances": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_change_nullify_chances<false>({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_change_nullify_chances<false>({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_change_nullify_chances<false>({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "character::changeDebuffNullifyChances": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_character_change_nullify_chances<true>({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_character_change_nullify_chances<true>({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_character_change_nullify_chances<true>({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "character::changeDebuffProtectionChance": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_character_change_debuff_protection({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_character_change_debuff_protection({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_character_change_debuff_protection({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "character::changeMaxHealthGain": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_character_change_max_health_gain({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_character_change_max_health_gain({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_character_change_max_health_gain({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "character::changePoisonCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_character_change_poison_crit({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_character_change_poison_crit({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_character_change_poison_crit({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "character::isVulnerable": {
+      "args": [],
+      "cpp": "h.rule_character_is_vulnerable({recv})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "result": "bool"
+    },
+    "character::loseHealth": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "item"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, {arg1}, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, {arg2})",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "item"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, {arg1}, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, {arg2})",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "item"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, {arg1}, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, no_event)",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "item",
+          "event"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, {arg1}, {arg2})",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_character_lose_health({recv}, {arg0}, no_entity, {arg2})",
+        "emits_signals": [
+          "character_damaged"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ]
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "native_passed": false,
+  "schema_version": 1,
+  "scope": "Existing Character scalar fields and ordered seven/three Buff loops only",
+  "source_bindings": {
+    "character::addFatigueDamage": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "addFatigueDamage",
+      "method_ast_sha256": "0a8a9625687421048cba8dcd00353a471f5fd09acbe1f3c5aa41bb89bd1b4635",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeBuffNullifyChances": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeBuffNullifyChances",
+      "method_ast_sha256": "37b714ba60fca02898330c3e62a8d92446f96513b20655ec11668b9fb16616ba",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeDebuffNullifyChances": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeDebuffNullifyChances",
+      "method_ast_sha256": "fc59a5907c0b535b003c381aef9db0fcf855533a5f3658e85ba11977b79a57a1",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeDebuffProtectionChance": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeDebuffProtectionChance",
+      "method_ast_sha256": "5f94d41e2162788769ffc310c104d47397f75d886ac5fc5831928ef6de94b3dc",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changeMaxHealthGain": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeMaxHealthGain",
+      "method_ast_sha256": "65df45a1b39fc33c47b8e0e4eb559f83f70e8243e4c44bb69155756f499332f3",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::changePoisonCritChancePercent": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "changePoisonCritChancePercent",
+      "method_ast_sha256": "ad324d8a68649d6be63cf7e7125674b9fb2015534b05d55e13c44f23e8e5b1b4",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::isVulnerable": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "isVulnerable",
+      "method_ast_sha256": "4b101ab925d124827628d38c37b6a9d126df7d8c1c4288279924baf034c6ba4f",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::loseHealth": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "loseHealth",
+      "method_ast_sha256": "d8a108ead4099529dfbe043a98198ff32d8756ee4e5db1147c726ce35bc721ae",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreBuff.gd::changeCleanseProtectionChance": {
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeCleanseProtectionChance",
+      "method_ast_sha256": "faffa6655ec3eefef5f0edff7357438f1768872cf86dabbf6da6aa150715043e",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreCharacter.gd::changeResistChance": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        }
+      ],
+      "method": "changeResistChance",
+      "method_ast_sha256": "d73e30cf28cbd9daa588de6f17d03c43ee9f40517c77101c0133fe97188204cd",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreDamageSource.gd::addCritChancePercent": {
+      "effective_source_sha256": "2c7f0258e0abeacccbe33887c3f3e06c1d3693cbb301e54b5bcb14188812f8d0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ],
+      "method": "addCritChancePercent",
+      "method_ast_sha256": "72c6dd89888ef8d6d25d62739b6b4b0eec67a7aa73314bcd123122066670ca94",
+      "source": "gd_core/CoreDamageSource.gd"
+    }
+  },
+  "source_boundary": {
+    "amount": "I64/F64/Bool original tag through add;coerce only annotated field write. No Null amount conversion or container domain.",
+    "fatigue": "Assignment precedes synchronous fatigue_damage_changed signal101;no early coalescing.",
+    "loops": "Fixed CoreConst source seven buffs101..107 and three debuffs108..110 in original order;CoreBuff field addition has no signals/RNG.",
+    "loseHealth": "Original Float current-health subtract with original amount tag;3 visual draws before optional event;factory Int-coerces negated original amount,exact Int callback payload;UI/death after synchronous emit. Only item-or-Null origin,not counter origins. Empty label hook does not introduce a Float conversion.",
+    "max_health_gain": "Snapshot hook installed empty;no clamping or alternate fields.",
+    "null_receiver": "Void no-op;fixed Bool getter rejects Null.",
+    "poison_crit": "After full Character construction,live Character poisonDamageSource Float chance;N keeps tag until original addition. No clamp/signal/RNG;Null receiver void no-op,Null amount unsupported. Deferred Native acceptance to next integrated batch."
+  }
+}

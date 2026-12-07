@@ -1,0 +1,1057 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "card_chain": {
+    "enabled": true,
+    "registered_kinds": [
+      129,
+      0,
+      125,
+      227,
+      461,
+      508,
+      218
+    ],
+    "excluded_kinds": [
+      239,
+      373,
+      462
+    ],
+    "nodes": {
+      "gd_core_items/Card.gd::updateTexture:$.body[0]": {
+        "location": {
+          "owner": "gd_core_items/Card.gd",
+          "method": "updateTexture",
+          "walk_path": "$.body[0]",
+          "path": "$.body[0]",
+          "tag": "ui_skip"
+        },
+        "ast": "29ca451664acc4b58e979f85a218f7f2e5204073ca8f1c8336b2f7b569db8485"
+      },
+      "gd_core_items/Card.gd::canAffect:$.body[0].branches[0][1][0].expr.right.left.left": {
+        "location": {
+          "owner": "gd_core_items/Card.gd",
+          "method": "canAffect",
+          "walk_path": "$.body[0].branches[0][1][0].expr.right.left.left",
+          "path": "$.body[0].branches[0].body[0].expr.right.left.left",
+          "tag": "field_chainPosition"
+        },
+        "ast": "97913be9e9c9cb01ae3b777e4012a0f04422722a5c849c5be623d7a49991f66e"
+      },
+      "gd_core_items/Card.gd::canAffect:$.body[0].branches[0][1][0].expr.right.right.left": {
+        "location": {
+          "owner": "gd_core_items/Card.gd",
+          "method": "canAffect",
+          "walk_path": "$.body[0].branches[0][1][0].expr.right.right.left",
+          "path": "$.body[0].branches[0].body[0].expr.right.right.left",
+          "tag": "field_chainPosition"
+        },
+        "ast": "97913be9e9c9cb01ae3b777e4012a0f04422722a5c849c5be623d7a49991f66e"
+      },
+      "gd_core_items/Card.gd::canAffect:$.body[0].else_body[0].expr.right.expr": {
+        "location": {
+          "owner": "gd_core_items/Card.gd",
+          "method": "canAffect",
+          "walk_path": "$.body[0].else_body[0].expr.right.expr",
+          "path": "$.body[0].else[0].expr.right.expr",
+          "tag": "field_deck"
+        },
+        "ast": "bdd27addf32694f06941fea14d7a2d1b475a35829b7affdf1eb37b81c70136c4"
+      },
+      "gd_core_items/Card.gd::trigger:$.body[3].branches[0][1][0].expr": {
+        "location": {
+          "owner": "gd_core_items/Card.gd",
+          "method": "trigger",
+          "walk_path": "$.body[3].branches[0][1][0].expr",
+          "path": "$.body[3].branches[0].body[0].expr",
+          "tag": "start"
+        },
+        "ast": "8ec6223e02d9ad55bb86b34cfc7116498bdf3332b31e0f280f6aef509461b086"
+      },
+      "gd_core_items/DeckofCards.gd::resetChain:$.body[0].body[0].expr": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "resetChain",
+          "walk_path": "$.body[0].body[0].expr",
+          "path": "$.body[0].body[0].expr",
+          "tag": "notify"
+        },
+        "ast": "1fd111e0dbab2fd3c78b48d948230526b27fda44a7db168c2b5e3565b0604801"
+      },
+      "gd_core_items/DeckofCards.gd::updateCards:$.body[2].branches[0][1][1].init": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "updateCards",
+          "walk_path": "$.body[2].branches[0][1][1].init",
+          "path": "$.body[2].branches[0].body[1].init",
+          "tag": "next"
+        },
+        "ast": "c0a13fd07f09998f3749e3708f8490c59db7252b9d0fbd0a4f3dd1a82ca384bc"
+      },
+      "gd_core_items/DeckofCards.gd::updateCards:$.body[2].branches[0][1][2]": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "updateCards",
+          "walk_path": "$.body[2].branches[0][1][2]",
+          "path": "$.body[2].branches[0].body[2]",
+          "tag": "while"
+        },
+        "ast": "9d58d54933cf8273a47a3e60103978e112d6abf070acdffc773556977a2eeb09"
+      },
+      "gd_core_items/DeckofCards.gd::updateCards:$.body[2].branches[0][1][2].body[1].val": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "updateCards",
+          "walk_path": "$.body[2].branches[0][1][2].body[1].val",
+          "path": "$.body[2].branches[0].body[2].body[1].val",
+          "tag": "next"
+        },
+        "ast": "0d330b484c0e75e0d9d5489387285c371435499382f9ecf6906f1f2a3102444f"
+      },
+      "gd_core_items/DeckofCards.gd::updateCards:$.body[4]": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "updateCards",
+          "walk_path": "$.body[4]",
+          "path": "$.body[4]",
+          "tag": "integer"
+        },
+        "ast": "fafdc6cac57a6bda4da71bc40ac3957c727006c4ac23b9a1353b5e97f26d7a91"
+      },
+      "gd_core_items/DeckofCards.gd::updateCards:$.body[4].body[0].expr": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "updateCards",
+          "walk_path": "$.body[4].body[0].expr",
+          "path": "$.body[4].body[0].expr",
+          "tag": "notify"
+        },
+        "ast": "9ea8433b06a609749a4d98a4df2aa3ff197b4f3ac4aae3a22c02d8197109c03b"
+      },
+      "gd_core_items/DeckofCards.gd::onCombatStart:$.body[1].branches[0][1][2].branches[0][1][0].expr": {
+        "location": {
+          "owner": "gd_core_items/DeckofCards.gd",
+          "method": "onCombatStart",
+          "walk_path": "$.body[1].branches[0][1][2].branches[0][1][0].expr",
+          "path": "$.body[1].branches[0].body[2].branches[0].body[0].expr",
+          "tag": "defer"
+        },
+        "ast": "80c9c6d9317b0360d20fcea23cf72397287c41679175d49d7d798a173d227543"
+      },
+      "gd_core_items/Exclusive/HeartoftheCards.gd::onPrepare:$.body[0].seq": {
+        "location": {
+          "owner": "gd_core_items/Exclusive/HeartoftheCards.gd",
+          "method": "onPrepare",
+          "walk_path": "$.body[0].seq",
+          "path": "$.body[0].seq",
+          "tag": "inventory"
+        },
+        "ast": "86470f64d958979c625bee6d587b7948738449cf9a0fce06a0232b20000ffa33"
+      },
+      "gd_core_items/Exclusive/HeartoftheCards.gd::onCardRevealed:$.body[0].init": {
+        "location": {
+          "owner": "gd_core_items/Exclusive/HeartoftheCards.gd",
+          "method": "onCardRevealed",
+          "walk_path": "$.body[0].init",
+          "path": "$.body[0].init",
+          "tag": "origin"
+        },
+        "ast": "77f46447421a878aab283253a92234feb6a19412632a8789a1835d695c72c8e8"
+      },
+      "gd_core_items/Exclusive/HeartoftheCards.gd::onCardRevealed:$.body[2].branches[0][0].left.left": {
+        "location": {
+          "owner": "gd_core_items/Exclusive/HeartoftheCards.gd",
+          "method": "onCardRevealed",
+          "walk_path": "$.body[2].branches[0][0].left.left",
+          "path": "$.body[2].branches[0].condition.left.left",
+          "tag": "field_chainPosition"
+        },
+        "ast": "52e630429dfefe9bff9935644ab0e452dc1bf855b56ef395465a94e8426f9f9a"
+      },
+      "gd_core_items/TheFool.gd::doRevealEffect:$.body[1].seq": {
+        "location": {
+          "owner": "gd_core_items/TheFool.gd",
+          "method": "doRevealEffect",
+          "walk_path": "$.body[1].seq",
+          "path": "$.body[1].seq",
+          "tag": "field_cards"
+        },
+        "ast": "89abed926d857b2696f9799de05813cb527776256ac19eab832aa42790475045"
+      }
+    },
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "all_class_AST_inventory_sha256": "7d7525a4d21722893e2f218d749ca1cc04b4a557b42cf6c8162c2b9d003db7bf",
+    "entries": {
+      "cardNotifyChainPosition": {
+        "method": "notifyChainPosition",
+        "args": [
+          "item",
+          "i64",
+          "i64"
+        ],
+        "result": "void",
+        "optional": true
+      },
+      "cardStartActivation": {
+        "method": "startActivation",
+        "args": [],
+        "result": "void",
+        "optional": true
+      },
+      "cardGetNext": {
+        "method": "getNextCard",
+        "args": [],
+        "result": "item",
+        "optional": true
+      }
+    },
+    "canonical_field_tables": {
+      "cardFieldDeck": {
+        "source_field": "gd_core_items/Card.gd::deck",
+        "result": "item",
+        "allowed_leaves": [
+          "gd_core_items/AceofSpades.gd",
+          "gd_core_items/DarkestLotus.gd",
+          "gd_core_items/HoloFireLizard.gd",
+          "gd_core_items/TheFool.gd",
+          "gd_core_items/White-EyesBlueDragon.gd"
+        ]
+      },
+      "cardFieldPosition": {
+        "source_field": "gd_core_items/Card.gd::chainPosition",
+        "result": "i64",
+        "allowed_leaves": [
+          "gd_core_items/AceofSpades.gd",
+          "gd_core_items/DarkestLotus.gd",
+          "gd_core_items/HoloFireLizard.gd",
+          "gd_core_items/TheFool.gd",
+          "gd_core_items/White-EyesBlueDragon.gd"
+        ]
+      },
+      "deckFieldCards": {
+        "source_field": "gd_core_items/DeckofCards.gd::cards",
+        "result": "item_array",
+        "allowed_leaves": [
+          "gd_core_items/DeckofCards.gd"
+        ]
+      }
+    },
+    "field_storage": "same canonical automatic mostderived ScalarStorage used by original Source;never parallel Card/Deck mirrors",
+    "commutation": [
+      "Exact8Cardregistry leaves have no startActivation/getCooldown override;all call actual Card.startActivation.",
+      "Start onlyreads faceUp/activating/baseCooldown,sets ownflags/time,readonlyempty snapshot hook;noRNG/event/stamina/hidden/enqueue.",
+      "Recalc touches stamina only;UI hookPass;hiddenreplay toucheshidden counters/CoreRNG only. Sourceclass/helper/Hostrows/CABIfreshUI closure pinned.",
+      "IndependentCardFIFO may drain at fixed endofoldflush;Card relativeFIFO/Nullskip/duplicates preserved;no terminal guard. Othercommands/newoverride/queueobserver invalidatesproof,requires unifiedfiniteFIFO."
+    ],
+    "files": {
+      "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5",
+      "native_sim_cpp/versions/1.1.10/gd_rt.cpp": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+      "native_sim_cpp/versions/1.1.10/gd_rt.hpp": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1",
+      "native_sim_cpp/versions/1.1.10/native_scalar_equal.hpp": "34f5e48c247013243786e8027c4f6cd0f6e4b1c787a7c2abcfc4d896338dd4c0",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325",
+      "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2",
+      "native_sim_cpp/static_v1/runtime/frame_runtime.hpp": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5",
+      "native_sim_cpp/static_v1/runtime/construction.hpp": "baadd95f798eeb3f4ccdfebc1115dc1e5db29cab623a8b84fa52e4cc7955cdac",
+      "native_sim_cpp/static_v1/generator/card_chain_types.hpp": "b4f83e521dfba0a9c89abca6b042c9e99d7502a77842187f638370790f510a50",
+      "native_sim_cpp/static_v1/generator/card_chain_atoms.inc": "10aba5e04c83ae862b7ae1da88badc93e0a1b9681a13d4425631eb022fc4c6cc",
+      "native_sim_cpp/static_v1/generator/typed_arrays.hpp": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218",
+      "native_sim_cpp/static_v1/generator/array_atoms.inc": "27f8ed9f925f8897091fe6e731a898a81dea7818cab6053068de212bb7e4a0ce",
+      "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc": "daa4bae463829e741d4bd1a9a8c26dee802e48524c40f83ea7b126caea7abbba",
+      "native_sim_cpp/static_v1/generator/origin_atoms.inc": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5",
+      "native_sim_cpp/static_v1/catalog/signals.py": "7ad36530c500271ca9a292b1ab1b9c1e38e9a5fdbd0c38036f3b2751c2fc88c2",
+      "backpack_native/gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+      "native_sim_cpp/static_v1/generator/source_item_classes.hpp": "27b4b20f8dab19d41130ebe05a1a2ee98353aedfa71910fa78d0074e12b49a69",
+      "native_sim_cpp/static_v1/runtime/event_runtime.hpp": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43",
+      "native_sim_cpp/static_v1/generator/origin_ref.hpp": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641",
+      "native_sim_cpp/static_v1/generator/ring_type_table.hpp": "b17ffe41a633771962bb8d34560a40bb8a6433ed01a3af27cce06094173d34d0",
+      "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0",
+      "native_sim_cpp/static_v1/generator/ring_projection_policy.py": "b694b6e18b92fa6a632f0016fc066f5c0b586d2ab1dc94a2129233b99db21133"
+    },
+    "functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Card::fn_startActivation(",
+        "sha256": "bb2d3334bb0d5827a0438e0a2702ca74de5eb000d2ad7083a1624c004e8241bc"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Card::fn_getNextCard(",
+        "sha256": "1788bc908bfdefe2f63a866fd5c092bab24d1a3d31d0b52c18a84e71b67b4947"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Card::fn_notifyChainPosition(",
+        "sha256": "d973f04509b2703180e8d5eb63f9d560ac3a462961ad4d3163132566a50ff68a"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Card::fn_updateTexture(",
+        "sha256": "b650ca9a3235cb61d535e4e5a2c3be49affc907c250d2ff6aceabb02f2b82774"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Card::fn_trigger(",
+        "sha256": "5cbc349ab50150a63134356f7ea88a89609ed79bff8c0948532009982444040d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void replay_hidden_log(",
+        "sha256": "1bbd41732f4986a75fe0fa0f3e1cf5ab3e91dafec6e07c01f64a4e031c9b3489"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void defer_hidden_log(",
+        "sha256": "728ec3311a9e923583bde11d1b137bdf7aeff943861f514cd35845a0bf36cfe6"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreContext::fn_flushDeferred(",
+        "sha256": "d2e637101e232c99e98304930b8ecf9fb065bb60ad3ac3db7457c0f4f23825ec"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "marker": "static void register_side_descriptors(",
+        "sha256": "5c58d613d77b77ddba9ccf0a25fd3b627f43f9cb8fe1a891b778c34c451d755d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void flush_deferred(",
+        "sha256": "21cfdf73ff57c5d75868503b89b4a8a561de3bac808fd74c338dd0c920ab8d93",
+        "installed_sha256": "bb82bced47087ddbb9017de451e22abda0b22b8b08e346a44ac624203f48b0f0",
+        "exact_install": "append call immediately before finalbrace",
+        "installed_body": "void flush_deferred() {\n    // In the admitted closure,stamina requests precede the frame's one hidden\n    // log request;neither callback enqueues a further deferred target. General\n    // CoreContext.defer/idle callbacks remain separate admission obligations.\n    for (auto& c : s.characters) if (c.stamina_update_queued) {\n        c.stamina_update_queued = false;\n        double limit = c.base_max_stamina;\n        for (auto id : s.sides[c.side].inventory) if (kind(id) == Kind::StaminaSack) limit += 1.0;\n        c.max_stamina = limit;\n        c.cur_stamina = limit;\n    }\n    // CoreContext.flushDeferred does not flush CoreCombat._pending_deferred.\n    // That flag is consumed at the explicit frame sites,after the idle phase.\n    if(hidden_log_pending) {hidden_log_pending=false;replay_hidden_log();}\n    rule_card_flush_starts();\n}"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "void reset(bool generated=false)",
+        "sha256": "fd18dcf94210a264ab7951563a40042bd9a6b7591e7d1b2acf557d4d82bfbde6",
+        "installed_sha256": "6105fa88560b4bb866ccbd37bb87425a8b750334115264278d3bcf1b784d224f",
+        "exact_install": "insert reset immediately afterblindingIdle reset",
+        "installed_body": "void reset(bool generated=false) {\n        valid=true;rule_error={};failed_entity=no_entity;retain_visual_rng=true;generated_backend=generated;\n        observer_hook=nullptr;\n        failure={};score={};frames={};fatigue_source={};in_timer=pending_end=false;replay_util_time=0;\n        published_fatigue_min_damage=0;\n        rule_blinding_idle_reset();\n        card_deferred_starts.reset();\n        hidden_log_pending=false;hidden_written=hidden_previous=hidden_rendered=0;hidden_next=0;hidden_rows.clear();\n        replay_host_draws={};replay_host_next=0;replay_host_invalid=false;\n        generated_sandbag_active=false; // Fresh CoreContext init_fields,not a prepare/tick reset.\n        // The old nineteen-kind bridge is a separate whole-fight regression\n        // backend. Generated fights must not initialize its unused per-item\n        // RuleState/timer arrays;the bridge likewise skips generated modifiers.\n        if(generated) {\n            rule_storage.clear();rules=nullptr;item_epochs.clear();\n            parameter_storage.reset(s.sides,s.items.size());reset_generated_rules();\n        } else {\n            rule_storage.reset(s.items.size());rules=rule_storage.data();item_epochs.reset(s.items.size());\n            parameter_storage.clear();generated_source_handles.clear();\n        }\n        event.reset(s.items.size()+2);stacks.reset();damage_storage.reset();startup_storage.reset();\n        if(!thor_effect_sources.begin_battle(generated?thor_sources::count_ready(s):0))\n            stop(Domain::damage,unsigned(damage::Error::Capacity));\n        if(generated_timers.reset(generated?s.items.size()+2:0)!=rule_timers::Status::ok)stop(Domain::capacity,4);\n        generated_item_arrays.reset();generated_int_arrays.reset();\n        generated_descriptor_collections.reset();\n        rule_ring_effects_reset();\n        const auto dynamic_status=generated_dynamic_types.reset(generated?s.items.size():0);\n        if(dynamic_status!=dynamic_types::Status::ok)stop(Domain::capacity,888+unsigned(dynamic_status));\n        // Context init_fields owns one fresh cube_advanced header,before any\n        // item ready/placement or generated field initialization. Prior refs\n        // expire here;reset visits only the Stores' old active prefixes.\n        reset_generated_dict_runtime();\n        if(!generated_bag_arrays.reset(generated?s.items.size():0))stop(Domain::capacity,238);\n        if(!generated_affected_arrays.reset(generated?s.items.size():0))stop(Domain::capacity,239);\n        reset_charge_runtime();\n        visuals.initialize(true,false,0);\n        fatigue_source.origin=no_entity;fatigue_source.types[0]=99;fatigue_source.type_count=1;\n        fatigue_source.flags=damage::Blockable;fatigue_source.accuracy=100;fatigue_source.initialized=true;\n    }"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EventId rule_activate(",
+        "sha256": "d1a5703dfb2cab53e2bc6eee2375631a9b601def665f22f6c1f4fca32529ce25"
+      }
+    ],
+    "pending": "Rootfield/table/queue hooks,existingProgram factory,normalcombined7target and sharedFP/Native. Joker/Reverse/Lovers remain unclosed.",
+    "native_passed": false
+  },
+  "entry_points": {
+    "cardNotifyChainPosition": {
+      "method": "notifyChainPosition",
+      "args": [
+        "item",
+        "i64",
+        "i64"
+      ],
+      "result": "void",
+      "optional": true
+    },
+    "cardStartActivation": {
+      "method": "startActivation",
+      "args": [],
+      "result": "void",
+      "optional": true
+    },
+    "cardGetNext": {
+      "method": "getNextCard",
+      "args": [],
+      "result": "item",
+      "optional": true
+    }
+  },
+  "source_bindings": {
+    "card_chain::gd_core_items/Card.gd::setFaceUp": {
+      "source": "gd_core_items/Card.gd",
+      "method": "setFaceUp",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "78225ff3afa6cfcae67c6220e8b296119154eb50bc70401b949e941a869a0b73"
+    },
+    "card_chain::gd_core_items/Card.gd::setFaceDown": {
+      "source": "gd_core_items/Card.gd",
+      "method": "setFaceDown",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "6c40d090f0f03470208ac80b91b77538930c263e9540a50b33ce46197e5d1096"
+    },
+    "card_chain::gd_core_items/Card.gd::updateTexture": {
+      "source": "gd_core_items/Card.gd",
+      "method": "updateTexture",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "8dff1050c60d289962f9122293454ca8a3ccf20b36c509ee323bb3cebcb6b149"
+    },
+    "card_chain::gd_core_items/Card.gd::cardSecondaryEffectActive": {
+      "source": "gd_core_items/Card.gd",
+      "method": "cardSecondaryEffectActive",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "8d82c454790039a7c604359c111a67181daeb754f19f0e0d0e21e58ffaa128ec"
+    },
+    "card_chain::gd_core_items/Card.gd::canAffect": {
+      "source": "gd_core_items/Card.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "bea0e6604d2906b34589add4429dc6840342b3231700b65ac1c53a729c9c28cd"
+    },
+    "card_chain::gd_core_items/Card.gd::prepare": {
+      "source": "gd_core_items/Card.gd",
+      "method": "prepare",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "12b502b5d729bd8b40b58ae88b866276d7b857e456017178bec92fef608f54a9"
+    },
+    "card_chain::gd_core_items/Card.gd::preCombatStart": {
+      "source": "gd_core_items/Card.gd",
+      "method": "preCombatStart",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "a46964674d48eb1d094b189085970a49feb4a6da700b73ad1fbec683c99c19a0"
+    },
+    "card_chain::gd_core_items/Card.gd::getNextCard": {
+      "source": "gd_core_items/Card.gd",
+      "method": "getNextCard",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "20c40bcaceff4d92e966749ee44512ee2cf836c88c74c0d75ff03e153d7cdacd"
+    },
+    "card_chain::gd_core_items/Card.gd::startActivation": {
+      "source": "gd_core_items/Card.gd",
+      "method": "startActivation",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "938e64aa8c20fc5b17df53bbf1866317f166deb33cd66d5b553956e86ffc7926"
+    },
+    "card_chain::gd_core_items/Card.gd::playActivationAnimation": {
+      "source": "gd_core_items/Card.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "ef2be4b7badb835b509640d1f781951bf7d2a6bf24ab96d72718e678b334d7d6"
+    },
+    "card_chain::gd_core_items/Card.gd::onStateChanged": {
+      "source": "gd_core_items/Card.gd",
+      "method": "onStateChanged",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "0c9ac0136b29f1f0a01a1c5cc2c8bccbef6c28d63ae9dd1d3f44086ea10a5574"
+    },
+    "card_chain::gd_core_items/Card.gd::doRevealEffect": {
+      "source": "gd_core_items/Card.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "1394b523b9cdc665f497fd68f3490f4afeeb75c1056ebd7471c2b9c3856574c1"
+    },
+    "card_chain::gd_core_items/Card.gd::trigger": {
+      "source": "gd_core_items/Card.gd",
+      "method": "trigger",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "dea0232fd602b08a48f807087e228ce007b1309a2d08cb9538687e41ab963638"
+    },
+    "card_chain::gd_core_items/Card.gd::combatEnd": {
+      "source": "gd_core_items/Card.gd",
+      "method": "combatEnd",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "156f84fe56d33298cd437b02f583a8231b94b02ebdf00e33517fb9b575d0f38e"
+    },
+    "card_chain::gd_core_items/Card.gd::shopEntered": {
+      "source": "gd_core_items/Card.gd",
+      "method": "shopEntered",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "df4d5f20f13d66c65b6fccb6174668832d5728a43072303f70cae48697467808"
+    },
+    "card_chain::gd_core_items/Card.gd::addToInventory": {
+      "source": "gd_core_items/Card.gd",
+      "method": "addToInventory",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "2c7e95806ffd8a80e9df92f3f04fb2dd82b218c2ddd7bc1503c41aec14a0eea4"
+    },
+    "card_chain::gd_core_items/Card.gd::onRemoveFromInventory": {
+      "source": "gd_core_items/Card.gd",
+      "method": "onRemoveFromInventory",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "c8546b6aedc5f956a1f7f67a859a5c39fccf3559237074cf521b6f54b9b996e9"
+    },
+    "card_chain::gd_core_items/Card.gd::notifyChainPosition": {
+      "source": "gd_core_items/Card.gd",
+      "method": "notifyChainPosition",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "1adeb7d0305ee6fb3750a2c4853dc0d4d6ebebc8dbb8a0400a56ea25f3e67728"
+    },
+    "card_chain::gd_core_items/Card.gd::getDescription": {
+      "source": "gd_core_items/Card.gd",
+      "method": "getDescription",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "30fe06580601d8a6130b835dc87b2117ab219b464345fdacaa383e97c3d1211b"
+    },
+    "card_chain::gd_core_items/Card.gd::getCardDescription": {
+      "source": "gd_core_items/Card.gd",
+      "method": "getCardDescription",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "1f7a3787bc62c9736791376e1865cdef34cdf0d7e8ff07c41fb2831f9f14a551"
+    },
+    "card_chain::gd_core_items/Card.gd::_readyInit": {
+      "source": "gd_core_items/Card.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "621b90a42fa67f59801963528bc1bf465753c6e13d4708c7f487786d6113a6d6",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::canAffect": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "cbc227a837a62c4e57c5ce759bc5f35717941869edbdd25cdbcbead601fd5f8f"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::onAddToInventory": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "onAddToInventory",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "1a22caf304c29a0e3bb71d85982b5b29938f879d7c8afc0bfe40f058575d87de"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::onRemoveFromInventory": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "onRemoveFromInventory",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "6969b7b3ec9f6a4aa487b35b1dd175925508f7313de834f902c28acd78eb2637"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::resetChain": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "resetChain",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "67162b7d8feac9703df44002ce59ef324f29688d13599e0f7a5a5f3e3b318500"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::countDuplicates": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "countDuplicates",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "09b883e35b8e61aa4c430cdb76e20fbd981e77c77484c333fa819ed6b85fa315"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::updateCards": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "updateCards",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "cedd7c550118c5006fe460b732f8539f5a4af204a49d5aba33851740fc27702b"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::onItemAdded": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "onItemAdded",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "8ace1590bd3a2ee48fcd07b88f21b843015ce927a63958e5f17066d7273a2b69"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::onItemRemoved": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "onItemRemoved",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "a5c00a6500743f7d031c5e57c472ebd8f44efdd553441d80218a1f4653a8a5fa"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::onPrepare": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "db675eeca2227e372c3701a30e7c0469323c680123dba9e38c7bfd5e5fa17e2a"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::onCombatStart": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "onCombatStart",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "2e3d3d24d797c1375dc5de283c5b77daeed8bb00de042aa37d50c87cda3f782d"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::notifyActivation": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "notifyActivation",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "469cfa1e7e07450341e9dff321647dd9d615ff2a1d700a86953c76fcb4e56b06"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::getGatedDescriptor": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "getGatedDescriptor",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "a01612934adaf8f60264aab8d322ab6fb9364e98833b55033ece1a41a0c93a60"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::getRelatedItemColumns": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "getRelatedItemColumns",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "1a6901e9c29dd850489cd520fbe1d59806672becabd3cc1437a312bef04e759b"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::getRelatedItemHeight": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "getRelatedItemHeight",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "0e66e929fb96f1818cb2c5a5e40687e4efc4630dc4f711da7c430881a7138808"
+    },
+    "card_chain::gd_core_items/DeckofCards.gd::_readyInit": {
+      "source": "gd_core_items/DeckofCards.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "fefa9fa1735dbb849b6fd2ddf9b95f48488ff77621232c2c25fc2e54aed33588",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "card_chain::gd_core_items/Exclusive/HeartoftheCards.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/HeartoftheCards.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "76a73fb93d2ffee5e4f6c72ec0943307d8caa4209d33d688f5046040fcb222e4",
+      "method_ast_sha256": "ebcb7ea0b1adba207747e8d65f48caf8d955b90f623d01e683a028edcd9d5d13"
+    },
+    "card_chain::gd_core_items/Exclusive/HeartoftheCards.gd::onCardRevealed": {
+      "source": "gd_core_items/Exclusive/HeartoftheCards.gd",
+      "method": "onCardRevealed",
+      "effective_source_sha256": "76a73fb93d2ffee5e4f6c72ec0943307d8caa4209d33d688f5046040fcb222e4",
+      "method_ast_sha256": "dea8ed18268e339cbb561764c5b0565755f60c7176eab01910c1047b669b3d13"
+    },
+    "card_chain::gd_core_items/Exclusive/HeartoftheCards.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/HeartoftheCards.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "76a73fb93d2ffee5e4f6c72ec0943307d8caa4209d33d688f5046040fcb222e4",
+      "method_ast_sha256": "5a29497cbe1f238f135edb4766407ff170676f7eb1ffce01a1dcdac31244132e"
+    },
+    "card_chain::gd_core_items/AceofSpades.gd::cardSecondaryEffectActive": {
+      "source": "gd_core_items/AceofSpades.gd",
+      "method": "cardSecondaryEffectActive",
+      "effective_source_sha256": "3dba7b1d508c6a50c64e688f1926a77f1443f6dcdba090e42e1572975fd352d4",
+      "method_ast_sha256": "e9ab69f8378fbd681c01b572b37e48a91df0e5d37d11c9bf2fba2b1d5fb85ae4"
+    },
+    "card_chain::gd_core_items/AceofSpades.gd::doRevealEffect": {
+      "source": "gd_core_items/AceofSpades.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "3dba7b1d508c6a50c64e688f1926a77f1443f6dcdba090e42e1572975fd352d4",
+      "method_ast_sha256": "a8bcf3512933d49ba04c99be33babc6f5f060d6f184ae72315f56ecd9190731e"
+    },
+    "card_chain::gd_core_items/AceofSpades.gd::_readyInit": {
+      "source": "gd_core_items/AceofSpades.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "3dba7b1d508c6a50c64e688f1926a77f1443f6dcdba090e42e1572975fd352d4",
+      "method_ast_sha256": "4f60a69136fc362de70969f2d76f669c92b6673ee4898d5d626fd766a54eb01e"
+    },
+    "card_chain::gd_core_items/DarkestLotus.gd::doRevealEffect": {
+      "source": "gd_core_items/DarkestLotus.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "a31ba787366541b0e176aa37b76e01bd0ce389729c398eded839769a57fa3289",
+      "method_ast_sha256": "424d9024da11045d2ce96df0d3802bfe779e08b2d065b6bbd2781c129311803d"
+    },
+    "card_chain::gd_core_items/DarkestLotus.gd::_readyInit": {
+      "source": "gd_core_items/DarkestLotus.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "a31ba787366541b0e176aa37b76e01bd0ce389729c398eded839769a57fa3289",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "card_chain::gd_core_items/HoloFireLizard.gd::doRevealEffect": {
+      "source": "gd_core_items/HoloFireLizard.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "f6bf0972c71cca2f683eedef53b5daccf48aa84ee97e75c9a644df4c3b4d6ff5",
+      "method_ast_sha256": "c2b6b66563917618dcde2b1877491f5be0da605d4f123ae58c34d6b36cde9e78"
+    },
+    "card_chain::gd_core_items/HoloFireLizard.gd::_readyInit": {
+      "source": "gd_core_items/HoloFireLizard.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "f6bf0972c71cca2f683eedef53b5daccf48aa84ee97e75c9a644df4c3b4d6ff5",
+      "method_ast_sha256": "54b408c145f61c7aa8a5fc06600682ea1fcf466155c9a486e7eeaf93bd606fd3"
+    },
+    "card_chain::gd_core_items/TheFool.gd::cardSecondaryEffectActive": {
+      "source": "gd_core_items/TheFool.gd",
+      "method": "cardSecondaryEffectActive",
+      "effective_source_sha256": "c8d533af85193f5c5fc4e95ed2db3a2af8c5a8d5881ffcff052bb5c92026d39c",
+      "method_ast_sha256": "beccd98405407ca0addc36666cf18c21f6d93d46f68cf1c29d0102043fd4a016"
+    },
+    "card_chain::gd_core_items/TheFool.gd::doRevealEffect": {
+      "source": "gd_core_items/TheFool.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "c8d533af85193f5c5fc4e95ed2db3a2af8c5a8d5881ffcff052bb5c92026d39c",
+      "method_ast_sha256": "365152cc633d92f09806d49957533f68210bb0eaa8bdde2ac4519893118b19e2"
+    },
+    "card_chain::gd_core_items/TheFool.gd::_readyInit": {
+      "source": "gd_core_items/TheFool.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c8d533af85193f5c5fc4e95ed2db3a2af8c5a8d5881ffcff052bb5c92026d39c",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "card_chain::gd_core_items/White-EyesBlueDragon.gd::doRevealEffect": {
+      "source": "gd_core_items/White-EyesBlueDragon.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "fd6f935424982590f23c2a8ec4e066e70cc2e217d3cb6deeea6bdce284dc5973",
+      "method_ast_sha256": "b73a501df9a04fc1e827dd860ecd47d1e0bd6a006de91cfeb091205ba41329cf"
+    },
+    "card_chain::gd_core_items/White-EyesBlueDragon.gd::_readyInit": {
+      "source": "gd_core_items/White-EyesBlueDragon.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "fd6f935424982590f23c2a8ec4e066e70cc2e217d3cb6deeea6bdce284dc5973",
+      "method_ast_sha256": "c77496b4d676ea98bc87ba259731ec2de293b986f5d309acfed24c8f3fe48302"
+    },
+    "card_chain::gd_core_items/Exclusive/Joker.gd::notifyChainPosition": {
+      "source": "gd_core_items/Exclusive/Joker.gd",
+      "method": "notifyChainPosition",
+      "effective_source_sha256": "a6483bda36560f251232c6f3de085c1f7f1e2ca7b20b1d219894e874f3f39dab",
+      "method_ast_sha256": "f9cc0da4f48e135b99c1b1f67f93ae3f7dc92b6c549ba5f4ff4f90dc2f9a7c4f"
+    },
+    "card_chain::gd_core_items/Exclusive/Joker.gd::doRevealEffect": {
+      "source": "gd_core_items/Exclusive/Joker.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "a6483bda36560f251232c6f3de085c1f7f1e2ca7b20b1d219894e874f3f39dab",
+      "method_ast_sha256": "cdfa0d7e6de09ad606365eb63462f037a3152f107f0dd04ee665bd9e68ef84fd"
+    },
+    "card_chain::gd_core_items/Exclusive/Joker.gd::getCardDescription": {
+      "source": "gd_core_items/Exclusive/Joker.gd",
+      "method": "getCardDescription",
+      "effective_source_sha256": "a6483bda36560f251232c6f3de085c1f7f1e2ca7b20b1d219894e874f3f39dab",
+      "method_ast_sha256": "2ded7f472fa6ccf4126f056014007694922c44cd6502138a1fe8fa9bdb2c6d26"
+    },
+    "card_chain::gd_core_items/Exclusive/Joker.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/Joker.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "a6483bda36560f251232c6f3de085c1f7f1e2ca7b20b1d219894e874f3f39dab",
+      "method_ast_sha256": "45c704f813e04858fe4acce093bcc2eb53adf7166b5570d6086da2df49b42c65"
+    },
+    "card_chain::gd_core_items/Exclusive/Reverse.gd::cardSecondaryEffectActive": {
+      "source": "gd_core_items/Exclusive/Reverse.gd",
+      "method": "cardSecondaryEffectActive",
+      "effective_source_sha256": "ba3ac9320f8a5a11ab08e91f41d85d5eda8874aaf1bc0658751bb75310dd9336",
+      "method_ast_sha256": "ae56cd4864d1541165ef97d3ecc78ec9f13dd078797197fecde2082ca472f386"
+    },
+    "card_chain::gd_core_items/Exclusive/Reverse.gd::doRevealEffect": {
+      "source": "gd_core_items/Exclusive/Reverse.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "ba3ac9320f8a5a11ab08e91f41d85d5eda8874aaf1bc0658751bb75310dd9336",
+      "method_ast_sha256": "dc8a24e35e02d44db2b1460b08039bb2067104eac2138faef6875f2efacc5f06"
+    },
+    "card_chain::gd_core_items/Exclusive/Reverse.gd::getCardDescription": {
+      "source": "gd_core_items/Exclusive/Reverse.gd",
+      "method": "getCardDescription",
+      "effective_source_sha256": "ba3ac9320f8a5a11ab08e91f41d85d5eda8874aaf1bc0658751bb75310dd9336",
+      "method_ast_sha256": "f8e91122f0379865308a5799e93509317eca8ac54007558a2402f65954a9d077"
+    },
+    "card_chain::gd_core_items/Exclusive/Reverse.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/Reverse.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "ba3ac9320f8a5a11ab08e91f41d85d5eda8874aaf1bc0658751bb75310dd9336",
+      "method_ast_sha256": "bdcdd78778511150778a96ba6a91bf669f000b5b322f926e8817c96eaac26093"
+    },
+    "card_chain::gd_core_items/TheLovers.gd::cardSecondaryEffectActive": {
+      "source": "gd_core_items/TheLovers.gd",
+      "method": "cardSecondaryEffectActive",
+      "effective_source_sha256": "24e21a96f0860a70dd17cd1235411e8f3cf24de550b84b00c9a0af9a07113809",
+      "method_ast_sha256": "fec817cab2e8c65ebe6ef1ced78e6c64b2b6d098a9f18e39033dfc944b071e3c"
+    },
+    "card_chain::gd_core_items/TheLovers.gd::doRevealEffect": {
+      "source": "gd_core_items/TheLovers.gd",
+      "method": "doRevealEffect",
+      "effective_source_sha256": "24e21a96f0860a70dd17cd1235411e8f3cf24de550b84b00c9a0af9a07113809",
+      "method_ast_sha256": "521fa9b4425644578549a7cf0849131ba2ee4c448749c1de550b45f02f5dae9f"
+    },
+    "card_chain::gd_core_items/TheLovers.gd::prepare": {
+      "source": "gd_core_items/TheLovers.gd",
+      "method": "prepare",
+      "effective_source_sha256": "24e21a96f0860a70dd17cd1235411e8f3cf24de550b84b00c9a0af9a07113809",
+      "method_ast_sha256": "d09cd31e9347913e1d65b0547053fe9b8b542038e2766725d124cd2de6399a5d"
+    },
+    "card_chain::gd_core_items/TheLovers.gd::_readyInit": {
+      "source": "gd_core_items/TheLovers.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "24e21a96f0860a70dd17cd1235411e8f3cf24de550b84b00c9a0af9a07113809",
+      "method_ast_sha256": "6d096dbc94ab8cd36812c5d39576c220fe4b257fc1dc65e8811131e6c013e43e"
+    },
+    "card_chain::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "card_chain::gd_core/CoreItem.gd::hasType": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "hasType",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "acd00116800e3f266231aa6e29fbf7d06b37ac4146a2f72ecb2f0d24dc2414d9"
+    },
+    "card_chain::gd_core/CoreItem.gd::getSpeed": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getSpeed",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8d7a28b0b9b78268bd366e832d07ebe9c3bebf5ff26998ec742ea4f4e3809ca1"
+    },
+    "card_chain::gd_core/CoreItem.gd::activateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c0e10d9b6d329271adfccba058baf49156f83c509643b2aae69bacbee92f9114"
+    },
+    "card_chain::gd_core/CoreItem.gd::deactivateCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "deactivateCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "421f4ad6665eca62d9cb2ee184254cc0dd4365dbe51f30baacad9ec327e69521"
+    },
+    "card_chain::gd_core/CoreItem.gd::getCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "9c04a1165fbb191837834d642441da1ec0014ae214e89f3167e9e2464f07de3a"
+    },
+    "card_chain::gd_core/CoreItem.gd::getModifiedCooldown": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getModifiedCooldown",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "25c531fbae1855d58c05b987d900e729d96bc17c5766671ea65306ba769742ed"
+    },
+    "card_chain::gd_core/CoreItem.gd::addToInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "addToInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d2a6abac26e05bd9ee0f63187669d43cc33021e4621d994ded6bb86ca61437c4"
+    },
+    "card_chain::gd_core/CoreItem.gd::prepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "prepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd"
+    },
+    "card_chain::gd_core/CoreItem.gd::onPrepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "877708f66abf326a7097400352da5b36f42bc3e6b107b5b5bb076412b6e13779"
+    },
+    "card_chain::gd_core/CoreItem.gd::preCombatStart": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "preCombatStart",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "d633e40c5656a533b011de49f40499fe6dc4fb6222428ec251cd4109102b0f32"
+    },
+    "card_chain::gd_core/CoreItem.gd::combatEnd": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "combatEnd",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "5debd9dc16c2f3fdaac70cfe2fbd524aed1a95b7a20e4d7b05f7f23d7d8e3819"
+    },
+    "card_chain::gd_core/CoreItem.gd::_readyInit": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "card_chain::gd_core/CoreItem.gd::trigger": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "trigger",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ce1026a63373684d1ddaf1d2b97a8a676a7310fdddfb04af865ca6c7d0bfda02"
+    },
+    "card_chain::gd_core/CoreItem.gd::activate": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activate",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f6d824bac3275fdb4f6f29a0aa33a6210de0e85746892f7ad9a7fc04d99e6cbe"
+    },
+    "card_chain::gd_core/CoreItem.gd::getP": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+    },
+    "card_chain::gd_core/CoreItem.gd::getP_m": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP_m",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "31b97934d42c23ac50db940b2cf9be8bf352825517225bd75e3dfdf462c4dff5"
+    },
+    "card_chain::gd_core/CoreItem.gd::getTypes": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getTypes",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "020ea76d4ccd5f8a77bc01c1b4d9d5234238faec522e9e1312f0daed1304c0c3"
+    },
+    "card_chain::gd_core/CoreItem.gd::canAffect": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "71452c8126306c4226399582881e5ba004b8e5d86e78582cbc61f59022b1d9c2"
+    },
+    "card_chain::gd_core/CoreItem.gd::consume": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "consume",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "0d788f2686f49c2ee443bbd95e661fc9c60dbfc7696f5e2b8446e416ea7d5219"
+    },
+    "card_chain::gd_core/CoreItem.gd::setState": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "setState",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e6f7fe092ab795240874b04e01eadbf6700d0cb255e494d525992ba3973eeca4"
+    },
+    "card_chain::gd_core/CoreItem.gd::onStateChanged": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onStateChanged",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8fbacd9ce747b9313fe2a8fe3b2f70bf00b93d114b13f44a0d995fcd8117d472"
+    },
+    "card_chain::gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getOwnOrPlayerInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8"
+    },
+    "card_chain::gd_core/CoreItem.gd::onRemoveFromInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onRemoveFromInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a0a2398d461c42518cb27a54d05ff6643ef0e63b29d9ad57ce4d11127dd71e9f"
+    },
+    "card_chain::gd_core/CoreItem.gd::onAddToInventory": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onAddToInventory",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e69f5678d6ed29adb3c36ec8f410d6f858d6f24a7dd04b929b3bec10463133f3"
+    },
+    "card_chain::gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+    },
+    "card_chain::gd_core/CoreItem.gd::getItemsInAffectedCells_cached": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getItemsInAffectedCells_cached",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c68bc53f87969178992706e13d0645eb1c026055a51a914fc5528e36832d267a"
+    },
+    "card_chain::gd_core/CoreItem.gd::onItemAdded": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onItemAdded",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f9d2dd093ea571811905915a35a95ee0da29aa64c4d989a712568d523ffbffc9"
+    },
+    "card_chain::gd_core/CoreItem.gd::onItemRemoved": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "onItemRemoved",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e41e7193239b4ccc215be6f5ed86481f91e18784cf5b4e68f64f47cfe81aae86"
+    },
+    "card_chain::gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+    },
+    "card_chain::gd_core_items/Item.gd::_readyInit": {
+      "source": "gd_core_items/Item.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca"
+    },
+    "card_chain::gd_core_items/Item.gd::getDescription": {
+      "source": "gd_core_items/Item.gd",
+      "method": "getDescription",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "5097643f016db70968fef586ede8e71d4a88841fa41f09422dce18b9f19caa0a"
+    },
+    "card_chain::gd_core_items/Item.gd::getRelatedItemColumns": {
+      "source": "gd_core_items/Item.gd",
+      "method": "getRelatedItemColumns",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "01be01a9638ba35721de81a0e6b2138c35f32a623106b62c23ce9d3ea4232e2d"
+    },
+    "card_chain::gd_core_items/Item.gd::getRelatedItemHeight": {
+      "source": "gd_core_items/Item.gd",
+      "method": "getRelatedItemHeight",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "2fe1a402d5a6534c0fbd27377f982dc692341afd061aab652b30afd271318e50"
+    },
+    "card_chain::gd_core_items/Item.gd::shopEntered": {
+      "source": "gd_core_items/Item.gd",
+      "method": "shopEntered",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "eec396582e76f14acddca38644569a941b71966e1d7e5a45d8e5dcbd9c0d0d67"
+    },
+    "card_chain::gd_core_items/Item.gd::playActivationAnimation": {
+      "source": "gd_core_items/Item.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "afe548ba46d93126925b707a353c91c889ee3d6eeba5974ca99837d298375167"
+    },
+    "card_chain::gd_core/CoreContext.gd::defer": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "defer",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "d36f138f900380c5104d86319d19075858abd644653a0bf6802ce6652414149d"
+    },
+    "card_chain::gd_core/CoreContext.gd::hasDeferred": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "hasDeferred",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "259b578d9dc45124b5f78bad55b67bcae2847a077fdd3955a6a3de3c0e41cbf2"
+    },
+    "card_chain::gd_core/CoreContext.gd::flushDeferred": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "flushDeferred",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "b55eea8a5837eb0cafb0ec389c252646c5aabac908187c4e3296824d22379007"
+    },
+    "card_chain::gd_core/CoreContext.gd::connectIdleFrameOnce": {
+      "source": "gd_core/CoreContext.gd",
+      "method": "connectIdleFrameOnce",
+      "effective_source_sha256": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "method_ast_sha256": "8977fee6bf4838ffc8a166de441607d78b5b868567fed5a3a8901a36a953cab8"
+    },
+    "card_chain::gd_core/CoreCharacter.gd::prepare": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "prepare",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0b6ed4b2c41041794e80f246e4b7d2c5ea47eb2c591a71bacb59ae1accfbae81"
+    },
+    "card_chain::gd_core/CoreCharacter.gd::combatEnd": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "combatEnd",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "1033ce4e13b30ec874cbb2894ab2207bc7462a85921c631557af9e2cc4dc3ed6"
+    },
+    "card_chain::gd_core/CoreCharacter.gd::changeBaseMaxStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "changeBaseMaxStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "e07947d3ac46817ae0356f787a5ff45d4fb1126b98a996479bf57977067be538"
+    },
+    "card_chain::gd_core/CoreCharacter.gd::recalculateMaxStamina": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "recalculateMaxStamina",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "c6dd2124c578cd16f6ae8d65d8aa5382385f2080d2e46873a2744219a0588cba"
+    },
+    "card_chain::gd_core/CoreCombatLog.gd::replayHiddenLogEvent": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "replayHiddenLogEvent",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "506c73542ec40457d2dc5a7d4e30c8bf1eab84813297df8cec9952d68dfafd1a"
+    },
+    "card_chain::gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreCombatLog.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065"
+    },
+    "card_chain::gd_core/CoreHooks.gd::playActivationAnimation": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "playActivationAnimation",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "948fc1101ef8682fb8d85f82188d462c9040d476ba270508fcf35f08060a2ef0"
+    },
+    "card_chain::gd_core/CoreHooks.gd::onMaxStaminaChangedUI": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "onMaxStaminaChangedUI",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "ba785db575d7de7fd8f330c7d3d0f52e70f1ad23a4b2f226a87943555974689d"
+    },
+    "card_chain::gd_core/CoreHooks.gd::snapshotItemTooltipStat": {
+      "source": "gd_core/CoreHooks.gd",
+      "method": "snapshotItemTooltipStat",
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154"
+    },
+    "card_chain::gd_core/CoreUtil.gd::countDuplicates": {
+      "source": "gd_core/CoreUtil.gd",
+      "method": "countDuplicates",
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "method_ast_sha256": "b339173fb02e1373c7cfe1ab3ab610b6f894c7649987b5b7774522faced09177"
+    }
+  },
+  "integration": [
+    "C unconditionalguard/enabledvalidate/report/prelower+UI skip",
+    "C nullable/Array For.seq path recovery via preanalysis_expression_path",
+    "T integer_iteration(sequence+view) and exactwhile before oldhandlers",
+    "S exactCarddeck/Deckcards candidates,SourceNull deck initializer and ordinaryfresh[] cards initializer",
+    "C emitter canonicalfieldgettertables from SAME ScalarStorage sourcebindings;never synthetic Source method/secondstore",
+    "Runtime Starts member/reset and fixed-endflush at ALL existingflush_deferred invocations;originaloldbody unchanged under pinnedcommutation"
+  ],
+  "native_passed": false
+}

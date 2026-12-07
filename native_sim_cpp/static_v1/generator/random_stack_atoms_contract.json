@@ -1,0 +1,2534 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "gd_core/CoreItem.gd::cleanseRandomDebuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_cleanse_random_debuffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_cleanse_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_cleanse_random_debuffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_cleanse_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_cleanse_random_debuffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_cleanse_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveAllBuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_give_all_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_all_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_give_all_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_all_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_give_all_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_all_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [],
+        "cpp": "h.rule_give_all_buffs({self}, I64{{1}}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveLeastBuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "character"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "character",
+          "event"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "character",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "character"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "character",
+          "event"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "character",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "character"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "character",
+          "event"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "character",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_least_buffs({self}, {arg0}, no_entity, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveMostBuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_most_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveRandomBuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null",
+          "character"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1}, {arg3})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null",
+          "character"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1}, {arg3})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null",
+          "character"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1}, {arg3})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_give_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::inflictRandomDebuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_inflict_random_debuffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::removeRandomBuffs": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_remove_random_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_remove_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_remove_random_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_remove_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_remove_random_buffs({self}, {arg0}, no_event)",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_remove_random_buffs({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "opponent"
+        ],
+        "emits_signals": [
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreBuff.gd::gainStacks": {
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainStacks",
+      "method_ast_sha256": "c2e245fdeb798162e4e087c2f4b0b2c75fc41bb8f29ab820052031480ebfa13d",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreBuff.gd::gainTemporary": {
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainTemporary",
+      "method_ast_sha256": "5ed069ee6f325dd04badedacef666364d2ecb62f2eb6f8b23dc5783e53d6a320",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreBuff.gd::loseStacks": {
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "loseStacks",
+      "method_ast_sha256": "f39fa256a32a892a212b09a85ccb9aba1ff7d6396645d7fdf4a4f7c9304c9132",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreCharacter.gd::gainStacks": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainStacks",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::getStacks": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::loseStacks": {
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "loseStacks",
+      "method_ast_sha256": "501bfb0fecee2f2ae7550abcd0599f9b7f065f0e49f267c68cd7c27ee3d17a93",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreConst.gd::getBuffs": {
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBuffs",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreConst.gd::getDebuffs": {
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getDebuffs",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreEventBus.gd::flushLoggingQueue": {
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+          "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "flushLoggingQueue",
+      "method_ast_sha256": "8175828cbbf2027c380be45400c1d5fb38f019e34998ead74fb3b8ea4fb472da",
+      "source": "gd_core/CoreEventBus.gd"
+    },
+    "gd_core/CoreEventBus.gd::setLoggingMode": {
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+          "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "setLoggingMode",
+      "method_ast_sha256": "6780d7dfb20218c68dadfc90e6c82f8802196c74143d4b9ad4339d41e6516cdb",
+      "source": "gd_core/CoreEventBus.gd"
+    },
+    "gd_core/CoreItem.gd::_init": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "_init",
+      "method_ast_sha256": "529f60db180bc0ac00df7e7ae4457c0dcc402fd5f4fffa8203cd70a7c4ec9829",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getLeastStacks": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getLeastStacks",
+      "method_ast_sha256": "19522e7ceea4acd6eaa6bf0f1d7c8a7a3946a18c923b3c83dbf7cafa3891a0be",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getMostStacks": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getMostStacks",
+      "method_ast_sha256": "888bf62738b09823a10773b15ee154372bd228699fc514f3c0968535e630ce7b",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveStacks": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveStacks",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::pickRandomStacks": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "pickRandomStacks",
+      "method_ast_sha256": "fe6a89b19e86c878a4d9e7563d8042853a9dff3b1f6d52b24f4b8dc9a85012b5",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::pickRandomStacksToGive": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "pickRandomStacksToGive",
+      "method_ast_sha256": "bfd3f897b98a1e24b19eb0e603aa81f9e2a12b3a29058c9701dedd11ac1ad92f",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreRng.gd::pickRandomElement": {
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "pickRandomElement",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6",
+      "source": "gd_core/CoreRng.gd"
+    },
+    "gd_core/CoreRng.gd::randi_range": {
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "randi_range",
+      "method_ast_sha256": "fca1de58bdf965302fbf2770c7102deb35eebc07318dd0931d1d10fc5cce6ad5",
+      "source": "gd_core/CoreRng.gd"
+    },
+    "gd_core/CoreUtil.gd::dictAdd": {
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "dictAdd",
+      "method_ast_sha256": "064b28c4c83858dc430ca16d77a934880377f478c1cd05f2c1533f4d1c41329c",
+      "source": "gd_core/CoreUtil.gd"
+    },
+    "gd_core/CoreUtil.gd::dictSub": {
+      "effective_source_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "dictSub",
+      "method_ast_sha256": "494b650fc3f930095334393677302d36d07a04aecb586795f46612c2a80e240c",
+      "source": "gd_core/CoreUtil.gd"
+    }
+  },
+  "entry_domain": {
+    "amount": "finite scalar I64/F64/Bool within existing native arithmetic/range/round I64 representable domain;Null amount/other objects not opened",
+    "available": "omitted or literalNull only;explicit/dynamic candidate Arrays are rejected by missing typed overload",
+    "power_keys": "common CoreItem _init creates100..110 Float powers;only authenticated type-key writes admitted. Int0 remains absent. Unbounded dictionary enumeration/mutation not admitted.",
+    "rng_observers": "frozen public Native domain:oracle_trace/draw_seq/custom RNG hooks disabled;no observer elision claim outside that domain",
+    "target": "omitted/literalNull means resolve current character;explicit character handle or Null accepted only on giveRandomBuffs/giveLeastBuffs;no foreign EntityID",
+    "temporary_storage": "max7known keys+one source-generated Null key;fixed8prior slots,Picked11. No519-by-entity allocation."
+  },
+  "explicitly_unsupported": [
+    "custom availableBuffs/availableDebuffs Arrays,container mutation/iteration through rules",
+    "priorityStack helper API,other random/steal/fraction helpers and sorting/shuffle",
+    "arbitrary stack Int0/foreign keys injected by caller",
+    "Null amount,mixed object or String amounts",
+    "any source override not in current hash-bound definition audit"
+  ],
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside kernel::Runtime after common Host",
+    "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+    "requires": [
+      "numeric static scalar operations",
+      "rule_character/rule_opponent actual leaf dispatch",
+      "rule_character_stack exact I64 current",
+      "stacks.gain/lose source transitions and synchronous/queued EventBus",
+      "integer(lo,hi) CoreRNG,including reversed/equal endpoints",
+      "begin_delayed_logging/flush_logging source queue protocol",
+      "buffs::Picked ordered fixed entries11"
+    ],
+    "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+  },
+  "input_identity": {
+    "effective_gd_count": 663,
+    "effective_source_inventory_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "effective_sources": {
+      "gd_core/CoreBuff.gd": {
+        "adapted": true,
+        "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+        "repository_sha256": "fc37ca3390aa9480e058fb3e50aeb4eab000f833133dfcb519a06662fbfbf526"
+      },
+      "gd_core/CoreCharacter.gd": {
+        "adapted": true,
+        "effective_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "repository_sha256": "252ac93f0aabe0bb11a20c62ac472d8e724e14f7e536122c6f23ff5ada753ad6"
+      },
+      "gd_core/CoreConst.gd": {
+        "adapted": false,
+        "effective_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+        "repository_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606"
+      },
+      "gd_core/CoreEventBus.gd": {
+        "adapted": true,
+        "effective_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+        "repository_sha256": "eaa57508dde77a43c46bb67fa8ae789556458872705d893576f2e1e62e820120"
+      },
+      "gd_core/CoreItem.gd": {
+        "adapted": true,
+        "effective_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "repository_sha256": "f017b566fb04f147eda6b810400218abd0410e8c358c64ad07a6571356ab3d7d"
+      },
+      "gd_core/CoreRng.gd": {
+        "adapted": true,
+        "effective_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+        "repository_sha256": "110661a3ac8b4a233624a144365340e763d818c7c986cf9e99b25931365c5d80"
+      },
+      "gd_core/CoreUtil.gd": {
+        "adapted": false,
+        "effective_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e",
+        "repository_sha256": "e922b4cf8014763995f714636f4f4f579b53d34d73241c4fc5a58987610b450e"
+      }
+    },
+    "frontend_sha256": "6930bae79fe09d03eb20984aca38d76fed3f4ca4b364b5464f1498d9ac4a2511",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "source_manifest_sha256": "a8f01b877e0a546cd2e35f32b8b1b799eb312647d593966bbdda35de7aad8620"
+  },
+  "merge_obligations": [
+    "Merge calls and source bindings as common atoms only;leave concrete leaf bodies AST generated and host_effects_closed=false until Root whole-fight gates.",
+    "Source override audit is fixed-source-only;new overrides must be generated or rejected,not routed to these common bodies.",
+    "Keep typed amount overloads;do not coerce every amount toFloat/Int at wrapper entry.",
+    "Do not substitute existing side-only cleanse_random_debuffs:character/opponent may be virtual and must be re-resolved between output rows.",
+    "Do not declare empty most/least as failure:source draws and Null-key no-op paths are implemented.",
+    "Before admission Root managed tests must cover deterministic CoreRNG/FP/raw events,first-pick order/exhaustion/singleton,queued reentrant flush,10000 sentinel,Null receivers,ignored giveAll parent,and real full cases."
+  ],
+  "native_passed": false,
+  "override_audit": {
+    "effective_gd_definitions": {
+      "cleanseRandomDebuffs": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getLeastStacks": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getMostStacks": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveAllBuffs": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveLeastBuffs": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveMostBuffs": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveRandomBuffs": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveStacks": [
+        "gd_core/CoreItem.gd"
+      ],
+      "inflictRandomDebuffs": [
+        "gd_core/CoreItem.gd"
+      ],
+      "pickRandomStacks": [
+        "gd_core/CoreItem.gd"
+      ],
+      "pickRandomStacksToGive": [
+        "gd_core/CoreItem.gd"
+      ],
+      "removeRandomBuffs": [
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "frozen_cpp_definitions": {
+      "cleanseRandomDebuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4205,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "getLeastStacks": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4307,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "getMostStacks": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4350,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "giveAllBuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4630,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "giveLeastBuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4532,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "giveMostBuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4556,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "giveRandomBuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4603,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "giveStacks": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 2818,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "inflictRandomDebuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4223,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "pickRandomStacks": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4245,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "pickRandomStacksToGive": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4289,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ],
+      "removeRandomBuffs": [
+        {
+          "class": "Gd__gd_core__CoreItem",
+          "line": 4673,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        }
+      ]
+    },
+    "leaf_overrides_found": false,
+    "scope": "663 hash-bound effective sources and16frozen shards;no all519 body/admission scan"
+  },
+  "pure_validation": {
+    "compilation": false,
+    "dependency_binding_count": 20,
+    "directed_model_checks": 13,
+    "directed_models": [
+      {
+        "case": "existing depletion shifts keys and stops draws",
+        "expected": [
+          [
+            [
+              108,
+              2
+            ],
+            [
+              109,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "range truncates fractional bound",
+        "expected": [
+          [
+            [
+              108,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "negative bound makes no draws",
+        "expected": [
+          [],
+          []
+        ]
+      },
+      {
+        "case": "null target has no positive keys",
+        "expected": [
+          [],
+          []
+        ]
+      },
+      {
+        "case": "most includes seven zero ties",
+        "expected": [
+          107,
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "case": "most singleton still draws",
+        "expected": [
+          105,
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "case": "most Null receiver draws reversed empty range",
+        "expected": [
+          null,
+          [
+            0,
+            -1
+          ]
+        ]
+      },
+      {
+        "case": "least keeps10000 sentinel Null key",
+        "expected": [
+          [
+            [
+              null,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "least fractional while differs from range",
+        "expected": [
+          [
+            [
+              101,
+              1
+            ],
+            [
+              102,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "least null currents retain Null-key branch",
+        "expected": [
+          [
+            [
+              null,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "least Bool true runs once",
+        "expected": [
+          [
+            [
+              101,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ]
+          ]
+        ]
+      },
+      {
+        "case": "actual giveAll AST omits triggerEvent",
+        "expected": 3
+      },
+      {
+        "case": "custom candidate Arrays not admitted",
+        "expected": false
+      }
+    ],
+    "limitations": "Models validate source-order/domain decisions,not C++ execution/FP/RNG bytes or whole-fight correctness;Root native gates remain required.",
+    "native_calls": 0,
+    "source_binding_count": 7,
+    "typed_overloads": 73,
+    "whole_catalog_build": false
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Seven optional source-bound common random-stack bodies;default CoreConst candidate lists only. No leaf hand implementation.",
+  "source_bindings": {
+    "gd_core/CoreItem.gd::cleanseRandomDebuffs": {
+      "cpp_method_range": {
+        "first_line": 4205,
+        "last_line": 4222,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "cleanseRandomDebuffs",
+      "method_ast_sha256": "f19693c31cbf8d1249ac96cb060fada30304e2443a865684b78ab576f9c00e54",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveAllBuffs": {
+      "cpp_method_range": {
+        "first_line": 4630,
+        "last_line": 4644,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveAllBuffs",
+      "method_ast_sha256": "76fa97e0be308dc4e1c2794cc4ad7b3168d2b7abf6e1629b9cdbfa3715463e99",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveLeastBuffs": {
+      "cpp_method_range": {
+        "first_line": 4532,
+        "last_line": 4555,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveLeastBuffs",
+      "method_ast_sha256": "eefcafccb40544a50b2b582958352022402f5f150ceb7c93c59d74d849ba0616",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveMostBuffs": {
+      "cpp_method_range": {
+        "first_line": 4556,
+        "last_line": 4568,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveMostBuffs",
+      "method_ast_sha256": "ad93ac5bb88409e06f3cbce5451fd5bf567098005b2118f5fd15234d52e4ad19",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveRandomBuffs": {
+      "cpp_method_range": {
+        "first_line": 4603,
+        "last_line": 4629,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveRandomBuffs",
+      "method_ast_sha256": "e76371ee6bf33b8c7ece9d55ad5897438fd7c0de715fc50267b84da3112b44ce",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::inflictRandomDebuffs": {
+      "cpp_method_range": {
+        "first_line": 4223,
+        "last_line": 4244,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "inflictRandomDebuffs",
+      "method_ast_sha256": "9ec93ebd6d0f2120f3bb34752f0242beceeba60d494c9d18f939fcbf0ad8b111",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::removeRandomBuffs": {
+      "cpp_method_range": {
+        "first_line": 4673,
+        "last_line": 4690,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "removeRandomBuffs",
+      "method_ast_sha256": "0f9d73696ee2cbd6b051dd7153c04fbbf9239d9b3970bc3053aa3b18c01cc537",
+      "scope": "common source body only;leaf virtual character/opponent callbacks remain generated",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_semantics": {
+    "amount_coercion": "giveRandomBuffs numBuffs annotatedInt at callee entry. Other methods unannotated:I64/F64/Bool retained;range casts only after count snapshot. gain argument multiplication/round precedes Null receiver check and gain Int coercion.",
+    "default_lists": {
+      "buffs": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "debuffs": [
+        108,
+        109,
+        110
+      ]
+    },
+    "least": "preserve literal Int10000 sentinel,Int annotation of least count,while numStacks>0 (fractional amounts round iterations upward),each loop tie draw and prior increment. Source-generated Null key represented separately;no ordinary minimum shortcut. Bool remaining0/1 promotes toFloat after first decrement;initial same exact double is effect-free.",
+    "logging": "cleanse/remove/randomgive/randominflict set Delayed then flush even when picked empty. least/most/all never switch logging mode. Shared EventBus owns queued delivery/order.",
+    "most": "snapshot all seven currents;max starts Int0,eq exact then greater double numeric semantics;ties keep source order;always draw,including empty (0,-1) and singleton. Resolve character twice.",
+    "null": "actual Null character has Null getStacks;positive-only picker sees no entries;most empty draw and least10000/Null cases preserve RNG. Source-generated Null key becomes giveStacks Int0,absent buffPowers[0] -> Null product -> Float+0 round -> Null buff receiver,no event. No general Null-number conversion is introduced.",
+    "parents": "all forward explicit/default parent EXCEPT giveAllBuffs,whose source evaluates but ignores triggerEvent and uses Null for every gain.",
+    "random_existing": "snapshot current positive I64 counts before range bound coercion;ordered remaining keys;one randi_range per selection including singleton;erase shifts keys;after exhaustion no further RNG. Group output by first selected key.",
+    "random_to_give": "range bound truncation;one draw per requested unit;duplicates accumulated in first-selection Dictionary order. No gains before all selections finish.",
+    "return": "all seven return Null/void;never synthesize Event or list result",
+    "selection_stream": "ctx.rng CoreRNG only. Character BuffRNG/reflection/protection/amplification and labels stay in shared Buff transition.",
+    "virtuals": "character/opponent must stay actual generated leaf dispatch;no char_side substitution. Supplied target saved for random/least,opponent/character re-read per source row in remove/cleanse/inflict/all."
+  }
+}

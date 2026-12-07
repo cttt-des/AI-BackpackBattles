@@ -1,0 +1,26 @@
+{
+  "item_view_concat": {
+    "enabled": true,
+    "domain": "source_bound_item_view_concat_fresh_item_array",
+    "sources": {
+      "gd_core_items/Exclusive/TimeDilator.gd": {
+        "effective_source_sha256": "d3b44939a487be6bdc9b8e95550ab5fed7738b4f183fa34af4f80c7f4d79e44e",
+        "expression_ast_sha256": [
+          "135d6669eada4eebb5df5447e8134fbbd8fe83d20e3ccaae11d4f3bc8cdfca78"
+        ]
+      }
+    },
+    "member_fragment": {
+      "path": "native_sim_cpp/static_v1/generator/item_view_concat_atoms.inc",
+      "sha256": "b6a47b2374d931ffb25fee942186603e0bd481b4a0b6418ecae0222ec53608bd"
+    }
+  },
+  "source_semantics": {
+    "reference": "native_sim_cpp/versions/1.1.10/gd_rt.cpp:531-540",
+    "result": "One fresh typed ItemArray header, even for two empty operands; copy all left elements then all right elements, retaining repeats and typed Nulls. Copies of result alias its header; inputs remain untouched. No reference escapes a callback.",
+    "operand_order": "Only readonly_no_dispatch operand trees are admitted; their order commutes. Emit each exactly once before reading both live view prefixes.",
+    "scope": "Only the exact TimeDilator onPrepare binary expression. ItemArray/IntArray/general container + remain unsupported.",
+    "cost": "One combined output header and actual-size storage growth/copy; no duplicate intermediate arrays and no extra state reset.",
+    "capacity": "The exact admitted two top-level Inventory.getItems views are each entry-certified to at most64;combined uint32 length cannot overflow. No extra hot guard."
+  }
+}

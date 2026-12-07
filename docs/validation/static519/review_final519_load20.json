@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "accepted_for_one_bounded_empirical_calibration;actual_model_quality_pending",
+  "scope": "Light readonly code/docs/historicalJSON and extractedactualfit synthetic algebra checks only;no main/worker/subprocess/DLLload/Native/calibration/extra sampling.",
+  "driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\estimate_final519_load20.py",
+    "sha256": "ee92dacf50b0656f9f7e4f0324b1ad14554eaf311bd96ca98861fd877150361d"
+  },
+  "formula_source": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\docs\\archive\\simulator\\C++模拟器性能优化清单.md",
+    "sha256": "c8dd775d948aea71da51231d44891a0076ec66823839f02e2a6c489556921874"
+  },
+  "formula_source_section": "2026-11-26 负载换算规则更正,approximatelyline1442",
+  "historical_calibration": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_perf50\\assembly_membership_bundle\\bundle_load_calibration.json",
+    "sha256": "8b8a7250ec0c25aa469050a315356504c406a87527a7c0df68e99c1fe50d5ed2"
+  },
+  "historical_background_formula_max_abs_error": 0.0,
+  "confirmed": [
+    "Empirical loadpercent is backgroundCPU utilization,not simulationCPUquota or a multiplier on504CPUfps.",
+    "Same finalDLL9aa and frozenreal200cache;wallFPS=200/batchwall. Own native threadCPU/(batchwall*8)*100 subtracted from interval systemload.",
+    "Fit log(batchwall)=a+b*backgroundpct by ordinary leastsquares;pointFPS20=200/exp(a+20b);perbatchnorm=fpsobs*exp(b*(load-20)). Units use percentpoints not0to1.",
+    "Actualfit synthetic positive andnegative slopes recover exact algebra;noforcedpositive slope/abs/clamp;negativefit or lowR² must remain observed.",
+    "First24 chronologicalsamples,30s warmup,2BelowNormal finite backgroundworkers,120s deadline,2GiB sample reserve. Rawpartial preserved in finally;no outcome-based sample replacement.",
+    "Group4contiguousholdout refits other20 and reports abs(predictedwall/observedwall-1) median/p90. R² is in logwall space.",
+    "20outsideobservedrange flagged extrapolation;originaluserpolicy allows empirical extrapolation without pretending direct20% measurement."
+  ],
+  "caveats": [
+    "Systempercent window also includes IPC/battery overhead whereas ownCPU/wall comes from worker nativewindow;background is empirical approximate measurement,not exact processaccounting.",
+    "30s warmup precedesfirst24;sampleduration may cover limited10s dutyphases. Actualobservedbackgroundrange andR²/CV,not requested0.2/0.85duties,determine fit interpretability.",
+    "R²/CV are in-sample/groupedpredictive diagnostics,not causal isolation,confidencebounds,or proofspeedup. Weak/negative model must be reported without resampling/clamping."
+  ],
+  "pending": [
+    "Actual24 rawsamples and estimate must be read after centralrun;thisreview certifies formula/interface only.",
+    "No20% directmeasurement or calibratedAAacceptance inferred;user-authorizedAB remains separate."
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "whole_ring_body_closed": false,
+  "automatic_admission": false,
+  "ring_cold_projection": {
+    "enabled": true,
+    "domain": "exact_magic_ring_cold_ui_and_dead_count",
+    "owner": "gd_core_items/Exclusive/MagicRing.gd",
+    "kinds": [
+      273,
+      459
+    ],
+    "lineage": [
+      "gd_core_items/Exclusive/MagicRing.gd",
+      "gd_core_items/Item.gd",
+      "gd_core/CoreItem.gd"
+    ],
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "class_AST_sha256": "157791cece2464363bb4aab8ff29e106b50048813615fbaced4661e25d3c1b16",
+    "read_write_inventory": [
+      [
+        "gd_core_items/Exclusive/MagicRing.gd",
+        "_readyInit",
+        "$.body[4].target",
+        "stones"
+      ],
+      [
+        "gd_core_items/Exclusive/MagicRing.gd",
+        "_readyInit",
+        "$.body[5].target",
+        "symbols"
+      ],
+      [
+        "gd_core_items/Exclusive/MagicRing.gd",
+        "_readyInit",
+        "$.body[6].branches[0][0].callee.recv",
+        "stones"
+      ]
+    ],
+    "methods": {
+      "_readyInit": "e945f98102e58944a587441a2549e0ecd808d80d87647d51d914ab5ccaf648b6",
+      "sortEffects": "d0853128ec5f9daf0ce795bab621ede213e21f88f09838f84364ecd374ad67e6",
+      "randEffects": "e299c759d5a475f94a023f2cc3830653afceb4a5dd0eb345847880ae386fffd9",
+      "setCraftedEffects": "ddd6ac36ff2af19421789589a295c94df16edaecd5e090bb1fc5dff9016e3623",
+      "isOnlyForDisplay": "ae29e1647ea89baa9678b4a1a9bb5207608065c36582f0ceea6b78a97ce29dcf",
+      "getTypes": "15771e77b55a640d23213253964b76813c0c5b84e0bc6aef9f03f3f59806e548",
+      "hasType": "08a1daea4bcd5a1ed950888631f8745d07867c8a2e6b9aafb61756f5a6c1397e"
+    },
+    "omitted_fields": {
+      "gd_core_items/Exclusive/MagicRing.gd::stackToColor": "93a5fd4e3071426fa567c3012454c8d7f218fabc83506840d55201ca37b518df",
+      "gd_core_items/Exclusive/MagicRing.gd::stones": "addbb04996943e2ea62a9a36123a554fc0459ea8c698462f65dd81549020e51e",
+      "gd_core_items/Exclusive/MagicRing.gd::symbols": "c81da911de9a73d588fc1219c6e6f3c9d9b9249b270c6e8305d11c0e21f02b9e"
+    },
+    "allowed_ignored_fields": [
+      "gd_core_items/Exclusive/MagicRing.gd::stackToColor",
+      "gd_core_items/Exclusive/MagicRing.gd::stones",
+      "gd_core_items/Exclusive/MagicRing.gd::symbols"
+    ],
+    "removed_statement_indices": {
+      "_readyInit": [
+        4,
+        5,
+        6
+      ],
+      "sortEffects": [
+        3,
+        4
+      ]
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/input_view.hpp",
+        "sha256": "eb36f09fc34997975b6e9481f772d73c609999a38f102c5316b43a816b5936b0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/observation.hpp",
+        "sha256": "db9867357bd98b97e3d24db2cb4fb1506c3aa747074412789ebc2904350f4ed4"
+      }
+    ],
+    "cpp_functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "marker": "GdVal make_color_from_args(const GdVal* args, int argc) {",
+        "sha256": "d037a320b129ffddb3bcf604a31714b6a0315e27574c3d9e45551bafae02338b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "void Gd__gd_core_items__Exclusive__MagicRing::init_fields(",
+        "sha256": "611af03a5962a033bfa7dcd7e2252a0e5e0765de47b547a62eb5704efeeb97c3"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__MagicRing::fn__readyInit(",
+        "sha256": "a7ef86a7292a2a4f0b58c2db2d694c32159741727ae85aebd0563b1579ae9adb"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__MagicRing::fn_sortEffects(",
+        "sha256": "afde419b2069f84c4d3e76da5a09b2aaaa0ef15161522eb3cdcbe72b11b9e0e6"
+      }
+    ],
+    "proof": {
+      "Color": "Actual make_color_from_args argc3 loads Float doubles or converts exact small Int literals;GdColor stores doubles. No Float32 quantization,arithmetic,RNG,signal or dispatched constructor. The Int-key Dict/Color objects have no admitted observer.",
+      "ready": "Fresh stones=[] then empty test and integer for/Pass has no event,callback,RNG,FP or escaping value. symbols is write-only. Keep super,numEffects/threshold work and the complete original library/crafted/random branch.",
+      "sort": "effectI is local Int0 with only +=1 write and no read;effects is actual annotated Array. GdArr length uint32 bounds count below2^32,so no Int64 overflow. Array iteration copies inert reference cells with no user iteration/finalization dispatch. Keep gainedStacks reset,Map/Array clear,business loop and Inventory callback exactly.",
+      "scope": "Only real MagicRing leaf/MRO;no new UI/get/set/reflection entry. isOnlyForDisplay and stackToTypes stay real Source. This policy supplies no Effect containers or handwritten Ring behavior."
+    }
+  },
+  "field_storage_proposal": {
+    "gd_core_items/Exclusive/MagicRing.gd::stackToColor": {
+      "storage": "omitted",
+      "authorization": "ring_projection_policy.ignored_fields(actualProgram,actualContract,actualLeaf) only",
+      "no_generic_ignore_list": true
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::stones": {
+      "storage": "omitted",
+      "authorization": "ring_projection_policy.ignored_fields(actualProgram,actualContract,actualLeaf) only",
+      "no_generic_ignore_list": true
+    },
+    "gd_core_items/Exclusive/MagicRing.gd::symbols": {
+      "storage": "omitted",
+      "authorization": "ring_projection_policy.ignored_fields(actualProgram,actualContract,actualLeaf) only",
+      "no_generic_ignore_list": true
+    }
+  },
+  "retained_business_fields": [
+    "stackToTypes",
+    "effects",
+    "effectDict",
+    "ringTypes",
+    "gainedStacks",
+    "numEffects",
+    "healthThreshold",
+    "opponentHealthThreshold",
+    "playerLowTriggered",
+    "oppoLowTriggered",
+    "textEffect"
+  ],
+  "primitive_files": [
+    {
+      "path": "native_sim_cpp/static_v1/generator/ring_projection_policy.py",
+      "sha256": "b694b6e18b92fa6a632f0016fc066f5c0b586d2ab1dc94a2129233b99db21133"
+    }
+  ],
+  "root_integration": [
+    "Compiler validate actual Program/contract once and preserve per-call scope checks",
+    "SessionLowerer.statements delegates ring_projection_policy.lower_statements;None means ordinary lowering",
+    "audit_initializers consults ignored_fields only for exact actual Ring leaf;record exact qualified keys as Source-proven omitted,never grant general Color/container ignore",
+    "Merge only the policy section and explicit initializer obligation;do not add Host Ring leaf or fields/getters for cold names",
+    "No change to Source isOnlyForDisplay,randEffects,sortEffects business nodes,stackToTypes or CABI setter timing"
+  ],
+  "cost": "Cold codegeneration inventory/hash validation only;no new runtime fields,guards,dispatch,RNG or FP work. Omit unobserved UI allocation/read work and dead count traversal;business Effect Array/Map allocation stays separate."
+}

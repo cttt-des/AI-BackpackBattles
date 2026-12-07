@@ -1,0 +1,1629 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "scope": "Exact Mr295 discarded Core fatigue call,original inline three-Debuff connection and original registered callback Event reads;leaf remains Source-generated",
+  "calls": {
+    "gd_core/CoreItem.gd::inflictFatigueDamage": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "phase": "after_setup",
+      "cpp": "h.rule_item_inflict_fatigue({self}, {arg0})",
+      "dispatches": [
+        "opponent"
+      ]
+    },
+    "gd_core/CoreItem.gd::checkTriggerCount": {
+      "args": [
+        "i64"
+      ],
+      "result": "bool",
+      "phase": "after_setup",
+      "emits_signals": [],
+      "cpp": "h.check_trigger_count({self}, {arg0})"
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::inflictFatigueDamage": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "inflictFatigueDamage",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "32165ddb9cd8d5caa9f0695bab5cf08b720dbde2dbead216165501e1ffa38f21",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/mr_struggles_atoms.inc",
+          "sha256": "c81919a0a57642c60b350484ab5f9e7944a8e1999c0fb626c4877959538dfaf5"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/fatigue_atoms.inc",
+          "sha256": "73364191ffb39d5a4c20a82968d1eb563e75938a505169a802afc1c54401997d"
+        },
+        {
+          "path": "native_sim_cpp/static_v1/generator/character_modifier_atoms.inc",
+          "sha256": "a1050aaae57120929f1e893e55680ab958682773ee8ef928537e30a3375ae96b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_function": {
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_inflictFatigueDamage(",
+        "function_sha256": "0461b7674acdd21fd7a77277e7d2ac1e03853b6f49a23617b3f4a18ab163b006"
+      }
+    },
+    "gd_core/CoreItem.gd::checkTriggerCount": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "checkTriggerCount",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "27ed7c3f35e2e9b591316120ddee4bea066670eeee055f58d653736186151460",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "cpp_function": {
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_checkTriggerCount(",
+        "function_sha256": "92759d83dabfc22445ce8b853b6b788175e7f6b93590cb116c57341fedb13b15"
+      }
+    }
+  },
+  "mr_struggles_consumers": {
+    "enabled": true,
+    "domain": "exact_mr295_fatigue_inline_debuff_callback",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "sources": {
+      "gd_core_items/MrStruggles.gd": "6520e0439e079205a73d5751a0382ec9664098b3de043d148323c464d9f62f93",
+      "gd_core/CoreItem.gd": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "gd_core/CoreCharacter.gd": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "gd_core/CoreEvent.gd": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "gd_core/CoreConst.gd": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "gd_core/CoreRng.gd": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "gd_core/CoreContext.gd": "954ea31ddab87ccd11b8c3d57c7951934c7b0d556c1493c47a13c0c12066e2f5",
+      "gd_core/CoreBuff.gd": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "gd_core/CoreCombatLog.gd": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "gd_core/CoreEventBus.gd": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2"
+    },
+    "methods": {
+      "gd_core_items/MrStruggles.gd::onPrepare": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "210585f27c79a2081ff59c7998ba60ed8b3222bf36de4f932a528263b0eff5ed"
+      },
+      "gd_core_items/MrStruggles.gd::onDebuffed": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "43514198e08c2cd68f642376e6a00e9fb2b0621d104c7d20a5250ab77b44397d"
+      },
+      "gd_core_items/MrStruggles.gd::doCooldownEffect": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "f6f494c67984a22288f4fd7b31c2c518659d2237e74599558db97ee35b2a2aa2"
+      },
+      "gd_core_items/MrStruggles.gd::onDamaged": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "e56ca9ca38b15a5a7560540038691901e7a0a680bab9e7264eb69e6354a0366e"
+      },
+      "gd_core_items/MrStruggles.gd::onSpeedbuffTimeout": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "69bdb442b849bebc1fdfb2d891618f4a8109be5d18f1427016bfd25998023603"
+      },
+      "gd_core_items/MrStruggles.gd::onCombatEnd": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "28e9c3e9ec3d14b8ab6d41c0abd58302d0395de756fc305299b82821599e89f5"
+      },
+      "gd_core_items/MrStruggles.gd::_readyInit": {
+        "owner": "gd_core_items/MrStruggles.gd",
+        "ast_sha256": "ea2bf7aec68fd5a2c743cad7745a12bbfa8658fbf591cfb7d6a91781f4be174c"
+      },
+      "gd_core/CoreItem.gd::inflictFatigueDamage": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast_sha256": "32165ddb9cd8d5caa9f0695bab5cf08b720dbde2dbead216165501e1ffa38f21"
+      },
+      "gd_core/CoreItem.gd::character": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+      },
+      "gd_core/CoreItem.gd::opponent": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+      },
+      "gd_core/CoreItem.gd::setup": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast_sha256": "18ec8b20ef6752b5fcc042c67a35abe88c54548702ec47fc7eda34b5617f679e"
+      },
+      "gd_core/CoreItem.gd::giveStacksTemporary": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast_sha256": "63338b5b807e2a24ff9c25c0abaaa02e3e294828ae03be20b179fcd980976da0"
+      },
+      "gd_core/CoreItem.gd::connectForCombat": {
+        "owner": "gd_core/CoreItem.gd",
+        "ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+      },
+      "gd_core/CoreCharacter.gd::addFatigueDamage": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast_sha256": "0a8a9625687421048cba8dcd00353a471f5fd09acbe1f3c5aa41bb89bd1b4635"
+      },
+      "gd_core/CoreCharacter.gd::takeFatigueDamage": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast_sha256": "873983bd746c6f74709fff7f3ac1144fb8852f50c2eed9f1dcb75088c17c9c08"
+      },
+      "gd_core/CoreCharacter.gd::takeDamage": {
+        "owner": "gd_core/CoreCharacter.gd",
+        "ast_sha256": "7d1dddd50300419a285f68e58e92789e591868694d19a938f574a3643737bac9"
+      },
+      "gd_core/CoreEvent.gd::_init": {
+        "owner": "gd_core/CoreEvent.gd",
+        "ast_sha256": "ff7b95504c1b22e2e4c60ef8477de1019d18225a6435bb590ea5b4a2ae3ea74e"
+      },
+      "gd_core/CoreEvent.gd::getParam": {
+        "owner": "gd_core/CoreEvent.gd",
+        "ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13"
+      },
+      "gd_core/CoreConst.gd::getDebuffs": {
+        "owner": "gd_core/CoreConst.gd",
+        "ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706"
+      },
+      "gd_core/CoreEventBus.gd::emitEvent": {
+        "owner": "gd_core/CoreEventBus.gd",
+        "ast_sha256": "ec4bc7cefb6ccaad06b0b73843fa6546fc334a856555823ae2f8abba3f44aabb"
+      },
+      "gd_core/CoreEventBus.gd::emitAndLog": {
+        "owner": "gd_core/CoreEventBus.gd",
+        "ast_sha256": "137662c0545cce6d65e96307acc22fe34777f04242e6f7d6f68aa9fc82863cc6"
+      },
+      "gd_core/CoreEventBus.gd::flushLoggingQueue": {
+        "owner": "gd_core/CoreEventBus.gd",
+        "ast_sha256": "8175828cbbf2027c380be45400c1d5fb38f019e34998ead74fb3b8ea4fb472da"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent": {
+        "owner": "gd_core/CoreCombatLog.gd",
+        "ast_sha256": "401c1f6a744438ac90fd80c2a993492f7ae470a7fb1dcc1767a099d0a6c68101"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent_Stack": {
+        "owner": "gd_core/CoreCombatLog.gd",
+        "ast_sha256": "e094e9ce781ce8b1140cf8f626b2b8bdd6fd05bc3080a5be057d308b925a7d00"
+      },
+      "gd_core/CoreCombatLog.gd::createEvent_StackTemporary": {
+        "owner": "gd_core/CoreCombatLog.gd",
+        "ast_sha256": "a493a0b159881c79e4f966dcfe2be32e0d63fe84d464a286988139880f34ca01"
+      }
+    },
+    "nodes": {
+      "loop": "c6c1530f781e311f3c068daf380f89fb125db984d35e1f4b6f316255aa979d7f",
+      "connect": "74e9e7f6721e9f890c223c71660c7de63421e70567efa48a7cfbb23d8bdd6429",
+      "raw_type": "2020362779f34b69fe3c5fd5e33454626ff7c718bdb949f8f0f36a2dc6407237",
+      "duration": "068fda341ab84e62e4f6455051496958d25d202c871e2a0057eebe08f47ae926",
+      "fatigue": "e1595fcb6e1235013a1c712bb137a35ebc35f75ca9a8cb6243415c9a004113b2",
+      "trace": "1820377589698784d59686edd06ba24fadc98d7953545391369ea2a2abd64525",
+      "count": "110c95bc8202a9b560b4596781ffdab160818d6d418f8c67c25daee16c1732ea"
+    },
+    "producer_inventory": {
+      "factories": [
+        [
+          "gd_core/CoreCombatLog.gd",
+          "createEvent",
+          "$.body[1].init",
+          "f14ecf8d6e4d9706cf6a26c0ce83519502b09a9310e82a99e0ab3c570a590f58"
+        ]
+      ],
+      "type_writers": [
+        [
+          "gd_core/CoreEvent.gd",
+          "_init",
+          "$.body[4]",
+          "a2b36af8284d7aabbf3182e85b23e2787b3e269402f616e6bb56441c06ecff88"
+        ]
+      ],
+      "duration_writes": [
+        [
+          "gd_core/CoreCombatLog.gd",
+          "createEvent_StackTemporary",
+          "$.body[1].expr",
+          "ad6e4c059428a5bb0a259383499b6a096c1920754debbf8e9312d46aeff10d3c"
+        ],
+        [
+          "gd_core/CoreCombatLog.gd",
+          "createEvent_Stun",
+          "$.body[1].expr",
+          "ad6e4c059428a5bb0a259383499b6a096c1920754debbf8e9312d46aeff10d3c"
+        ],
+        [
+          "gd_core/CoreCombatLog.gd",
+          "createEvent_InvulnerableStart",
+          "$.body[1].expr",
+          "ad6e4c059428a5bb0a259383499b6a096c1920754debbf8e9312d46aeff10d3c"
+        ],
+        [
+          "gd_core/CoreCombatLog.gd",
+          "createEvent_BattleRageStart",
+          "$.body[1].expr",
+          "ad6e4c059428a5bb0a259383499b6a096c1920754debbf8e9312d46aeff10d3c"
+        ],
+        [
+          "gd_core/CoreCombatLog.gd",
+          "createEvent_DamChange",
+          "$.body[4].branches[0][1][0].expr",
+          "ad6e4c059428a5bb0a259383499b6a096c1920754debbf8e9312d46aeff10d3c"
+        ]
+      ],
+      "buff_emissions": [
+        [
+          "gd_core/CoreBuff.gd",
+          "gainTemporary",
+          "$.body[1].branches[0][1][8].branches[0][1][5].branches[0][1][8].expr",
+          "072d44020eb3f64abdb691357686ce575686fbd4d4a7225e0be3fad0bf36bf7b"
+        ],
+        [
+          "gd_core/CoreBuff.gd",
+          "changeCurrentLogShowLabel",
+          "$.body[1].branches[0][1][2].branches[0][1][5].expr",
+          "072d44020eb3f64abdb691357686ce575686fbd4d4a7225e0be3fad0bf36bf7b"
+        ]
+      ]
+    },
+    "signals": [
+      {
+        "name": "character_poison_changed",
+        "key": 11,
+        "transport": "core_event_bus",
+        "shape": "integer_event",
+        "payload": [
+          "i64",
+          "event"
+        ],
+        "emit_sites": [
+          {
+            "source": "gd_core/CoreBuff.gd",
+            "owner": "gd_core/CoreBuff.gd",
+            "method": "gainTemporary",
+            "node_path": "$[1].branches[0][1][8].branches[0][1][5].branches[0][1][8].expr",
+            "callee": "ctx.bus.emitEvent",
+            "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+            "name_expression": {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            "arguments_ast": [
+              {
+                "node": "IdentExpr",
+                "name": "character"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "signalName"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "event"
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "AttrExpr",
+                      "recv": {
+                        "node": "IdentExpr",
+                        "name": "event"
+                      },
+                      "attr": "getAmount"
+                    },
+                    "args": []
+                  },
+                  {
+                    "node": "IdentExpr",
+                    "name": "event"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "source": "gd_core/CoreBuff.gd",
+            "owner": "gd_core/CoreBuff.gd",
+            "method": "changeCurrentLogShowLabel",
+            "node_path": "$[1].branches[0][1][2].branches[0][1][5].expr",
+            "callee": "ctx.bus.emitEvent",
+            "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+            "name_expression": {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            "arguments_ast": [
+              {
+                "node": "IdentExpr",
+                "name": "character"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "signalName"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "event"
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "AttrExpr",
+                      "recv": {
+                        "node": "IdentExpr",
+                        "name": "event"
+                      },
+                      "attr": "getAmount"
+                    },
+                    "args": []
+                  },
+                  {
+                    "node": "IdentExpr",
+                    "name": "event"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "connect_sites": [
+          {
+            "source": "gd_core/DeathScythe.gd",
+            "owner": "gd_core/DeathScythe.gd",
+            "method": "onPrepare",
+            "node_path": "$[1].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "30362dd1a7c61aa3d4582f23004cf940db6d7f2e9919995379d2dbed18003167",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentPoisonChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core/PoisonBow.gd",
+            "owner": "gd_core/PoisonBow.gd",
+            "method": "onPrepare",
+            "node_path": "$[0].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "73b4caf2914764f8003f20b9348e5ed9cac341576a7bdd43abfb2ce73f569fee",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentPoisonChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core/PoisonIvy.gd",
+            "owner": "gd_core/PoisonIvy.gd",
+            "method": "onPrepare",
+            "node_path": "$[2].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "044735e4733c4cb3bf1a4cc318afdb7050916a617e0e6e72ded21fa4d37280d8",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentPoisonChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/DeathScythe.gd",
+            "owner": "gd_core_items/DeathScythe.gd",
+            "method": "onPrepare",
+            "node_path": "$[1].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "30362dd1a7c61aa3d4582f23004cf940db6d7f2e9919995379d2dbed18003167",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentPoisonChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/PoisonBow.gd",
+            "owner": "gd_core_items/PoisonBow.gd",
+            "method": "onPrepare",
+            "node_path": "$[0].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "73b4caf2914764f8003f20b9348e5ed9cac341576a7bdd43abfb2ce73f569fee",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentPoisonChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/PoisonIvy.gd",
+            "owner": "gd_core_items/PoisonIvy.gd",
+            "method": "onPrepare",
+            "node_path": "$[2].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "044735e4733c4cb3bf1a4cc318afdb7050916a617e0e6e72ded21fa4d37280d8",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentPoisonChanged"
+            },
+            "callback_implementation_accepted": false
+          }
+        ],
+        "listener_implementation_accepted": false
+      },
+      {
+        "name": "character_blind_changed",
+        "key": 106,
+        "transport": "core_event_bus",
+        "shape": "integer_event",
+        "payload": [
+          "i64",
+          "event"
+        ],
+        "emit_sites": [
+          {
+            "source": "gd_core/CoreBuff.gd",
+            "owner": "gd_core/CoreBuff.gd",
+            "method": "gainTemporary",
+            "node_path": "$[1].branches[0][1][8].branches[0][1][5].branches[0][1][8].expr",
+            "callee": "ctx.bus.emitEvent",
+            "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+            "name_expression": {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            "arguments_ast": [
+              {
+                "node": "IdentExpr",
+                "name": "character"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "signalName"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "event"
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "AttrExpr",
+                      "recv": {
+                        "node": "IdentExpr",
+                        "name": "event"
+                      },
+                      "attr": "getAmount"
+                    },
+                    "args": []
+                  },
+                  {
+                    "node": "IdentExpr",
+                    "name": "event"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "source": "gd_core/CoreBuff.gd",
+            "owner": "gd_core/CoreBuff.gd",
+            "method": "changeCurrentLogShowLabel",
+            "node_path": "$[1].branches[0][1][2].branches[0][1][5].expr",
+            "callee": "ctx.bus.emitEvent",
+            "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+            "name_expression": {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            "arguments_ast": [
+              {
+                "node": "IdentExpr",
+                "name": "character"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "signalName"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "event"
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "AttrExpr",
+                      "recv": {
+                        "node": "IdentExpr",
+                        "name": "event"
+                      },
+                      "attr": "getAmount"
+                    },
+                    "args": []
+                  },
+                  {
+                    "node": "IdentExpr",
+                    "name": "event"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "connect_sites": [
+          {
+            "source": "gd_core/Lightsaber.gd",
+            "owner": "gd_core/Lightsaber.gd",
+            "method": "onPrepare",
+            "node_path": "$[2].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "7ddfdf3134c16097e0bb24e4139cdefc6b4479820769dd38980feee00a731de0",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentBlindChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/Exclusive/DevouringSphere.gd",
+            "owner": "gd_core_items/Exclusive/DevouringSphere.gd",
+            "method": "onPrepare",
+            "node_path": "$[1].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "01d5ad5f5c98752029e7aaf9d5d28bcc935fdecbb94bd747495c25eba728f44b",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentBlindChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/Lightsaber.gd",
+            "owner": "gd_core_items/Lightsaber.gd",
+            "method": "onPrepare",
+            "node_path": "$[2].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "7ddfdf3134c16097e0bb24e4139cdefc6b4479820769dd38980feee00a731de0",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentBlindChanged"
+            },
+            "callback_implementation_accepted": false
+          }
+        ],
+        "listener_implementation_accepted": false
+      },
+      {
+        "name": "character_cold_changed",
+        "key": 107,
+        "transport": "core_event_bus",
+        "shape": "integer_event",
+        "payload": [
+          "i64",
+          "event"
+        ],
+        "emit_sites": [
+          {
+            "source": "gd_core/CoreBuff.gd",
+            "owner": "gd_core/CoreBuff.gd",
+            "method": "gainTemporary",
+            "node_path": "$[1].branches[0][1][8].branches[0][1][5].branches[0][1][8].expr",
+            "callee": "ctx.bus.emitEvent",
+            "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+            "name_expression": {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            "arguments_ast": [
+              {
+                "node": "IdentExpr",
+                "name": "character"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "signalName"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "event"
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "AttrExpr",
+                      "recv": {
+                        "node": "IdentExpr",
+                        "name": "event"
+                      },
+                      "attr": "getAmount"
+                    },
+                    "args": []
+                  },
+                  {
+                    "node": "IdentExpr",
+                    "name": "event"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "source": "gd_core/CoreBuff.gd",
+            "owner": "gd_core/CoreBuff.gd",
+            "method": "changeCurrentLogShowLabel",
+            "node_path": "$[1].branches[0][1][2].branches[0][1][5].expr",
+            "callee": "ctx.bus.emitEvent",
+            "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+            "name_expression": {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            "arguments_ast": [
+              {
+                "node": "IdentExpr",
+                "name": "character"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "signalName"
+              },
+              {
+                "node": "IdentExpr",
+                "name": "event"
+              },
+              {
+                "node": "ArrayExpr",
+                "elems": [
+                  {
+                    "node": "CallExpr",
+                    "callee": {
+                      "node": "AttrExpr",
+                      "recv": {
+                        "node": "IdentExpr",
+                        "name": "event"
+                      },
+                      "attr": "getAmount"
+                    },
+                    "args": []
+                  },
+                  {
+                    "node": "IdentExpr",
+                    "name": "event"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "connect_sites": [
+          {
+            "source": "gd_core_items/Exclusive/DevouringSphere.gd",
+            "owner": "gd_core_items/Exclusive/DevouringSphere.gd",
+            "method": "onPrepare",
+            "node_path": "$[0].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "01d5ad5f5c98752029e7aaf9d5d28bcc935fdecbb94bd747495c25eba728f44b",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentColdChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/Exclusive/Frostbite.gd",
+            "owner": "gd_core_items/Exclusive/Frostbite.gd",
+            "method": "onPrepare",
+            "node_path": "$[2].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "30b671ace4e42265ede7c729794e5a5ddd2caa58eed0e12171593a401d36d6c1",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentColdChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/Exclusive/FrozenFlame.gd",
+            "owner": "gd_core_items/Exclusive/FrozenFlame.gd",
+            "method": "onPrepare",
+            "node_path": "$[3].branches[0][1][0].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "a09b13bb040738e3f6ee9cc3972cf95c35f5e5c57c23c11be8b0841cf5a5e990",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentColdChanged"
+            },
+            "callback_implementation_accepted": false
+          },
+          {
+            "source": "gd_core_items/Exclusive/IceDragon.gd",
+            "owner": "gd_core_items/Exclusive/IceDragon.gd",
+            "method": "onPrepare",
+            "node_path": "$[1].expr",
+            "callee": "connectForCombat",
+            "effective_sha256": "4f10da8dfebf6334bccf61c87656c2c7198442acd6083218a0283f9037396ff0",
+            "callback_expression": {
+              "node": "LitExpr",
+              "kind": "str",
+              "val": "onOpponentColdChanged"
+            },
+            "callback_implementation_accepted": false
+          }
+        ],
+        "listener_implementation_accepted": false
+      }
+    ],
+    "debuff_types": [
+      108,
+      109,
+      110
+    ],
+    "binding": {
+      "args": [
+        "i64"
+      ],
+      "result": "void",
+      "phase": "after_setup",
+      "cpp": "h.rule_item_inflict_fatigue({self}, {arg0})",
+      "dispatches": [
+        "opponent"
+      ]
+    },
+    "duration": {
+      "args": [],
+      "result": "int_float",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": [],
+      "cpp": "h.rule_mr_duration_param_minus_one({recv})"
+    },
+    "fanout": {
+      "args": [
+        "character",
+        "character"
+      ],
+      "result": "void",
+      "phase": "after_setup",
+      "forbidden_during_ready": true,
+      "emits_signals": [],
+      "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})"
+    },
+    "temporary_bindings": "gd_core/CoreCombatLog.gd",
+    "temporary_join": {
+      "cpp": "numeric_value::visit({arg3}, [&](auto __numeric_join_arg_3) {{ return h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, __numeric_join_arg_3, {arg4}); }})",
+      "emits_signals": [
+        "character_block_changed",
+        "character_lucky_changed",
+        "character_regeneration_changed",
+        "character_vampirism_changed",
+        "character_spikes_changed",
+        "character_mana_changed",
+        "character_empower_changed",
+        "character_heat_changed",
+        "character_poison_changed",
+        "character_blind_changed",
+        "character_cold_changed"
+      ],
+      "phase": "after_setup",
+      "result": "event",
+      "args": [
+        "character",
+        "i64",
+        "i64",
+        "int_float",
+        "event"
+      ],
+      "numeric_join": [
+        3
+      ]
+    },
+    "trace_projection": {
+      "execution_domain": "fresh_public_cabi_diagnostics_disabled",
+      "existing_proof": {
+        "enabled": true,
+        "entries": [
+          {
+            "effective_source_sha256": "30a1646bd3ae27f096578c6bee66f46f5ea2083eb2be3877896edd2bf3e81441",
+            "if_ast_sha256": "dc4707eecd07bf5c26e90541b4dc5dfe07003a4799183957304310b0faa6d49f",
+            "method": "onPrepare",
+            "node_path": "$.body[0]",
+            "owner": "gd_core_items/ManaOrb.gd",
+            "reason": "Fresh public-CABI exact CoreContext/CoreRng:CoreRng.init_fields sets oracle_trace=false and _stacktrace=false;_init compares the frozen empty environment value with empty literal17,leaving _stacktrace=false;no public-CABI setter enables either flag. This does not certify external/mutated contexts.",
+            "receiver_field": "gd_core/CoreItem.gd::ctx",
+            "required_frozen_cpp": [
+              {
+                "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+                "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+              },
+              {
+                "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+                "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+              },
+              {
+                "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+                "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+              },
+              {
+                "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+                "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+              }
+            ]
+          }
+        ],
+        "execution_domain": "fresh_public_cabi_diagnostics_disabled",
+        "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+        "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+      },
+      "ctx_binding": {
+        "common_lifecycle_owned": true,
+        "cpp": "h.rule_item_context(self)",
+        "do_not_reinitialize_in_ready": true,
+        "emits_signals": [],
+        "field_id": "core_ctx",
+        "phase": "after_setup",
+        "readonly": true,
+        "source_annotation": "",
+        "source_initializer_ast": null,
+        "storage": "base",
+        "type": "context"
+      },
+      "rng_binding": {
+        "cpp": "h.rule_context_rng({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "readonly": true,
+        "ready_effect": "readonly_no_dispatch",
+        "type": "core_rng"
+      },
+      "postgen_patch": {
+        "after_sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c",
+        "before_sha256": "2cb6e2dc214293e123c5d840946b4870cae34c1971feb534ebd00d903265d4a7",
+        "patch": "postgen/gen/shards/shard_04.cpp.patch",
+        "patch_sha256": "f467d47b906a6a695a770ef50d0cf9d3ecc06bbe5d09b40b57b05e873e4bbc31",
+        "path": "gen/shards/shard_04.cpp",
+        "provenance": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp"
+      },
+      "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+      "statement_ast_sha256": "1820377589698784d59686edd06ba24fadc98d7953545391369ea2a2abd64525",
+      "source_path": "$.body[0]",
+      "cpp_function_sha256": "5d78fb42a8bc644d5ef8d53d307433793721fc0091580ee564c6f955abccd16f",
+      "cpp_guarded_region_sha256": "79b2560dd1d4a67f1c4fe288b5b90fc7a40248a21650055c5b3ac0a5596cfc80",
+      "complete_gate_function_sha256": "bb3d815705986d1b3e8217c6369254d2183a17c735eee48cfc43f31257ee348d",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+          "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+          "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+          "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+        }
+      ],
+      "boundary": "Exact fresh CoreContext/CoreRng metadata only. Gate falls back true for foreign/Null objects;those are NOT admitted. Original oracle_trace/_stacktrace defaults and empty-environment/entry proof remain mandatory. Whole first Expr+arguments absent only here;all subsequent Source business statements retained."
+    },
+    "counter": {
+      "binding": {
+        "args": [
+          "i64"
+        ],
+        "result": "bool",
+        "phase": "after_setup",
+        "emits_signals": [],
+        "cpp": "h.check_trigger_count({self}, {arg0})"
+      },
+      "canonical_fields": {
+        "gd_core/CoreItem.gd::triggersThisFrame": {
+          "common_lifecycle_owned": true,
+          "cpp": "h.state().item(self).triggers_this_frame",
+          "do_not_reinitialize_in_ready": true,
+          "field_id": "core_triggersThisFrame",
+          "proposal_sha256": "c9d2c23ef3647a2f514194ea03969c6f2cfb85d4205f68785539e4ca041c604b",
+          "source_annotation": "int",
+          "source_initializer_ast": {
+            "kind": "int",
+            "node": "LitExpr",
+            "val": 0
+          },
+          "storage": "base",
+          "type": "i64"
+        },
+        "gd_core/CoreItem.gd::lastTriggerTime": {
+          "common_lifecycle_owned": true,
+          "cpp": "h.state().item(self).last_trigger_time",
+          "do_not_reinitialize_in_ready": true,
+          "field_id": "core_lastTriggerTime",
+          "proposal_sha256": "c9d2c23ef3647a2f514194ea03969c6f2cfb85d4205f68785539e4ca041c604b",
+          "source_annotation": "float",
+          "source_initializer_ast": {
+            "kind": "float",
+            "node": "LitExpr",
+            "val": 0.0
+          },
+          "storage": "base",
+          "type": "f64"
+        }
+      },
+      "time_attribute": {
+        "cpp": "h.rule_context_time({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "readonly": true,
+        "ready_effect": "readonly_no_dispatch",
+        "type": "f64"
+      },
+      "runtime_function_sha256": "ffebca0fd5af5537c5781019a24693667d335eba80bc1e3d15cd3aa2d3c33da5",
+      "effective_method_ast_sha256": "27ed7c3f35e2e9b591316120ddee4bea066670eeee055f58d653736186151460",
+      "frozen_function_sha256": "92759d83dabfc22445ce8b853b6b788175e7f6b93590cb116c57341fedb13b15",
+      "context_replay_method_ast_sha256": "30d7742d32698c200380bde595e3e5cea569fc2361d08d8bb1dd7cbeb4c4cba2",
+      "context_replay_cpp_sha256": "84fa984b78068aec46f9da8105fe8bdd7ae2ef6571a7109c061102823d2f337c",
+      "semantics": "Float time=replay_util_time+s.time,not raw ctx.time. time>Float(count) resets count=1 then writes lastTriggerTime=time without limit test;otherwise increment Int count then return false iff newcount>10. Equal time increments;lastTriggerTime stays unchanged on that path. No per-frame reset/lastTriggerTime comparison/RNG/event/extra hot range guards. Original finite callback/resource and signed-Int domain retained."
+    },
+    "source_bindings": {
+      "gd_core/CoreItem.gd::character": {
+        "dependencies": [],
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/chainsaw_fraction_atoms.inc",
+            "sha256": "a13835f343ddd81a6766f27cb07d105a7efb2e99175654f0d12ad4fc7e62ff1a"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/buff_fraction_atoms.inc",
+            "sha256": "c4d7dcec24703f89524ba8846ec62fd35c26e49462cf88185fa692c522a45e41"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/steal_stack_atoms.inc",
+            "sha256": "94ff904f0b7b06acf41fe5fa0e770f1e6b9195aaeb801c97e1d62a67bec7c774"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+            "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+            "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+            "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+            "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+            "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+            "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+            "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+            "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/combat_tail_atoms.inc",
+            "sha256": "d305f695a6a8bd0655f3ab2da3153ca322a5b51ebb866e9d04e7f39cf19c2cc4"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/shared_scalar_tail_atoms.inc",
+            "sha256": "95fad7d429383d730d4480e79124bf12f5726e878ea9af8fcb9867ed41e5b324"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/services_atoms.inc",
+            "sha256": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+            "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+            "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+            "sha256": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb"
+          },
+          {
+            "path": "native_sim_cpp/stage0/rng.hpp",
+            "sha256": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+            "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+            "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+            "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+            "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+            "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+          }
+        ],
+        "method": "character",
+        "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501",
+        "source": "gd_core/CoreItem.gd"
+      },
+      "gd_core/CoreItem.gd::opponent": {
+        "dependencies": [],
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/chainsaw_fraction_atoms.inc",
+            "sha256": "a13835f343ddd81a6766f27cb07d105a7efb2e99175654f0d12ad4fc7e62ff1a"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/buff_fraction_atoms.inc",
+            "sha256": "c4d7dcec24703f89524ba8846ec62fd35c26e49462cf88185fa692c522a45e41"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/steal_stack_atoms.inc",
+            "sha256": "94ff904f0b7b06acf41fe5fa0e770f1e6b9195aaeb801c97e1d62a67bec7c774"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+            "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+            "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+            "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/rng.hpp",
+            "sha256": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/visual_runtime.hpp",
+            "sha256": "d5eac87f154d6ce9663db700772ab84aac9be94356832a84e8a2769a8257038e"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+            "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp",
+            "sha256": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+            "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/combat_tail_atoms.inc",
+            "sha256": "d305f695a6a8bd0655f3ab2da3153ca322a5b51ebb866e9d04e7f39cf19c2cc4"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/shared_scalar_tail_atoms.inc",
+            "sha256": "95fad7d429383d730d4480e79124bf12f5726e878ea9af8fcb9867ed41e5b324"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/generator/services_atoms.inc",
+            "sha256": "31d62b94ab3b879e686ab7e7864e80d3cccd92afbe9b0a8b9611bf31a59a1d1c"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+            "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+            "sha256": "5d70a609f41f1a26eff3b3dbb5ce94484ee4cdefb69aabbf2e58fc11a6b503ab"
+          },
+          {
+            "path": "native_sim_cpp/static_v1/runtime/core_lifecycle.inc",
+            "sha256": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb"
+          },
+          {
+            "path": "native_sim_cpp/stage0/rng.hpp",
+            "sha256": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+            "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+            "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+            "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+            "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+            "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+          }
+        ],
+        "method": "opponent",
+        "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011",
+        "source": "gd_core/CoreItem.gd"
+      },
+      "character::addFatigueDamage": {
+        "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          }
+        ],
+        "method": "addFatigueDamage",
+        "method_ast_sha256": "0a8a9625687421048cba8dcd00353a471f5fd09acbe1f3c5aa41bb89bd1b4635",
+        "source": "gd_core/CoreCharacter.gd"
+      },
+      "character::takeFatigueDamage": {
+        "cpp_method_range": {
+          "first_line": 3302,
+          "last_line": 3312,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+        },
+        "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+            "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+          }
+        ],
+        "method": "takeFatigueDamage",
+        "method_ast_sha256": "873983bd746c6f74709fff7f3ac1144fb8852f50c2eed9f1dcb75088c17c9c08",
+        "source": "gd_core/CoreCharacter.gd"
+      },
+      "gd_core/CoreItem.gd::giveStacksTemporary": {
+        "cpp_method_range": {
+          "first_line": 2831,
+          "last_line": 2844,
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+        },
+        "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "frozen_cpp": [
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+            "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+            "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+          },
+          {
+            "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+            "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+          }
+        ],
+        "method": "giveStacksTemporary",
+        "method_ast_sha256": "63338b5b807e2a24ff9c25c0abaaa02e3e294828ae03be20b179fcd980976da0",
+        "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+        "source": "gd_core/CoreItem.gd"
+      }
+    },
+    "producer_surfaces": {
+      "literal_signal_emits": {
+        "core_bus::emitSignal": {
+          "additional_signals": [
+            "potion_triggered",
+            "potion_emptied"
+          ],
+          "cpp": "h.rule_bus_emit_item({recv}, {arg0}, {signal_key}, {arg1})",
+          "payload": [
+            "item"
+          ],
+          "phase": "after_setup",
+          "receiver_field": "gd_core/CoreItem.gd::ctx",
+          "receiver_path": "ctx.bus",
+          "signal": "charge_emitted",
+          "source_method": "gd_core/CoreEventBus.gd::emitSignal",
+          "source_shape": "self_literal_signal_array_self",
+          "typed_payload_signals": {
+            "blocked": {
+              "payload": [
+                "damage_result"
+              ],
+              "cpp": "h.rule_bus_emit_damage({recv}, {arg0}, {signal_key}, {arg1})"
+            },
+            "used_heat": {
+              "payload": [
+                "event"
+              ],
+              "cpp": "h.rule_bus_emit_event({recv}, {arg0}, {signal_key}, {arg1})"
+            }
+          }
+        }
+      },
+      "literal_bus_connections": {
+        "core_bus::connectEvent": {
+          "cpp": "h.rule_engineer_bus_connect({recv}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "emits_signals": [],
+          "payload": [
+            "item"
+          ],
+          "phase": "after_setup",
+          "receiver_field": "gd_core/CoreItem.gd::ctx",
+          "receiver_path": "ctx.bus",
+          "signals": [
+            "charge_emitted"
+          ],
+          "source_method": "gd_core/CoreEventBus.gd::connectEvent",
+          "source_shape": "nullable_item_literal_self_literal"
+        }
+      },
+      "literal_callback_fanouts": {
+        "gd_core/CoreItem.gd::connectToOpponentDebuffs": {
+          "cpp": "h.rule_connect_opponent_debuff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "execution_domain": "prepare_nonnull_signal_owner",
+          "forbidden_during_ready": true,
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+              "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+              "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+            }
+          ],
+          "getter_entry": "opponent",
+          "ordered_signals": [
+            "character_poison_changed",
+            "character_blind_changed",
+            "character_cold_changed"
+          ],
+          "ordered_types": [
+            108,
+            109,
+            110
+          ],
+          "payload": [
+            "i64",
+            "event"
+          ],
+          "phase": "after_setup",
+          "source_method": "gd_core/CoreItem.gd::connectToOpponentDebuffs"
+        },
+        "gd_core/CoreItem.gd::connectToCharacterBuffs": {
+          "source_method": "gd_core/CoreItem.gd::connectToCharacterBuffs",
+          "ordered_types": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "ordered_signals": [
+            "character_lucky_changed",
+            "character_regeneration_changed",
+            "character_vampirism_changed",
+            "character_spikes_changed",
+            "character_mana_changed",
+            "character_empower_changed",
+            "character_heat_changed"
+          ],
+          "payload": [
+            "i64",
+            "event"
+          ],
+          "getter_entry": "character",
+          "execution_domain": "prepare_nonnull_signal_owner",
+          "phase": "after_setup",
+          "forbidden_during_ready": true,
+          "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+              "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+              "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+            }
+          ],
+          "runtime_cpp": [
+            {
+              "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+              "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+            }
+          ]
+        },
+        "gd_core/CoreItem.gd::connectToCharacterDebuffs": {
+          "source_method": "gd_core/CoreItem.gd::connectToCharacterDebuffs",
+          "ordered_types": [
+            108,
+            109,
+            110
+          ],
+          "ordered_signals": [
+            "character_poison_changed",
+            "character_blind_changed",
+            "character_cold_changed"
+          ],
+          "payload": [
+            "i64",
+            "event"
+          ],
+          "getter_entry": "character",
+          "execution_domain": "prepare_nonnull_signal_owner",
+          "phase": "after_setup",
+          "forbidden_during_ready": true,
+          "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+              "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+              "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+            }
+          ],
+          "runtime_cpp": [
+            {
+              "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+              "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+            }
+          ]
+        }
+      },
+      "callback_connect": {
+        "binds": "not forwarded in frozenCPP;provided effects evaluated in source order then discarded",
+        "cpp": "h.rule_connect_for_combat({self}, {arg0}, SignalKey{{{signal_key}}}, MethodId{{{callback_id}}})",
+        "emits_signals": [],
+        "emitters": {
+          "combat_cpp": "h.rule_combat_emitter()",
+          "context_cpp": "h.rule_context_emitter()",
+          "entity_cpp": "h.rule_entity_emitter({entity})"
+        },
+        "phase": "after_setup",
+        "receiver": "self,never emitter;literal leaf method closure mandatory",
+        "receiver_field": "gd_core/CoreItem.gd::ctx",
+        "source_method": "gd_core/CoreItem.gd::connectForCombat"
+      }
+    },
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/mr_struggles_atoms.inc",
+        "sha256": "c81919a0a57642c60b350484ab5f9e7944a8e1999c0fb626c4877959538dfaf5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/fatigue_atoms.inc",
+        "sha256": "73364191ffb39d5a4c20a82968d1eb563e75938a505169a802afc1c54401997d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_modifier_atoms.inc",
+        "sha256": "a1050aaae57120929f1e893e55680ab958682773ee8ef928537e30a3375ae96b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_extra_atoms.inc",
+        "sha256": "f5ce644fd22944d765a229a88c3deba64688326b3a11d0e86b7708cb5c6b324b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+        "sha256": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc",
+        "sha256": "758af7214aba2bb058529c0d8ee460cb6bd9ca46e7cdefb91c2639e3fdfcda91"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "sha256": "941edb8f0710a2bfe59eeaaa52baea20d72cae7df30203da2cc68b27f1abeba4"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+        "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric_value.hpp",
+        "sha256": "d279c9fc0045c555b9fd7fb5c8293cfbce272b85eb3483e82d71de099dfdc8a0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/replay_input.hpp",
+        "sha256": "e9757bd6773c685cbae4730f2672daea05fc679e62e6a3aa8b6e047abb6d2e7d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "sha256": "f768a2b9f26e6709e80ef0dff6dd7ecd3cf759aea914ded1754de6ef41c9f0f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/frame_runtime.hpp",
+        "sha256": "712ece36c622347e407532448d6bcb63e768b1a49ab995b8d085b04fd58085a5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signals.py",
+        "sha256": "7ad36530c500271ca9a292b1ab1b9c1e38e9a5fdbd0c38036f3b2751c2fc88c2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+        "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+        "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+        "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+        "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      }
+    ],
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_opponent(EntityId self)",
+        "sha256": "aaa29f050a97a3134c019e2765b7b71adfeb5e9b8855c7138ba98d264e6b834c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "bool check_trigger_count(EntityId id, std::int64_t limit) {",
+        "sha256": "ffebca0fd5af5537c5781019a24693667d335eba80bc1e3d15cd3aa2d3c33da5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_frame.inc",
+        "marker": "void configure_replay_modes(bool native_frame, bool scene_delays, int label_mode, double util_time) {",
+        "sha256": "e4e02e23e31f87aa4b1113117c1fac81f7a3968237e92eb5ce1e318d4344cb72"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    EventId create_stack_event(const buffs::StackEvent& value) {",
+        "sha256": "23eb46e66dfafdc18b1db52d00d3b1b275be13180084be20a0b4bfdc200a5dd6"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    void emit_stack_changed(std::uint8_t side, int type, std::int64_t delta, EventId id) {",
+        "sha256": "9d0a7252b71bf5f57bac61e4f7fd2cb2d7b5d86d5fdec0f6658197e57d6181ad"
+      }
+    ],
+    "boundaries": {
+      "types": "Debuff Event.type108..110,not catalog SignalKey numbers; symbolic signal producers only.",
+      "logging": "gd_native_create_event sh05:437 always constructs Event/params in both paths,including LoggingNone. emitEvent queues onlyDelayed; callback payload Event survives log suppression. EventStore deque and delayed captured Arguments retain handle until reset.",
+      "duration": "Original Buff temporary Float duration or absent Int-1; Int transport preserved. Null/Bool/custom mutable duration producers are outside this Source domain.",
+      "fatigue": "Two live virtual opponent calls around101; current shared Source,no_event parent;self ignored by takeFatigue,never damage/event origin. Open synchronous fanout."
+    }
+  },
+  "integration": {
+    "statements": "P.lower_statements for exact original onPrepare leading loop and registered onDebuffed first gated diagnostic Expr only;all tail AST uses standard Lowerer",
+    "expr": "P.lower before Water raw Event attr guard and generic bare/self/super path",
+    "host_include": "mr_struggles_atoms.inc after character_modifier_atoms.inc and fatigue_atoms.inc",
+    "target_probe": "Root authorization after shared hooks only;not executed in independent proof tests"
+  }
+}

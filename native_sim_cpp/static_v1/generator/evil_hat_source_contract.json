@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "evil_hat_source": {
+    "enabled": true,
+    "owner": "gd_core_items/Exclusive/EvilHat.gd",
+    "allowed_leaves": [
+      "gd_core_items/Exclusive/EvilHat.gd"
+    ],
+    "registered_kinds": [
+      161
+    ],
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "classes": {
+      "gd_core_items/Exclusive/EvilHat.gd": "e2811a724924799a54160aaac24ca883a548ff509a9b357c450cf43f7fa62438",
+      "gd_core/CoreItem.gd": "4707dc95d98f6a6a9045cfbcd87acc872f2d85ee57e11275af57dad9fb0f2b23",
+      "gd_core/CoreItem.gd::CoreElectricalCharge": "75dab8b931f345f95056d9d66c298cedc1da36ee679301cee6cc9788f7e23243",
+      "gd_core/CoreItem.gd::CoreSignalConnection": "503c16c9154151310e5f1ee21d35335ab6dc564f7da821fb1b054c21e7dca2fa",
+      "gd_core_items/Item.gd": "f69432a18bb9bfb49825794377e993299848e45a989be20df4c201fcc428b972",
+      "gd_core_items/Item.gd::SignalConnection": "2b10b50cf6c933c750c4c534bf3fe1f8c5c069681e040a1c2b966d97df7ea33e",
+      "gd_core/CoreConst.gd": "dfd5ae7bfcccdd77cdc4de8013902d3aab81bc40608ca8d641ddd9a21cf77bc2",
+      "gd_core/CoreCharacter.gd": "3812f22d04ed8f95cfdd85cb9c1357c63dde523a459f1737533394ed30845d91",
+      "gd_core/CoreBuff.gd": "99e17dfa3a7debcabf03a0d609d265187e967d8c5d81e3c0ac03181680467acf",
+      "gd_core/CoreBuff.gd::TemporaryStacks": "c81106491473f32ef83a5ba78a30a118a46dfccd3061bde505ee4d31ddd72eef",
+      "gd_core/CoreEvent.gd": "88999cd3e7b166b59ab223fb7017597e52e185a70344cd476d537c5739993ee7",
+      "gd_core/CoreEventBus.gd": "1470cd4ecca67ffed200667b1146d5368a267010b9d52fa2a07574805ccb6bcc",
+      "gd_core/CoreContext.gd": "b75fb73dd2b515eaa781d2d5f32465d8918cf79dfa9a69fd6ac6a0d13fdeb142",
+      "gd_core/CoreContext.gd::NativeFlicker": "7595d17754e46abfe732ae45e54c752fefdb414e9d467fa7cd94c9a3f8db0586",
+      "gd_core/CoreCombat.gd": "3cae49daf90ad3aed3fb4fd9f8acc730f11ad14dc88f9a195171a979cfffddae",
+      "gd_core/CoreCombat.gd::CoreItemSort": "7562096c316b64b7059106eea943a5139f2f01b8bcba16e16f2cbd25f440cda9",
+      "gd_core/CoreCombatLog.gd": "668a2ce97900d2d85eb92a831b2ea45ca17098ca2e4e55e7626cb7466996ccbb",
+      "gd_core/CoreRng.gd": "c27133e9c8a31f4de9ab9c17d2712edba57c92596f531b8414573e4f3df518ba",
+      "gd_core/CoreRng.gd::BalancedRng": "48e8c2c6b1acc6bb1131ee6a5ef4108f186fcd5fe6ee6f0499041df9d3486b18",
+      "gd_core/CoreRng.gd::BalancedRange": "32d0af0e13b6af328dd2a8d2740af9eed6bf7ff24f68b61dc483bb7d267a53f0",
+      "gd_core_items/Exclusive/ChainWhip.gd": "29dc5a1eaa097a4097afc9f893654c77cf952d56308110a9b650081c84caa47c"
+    },
+    "nodes": {
+      "fanout": {
+        "method": "onPrepare",
+        "path": "$.body[4].expr",
+        "walk_path": "$[4].expr",
+        "ast_sha256": "c1dccf98c8c724165f621a9ca1bd4a50bf4d299836589802e657e4f07cd9fded"
+      },
+      "loop": {
+        "method": "onDebuffsChanged",
+        "path": "$.body[0].branches[0].body[1]",
+        "walk_path": "$[0].branches[0][1][1]",
+        "ast_sha256": "2700b9a17210ca826a2e31be157f50ea8c07af2acbf845640ac0317982f0af8d"
+      },
+      "random": {
+        "method": "doCooldownEffect",
+        "path": "$.body[1].expr",
+        "walk_path": "$[1].expr",
+        "ast_sha256": "20819d4b05c7250e5de83acc4b1304f2cc30c1ec7f7a7883f1cdc51f6a381192"
+      }
+    },
+    "writers": [
+      [
+        "gd_core_items/Exclusive/EvilHat.gd",
+        "_readyInit",
+        "$[1]",
+        "selfBuffs",
+        "54f9804b809014cb82504f62e51857898e4573ea461ed22be9ef1f7a843f2ffa"
+      ],
+      [
+        "gd_core_items/Exclusive/EvilHat.gd",
+        "_readyInit",
+        "$[2]",
+        "opponentBuffs",
+        "076b11d2fcb8b418eabe737f471dce3171f5c3c742793617ecb35b27bc25003c"
+      ],
+      [
+        "gd_core_items/Exclusive/EvilHat.gd",
+        "_readyInit",
+        "$[3]",
+        "regen",
+        "2c9df4419d13de7e8b2342b5c8f50a21128e283eb39ba4bf57cd6e4c9d5caf3c"
+      ]
+    ],
+    "fanout_callers": [
+      [
+        "gd_core_items/Exclusive/ChainWhip.gd",
+        "onPrepare",
+        "$[1].expr",
+        "c1dccf98c8c724165f621a9ca1bd4a50bf4d299836589802e657e4f07cd9fded"
+      ],
+      [
+        "gd_core_items/Exclusive/EvilHat.gd",
+        "onPrepare",
+        "$[4].expr",
+        "c1dccf98c8c724165f621a9ca1bd4a50bf4d299836589802e657e4f07cd9fded"
+      ]
+    ],
+    "fanout": {
+      "source_method": "gd_core/CoreItem.gd::connectToOpponentBuffs",
+      "ordered_types": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "ordered_signals": [
+        "character_lucky_changed",
+        "character_regeneration_changed",
+        "character_vampirism_changed",
+        "character_spikes_changed",
+        "character_mana_changed",
+        "character_empower_changed",
+        "character_heat_changed"
+      ],
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "getter_entry": "opponent",
+      "execution_domain": "prepare_nonnull_signal_owner",
+      "phase": "after_setup",
+      "forbidden_during_ready": true,
+      "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+          "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+        }
+      ]
+    },
+    "functions": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "marker": "GdVal gd_iter_seq_slow(",
+        "sha256": "b196434504d5ced3e4cf6572d6c90c961bdc51bc500a5a41d45d921a91addb87"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "marker": "void GdArr::push_back(",
+        "sha256": "88114798a9aa5ee04d36b2cf3b57fb5c6fb83e53dbc65a4d847f4368be64e1b9"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "marker": "inline GdArr* GdArr::create(",
+        "sha256": "fea82345ef1226236ffbdd6def6a5ed39541f701f0abbccd43532d6b68e1ba49"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__EvilHat::fn_onDebuffsChanged(",
+        "sha256": "7488b85cc2505cc0a7d39a45112b37361ceca6e5dbb818ece47d41e52b114bc9"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "marker": "gd::GdVal Gd__gd_core_items__Exclusive__EvilHat::fn_doCooldownEffect(",
+        "sha256": "06c3a04fa2dccfd4df3b68660ebcda832aa1d3f19b599601a0125337f2be40aa"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "marker": "gd::GdVal Gd__gd_core__CoreItem::fn_connectToOpponentBuffs(",
+        "sha256": "656062412576222412ad0501a0ae541f3c6c52c7b03e918a29b8220285cef598"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+        "marker": "template<class N> void rule_give_random_buffs(",
+        "sha256": "be74f8eb64079b93a4d33ed6fe4e4e64cd175e2cc5c77c8abfbbfb12ec678925"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+        "marker": "buffs::Picked rule_random_pick_to_give(",
+        "sha256": "8c98eb6fc92978afb52f44a0deca14a7bf33f1a44c8c9efb0bd1ae629720aafa"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+        "marker": "EventId rule_random_stack_give(",
+        "sha256": "c5bdce8d4ee41b92568203e4ff8fc7b93da4ca761a00167ee0420efc3365af63"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "marker": "void rule_connect_character_buff(",
+        "sha256": "e4e3f3595da7cf75761e6bb8ceb63345bfd870bedd1c6234588182c1ca4e2f89"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "void rule_connect_for_combat(",
+        "sha256": "158b46d9a0f97c418673e6140a929d0cb35c4d90736bd9f861d93036261ca3ac"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_entity_emitter(",
+        "sha256": "be6797726cc5216e8a0c7b27ba724881d890634943cde88b1505bb0fbe9d518b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "bool rule_roll_chance(EntityId self)",
+        "sha256": "99f3d3d0baf41f45627446fcc7024e04202bf0328394b9bf7d3d3b37e6fc980f"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "template<class N> bool rule_roll_chance(",
+        "sha256": "8df2798967bdc6ab84d1509f87564e39a43f314c88756389eb363748afb1356e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_atoms.inc",
+        "marker": "const OriginRef rule_event_origin(",
+        "sha256": "15162f541801829d647eaf64df9eac46f2102e1a7786e8d862dadeff7534d5e1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_base_character(",
+        "sha256": "ff2e67b3d97609f1e47da8ea47ca6bd89febd4a2ac34b0421d166048b187e459"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_character(",
+        "sha256": "5f07470b14510797e8120c2cf8af5358e705faaad8ace1ba0440d35d660e6c5c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_base_opponent(",
+        "sha256": "fdc4dc3a4f76c960b0822afe8b5becdd8107ed342b60f75ecac807c24e769c72"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "EntityId rule_opponent(",
+        "sha256": "aaa29f050a97a3134c019e2765b7b71adfeb5e9b8855c7138ba98d264e6b834c"
+      }
+    ],
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      }
+    ],
+    "files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+        "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "f718b69c35fa27ba85bd0ba2e10a03a3305d69a453aca1ef404d5d4a156f31bf"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "sha256": "8734d25f97b89c83636b5117a5f3bf35f52f05817df90e871362a6e0546f63fd"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_atoms.inc",
+        "sha256": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/random_stack_atoms.inc",
+        "sha256": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/scalar_views.hpp",
+        "sha256": "9932e97fb9d6f09a55ce61a3b9a3fdf21a2994190385544c7e5b3f27432ad76c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/typed_pass.py",
+        "sha256": "e6f794d79c3a1e72052a92671f9686cea83fddcfbf0fe2c8fd43b566dd736ffb"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+        "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+        "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+      }
+    ],
+    "fields": {
+      "selfBuffs": "Source Null;original ready int(getP) dominates admitted callbacks",
+      "opponentBuffs": "Source Null;original ready int(getP) dominates admitted callbacks",
+      "regen": "Source Null;original ready int(getP) dominates admitted callbacks"
+    },
+    "integer_scope": "private successful frozen foreach count;I64(uint32(max(0,n)));not a cap or OOM/UB success",
+    "ordinary_source": "all guards,rollChance/getBaseChance per iteration,Int accumulation,give,parent,affected iteration,ready and cooldown body remain generated",
+    "actor_domain": "actual fresh CABI prepare signal-owner nonNull;not arbitrary Null Actor;second Null owner retains851",
+    "pending": "Root shared hooks/real factory suites/finite/component/Native;none claimed by text draft"
+  },
+  "source_bindings": {
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::canAffect": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "canAffect",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "14098645c01e570c8f3fc0d4fd90536d94921b203482bc689152be27617352d9"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::canAffect_secondary": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "canAffect_secondary",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "d8c1b0fa4b53b312123324de4808b401ebbcee087ad574b2e0a8796b5386b472"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::onPrepare": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "onPrepare",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "e3b5fc6d768b5888f7dc56020befad4bd799b548bb61193e50711331726573ee"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::onDebuffsChanged": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "onDebuffsChanged",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "2fb389f3139c4946fded602675df9ab1e4ba85aa61d3e4f837cf444a7d620805"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::onOpponentBuffsChanged": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "onOpponentBuffsChanged",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "008848822b217f6b70ce2a545677d2c57d696c8e728ad377bff5467b7266c065"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::doCooldownEffect": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "doCooldownEffect",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "6df595ab2704e6c300daf79d2c97a75e775ade442113499f27c487ed85b8ebfe"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::playPickupSound": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "playPickupSound",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "6d91426f2e89b17081ee410c6396fe49ea177543ee1bc5cf26a40df1ab455e36"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::playDropSound": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "playDropSound",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "b4e7da22870c373b00cdf7cd268853e270250346a05053e912c2a5a3d66e8ab4"
+    },
+    "evil_hat_source::gd_core_items/Exclusive/EvilHat.gd::_readyInit": {
+      "source": "gd_core_items/Exclusive/EvilHat.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "ce8319c4f6ff779200bebe9375b62aa583e3c8066c5300c306bb1587a175c522",
+      "method_ast_sha256": "a707494a64b01b24e0a5c3f71b01dfe368ac202ccf9c34ed86ad15628134b51b"
+    },
+    "evil_hat_source::gd_core_items/Item.gd::_readyInit": {
+      "source": "gd_core_items/Item.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "4aeeab99c134462ba5abc80157ee7b676a17c644f1993d86dcd6c14f6300217e",
+      "method_ast_sha256": "a938154ce88fd871dddc1f755bd05a3d1be3b2c0662631b04f9a7064ead3daca"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::_readyInit": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "_readyInit",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a027eea2df1e122a70ac17f11cdbcac661b4c8e29058fc7be5d98acfaec9b9a2"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::prepare": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "prepare",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::character": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "character",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::opponent": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "opponent",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e21e8a4ee953d004b5fd57028e2d042710ea12bab94dc0b83a7fb8c11cd65011"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::getP": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getP",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "35ef350519859fc4e0f5ed17fa7f04cee26145da4d310c6ad5a03e69c1947c87"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::connectToCharacterDebuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToCharacterDebuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "155cbd82bf902e611f83b808ff970cc10f0521d3f38860fc87cdafe9b6068e9e"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::connectToOpponentBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToOpponentBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2e72be7a5dfcd99a314bd1bc0531e21d85891a6f4f9ada6918aafec970e11559"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::getBaseChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "a0b0f95fdfe7051a2f2512932b99465f924866785c8ba09665c8eefd5a096f68"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::getBaseChance2": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getBaseChance2",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "96ff19a78bc7599444426d19777869660299ab18d77012873af1392150aa961a"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::applyBonusChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "applyBonusChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "07527c91e0de833c4b6d6e7c244e6f104ae6deeeea9a8cff54e5f71ccf3b2dcb"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::getChance2": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getChance2",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "3eb8fabaf9d8aa81dc34ba2fe4acd948beb0799e048829a5f5d9f0c577d083bd"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::rollChance": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "rollChance",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c3d77346e193b613fc28d80b197c84cd8523b67772b1a236e021665dfc3a5d23"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::giveRegeneration": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveRegeneration",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "98ed8e410096a08ddf86d4d1fa5f96001f3e5ab36d2169abb91aa1032ddb89bc"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::giveRandomBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveRandomBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "e76371ee6bf33b8c7ece9d55ad5897438fd7c0de715fc50267b84da3112b44ce"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::getAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::getNumAffectedItems": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "getNumAffectedItems",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "b673980a964b8f3b159d3632a5b07291ac23fc47955be0c585149574b473a20a"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::activate": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "activate",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "f6d824bac3275fdb4f6f29a0aa33a6210de0e85746892f7ad9a7fc04d99e6cbe"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::pickRandomStacksToGive": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "pickRandomStacksToGive",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "bfd3f897b98a1e24b19eb0e603aa81f9e2a12b3a29058c9701dedd11ac1ad92f"
+    },
+    "evil_hat_source::gd_core/CoreItem.gd::giveStacks": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "giveStacks",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03"
+    },
+    "evil_hat_source::gd_core/CoreConst.gd::getBuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getBuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09"
+    },
+    "evil_hat_source::gd_core/CoreConst.gd::getDebuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getDebuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706"
+    },
+    "evil_hat_source::gd_core/CoreCharacter.gd::giveUnhealing": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "giveUnhealing",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "733661f7b075540909d55d97111b71dad67414805dec97ae8da3ed584c9decf6"
+    },
+    "evil_hat_source::gd_core/CoreCharacter.gd::gainStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "gainStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01"
+    },
+    "evil_hat_source::gd_core/CoreCharacter.gd::getStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "getStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4"
+    },
+    "evil_hat_source::gd_core/CoreCharacter.gd::setStacks": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "setStacks",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "023795d621fd6cf0141bb41589d745cd00d3cacd0a5ce72b11ab3053305c20e6"
+    },
+    "evil_hat_source::gd_core/CoreBuff.gd::init": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "init",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "4889015c1f917c82db012b9619278e80e164116a079ae884d9d16a660c6138ab"
+    },
+    "evil_hat_source::gd_core/CoreBuff.gd::setStacks": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "setStacks",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "0deaa6e3e84a10af158c33dccdd6f0384993fe5a6db26d47eb3df487b5efa25a"
+    },
+    "evil_hat_source::gd_core/CoreBuff.gd::gainTemporary": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "gainTemporary",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "5ed069ee6f325dd04badedacef666364d2ecb62f2eb6f8b23dc5783e53d6a320"
+    },
+    "evil_hat_source::gd_core/CoreBuff.gd::changeCurrentLogShowLabel": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "changeCurrentLogShowLabel",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "54ce63553b4796111e5e36559dbfc96f48ad85fcf951b5e4c1e09d087f32c09a"
+    },
+    "evil_hat_source::gd_core/CoreEvent.gd::_init": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "_init",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "ff7b95504c1b22e2e4c60ef8477de1019d18225a6435bb590ea5b4a2ae3ea74e"
+    },
+    "evil_hat_source::gd_core/CoreEvent.gd::getOrigin": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getOrigin",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "d014297ce83ad9374a459d1db6cc045d93611aa4eddda57170ece573d55b2f8f"
+    },
+    "evil_hat_source::gd_core/CoreEvent.gd::getAmount": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getAmount",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "a7bc1b54d12d9b9d14d181d8092e1fb72e49492aeecf04ecfe78d4db370accee"
+    },
+    "evil_hat_source::gd_core/CoreEventBus.gd::setLoggingMode": {
+      "source": "gd_core/CoreEventBus.gd",
+      "method": "setLoggingMode",
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "method_ast_sha256": "6780d7dfb20218c68dadfc90e6c82f8802196c74143d4b9ad4339d41e6516cdb"
+    },
+    "evil_hat_source::gd_core/CoreEventBus.gd::flushLoggingQueue": {
+      "source": "gd_core/CoreEventBus.gd",
+      "method": "flushLoggingQueue",
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "method_ast_sha256": "8175828cbbf2027c380be45400c1d5fb38f019e34998ead74fb3b8ea4fb472da"
+    },
+    "evil_hat_source::gd_core/CoreEventBus.gd::emitEvent": {
+      "source": "gd_core/CoreEventBus.gd",
+      "method": "emitEvent",
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "method_ast_sha256": "ec4bc7cefb6ccaad06b0b73843fa6546fc334a856555823ae2f8abba3f44aabb"
+    },
+    "evil_hat_source::gd_core/CoreRng.gd::randi_range": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "randi_range",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "fca1de58bdf965302fbf2770c7102deb35eebc07318dd0931d1d10fc5cce6ad5"
+    },
+    "evil_hat_source::gd_core/CoreRng.gd::pickRandomElement": {
+      "source": "gd_core/CoreRng.gd",
+      "method": "pickRandomElement",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "5e86c479b0de21456dda87c54c179f311916a7454b9ea5ea5f17d3bec3f4a9d6"
+    },
+    "evil_hat_source::gd_core/CoreRng.gd::BalancedRng::rollPercent": {
+      "source": "gd_core/CoreRng.gd::BalancedRng",
+      "method": "rollPercent",
+      "effective_source_sha256": "adb9a876ec7265a1e7e40f109a813aa19e40c0973b416aacb7833b31c61e57e8",
+      "method_ast_sha256": "1dcfbb6f8d1b7cbf87507ff568dca888f56ca5f9fd8113c3d6abafa3e813f22f"
+    }
+  },
+  "root_seams": [
+    "independent161 fanout authorization selected by actual owner;82 remains exact82",
+    "T ForStmt I64 branch consumes integer_iteration pair BEFORE Bow fallback;emitter unchanged",
+    "C prelower exact four-argument CallExpr;all original Source argument order/body retained",
+    "unconditional guard plus enabled validate/report;no S,Host,Runtime,state,Array or Dict changes"
+  ],
+  "work": {
+    "Program_created": 0,
+    "Native": 0,
+    "target": 0,
+    "whole": 0
+  }
+}

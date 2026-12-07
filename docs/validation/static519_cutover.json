@@ -1,0 +1,20 @@
+{
+  "version": "0.7.0",
+  "candidate_recompiled_for_packaging": false,
+  "previous_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+  "current_dll_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+  "historical_gate": {
+    "path": "docs/validation/native_1_1_10_v063_gate.json",
+    "sha256": "9c18052e945d2347219f7ee57554d5323a102aac6a764f2cd5c8577f38da82e4"
+  },
+  "local_before_backups": {
+    "output/_v1110/release_static519/trainer_runtime_before_cutover.zip": "fe8388da87795ca806bf7bc243e4ef73fa56ca3c947f34897982be059064eb08",
+    "output/_v1110/release_static519/v063_before_cutover.zip": "9c9b3784195029f1da74b89212f060bec0252dc4998e5db4b1a499ad809690fb"
+  },
+  "package_and_trainer_runtime": {
+    "libgdcore.dll": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+    "sim.py": "725039482d7da42a742b7febc934e6f6fd73607718a17f63e4ddfa0654f92e4a",
+    "gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+    "manifest.json": "5cb197a05ac39ff0d08a12b545cac9edec39022dbc8e3af01a325a4b2e49bdd9"
+  }
+}

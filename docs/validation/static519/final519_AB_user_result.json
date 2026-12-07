@@ -1,0 +1,113 @@
+{
+  "status": "Requested AB timing completed under explicit user AA override",
+  "requested_work_complete": true,
+  "source_closed_kinds": 519,
+  "full2604": true,
+  "passed_originals": 2604,
+  "final_pgo_lto": true,
+  "semantic_certificate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_acceptance.json",
+    "sha256": "a9e2b44fa77f34c47244b8d70220c0c2a9e18dd3be4b5ee58462ec527d0a827d"
+  },
+  "candidate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "baseline": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+    "sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+  },
+  "performance_measurement_complete": true,
+  "AA_calibration_passed": false,
+  "AA_pass_requirement_overridden_by_user": true,
+  "user_instruction": "\u5ffd\u7565\u95e8\u7981\uff0c\u76f4\u63a5\u5f00\u59cbA/B\u6d4b\u901f\u3002",
+  "calibrated_performance_acceptance": false,
+  "window_real_fights": 200,
+  "independent_pairs": 12,
+  "measured_real_fights": 307200,
+  "speedup_pair_extrema": {
+    "cpu_s": {
+      "median": 2.8499583882699184,
+      "minimum": 2.7577335321385053,
+      "maximum": 2.9765797075198908
+    },
+    "wall_s": {
+      "median": 2.8829973607130723,
+      "minimum": 2.6084589744667386,
+      "maximum": 2.995572851842571
+    },
+    "cycles": {
+      "median": 2.869451113360708,
+      "minimum": 2.7609642306939297,
+      "maximum": 2.9377194506823097
+    }
+  },
+  "CPU_fights_per_second_pair_extrema": {
+    "A": {
+      "median": 177.87191817242785,
+      "minimum": 149.54891462934197,
+      "maximum": 229.53039629101605
+    },
+    "B": {
+      "median": 504.5160392522313,
+      "minimum": 435.4972439427976,
+      "maximum": 647.4363951275212
+    }
+  },
+  "reduction_percent": {
+    "cpu_s": 64.91159945698698,
+    "wall_s": 65.31380529875096,
+    "cycles": 65.15004405831115
+  },
+  "block95_percent": {
+    "2": {
+      "cpu_s": [
+        64.53615084090299,
+        65.2277127967315
+      ],
+      "wall_s": [
+        64.97338929575007,
+        66.08449703306916
+      ],
+      "cycles": [
+        64.86507070659411,
+        65.31004277222104
+      ]
+    },
+    "3": {
+      "cpu_s": [
+        64.54780762737211,
+        65.12176771386166
+      ],
+      "wall_s": [
+        65.05726585464254,
+        65.93298965403336
+      ],
+      "cycles": [
+        65.03482493154164,
+        65.20277586617709
+      ]
+    }
+  },
+  "assessment": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\user_authorized_AB_full200_assessment.json",
+    "sha256": "931e2eb3b9939880d4f2cb82b6b97a5c1a33c30062b6fde8a882fc3a7006a159"
+  },
+  "AA_gate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_gate.json",
+    "sha256": "23c8984b4b6bfcf882aebd45be01f44ccef1ba564e7aac990915448608d43503"
+  },
+  "original_AA_stop_result": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_result.json",
+    "sha256": "5c35fee47b0e5fcbba1c726580714c6df35ac33f8db7121a0688bc1743fdb2bc"
+  },
+  "short_window_failure_preserved": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_session_1.json",
+    "sha256": "8fba75df66e8e3134a172f7adbf9b711f302b95a6c0ea48f23b9724237a67e97"
+  },
+  "short_samples_pooled": false,
+  "all_samples_retained": true,
+  "production_replaced": false,
+  "phase2A_started": false,
+  "interpretation": "Observed speedup on frozen real200 full replay windows;original AA was not calibrated. Not an unqualified calibrated acceptance or arbitrary-workload proof."
+}

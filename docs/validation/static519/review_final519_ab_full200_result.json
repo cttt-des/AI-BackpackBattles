@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "status": "final_full200_AB_numeric_result_verified;user_override_after_failed_AA",
+  "scope": "Readonly pure actual pair_cost AST calculation over saved384windows;no worker/DLLload/Native/newtiming/data changes. Bootstrap not repeated;rawassessment intervals/sourcehashes checked.",
+  "plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_full200_plan.json",
+    "sha256": "ee08579eae75b30e3064228e15b62822eea22e165ec9061965df8ff5a750e51d"
+  },
+  "driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\final_timing_full200.py",
+    "sha256": "447367a8eadf3c565e5faf4f558cae87e310e93a2633afc96948445b68141d5d"
+  },
+  "engine": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\measure_damage_independent_pairs.py",
+    "sha256": "f17722d5a79ab287ff60307688bfd2b69beccd12d41f840d4fb0b63fd9fc2547"
+  },
+  "sessions": [
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_full200_session_1.json",
+      "sha256": "ee712ae767e0c88e7e6f73a6d25f3d1e28cd36cf61d2ef4a10a7bda17bf1b7dc"
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_full200_session_2.json",
+      "sha256": "5905c261094b8cbdd55ea8b0e70e39b55c227fc48af34fba98fc16599f3be56e"
+    }
+  ],
+  "assessment": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\user_authorized_AB_full200_assessment.json",
+    "sha256": "931e2eb3b9939880d4f2cb82b6b97a5c1a33c30062b6fde8a882fc3a7006a159"
+  },
+  "raw_assessment": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_ab_full200_assessment.json",
+    "sha256": "d28a511977918ea803637307df78bc36f9ba86942c51abfb317702ab284bca24"
+  },
+  "prior_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_ab_full200.json",
+    "sha256": "59e82301381ffcf141642b95a704e53251cf3217c9eccf3e3252d208efeb67ed"
+  },
+  "AA_stop_review": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_aa_stop.json",
+    "sha256": "7d3de87cb7b3083b4366b3c64684b32f4dead75ccd5fa978ddce4c2f99490b01"
+  },
+  "checks": {
+    "pairs": 12,
+    "windows": 384,
+    "arms": 1536,
+    "verified_cases_per_arm": 200,
+    "logical_cpu": 6,
+    "all_cpu_wall_cycles_finite_positive": true,
+    "plan_schedule_workers_identities_match": true,
+    "all_pair_cost_sums_reductions_exact": true,
+    "all_median_min_max_FPS_cost_per200_exact": true,
+    "rawassessment12reductions_median_and_sessionhashes_exact": true,
+    "old_short5pluspartial_and_AA_hashes_unchanged": true,
+    "old_samples_not_pooled": true
+  },
+  "speedup_pair_extrema": {
+    "cpu_s": {
+      "median": 2.8499583882699184,
+      "minimum": 2.7577335321385053,
+      "maximum": 2.9765797075198908
+    },
+    "wall_s": {
+      "median": 2.8829973607130723,
+      "minimum": 2.6084589744667386,
+      "maximum": 2.995572851842571
+    },
+    "cycles": {
+      "median": 2.869451113360708,
+      "minimum": 2.7609642306939297,
+      "maximum": 2.9377194506823097
+    }
+  },
+  "CPU_fights_per_second_pair_extrema": {
+    "A": {
+      "median": 177.87191817242785,
+      "minimum": 149.54891462934197,
+      "maximum": 229.53039629101605
+    },
+    "B": {
+      "median": 504.5160392522313,
+      "minimum": 435.4972439427976,
+      "maximum": 647.4363951275212
+    }
+  },
+  "cost_per200_pair_extrema": {
+    "cpu_s": {
+      "A": {
+        "median": 1.1285208565161648,
+        "minimum": 0.8713442891739046,
+        "maximum": 1.3373550753992525
+      },
+      "B": {
+        "median": 0.3975716132744815,
+        "minimum": 0.3089106536258397,
+        "maximum": 0.45924515661520454
+      }
+    },
+    "wall_s": {
+      "A": {
+        "median": 1.4583885628642745,
+        "minimum": 0.9358974926955959,
+        "maximum": 1.9254066795337021
+      },
+      "B": {
+        "median": 0.5077471967577868,
+        "minimum": 0.32624317413405424,
+        "maximum": 0.711497165630544
+      }
+    }
+  },
+  "median_reduction_percent": {
+    "cpu_s": 64.91159945698698,
+    "wall_s": 65.31380529875096,
+    "cycles": 65.15004405831115
+  },
+  "interpretation": "CPU median speedup2.849958388x and candidate504.516039252fights/s are separate medians over12pairs;median of ratios need not equal ratio of medianFPS. All measured outcomes are descriptive under explicit useroverride;originalAA calibration failed and remains failed.",
+  "no_calibrated_performance_acceptance": true,
+  "no_samples_omitted_or_replayed_for_this_review": true
+}

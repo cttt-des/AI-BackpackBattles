@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "runtime_dynamic_fallback": false,
+  "scope": "Exact Ranger prepare group8 presence and adjacent Primary assignment/cache pair;four actual Ranger leaves only",
+  "ranger_extension_projection": {
+    "enabled": true,
+    "domain": "source_locked_ranger_primary_group8_prepare_pair",
+    "field": "gd_core/CoreItem.gd::affectedTileCells",
+    "field_ast_sha256": "0df9f141fc97e1e708d533fb08abb513bf2e234a7d9f8070ee96c6b7df18ea08",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "methods": {
+      "gd_core_items/RangerCollar.gd::prepare": {
+        "source_sha256": "4f069592d23942673f068715bff50b6a7c7d2e35564b2478b217084fa195ed29",
+        "method_ast_sha256": "eee754c3108d145fca7bb5e3e1bc948d320a0828cdab6a3b42a7b1fe64a927ea"
+      },
+      "gd_core/CoreItem.gd::cacheAffectedCells": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "630bcdc582621e2fb1728b6639381a178e8e967418ab29608d95c389900dd3f2"
+      },
+      "gd_core/CoreItem.gd::getAffectedItems": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "cbafd3581565da182960537cf036eb632c50aa716697acac6bf98be1fc8c3aa0"
+      },
+      "gd_core/CoreItem.gd::prepare": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "8e826565e419d68761a1681702a4b0d5fb67b5fb8c29715aa5dcf01bee2bfadd"
+      },
+      "gd_core/CoreItem.gd::getAffectedPoints": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "dc0868762099839156a402fcfb4ea55755bf4189765083f2925b69953adaf065"
+      },
+      "gd_core/CoreItem.gd::getAffectedCellsInInventory": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "0a89743a74ec5d80c449d6f2207307e5dc08d350ded0100c5f121cd2741da03f"
+      },
+      "gd_core/CoreItem.gd::getAffectedCells_tilemap": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "612ee086b3a9fc52bfc566db20eb711ac0cce2bfe8a7f0c7d7826a52a11441fe"
+      },
+      "gd_core/CoreItem.gd::getAffectedCells_noRotate": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "e3290bcc9aa2221f680f4d81965d25e4ca3bfd3d6ca51e3704db967112482935"
+      },
+      "gd_core/CoreItem.gd::getAffectedCellsAfterRotate": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "fdadea6b715b736e30c97a713d94e35672a0752b0c48716fcd3a5b8a45d73579"
+      },
+      "gd_core/CoreItem.gd::getOwnOrPlayerInventory": {
+        "source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+        "method_ast_sha256": "ea5876bc9be74af0a274368fad0f0bdde4203118796aa45f726e4a97a8e5a8a8"
+      },
+      "gd_core/CoreGrid.gd::getCellsForGlobalPositions": {
+        "source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+        "method_ast_sha256": "d4d849b5e262f7fc246449fcec658f04019ed588787a37407d364ec323563608"
+      }
+    },
+    "presence_ast_sha256": "00ab9dadcb52d3a57d164532e27b43f776be85c1b903c273e26b6a5109491278",
+    "adjacent_pair_ast_sha256": "c5ca1a432c31dd76c575476a1a77753eedba9a1b623a3457bbf5b73b549225f0",
+    "leaves": {
+      "2": "gd_core_items/AcornCollar.gd",
+      "229": "gd_core_items/Exclusive/HolyCollar.gd",
+      "271": "gd_core_items/Exclusive/MagicCollar.gd",
+      "488": "gd_core_items/Exclusive/VampiricCollar.gd"
+    },
+    "no_rotate_recipes": {
+      "2": "None",
+      "229": "None",
+      "271": "None",
+      "488": "None"
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/ranger_extension_geometry.hpp",
+        "sha256": "7c640d3dad58dcf1b6fd2b1c1e6a42a53628df8c477ce937c998328acbc4f1f5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp",
+        "sha256": "7a0a34ca33ad2678f3e145f7ed27e88c579ebf96e33c1b031e0441bff24bbb28"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/ranger_extension_atoms.inc",
+        "sha256": "3095812b262ea878974e629b605223750b2e11a3abcf1db566d18c14d89fa44c"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/input_view.hpp",
+        "sha256": "eb36f09fc34997975b6e9481f772d73c609999a38f102c5316b43a816b5936b0"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+        "sha256": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp",
+        "sha256": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/catalog.hpp",
+        "sha256": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_04.cpp",
+        "sha256": "d30bf3bf202bf461fc8938df26d91d9c240fe480a64e09e6219650b789b6ea4c"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+        "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+      }
+    ]
+  },
+  "cpp_includes": [
+    "../runtime/ranger_extension_geometry.hpp"
+  ],
+  "cpp_member_includes": [
+    "ranger_extension_atoms.inc"
+  ],
+  "semantics": {
+    "source": "Only exact has8 expression and adjacent assignment/cache pair are lowered;count numAces,if branch,affectedItems assignment/stamina reduction,last super prepare remain Source AST",
+    "geometry": "Group8 read from immutable borrowed raw SideView;duplicates overwrite in input order,empty finalgroup remains present. Gem-factory objects (owner7) have no supplied groups even when their script is not Gem;never borrow their host raw groups",
+    "representation": "Sparse existing computed_geometry_slot/record only for actual applied None-recipe collars;four ordered F64 point vectors;source assignment/cache is an unobservable adjacent pair with no callbacks or escaping cell Array handle between. Ordinary None items remain packed path",
+    "repeat": "Each repeated prepare replaces same sparse record;no append to Side.cells or pool growth. Source getAffectedItems dictionary cache semantics unchanged even if already published",
+    "arrays": "No new general cell Array/Dict API. Fresh/cached effective point sequences agree after the fused pair;cell order and duplicate points retained until existing spatial query first-entity dedup",
+    "ordering": "Do not update currentAffectedItems or published cachedAffectedItems in geometry atom. Ranger affectedItems query happens before base Core prepare publishes placement-current keys;their separate Array identities/contents are retained",
+    "unsupported": [
+      "general affectedTileCells reads/writes",
+      "non8 or nonPrimary nodes",
+      "intervening observer between assignment/cache",
+      "unknown leaf or nonNone recipe",
+      "generic mutable cell Array alias/escaping point Array",
+      "shortcut whole Ranger prepare",
+      "Native acceptance claim"
+    ]
+  },
+  "merge_actions": [
+    "merge ranger_extension_projection object into Main",
+    "append cpp_includes ../runtime/ranger_extension_geometry.hpp and cpp_member_includes ranger_extension_atoms.inc (root integrates Host include)",
+    "compile_rules exact expression/pair seams and geometry None-record support are required;do not add generic affectedTileCells storage binding",
+    "retain all existing getAffectedItems/currentAffected/basePrepare implementations;target2/229/271/488 and actual group8 mechanism checks remain necessary"
+  ]
+}

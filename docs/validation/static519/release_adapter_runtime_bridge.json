@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scope": "Authorized release packaging delta after finalDLL validation;no C++source/DLL change.",
+  "validated_adapter": {
+    "original_archive_path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\sources.zip",
+    "archive_member": "backpack_native/sim.py",
+    "sha256": "6fa822d05c75aa04da7269c349e0d257857fb786f7c6f3e82aa9fa58f407e5ca"
+  },
+  "release_adapter": {
+    "path": "backpack_native/sim.py",
+    "sha256": "725039482d7da42a742b7febc934e6f6fd73607718a17f63e4ddfa0654f92e4a"
+  },
+  "only_changed_function": [
+    "NativeSimulator.__init__"
+  ],
+  "meaning": "Only runtime_path=None now resolves same-package gd_core_runtime.json instead of legacy runtime_data();explicitpath branch/other methods preserved. This is not claimed to be original validation producer SHA.",
+  "test": {
+    "path": "tools/tests/test_native_default_runtime.py",
+    "sha256": "c99d8e723f87669918f820e43dae0b730d9f3163ef39c0fef51475b792c65701",
+    "reported_result": "Author reports2fullymocked tests passed0.047s;not rerun by manifest author."
+  },
+  "Native": 0
+}

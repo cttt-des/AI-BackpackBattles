@@ -1,0 +1,68 @@
+{
+  "candidate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\candidate.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "raw": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\raw24.json",
+    "sha256": "2c4dae494e959efbd572d508de71b04023e44ae7a70a04d7eb75e15dc6a348d0"
+  },
+  "plan": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\plan.json",
+    "sha256": "fb0e9463bddcaec6e0ce7a475d5002a3e97d5543370b2c9cb695c3bc5b05ae84"
+  },
+  "sample_count": 24,
+  "background_load_range_pct": [
+    45.074802637168546,
+    77.22064304076932
+  ],
+  "reference_load_pct": 20,
+  "reference_is_extrapolation": true,
+  "log_wall_intercept": -1.4125181795105617,
+  "log_wall_slope_per_load_point": 0.019357344665806183,
+  "r_squared_log_wall": 0.8326027293128302,
+  "fitted_fights_per_second_at20": 557.6260925524126,
+  "normalized_sample_FPS": {
+    "median": 548.6537933839588,
+    "minimum": 450.68768204785613,
+    "maximum": 659.1799840879421
+  },
+  "normalized_samples": [
+    503.8443135754229,
+    624.8801745482036,
+    648.7069047053137,
+    581.909493733596,
+    546.8594542792231,
+    544.2025235338816,
+    551.7382952910747,
+    659.1799840879421,
+    623.023305810907,
+    533.1324898125785,
+    535.2438978518385,
+    501.7608197273821,
+    450.68768204785613,
+    531.9624444871405,
+    567.2438857265819,
+    604.9894048399107,
+    545.1756594376598,
+    626.581376907072,
+    559.4141091714113,
+    550.4481324886946,
+    526.5319533750862,
+    558.0187660724123,
+    528.893089611653,
+    529.4150092399375
+  ],
+  "group4_holdout_relative_time_error": {
+    "median": 0.059616687622853104,
+    "p90": 0.1805429639440288
+  },
+  "observed_wall_FPS": {
+    "median": 244.2638375492311,
+    "minimum": 176.811256737859,
+    "maximum": 382.0896253205675
+  },
+  "same_DLL": true,
+  "empirical_estimate_only": true,
+  "new_AB_or_semantic_claim": false
+}

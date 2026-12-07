@@ -1,0 +1,768 @@
+{
+  "schema_version": 1,
+  "scope": "Exact whole Source event.type==Mana comparison in actual WaterElemental498.onManaChanged;no Native acceptance",
+  "water_event_truth_projection": {
+    "enabled": true,
+    "domain": "exact_water498_raw_event_type_mana_comparison",
+    "owner": "gd_core_items/Exclusive/WaterElemental.gd",
+    "leaf_ids": [
+      498
+    ],
+    "method": "onManaChanged",
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "fixed_sources": {
+      "gd_core_items/Exclusive/WaterElemental.gd": "278b961d0d75e7c1f73eb295330d1783fd7d8efdcb3765eee29b2b4fe645d157",
+      "gd_core/CoreEvent.gd": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "gd_core/CoreBuff.gd": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "gd_core/CoreCombatLog.gd": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "gd_core/CoreCharacter.gd": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "gd_core/CoreEventBus.gd": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "gd_core/CoreConst.gd": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606"
+    },
+    "method_ast_sha256": "0fd1624a3963e5a63d94991ede814d5bc90e7c5add7963082e032429490ccee4",
+    "condition_ast_sha256": "57426dce1b19f55a9539504a897020aa3a296cd5dac758e280b6184e12731fc4",
+    "comparison_ast_sha256": "ea74a16c66b80a17e8ef92ae2dcdc875c8ccd7d3a2e9d9462c03bde3ec692bed",
+    "connection_ast_sha256": "05952c25ae9220b1e4f55ee8cf062471f55c6fb166287e9036bb9614dad913ec",
+    "type_field_ast_sha256": "fa7a9a7bdb15b331c311a993f09e1bffe7988becb67cae62037afb612b9c5ef5",
+    "event_factories": [
+      [
+        "gd_core/CoreCombatLog.gd",
+        "createEvent",
+        "$.body[1].init",
+        "f14ecf8d6e4d9706cf6a26c0ce83519502b09a9310e82a99e0ab3c570a590f58"
+      ]
+    ],
+    "event_type_writers": [
+      [
+        "gd_core/CoreEvent.gd",
+        "_init",
+        "$.body[4]",
+        "a2b36af8284d7aabbf3182e85b23e2787b3e269402f616e6bb56441c06ecff88"
+      ]
+    ],
+    "signal": {
+      "name": "character_mana_changed",
+      "key": 8,
+      "transport": "core_event_bus",
+      "shape": "integer_event",
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "emit_sites": [
+        {
+          "source": "gd_core/CoreBuff.gd",
+          "owner": "gd_core/CoreBuff.gd",
+          "method": "gainTemporary",
+          "node_path": "$[1].branches[0][1][8].branches[0][1][5].branches[0][1][8].expr",
+          "callee": "ctx.bus.emitEvent",
+          "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+          "name_expression": {
+            "node": "IdentExpr",
+            "name": "signalName"
+          },
+          "arguments_ast": [
+            {
+              "node": "IdentExpr",
+              "name": "character"
+            },
+            {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            {
+              "node": "IdentExpr",
+              "name": "event"
+            },
+            {
+              "node": "ArrayExpr",
+              "elems": [
+                {
+                  "node": "CallExpr",
+                  "callee": {
+                    "node": "AttrExpr",
+                    "recv": {
+                      "node": "IdentExpr",
+                      "name": "event"
+                    },
+                    "attr": "getAmount"
+                  },
+                  "args": []
+                },
+                {
+                  "node": "IdentExpr",
+                  "name": "event"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": "gd_core/CoreBuff.gd",
+          "owner": "gd_core/CoreBuff.gd",
+          "method": "changeCurrentLogShowLabel",
+          "node_path": "$[1].branches[0][1][2].branches[0][1][5].expr",
+          "callee": "ctx.bus.emitEvent",
+          "effective_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+          "name_expression": {
+            "node": "IdentExpr",
+            "name": "signalName"
+          },
+          "arguments_ast": [
+            {
+              "node": "IdentExpr",
+              "name": "character"
+            },
+            {
+              "node": "IdentExpr",
+              "name": "signalName"
+            },
+            {
+              "node": "IdentExpr",
+              "name": "event"
+            },
+            {
+              "node": "ArrayExpr",
+              "elems": [
+                {
+                  "node": "CallExpr",
+                  "callee": {
+                    "node": "AttrExpr",
+                    "recv": {
+                      "node": "IdentExpr",
+                      "name": "event"
+                    },
+                    "attr": "getAmount"
+                  },
+                  "args": []
+                },
+                {
+                  "node": "IdentExpr",
+                  "name": "event"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connect_sites": [
+        {
+          "source": "gd_core/Crown.gd",
+          "owner": "gd_core/Crown.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "b03fd364f903f5ceb706732423f2092557dfa7939bd71e0e5fe2302d2bc86b2c",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "checkTrigger"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core/DjinnLamp.gd",
+          "owner": "gd_core/DjinnLamp.gd",
+          "method": "onPrepare",
+          "node_path": "$[3].branches[0][1][3].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "fc23da53b6da8a61af55e1def36c6619cd0d3052c78883446d97a1f8a4502265",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "checkStacks"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core/HolySpear.gd",
+          "owner": "gd_core/HolySpear.gd",
+          "method": "onPrepare",
+          "node_path": "$[4].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "6fe6b4afa14edcff32d121a532584fcc8560ccbafbee5e037e5b16eb88b8c3fd",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "checkTrigger"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core/ManaOrb.gd",
+          "owner": "gd_core/ManaOrb.gd",
+          "method": "onPrepare",
+          "node_path": "$[3].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "859c791194e4ea91c2fdac276f2bba045696595f44de427b1498ea90e0ffb5b5",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core/ManaPotion.gd",
+          "owner": "gd_core/ManaPotion.gd",
+          "method": "onPrepare",
+          "node_path": "$[0].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "bb9ace17f27c33ac3ffc7acd7fa2c1be5304187ff2dea184d41906f992d8efe5",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core/Manathirst.gd",
+          "owner": "gd_core/Manathirst.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "b113e99fe526896a164028bc68f542e732f6db00319364188a42eee5188793a5",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core/YggdrasilLeaf.gd",
+          "owner": "gd_core/YggdrasilLeaf.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "2ffde00eed0306ff7ca08e35ef8af13fb801c11bb1f4f743ec8d061444aa3b03",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/Crown.gd",
+          "owner": "gd_core_items/Crown.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "b03fd364f903f5ceb706732423f2092557dfa7939bd71e0e5fe2302d2bc86b2c",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "checkTrigger"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/DjinnLamp.gd",
+          "owner": "gd_core_items/DjinnLamp.gd",
+          "method": "onPrepare",
+          "node_path": "$[3].branches[0][1][3].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "fc23da53b6da8a61af55e1def36c6619cd0d3052c78883446d97a1f8a4502265",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "checkStacks"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/Exclusive/Pop.gd",
+          "owner": "gd_core_items/Exclusive/Pop.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "8c7af2764c5e40e65651c4b8efcdbab3a313cb0969adda009b91c090a202dc76",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/Exclusive/WaterElemental.gd",
+          "owner": "gd_core_items/Exclusive/WaterElemental.gd",
+          "method": "onPrepare",
+          "node_path": "$[0].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "278b961d0d75e7c1f73eb295330d1783fd7d8efdcb3765eee29b2b4fe645d157",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/Gems/Sapphire.gd",
+          "owner": "gd_core_items/Gems/Sapphire.gd",
+          "method": "prepareArmor",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "d7f708cfe28b5217130913f36a0b44a5f7f4d28e5636920bdd63f639b7a09c55",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/HolySpear.gd",
+          "owner": "gd_core_items/HolySpear.gd",
+          "method": "onPrepare",
+          "node_path": "$[4].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "6fe6b4afa14edcff32d121a532584fcc8560ccbafbee5e037e5b16eb88b8c3fd",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "checkTrigger"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/ManaOrb.gd",
+          "owner": "gd_core_items/ManaOrb.gd",
+          "method": "onPrepare",
+          "node_path": "$[4].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "30a1646bd3ae27f096578c6bee66f46f5ea2083eb2be3877896edd2bf3e81441",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/ManaPotion.gd",
+          "owner": "gd_core_items/ManaPotion.gd",
+          "method": "onPrepare",
+          "node_path": "$[0].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "bb9ace17f27c33ac3ffc7acd7fa2c1be5304187ff2dea184d41906f992d8efe5",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/Manathirst.gd",
+          "owner": "gd_core_items/Manathirst.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "b113e99fe526896a164028bc68f542e732f6db00319364188a42eee5188793a5",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        },
+        {
+          "source": "gd_core_items/YggdrasilLeaf.gd",
+          "owner": "gd_core_items/YggdrasilLeaf.gd",
+          "method": "onPrepare",
+          "node_path": "$[1].expr",
+          "callee": "connectForCombat",
+          "effective_sha256": "a044ed6d9f560b598ac8e42f11dcca136aeddb7bf7c0200e526857b6c2558f87",
+          "callback_expression": {
+            "node": "LitExpr",
+            "kind": "str",
+            "val": "onManaChanged"
+          },
+          "callback_implementation_accepted": false
+        }
+      ],
+      "listener_implementation_accepted": false
+    },
+    "signal_schema_identity": {
+      "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+      "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+      "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+      "source_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+      "cpp_sources": {
+        "gd_rt.cpp": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167",
+        "gen/shards/shard_00.cpp": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b",
+        "gen/shards/shard_02.cpp": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281",
+        "gen/shards/shard_03.cpp": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b",
+        "gen/shards/shard_07.cpp": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2",
+        "gen/shards/shard_10.cpp": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e",
+        "gen/shards/shard_12.cpp": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      }
+    },
+    "binding": {
+      "args": [
+        "event"
+      ],
+      "result": "bool",
+      "cpp": "h.rule_water_event_is_mana({arg0})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "callback_connect": {
+      "binds": "not forwarded in frozenCPP;provided effects evaluated in source order then discarded",
+      "cpp": "h.rule_connect_for_combat({self}, {arg0}, SignalKey{{{signal_key}}}, MethodId{{{callback_id}}})",
+      "emits_signals": [],
+      "emitters": {
+        "combat_cpp": "h.rule_combat_emitter()",
+        "context_cpp": "h.rule_context_emitter()",
+        "entity_cpp": "h.rule_entity_emitter({entity})"
+      },
+      "phase": "after_setup",
+      "receiver": "self,never emitter;literal leaf method closure mandatory",
+      "receiver_field": "gd_core/CoreItem.gd::ctx",
+      "source_method": "gd_core/CoreItem.gd::connectForCombat"
+    },
+    "event_used_param": {
+      "source": "gd_core/CoreEvent.gd",
+      "method": "getParam",
+      "effective_source_sha256": "4453ec447f939373134ef4bdc501220cc8069e5006b08956bb3bff1ee58271b1",
+      "method_ast_sha256": "011904c00a8978fa93c228d25fba48c440fdf28fea3a1e28620a0e0258003c13",
+      "enabled": true,
+      "cpp": "h.rule_event_used_param({recv})"
+    },
+    "event_getter": {
+      "args": [],
+      "cpp": "h.rule_event_type({recv})",
+      "result": "i64",
+      "phase": "after_setup",
+      "emits_signals": []
+    },
+    "producer_surfaces": {
+      "literal_signal_emits": {
+        "core_bus::emitSignal": {
+          "additional_signals": [
+            "potion_triggered",
+            "potion_emptied"
+          ],
+          "cpp": "h.rule_bus_emit_item({recv}, {arg0}, {signal_key}, {arg1})",
+          "payload": [
+            "item"
+          ],
+          "phase": "after_setup",
+          "receiver_field": "gd_core/CoreItem.gd::ctx",
+          "receiver_path": "ctx.bus",
+          "signal": "charge_emitted",
+          "source_method": "gd_core/CoreEventBus.gd::emitSignal",
+          "source_shape": "self_literal_signal_array_self",
+          "typed_payload_signals": {
+            "blocked": {
+              "payload": [
+                "damage_result"
+              ],
+              "cpp": "h.rule_bus_emit_damage({recv}, {arg0}, {signal_key}, {arg1})"
+            },
+            "used_heat": {
+              "payload": [
+                "event"
+              ],
+              "cpp": "h.rule_bus_emit_event({recv}, {arg0}, {signal_key}, {arg1})"
+            }
+          }
+        }
+      },
+      "literal_bus_connections": {
+        "core_bus::connectEvent": {
+          "cpp": "h.rule_engineer_bus_connect({recv}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "emits_signals": [],
+          "payload": [
+            "item"
+          ],
+          "phase": "after_setup",
+          "receiver_field": "gd_core/CoreItem.gd::ctx",
+          "receiver_path": "ctx.bus",
+          "signals": [
+            "charge_emitted"
+          ],
+          "source_method": "gd_core/CoreEventBus.gd::connectEvent",
+          "source_shape": "nullable_item_literal_self_literal"
+        }
+      },
+      "literal_callback_fanouts": {
+        "gd_core/CoreItem.gd::connectToOpponentDebuffs": {
+          "cpp": "h.rule_connect_opponent_debuff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "execution_domain": "prepare_nonnull_signal_owner",
+          "forbidden_during_ready": true,
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+              "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+              "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+            }
+          ],
+          "getter_entry": "opponent",
+          "ordered_signals": [
+            "character_poison_changed",
+            "character_blind_changed",
+            "character_cold_changed"
+          ],
+          "ordered_types": [
+            108,
+            109,
+            110
+          ],
+          "payload": [
+            "i64",
+            "event"
+          ],
+          "phase": "after_setup",
+          "source_method": "gd_core/CoreItem.gd::connectToOpponentDebuffs"
+        },
+        "gd_core/CoreItem.gd::connectToCharacterBuffs": {
+          "source_method": "gd_core/CoreItem.gd::connectToCharacterBuffs",
+          "ordered_types": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "ordered_signals": [
+            "character_lucky_changed",
+            "character_regeneration_changed",
+            "character_vampirism_changed",
+            "character_spikes_changed",
+            "character_mana_changed",
+            "character_empower_changed",
+            "character_heat_changed"
+          ],
+          "payload": [
+            "i64",
+            "event"
+          ],
+          "getter_entry": "character",
+          "execution_domain": "prepare_nonnull_signal_owner",
+          "phase": "after_setup",
+          "forbidden_during_ready": true,
+          "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+          "frozen_cpp": [
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+              "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+              "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+            },
+            {
+              "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+              "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+            }
+          ],
+          "runtime_cpp": [
+            {
+              "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+              "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+            }
+          ]
+        }
+      }
+    },
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/water_event_truth_atoms.inc",
+        "sha256": "52be76243f3ac54810fc432c04e9c9299c66e2638fb91c4ac25a98cc2bd15cda"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/water_event_truth_policy.py",
+        "sha256": "24f9c629c9c6d20e33e81a4bd5087fb80c70fe81d94fa3af68b0a38e52c7aaf2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/event_query_atoms.inc",
+        "sha256": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/compile_rules.py",
+        "sha256": "11f3ad9c49d93d14da77ced5b2273864b8af5de74cd105dce71b023bb041a35e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signals.py",
+        "sha256": "7ad36530c500271ca9a292b1ab1b9c1e38e9a5fdbd0c38036f3b2751c2fc88c2"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/catalog/signal_schema.json",
+        "sha256": "c2145cd1e2b22c7fb10948fa88d0605d049d806531f3383a69f4437311ad6c7a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/types.hpp",
+        "sha256": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_runtime.hpp",
+        "sha256": "8bdd08b254e8a7bdf7005be3a133d9ec7b48c2ff98064008409f92c296ed1d43"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/event_bus.hpp",
+        "sha256": "86613928b8a237501495416be56735a753fdb2b5381415c3389e1ec78629e616"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/buff_runtime.hpp",
+        "sha256": "5649b5d7e5f543e683a131e1930fd13e11872fa36c94139420a1aa33fd4afe16"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/startup_runtime.hpp",
+        "sha256": "f768a2b9f26e6709e80ef0dff6dd7ecd3cf759aea914ded1754de6ef41c9f0f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/replay_input.hpp",
+        "sha256": "e9757bd6773c685cbae4730f2672daea05fc679e62e6a3aa8b6e047abb6d2e7d"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+        "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_03.cpp",
+        "sha256": "963429b82c200074fbb0bee67c81b27890f500c65358f91821bdfa0f94a3f42b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_11.cpp",
+        "sha256": "9ef9f3312ff63f98ddaaca62709181d489a0801e2004bedb64186ec9f0a8144e"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      }
+    ],
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    EventId create_stack_event(const buffs::StackEvent& value) {",
+        "function_sha256": "23eb46e66dfafdc18b1db52d00d3b1b275be13180084be20a0b4bfdc200a5dd6"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    void emit_stack_changed(std::uint8_t side, int type, std::int64_t delta, EventId id) {",
+        "function_sha256": "9d0a7252b71bf5f57bac61e4f7fd2cb2d7b5d86d5fdec0f6658197e57d6181ad"
+      }
+    ],
+    "boundary": "Only whole nullable comparison. no_event is false;nonnull EventId is an opaque valid current-battle producer handle,not arbitrary integer input. Source Null/raw Float types are not converted to Int. Gain/loss/timeout emit only constructed Stack events;itemNull/setStacks/reset do not emit;old queue captures EventArgs/handle,EventStore deque survives nested creation until reset."
+  },
+  "integration": {
+    "python_import": "import water_event_truth_policy",
+    "pre_lower": "In SessionLowerer._expr before generic lowering: value=water_event_truth_policy.lower(self,node,path); if value is not None:return value",
+    "Host_include": "Include water_event_truth_atoms.inc after event_query_atoms.inc inside Runtime",
+    "Main": "Only add water_event_truth_projection;no calls/attributes/static_calls/view/schema/field entries. Re-make policy with final effective Program and final Main AFTER shared hook/include changes because primitive hashes bind Compiler and actual transport.",
+    "report_manifest": "Record water_event_truth_projection and optional list of projected original expressions;no broad Event.type API.",
+    "default_off": "Missing/off policy rejects recognized raw .type comparisons;new raw property still lacks generic binding.",
+    "source_initializer": "No scalar/field/layout or callback schema change",
+    "native": "Root managed component then whole498 reference400B/raw/strictorigin/phase+assembly;not executed here",
+    "final_guard": "Known typed EventId local raw .type explicitly rejects before fallback even if an unsafe generic Event.type attribute were injected,current/off/missing. Only the original whole comparison lowers;the leaf state/branches remain generated.",
+    "scope_filter": "Actual Water owner retains complete owner/leaf/method/node/typed-payload authentication,including wrong locals. In foreign owners only .type on a typed EventId LOCAL is owned by this guard;unrelated non-Event property comparisons return None to ordinary lowering. Raw typed EventId local .type cannot fall through.",
+    "Root_final_recompute_required": true
+  },
+  "semantics": {
+    "Null": "Only whole comparison maps no_event to Boolfalse;existing scalar rule_event_type Null rejection unchanged.",
+    "nonnull": "Opaque valid current-battle EventId only;no arbitrary integers or foreign/default-null CoreEvent objects. No new range guard;component never calls out-of-range handle.",
+    "ordering": "Original amount<0 and comparison and getParam(used,false) short circuits remain in generated AST;threshold updates and Source leaf remain generated.",
+    "tag": "CoreEvent.type globally remains nullable/unannotated. Actual fixed Source Mana producer creates Int105;no Float/coerced raw attribute domain is opened.",
+    "queue": "LoggingNone/Instant keep same EventId;Delayed retains EventId and EventArgs,deque rows persist until reset;Null item or no-change negative Buff paths and init/reset do not emit.",
+    "fanout": "Projection is readonly,no dispatch. The containing callback still has actual addBonusDamage/setState effects;no metadata lowering for callback or event producer."
+  },
+  "validation": {
+    "scope": "pure Source authentication and typed target/entry closure only;no Native/compile/fullscan",
+    "initial_suite": {
+      "tests": 7,
+      "passed": 6,
+      "failures": 1,
+      "seconds": 48.054,
+      "failure": "Test extraction regex expected single-line template+function;actual emitter has two lines. Actual target498 closure assertions before extraction had passed. Test now uses real callback IR directly."
+    },
+    "after_exact_callback_and_class_shadow_guards": {
+      "tests": 8,
+      "passed": 8,
+      "seconds": 28.321
+    },
+    "after_final_raw_property_fallback_guard": {
+      "tests": 2,
+      "passed": 2,
+      "seconds": 7.939,
+      "tests_selected": [
+        "test_raw_typed_event_property_never_borrows_injected_attribute",
+        "test_actual_callback_short_circuit_emission"
+      ],
+      "raw_property_matrix": [
+        "current",
+        "off",
+        "missing"
+      ],
+      "whole_target_not_repeated_for_this_guard": true
+    },
+    "unique_test_methods_covered_and_passed": 10,
+    "whole_target_498": {
+      "body_closed_item_ids": [
+        498
+      ],
+      "blocked": [],
+      "native_passed": false,
+      "package_build_calls": 2,
+      "reason_for_second": "Final exact callback metadata and fixed class-resolution guards added after first whole target;first test harness extraction failed,not Source closure.",
+      "separate_investigation_provisional_build_calls": 1
+    },
+    "component": "written only;Root managed compile/Native required;real EventStore+event_query primitive,Null105/nonMana/logmode/deque lifetime/no-added-FP. No out-of-domain nonNull integer is called.",
+    "native_runs": 0,
+    "compilations": 0,
+    "full_scans": 0,
+    "Main_policy_addition_needed": true,
+    "current_Main_sha256": "e7af46ff70a717c7ca4424cd5733c535c98b46e96548bbefc83fdd9a6fb04739",
+    "current_fragment_policy_matches_actual_recomputation": false,
+    "test_file_sha256": "3a2fa62ea2b9a964672023c8d2dba5012706aeada1bb3caf22f9b9de88f06988",
+    "component_file_sha256": "da175965468f452b6061a6224d264ea87af579f1a36adf06181fb52117d30c03",
+    "scope_filter_correction": {
+      "test": "test_non_event_type_comparison_is_not_intercepted",
+      "tests": 1,
+      "passed": 1,
+      "seconds": 1.803,
+      "checks": [
+        "foreign Item.type comparison and raw property return None",
+        "foreign EventId local comparison still rejects",
+        "raw typed Event local property still rejects",
+        "actual Water wrong local type rejects instead of falling back"
+      ],
+      "production_Compiler_setup_not_repeated": true,
+      "whole_target_repeated": false,
+      "Native": false,
+      "reason": "Scope precision;not a claim any original445 kind had been lost."
+    },
+    "final_Main_reseal_pending": true,
+    "current_recompute_note": "Only own policy file hash patched here after scope correction. Root is resealing shared Host/Main and must remake whole water_event_truth_projection against final files before integration tests/freeze."
+  },
+  "investigation": {
+    "path": "output/_v1110/static_v1/wave2/artifacts/next_callback_factory_445_investigation.json",
+    "sha256": "0b72ada93ece50da06560897d62013d37878f695a65aaa0ccc4d7e7faf860921"
+  }
+}

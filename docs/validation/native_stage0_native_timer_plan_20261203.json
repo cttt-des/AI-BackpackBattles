@@ -1,0 +1,191 @@
+{
+  "aa_gate": {
+    "abs_pooled_median_pct": {
+      "cpu_s": 1.0,
+      "wall_s": 1.0
+    },
+    "abs_session_median_pct": {
+      "cpu_s": 1.5,
+      "wall_s": 2.0
+    },
+    "bootstrap_blocks": [
+      2,
+      3
+    ],
+    "bootstrap_order_indices": [
+      250,
+      9749
+    ],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 2026120302,
+    "max_block95_halfwidth_pct": {
+      "cpu_s": 2.0,
+      "wall_s": 2.5
+    },
+    "method": "Same original circular moving-block bootstrap separately in each6-pair session;both block intervals contain0 andhalfwidth limits for everyvariant/CPU/wall cell. No relaxed threshold or AA-point subtraction;cycles auxiliary."
+  },
+  "ab_gate": {
+    "cells": 6,
+    "family_alpha": 0.05,
+    "interval": "Unchanged prespecified rank1,min/max of12 independent process-pair ratios,coverage>=.99951171875 per cell,conservative for family alpha.05/6. CPU andwall lower>=2.5 all3variants necessary,>=3target. No pooled rescue or selected narrower rank2. Population/common-median assumptions unchanged.",
+    "minimum_ratio_lower_ci": 2.5,
+    "target_ratio_lower_ci": 3.0
+  },
+  "attempt_ledger_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native_timer32x128_97e_20261203_v1_attempt.json",
+  "baseline_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+  "candidate_sha256": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac",
+  "capacity_basis": "Resource caps set prospectively before new calibration:historical published v063 replay lower190.51fights/s applies to a DIFFERENT load andis capacity reference only,not this fixed fixture gain evidence. Baseline589824 measured fights alone about3096s atthat illustrative rate,plusA/warmup/heat/preparation motivated4500stage/9000total. No correctness CPU ratio selected N or thresholds. Actual workload can differ;hard-cap breach stops without expansion.",
+  "correctness": {
+    "actual_verified_battles": 24576,
+    "condition": "ROOT independently executes3variants x4096 x2libraries,checks every400B byte against real verified512 blobs x8,actual health,natural/finite/padding,immutable inputs,32 actual128 returns/alternating indices andhelper ABI/raw clocks. No composed-hash-only substitution.No correctness timing rows become AA/AB samples.",
+    "helper_calls": 6,
+    "public_calls": 192,
+    "required_scope": "actual_native32x128_all4096_results_vs_verified512"
+  },
+  "dependencies": {
+    "docs/validation/native_stage0_longcall_timing_plan_20261203.json": "c30369a74e9571829329a4d75d1609ff7342687365e9d89df33a207dcf20349c",
+    "native_sim_cpp/stage0/native_timing_aggregate.cpp": "a428d373da2f3b1e1f3bd7246973af697bb6f2542715a861cdd3da5bca0baaa8",
+    "native_sim_cpp/stage0/native_timing_aggregate.hpp": "ffa8f5cb3ceae26f7fe3da82e2539d6dcbfdeead67771338f260e1f4fef62632",
+    "tools/stage0_aggregate_correctness.py": "313ee384ab25509eec3a296d53842afdcf0a9977a6da681a87fc74f92bb47cb4",
+    "tools/stage0_aggregate_runtime.py": "33c0a299fd94c9ed725c64af4e05e0ea3c1386d29c6d561ca098a7973e97cfc4",
+    "tools/stage0_benchmark_longcall.py": "934e01bffe209c8a70a3640b7902ac25f23a9a234e6476268526bb29bb3661a1",
+    "tools/stage0_observer_runtime.py": "ea47018a88aecb110fce3fdcd9f6299ec408aa9c4796ae7e02382ee9a9f54100"
+  },
+  "helper_build": {
+    "abi": 1,
+    "dll_sha256": "a3478cccd828ae466f9a9dfa1be41e098b76a1ed5f0f6b78654f6e34bf3bfac7",
+    "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/native_aggregate_v1/receipt.json",
+    "report_bytes": 1176,
+    "scope": "Compiler/ABI/optimized-code receipt only;not simulator correctness or timing calibration",
+    "sha256": "56c5e330878b1c53d699e8a591ef5febc925a2d3ead43c31d46b3bd84a88a514"
+  },
+  "input": {
+    "formal_loop_count": 32,
+    "formal_results_per_arm": 4096,
+    "n_per_public_call": 128,
+    "output_capacity_per_arm": 1638400,
+    "repetitions_per_formal_arm": 16,
+    "result_bytes": 400,
+    "seed_order": "Alternate the first128 andsecond128 halves32 times=the frozen256seed prefix repeated16. No new seeds or item/geometry reduction;actual PackedSide.health must be170/170,136/204,204/136.",
+    "transport": "Exact source-owned128 ctypes batches;all32 public calls write disjoint128*400B segments. Cache immutable inputs/reference bytes for verification only;never reuse assembly/results instead of simulation.",
+    "unique_seeds": 256,
+    "variants": [
+      "mirror_170_170",
+      "player136_opponent204",
+      "player204_opponent136"
+    ]
+  },
+  "materialization_ledger_path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_native_timer32x128_20261203_v1_materialization.json",
+  "native_clock": {
+    "C_API_order": "kind0:int32(players,opponents,opts,outs,n128,mode0,emit0);kind1:void(n128,players,opponents,opts,outs,threads1). Oracle void-return slots useINT32_MAX,not fabricated128.",
+    "excluded": "Input preparation/zeroing,reference comparison,disk export andworker transport outside interval;their CPU still charged to resource budget.",
+    "helper_report": "Raw FILETIME kernel/user start/end100ns ticks,QPCstart/end/frequency,threadcycles,processor/MXCSR andall32 returns/index/log tuples retained. ProcessCPU=(Kend+Uend-Kstart-Ustart)/1e7;wall=(Qend-Qstart)/freq;midpoint=(Qend+Qstart)/(2freq). All4arms use same native QPC domain.",
+    "included": "Native report initialization,dispatch/loop/status/index stores,ALL32 real public APIs andtheir result writes plus optional per-call log getters. No Python executes between real128 calls. Only final clock metadata stores after end read are instrumentation tail.",
+    "no_conflation": "The production public batch remains128;helper_result4096 is32 completed public calls,not a public API n4096 call. Aoff getters null. No model/data conversion/FP reset inside helper."
+  },
+  "observer_mechanism": {
+    "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/observer_mechanism_v1/receipt.json",
+    "scope": "0sim/0battle mechanism-only;does not attribute all old timing differences or prove calibration",
+    "sha256": "bceb2c52f075f3be3ce1ff4073790ef6e16bbd0f4ee0fe072384b94402dc2105"
+  },
+  "one_attempt": "One materialized native-timer mechanism/candidate plan andone new AA attempt. If AA fails,stopnoAB;no further batch/loop-count/calibration retries. Incomplete startup/operational failure is separate from completed failedAA. Future materially different candidates are not globally prohibited.",
+  "plan_id": "stage0_A_native_timer32x128_20261203_v1",
+  "prior_failures": [
+    {
+      "files": {
+        "aa.analysis.json": "db40569cec9d33f879859cc2a403976c0aab7ccc870fa0121c0c80e5a48acffc",
+        "aa.raw.jsonl": "474b310a821bfe0fbe3ef2127aa7c2956a05f026d71a9aa369506b2afea2774d",
+        "configuration.json": "c08e3a587b09522a16fc2c6296936f21452889f827a04dafd9725f1302d4f2ae",
+        "receipt.json": "61a0bd3d6770f67cd4b31c01f42408c0a3653e22bc675b50bceaa0c649484657"
+      },
+      "formal_AB_samples": 0,
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_timing",
+      "status": "stopped_AA_envelope"
+    },
+    {
+      "files": {
+        "aa.analysis.json": "fddf2bfd93c4ee0ee75719d56858a6330f7a13424b85fa6673e1c27e1650b3ae",
+        "aa.raw.jsonl": "5862839c4e61e8f84b64c6c8d1362749270e2cff3614c87167cadf10f0cb093f",
+        "configuration.json": "5b631508192ad06d9905961ea6c48e15f773abe4caf38fff3a1f1cc5dfbf86e6",
+        "receipt.json": "f4ac310b58949749fe9337a23325e0fe88c6cf02ff8abf2a95022c64467744f0"
+      },
+      "formal_AB_samples": 0,
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_longcall_timing",
+      "status": "stopped_AA_envelope"
+    },
+    {
+      "files": {
+        "aa.analysis.json": "202085c6239e6a370a73919f93d4efbf1038ec3730486c16bfe6825b4cb0185d",
+        "aa.raw.jsonl": "710cb4b01955979880e3ed5413c3b87ce8ff18c395c3bb48da5fa9cfbcddc68c",
+        "configuration.json": "f5098f6de11c961577820bcb01e7f0265256dec147009621faf8f23906525bcc",
+        "receipt.json": "49afaec926f854b27ddc2c1e91d47e6ebf737cbe5c2a40fbff3fa297bd83ebe3"
+      },
+      "formal_AB_samples": 0,
+      "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/A_strict_timing",
+      "status": "stopped_AA_envelope"
+    }
+  ],
+  "protocol": {
+    "arms_per_window": 4,
+    "blocks_per_variant": 1,
+    "clocks": "Native helper CPU/QPC/threadcycle interval only;not Python clocks.Single positive window per32 real public128 calls.No q/gap/SMT subtraction.",
+    "estimate": "Unchanged original pair_cost: outer log-linear cost interpolation at actual inner midpoints,average inner and interpolated outer,then sum2windows per label/variant/pair.12fresh process pairs in2sessions6 are independent statistical units. No old rows,within-worker fights or seed repeats counted as independent process-pair estimates.",
+    "fixed_battles_both_stages": 2433024,
+    "formal_loop_count": 32,
+    "global_warmup_max_calls_both_stages": 1024,
+    "global_warmup_max_calls_per_session": 256,
+    "global_warmup_seconds_both_stages": 480,
+    "global_warmup_seconds_per_session": 120,
+    "measured_battles_per_stage": 1179648,
+    "measured_calls_per_pair": 24,
+    "measured_calls_per_stage": 288,
+    "n_per_public_call": 128,
+    "normalization": "Each label/variant/pair16384 REAL battles;interpolated sum8192 battle-equivalent. Ratios unchanged;never divide macro by16384 for fps.",
+    "one_new_calibration_only": "One new native-timer32x128 attempt for candidate97e under this plan. No further batch/loop-count/calibration retries if it fails. Startup/incomplete/complete-AA failures remain distinct;no old samples or ROI-dependent choices.",
+    "ordering": "Same seeded2passes/3variant ABBA+BAAB,12fresh processpairs/two sessions6,balanced3AB/3BA creation. Same source schedule_seed2026120305;only native aggregation/actual work quantity changes.",
+    "pairs_per_session": 6,
+    "passes_per_pair": 2,
+    "public_calls_per_measured_arm": 32,
+    "public_calls_per_stage": 9216,
+    "schedule_seed": 2026120305,
+    "sessions": 2,
+    "stages": [
+      "aa",
+      "ab"
+    ],
+    "warmup": "Each worker3 helper calls(loop_count4) x128x4=1536 fights,unchanged;global120s/session uses full loop32,max256 aggregates/session preserves prior1048576fight cap.",
+    "warmup_loop_count": 4,
+    "worker_processes_per_stage": 24,
+    "worker_warmup_battles": 1536,
+    "worker_warmup_battles_per_stage": 36864,
+    "worker_warmup_calls": 3,
+    "worker_warmup_public_calls": 12
+  },
+  "quantization_evidence": {
+    "hard_bound_not_claimed": "A floor-to-single-q cumulative-clock model gives delta error<q;separately quantized user/kernel model gives<2q.These are conditional models,not proved Windows accounting error bounds. No q correction is applied.",
+    "q_observed_seconds": 0.015625,
+    "relative_q": "Single observed q/typical512 window about2.7%;linear capacity reference4096 window about4.625s gives0.338%.Not a timing/gain prediction or precision proof.",
+    "remaining_real_noise": "Strict204/136 cycles median-1.277% andwall-1.889% show remaining failure cannot all be assigned to CPU quantization. Aggregation may still fail;external contention/cycles are not subtracted.",
+    "strict_CPU_lattice": "288/288 CPU deltas are multiples1/64s;median512arm .578125s,range .53125..1.28125s"
+  },
+  "resources": {
+    "logical_cpu": 6,
+    "managed_temp_root": "D:/CodexNativeBuilds/work",
+    "maximum_worker_private_bytes": 1073741824,
+    "minimum_available_memory_bytes": 2147483648,
+    "native_compute_workers": 1,
+    "persistent_workers_at_once": 2,
+    "policy": "Existing authenticated managed launcher;ROOT serial native owner,1compute/2resident BelowNormal,CPU6 worker+coordinator/readers0/1,cached WinAPI/live-only CPU/retired constants asvalidated observer.2GiB reserve,1GiB worker,256MiB evidence,2s stop margin;all failed samples retained,no autoextension. Native aggregator repeats true128 calls andretains all4096 outputs in memory for complete post-timer validation;passed correctness raw24576 outputs andauthorities persist,disk per-arm output duplication is not timed.",
+    "priority": "BelowNormal",
+    "smt_sibling": 7,
+    "stage_cpu_seconds_hard_cap": 4500,
+    "stage_wall_seconds_hard_cap": 4500,
+    "stop_margin_seconds": 2,
+    "total_cpu_seconds_hard_cap": 9000,
+    "total_new_evidence_max_bytes": 268435456,
+    "total_wall_seconds_hard_cap": 9000
+  },
+  "schema_version": 1,
+  "scope": "Prospective mechanical measurement only:32 REAL public128 calls in one native CPU/QPC window,4096 fresh fights/arm. SAME97e candidate and3539 baseline. No simulation rules are moved into helper. All three prior A/A scopes failed with0formalAB and remain unchanged. No old samples or correctness timing ratios determine N/thresholds.",
+  "status": "frozen_template_waiting_actual24576_gate"
+}

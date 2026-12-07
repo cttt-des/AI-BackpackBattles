@@ -1,0 +1,185 @@
+{
+  "calls": {
+    "inventory::countSocketedGems": {
+      "args": [],
+      "cpp": "h.rule_inventory_count_gems({recv})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "i64"
+    },
+    "inventory::getItems": {
+      "args": [],
+      "cpp": "h.rule_inventory_items({recv})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "item_view"
+    },
+    "inventory::getItemsAndGems": {
+      "args": [],
+      "cpp": "h.rule_inventory_items_and_gems({recv})",
+      "emits_signals": [],
+      "ready_effect": "readonly_no_dispatch",
+      "result": "item_view"
+    }
+  },
+  "closed_domain": {
+    "inventory_field": "Only CoreItem.addToInventory writes inventory for constructed active C ABI objects. Its placed=true precedes inventory assignment with no observer between;both are installed before affected/onAdd callbacks. No source rule write to inventory/placed is opened. Storage objects outside active wrapper domain.",
+    "null_result": "Source Null.getItems returns Null,which is not a fixed Array view or scalar count;reject this unclosed return domain rather than manufacture an empty array. Current Gem.prepareInventory invokes only placed mode.",
+    "views": "getItems aliases the inventory array;only current immutable-view consumers are supported. Mutable Grid methods,Index writes,container identity and cross-callback topology mutation remain rejected. getItemsAndGems is a fresh snapshot:all tops first,then gem slots per top."
+  },
+  "field_source_bindings": {
+    "gd_core/CoreItem.gd::faceDirection": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "field": "faceDirection",
+      "field_ast_sha256": "726f5183c0aecf63a4813b81fa557c79d08ea67216b8eefbd1e343371b701b62",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::inventory": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "field": "inventory",
+      "field_ast_sha256": "46b72b81227980886bb3aaf6e0f3ff8be53adfbcd173fe0ce1c9c7cfd9c0430f",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_01.cpp",
+          "sha256": "89bfa091feb4f9565b48b268fb64bc6162c521952a88ea98880547d4f0386f4e"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fields": {
+    "gd_core/CoreItem.gd::faceDirection": {
+      "common_lifecycle_owned": true,
+      "cpp": "h.rule_item_face_direction(self)",
+      "do_not_reinitialize_in_ready": true,
+      "field_id": "core_faceDirection",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "storage": "base",
+      "type": "i64"
+    },
+    "gd_core/CoreItem.gd::inventory": {
+      "common_lifecycle_owned": true,
+      "cpp": "h.rule_item_inventory(self)",
+      "do_not_reinitialize_in_ready": true,
+      "field_id": "core_inventory",
+      "phase": "after_setup",
+      "readonly": true,
+      "ready_effect": "readonly_no_dispatch",
+      "storage": "base",
+      "type": "inventory"
+    }
+  },
+  "host_effects_closed": false,
+  "host_implementation": {
+    "path": "native_sim_cpp\\static_v1\\generator\\inventory_atoms.inc",
+    "sha256": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9"
+  },
+  "lifecycle_source_bindings": {
+    "grid_add": {
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "addItem",
+      "method_ast_sha256": "dc70b255a1d276d3d1d9ed7b22fdf3e502d4f9e77d5a8e59e278ab8d92f6d8a8",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "no_null_on_remove": {
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "removeItem",
+      "method_ast_sha256": "98966aef4968e5c45746d8f7b5f9abd6abc1c60cb244f1cb9b8ba1a30449f531",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "placed_inventory_install": {
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "addToInventory",
+      "method_ast_sha256": "d2a6abac26e05bd9ee0f63187669d43cc33021e4621d994ded6bb86ca61437c4",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "native_passed": 0,
+  "schema_version": 1,
+  "scope": "Installed side grid identity and read-only immutable-item views;no mutable Grid or general array lowering",
+  "source_bindings": {
+    "inventory::countSocketedGems": {
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "countSocketedGems",
+      "method_ast_sha256": "0d861bb8a86e964105cafe0e818c115f05bde767b3ed544063e1bdc2ee9f15a7",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "inventory::getItems": {
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "getItems",
+      "method_ast_sha256": "f6db0e9085a56b0534f2ae1711c2b683b622c8a3e4841e499a7e938268df749f",
+      "source": "gd_core/CoreGrid.gd"
+    },
+    "inventory::getItemsAndGems": {
+      "effective_source_sha256": "7a5b537c596f871fbc9bae325ba3f649c741b23608ee9289344624b798b8b8e3",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "getItemsAndGems",
+      "method_ast_sha256": "6279d026bef9438f679d310c74b167191da4c9bb5191339a7c846743a6e00816",
+      "source": "gd_core/CoreGrid.gd"
+    }
+  },
+  "views": {
+    "inventory": {
+      "cpp": "static_v1::InventoryRef"
+    }
+  }
+}

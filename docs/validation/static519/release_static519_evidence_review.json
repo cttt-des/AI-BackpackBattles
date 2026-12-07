@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "status": "release_evidence_identity_review_passed;packaging_integration_and_publication_owned_byRoot",
+  "scope": "Independent readonly source/archive/certificate/measurementidentity andclaim review. DoesnotrunNative/recompile/revalidate2604/changeSourceorREADMEorstageorDLL. Existingsemantic/rawwindow/formulareviews reusedwithinexactscope.",
+  "candidate": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "CXX_closure": {
+    "source_count": 191,
+    "fingerprint": "b8ba1291aa1788637f1c1cd54607af1207faca47f517bf14b4cab2fbb5322677",
+    "archive": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\sources.zip",
+      "sha256": "9ca1969c2323362c9b95a877cdbde73de6a253b2988a4935378b2c3e637fdf3c"
+    },
+    "current_source_mismatches": [],
+    "archived_source_mismatches": [],
+    "exact_status": "All191actualCpp/includehashes matchcurrentfilesandPGOfrozenarchive;noActualIdentitydriftfound. Generatorreview/archive/finalSource/Mainidentitiesretained."
+  },
+  "PGO": {
+    "build_status": "build-and800-differential-passed",
+    "build_receipt": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\build_receipt.json",
+      "sha256": "7f3373a27ca016897b3bab45066d9b515fe44ea9982fd5f5dcf22b5804b12d27"
+    },
+    "stages": [
+      {
+        "phase": "generate",
+        "artifact_sha256": "d7198b7ff3e92e0357ec238e72191c6a75495828bd48aadbb28d058f9080080c",
+        "flags": [
+          "-std=c++20",
+          "-O3",
+          "-g0",
+          "-march=skylake",
+          "-mprefer-vector-width=128",
+          "-ffp-contract=off",
+          "-fno-fast-math",
+          "-Wa,-mbig-obj",
+          "-flto=1",
+          "-static-libgcc",
+          "-static-libstdc++",
+          "-flto-partition=none",
+          "-fprofile-generate=D:/CodexNativeBuilds/work/build_static_final-build-a10f36874959/static-final-pgo/profiles"
+        ]
+      },
+      {
+        "phase": "use",
+        "artifact_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+        "flags": [
+          "-std=c++20",
+          "-O3",
+          "-g0",
+          "-march=skylake",
+          "-mprefer-vector-width=128",
+          "-ffp-contract=off",
+          "-fno-fast-math",
+          "-Wa,-mbig-obj",
+          "-flto=1",
+          "-static-libgcc",
+          "-static-libstdc++",
+          "-flto-partition=none",
+          "-fprofile-use=D:/CodexNativeBuilds/work/build_static_final-build-a10f36874959/static-final-pgo/profiles",
+          "-fprofile-partial-training",
+          "-Werror=missing-profile",
+          "-Werror=coverage-mismatch"
+        ]
+      }
+    ],
+    "training_and_use_cases": [
+      800,
+      800
+    ],
+    "qualification": "Attempt2usesactualLTO+flto-partition=none inbothphases,strictFPflags retained. Earlierattempt1failedcompilerreceipt remainsfailure;not erasedorclaimedpassed."
+  },
+  "semantics": {
+    "source_closed_kinds": 519,
+    "full2604": true,
+    "passed_originals": 2604,
+    "segmented": true,
+    "reused_originals": 11,
+    "new_originals": 2593,
+    "directed_stamina": 1,
+    "raw_event_rows": 3076132,
+    "checks": "Finalcertificate/rootreview identitiesandorderedunion2604inventory were reopened;actualnewsummary2593 andstamina1complete. Canonical2604passed400B/fullRaw/strictitem+gemorigins/sixphaseRNGFP/assembly undersame9aaDLL. No full2604Native repeat inthisreview.",
+    "independent_scope": "Independent Source and validation-driver reviews;Root inspects actual final-DLL2604 receipts. No independent Native execution is claimed.",
+    "game_domain": "RealgameChesspiecescannotcarrygems;withdrawnChessGemexperimentnotgameacceptance. Canonical2604+directedstamina donotproveallunknown/mutableprivateinputs."
+  },
+  "AB_publishable": {
+    "wording": "在本机冻结real200整局回放窗口、12独立对中，候选CPU中位加速约2.85倍，CPU耗时中位减少约64.91%；AA校准未通过，后续A/B由用户明确授权继续，属于观察结果而非校准性能验收。",
+    "baseline": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\backpack_native\\libgdcore.dll",
+      "sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5"
+    },
+    "candidate": {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_pgo_attempt2\\candidate_pgo_lto.dll",
+      "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+    },
+    "pairs": 12,
+    "windows": 384,
+    "arms": 1536,
+    "fights_per_arm": 200,
+    "measured_fights": 307200,
+    "cpu_speedup": {
+      "median": 2.8499583882699184,
+      "minimum": 2.7577335321385053,
+      "maximum": 2.9765797075198908
+    },
+    "cpu_reduction_pct": 64.91159945698698,
+    "wall_speedup": {
+      "median": 2.8829973607130723,
+      "minimum": 2.6084589744667386,
+      "maximum": 2.995572851842571
+    },
+    "wall_reduction_pct": 65.31380529875096,
+    "CPU_fights_per_second": {
+      "A": {
+        "median": 177.87191817242785,
+        "minimum": 149.54891462934197,
+        "maximum": 229.53039629101605
+      },
+      "B": {
+        "median": 504.5160392522313,
+        "minimum": 435.4972439427976,
+        "maximum": 647.4363951275212
+      }
+    },
+    "AA_passed": false,
+    "AA_failure": "cpu_s_block3false;originalAAgateandalloldshort-windowcomplete/partialrawretained.",
+    "user_override": true,
+    "calibrated_performance_acceptance": false,
+    "independent_release_checks": "Recomputedpairratios/reductionmedians/FPSfromactual12macrocosts;exactpublishedvalues. Existing6924raw384windowpair_costreview reused;no bootstrapre-run.",
+    "forbidden_claims": [
+      "AA通过或严格校准性能验收通过",
+      "任何工作负载/任意CPU/跨平台稳定提速2.85倍",
+      "把旧25窗口失败样本与full200合池",
+      "把CPU归一化FPS当本机墙钟并发吞吐"
+    ]
+  },
+  "load20_publishable": {
+    "wording": "同一DLL在实际背景负载约45.07%至77.22%的24批样本上拟合，外推至背景负载20%时约558场/秒；这是经验模型估算，并非20%负载下实测，也不是模拟器20%CPU配额。",
+    "same_DLL": true,
+    "samples": 24,
+    "observed_background_range_pct": [
+      45.074802637168546,
+      77.22064304076932
+    ],
+    "fitted_FPS20": 557.6260925524126,
+    "normalized_samples_FPS": {
+      "median": 548.6537933839588,
+      "minimum": 450.68768204785613,
+      "maximum": 659.1799840879421
+    },
+    "R2_log_wall": 0.8326027293128302,
+    "holdout_relative_time_error": {
+      "median": 0.059616687622853104,
+      "p90": 0.1805429639440288
+    },
+    "reference_is_extrapolation": true,
+    "limitations": "归一化样本范围约451–659不是统计预测区间；负载点20超样本范围，不能直接写成测得558场/秒。旧807/101配额估计已撤回，不与本模型混用。"
+  },
+  "test_CI_inventory": {
+    "github_workflows": "Nonefound;only.github/PULL_REQUEST_TEMPLATE.md(existinghistoricalperformancePRtemplate1690/56mustnotreplaceactualStatic2604certificate).",
+    "python_project": "pyprojectcurrently0.6.3,requiresPython>=3.14;setup.py emitscp314-cp314-win_amd64 andpreservesnativeextensions. No roottests/pytest/tox/CIconfigurationwasfound;testsaretools/tests unittest andgenerator scopedtests.",
+    "suitable_existing_release_integration": [
+      "tools/build_native_release.py buildsfromreviewedindex/gitwrite-tree intoD:temp,packagesexistingDLLwithoutrecompilingcandidate,preservesverifiedv0.6.1.pydwheel.",
+      "tools/verify_native_release.py validateswheel/EXE/nativeZIPcontents+manifesthashes andisolatedwheel/EXEdeterministicselftests;appropriateafterversion/manifest/gate/selftestmigration. ThisdoesNativeandmustbeRootmanaged,notexecutedhere.",
+      "tools/tests/test_cpp_verify_assembly.py anddirectedaffected/effects arepureadapterregressionchecks iftheircodechanged;verifierunchanged4da,soalreadyapplicableevidencecanbereused,notrepeatallgen/Cpp/2604matricesforREADMEorpackaging."
+    ],
+    "existing_tool_blocker": "Currentverify_native_release hardcodesdocs/validation/native_1_1_10_full_gate.json complete/dll_sha256/cohorts oldschemaandreleasebuildusesactualmanifest/selftestversion. Currentmanifeststill3539/baselineandpyproject0.6.3atinspection;publicationmustfirstpreciselybridgeStaticfinalsemanticcert+newmanifest/selftest/version. Do notoverwriteold3539oracleprovenanceoronlychangeDLLhashandskipchecks. nextSource/Rootownthisintegration.",
+    "auth_question_resolved": "No mandatory-auth-runtimeflag existsinactualregistry_ready;absenceofexplicitstatic_v1_authenticatecallinoldNativeSimulator isnotanobservedblocker. nextSourceindependentlycheckedthis;do notexpandadaptersolelyontheearlierhypothesis. Defaultmatchingruntimehash/manifestandactualpackagedselfteststillneeded.",
+    "release_limit": "ArtifactbuiltWindowsMinGW with-march=skylake;do notclaimgenericcross-platform/anyCPUcompatibilityormachine-independentperformance."
+  },
+  "preserve_limits_and_evidence": [
+    "Source/semanticcertificatephase1_semantics_completeTrue,butphase1_complete/performance_acceptanceFalsearehistoricaltrueboundaries;useroverridecompletesrequestedABwithoutturningAAfailedintopass.",
+    "Historicalproduction_replacedFalseintimingreceiptsmeansatmeasurementtime;actualauthorizedrelease deploymentmustcreatenewmanifest/releaseverification,notrewriteoldtimingresults.",
+    "Cleanupshouldpreserveactualcandidate+matching191Sourceclosure/archive,frozenPGOplans/profile/compilerproofs,semanticunionindex/strictreceiptsorfaithfularchive,AAfailure/userauthorization/full200raw+assessment/load24evidence andrelease dependencies. Do notrewriteoldhashreceipts tofitcleanup.",
+    "NoNativeworkornewbuildrequiredsolelyforevidence/review/READMEcleanup;isolatedpackagingsmokeisnewintegrationverificationanddoesnotreplace2604certificate."
+  ],
+  "references": {
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_acceptance.json": "a9e2b44fa77f34c47244b8d70220c0c2a9e18dd3be4b5ee58462ec527d0a827d",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_semantics_root_review.json": "23fe4cf4e44c6188a664049bf8c0bb2e939e377846d415ed5e1a613f32aab310",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_source_root_review.json": "2005d6a9aafe2dba8147e94d3b312765689882e96da00a4e99cfa1d6a972f64b",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_source.json": "1efbc14fa68be8a59ed9cff91bb36c71a6ebe09b7a3d1fda32f78878d85d540f",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_AB_user_result.json": "ba658a18e50dae9eb0ae403103914d604629d8d98d9312bfda403a4123bafbd1",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_AB_user_root_review.json": "9282e0f21afc89826501c229272d710e7deaa268c834f925c4d31b8f3407306d",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_ab_full200_result.json": "6924a164a5f58b23d383d3243aa717b1b079c6612a11efa0672e26eb21cb772f",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\user_authorized_AB_full200_assessment.json": "931e2eb3b9939880d4f2cb82b6b97a5c1a33c30062b6fde8a882fc3a7006a159",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_gate.json": "23c8984b4b6bfcf882aebd45be01f44ccef1ba564e7aac990915448608d43503",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\explicit_user_AB_override_plan.json": "bbd288784ec943597fdfb307f487000ad26a0702da2f9f6cdb5e5f6327a2037d",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\explicit_user_AB_full200_plan.json": "e6ecdf58c0d1d1dd340c04997f37da40ae96d7c069dcf2238686f9e2e13586a4",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\estimate.json": "336b6e41fe1eb4f0f078a43f8b241dc9d772b3e9696d85c00c4184731316c5ce",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\root_review.json": "c73713573a1ff9b1224b7c10bc3721bdd1198892545faae7613e3a2d896ddbe8",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\raw24.json": "2c4dae494e959efbd572d508de71b04023e44ae7a70a04d7eb75e15dc6a348d0",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\final519_load20\\plan.json": "fb0e9463bddcaec6e0ce7a475d5002a3e97d5543370b2c9cb695c3bc5b05ae84",
+    "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\review_final519_load20.json": "78f7e1ff728e01aac6557445b178f25cfd1c7c3130bc5492e69fccf24621e431"
+  },
+  "operations": {
+    "Native": 0,
+    "Compiler": 0,
+    "full2604_raw_revalidation_repeated": false,
+    "shared_Source_README_gate_index_DLL_writes": 0,
+    "new_artifact_only": "release_static519_evidence_review.json"
+  }
+}

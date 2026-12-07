@@ -1,0 +1,99 @@
+{
+  "exact_preparation_projection": {
+    "enabled": true,
+    "domain": "sealed_cabi_exact_preparation_nodes",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "false_trace_evidence": {
+      "path": "native_sim_cpp/static_v1/generator/eggscalibur_diagnostic_projection_contract.json",
+      "sha256": "3b44809b9d5e1b7d50424089141a6dad1e772fd7212b3a473beeaa3454feaf21"
+    },
+    "shaman_private_state": {
+      "field": "gd_core_items/Exclusive/ShamanMask.gd::runes",
+      "field_ast_sha256": "9609ae1fa9653eb6e5fd8000d2536ca03998e57da23c0e45e971cb3d08c6bbbd",
+      "class_ast_sha256": "f1b4c62a8a12ca525eaa2f6f3e4508455e7d2ab01009fa9bf6bfafd4731ac19c",
+      "pooled_ast_sha256": "37056a5213116103ca15c59660781efeb0225c389fc17e0653c19d33564ee8e8",
+      "cold_reader_ast_sha256": "a811e8a47601beece07fae677865071de367ac9cd537db8148aed2e3d0c6c76a"
+    },
+    "entries": {
+      "gd_core_items/Exclusive/ShamanMask.gd::_readyInit": {
+        "effective_source_sha256": "4c919b12f65cb992219c0d1111f0578975c51e5d68e3e22a3085abd366c3b4ed",
+        "method_ast_sha256": "c0231a8fea47fddb2173666f4ddb38a39eb22ec27454ed7e211f5fd09c02a1bd",
+        "paths": [
+          "$.body[2]"
+        ],
+        "statement_ast_sha256": [
+          "2797912f893879ba60257ee1aa35ba46e1d86d559f1714cac5a2e6d34761e679"
+        ],
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "marker": "gd::GdVal Gd__gd_core_items__Exclusive__ShamanMask::fn__readyInit(",
+          "file_sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc",
+          "function_sha256": "24ec83bcec07455fa76664fc12f70194217eb87ae60a609a73d4d15c91af6b30"
+        }
+      },
+      "gd_core_items/Exclusive/EchoingBattlecry.gd::onPrepare": {
+        "effective_source_sha256": "695135243a681dbb262e71078644493f71728075f31527c7baa55a61778cf984",
+        "method_ast_sha256": "d2d0e7c2039ce18c2805946a79f00603ae758fb94c57f0c9471759fab94c8ae1",
+        "paths": [
+          "$.body[1]",
+          "$.body[2]",
+          "$.body[3]",
+          "$.body[5]"
+        ],
+        "statement_ast_sha256": [
+          "d953908057fadbd917d44e3f05f0c93dde787b1a63b2fcd5f4ffd9b4c5c36afa",
+          "d9847a0e6477dc2bc95dc030e1510c11891cdcab322d6427f4e9f98479667434",
+          "e6c48deb2dca9d7a8769fb2acd8c423ca626ee51ea5c94dc7ad53c70e783b6ee",
+          "7f3c2b3c99588aaf0d2fc43066541f20e39dc6605f34de2523ab9213828c5270"
+        ],
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "marker": "gd::GdVal Gd__gd_core_items__Exclusive__EchoingBattlecry::fn_onPrepare(",
+          "file_sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325",
+          "function_sha256": "caffd140c563961e3381916aa34dd305994cc78a010fcdb2a271e1a90368751f"
+        }
+      },
+      "gd_core_items/PestilenceFlask.gd::onOpponentHeal": {
+        "effective_source_sha256": "6ebade9b25dd650f40f212ec78aed2bcd4894fb0754286ee49ba09d1d555d7a6",
+        "method_ast_sha256": "449305a4e6e839ce3541a869213f3387e1f9ff77f15628ab88c3af843caa640e",
+        "paths": [
+          "$.body[1]",
+          "$.body[2]",
+          "$.body[3]",
+          "$.body[4]"
+        ],
+        "statement_ast_sha256": [
+          "0bce0322e8406d0795db31c57d76fb13bf2e8aa2bcb1d99e3ef91033496ef78b",
+          "d7d00a58f3001f0b79c259b464ffb3853119a1666c526172a0ca775c253196e5",
+          "45903506acfdb89a46bc3a33200e6d239cc56f76b3b0606982857c0f56feace2",
+          "c6efd8d9a6475e5025c429aa5e1bbae338b86a5357abb7189c28f6ae639329fa"
+        ],
+        "cpp": {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "marker": "gd::GdVal Gd__gd_core_items__PestilenceFlask::fn_onOpponentHeal(",
+          "file_sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3",
+          "function_sha256": "24105e349ae8d2ae77c273a967d17cfc95660738c49e04be5f75cc0d6df2eab6"
+        }
+      }
+    }
+  },
+  "scope": {
+    "admission_automatic": false,
+    "native_validated": false,
+    "allowed_leaf_contexts": [
+      "gd_core_items/Exclusive/ShamanMask.gd",
+      "gd_core_items/Exclusive/EchoingBattlecry.gd",
+      "gd_core_items/PestilenceFlask.gd"
+    ],
+    "shaman": "Only the private StringArray initializer/ready append unobserved by sealed battle entries is omitted. Literal initializer stays in Source/inert audit; getGatedDescriptor method remains present and unsupported if called. luckNeeded assignment and real combat methods remain.",
+    "echo": "Only four exact diagnostic statements are omitted under the frozen false oracle_trace/_stacktrace domain. getAffectedItems alias, Math shuffle, addSpeed, pop_back and repeatCombatStart remain original AST.",
+    "pest": "Actual frozen C++ guards all four selected diagnostic statements, including the first extra getAffectedItems evaluation. drink, triggerPotion, the later live getter, both live index reads, miniActivate and activate remain original AST.",
+    "excluded": [
+      "UI/getRelatedItems/getGatedDescriptor entry admission",
+      "trace-enabled/reflection or foreign scripts",
+      "derived leaf contexts",
+      "arbitrary diagnostic calls or argument deletion",
+      "general String/Array lowering"
+    ]
+  }
+}

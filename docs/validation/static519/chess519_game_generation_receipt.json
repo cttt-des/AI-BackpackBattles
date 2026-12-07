@@ -1,0 +1,60 @@
+{
+  "status": "all519 Sourceclasses after ChessGem withdrawal;old506 zeroLoss;Native pending",
+  "author_scope": {
+    "base_Main_sha256": "109ac905b8f632a3eabb7d7474c1adf0f3db78ca0310e3176bbefa5918dd6f8e",
+    "scan_all": true,
+    "finite_target_ids": null,
+    "whole_build_invocations": 1,
+    "existing_program_reused": true,
+    "build_wall_s_diagnostic_only": 323.16246879985556
+  },
+  "closed_count": 519,
+  "added": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    87,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507
+  ],
+  "lost": [],
+  "files": [
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\native_sim_cpp\\static_v1\\generator\\host_contract.json",
+      "sha256": "109ac905b8f632a3eabb7d7474c1adf0f3db78ca0310e3176bbefa5918dd6f8e",
+      "bytes": 6984633
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.json",
+      "sha256": "231b2be392be6ba0e6037a614c23e7ad70a459a00cadc121e1163949ca1212cc",
+      "bytes": 87036137
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.hpp",
+      "sha256": "392b455e4a7043e54d4a4afd71653ba85d75141c1a339a18c03ca26eb3801992",
+      "bytes": 10552004
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\scan_chess519_game.inc",
+      "sha256": "4d37c1492e35e0ba838ed8ee145142cefb1061b2dfbbd2fe0ba7f10bee40fa89",
+      "bytes": 1159
+    }
+  ],
+  "prior_whole519_preserved": {
+    "report_sha256": "ec9d2612453f4b372a48d6491a7f271ebf71fb12677e1d2588100e759e38ac39",
+    "hpp_sha256": "392b455e4a7043e54d4a4afd71653ba85d75141c1a339a18c03ca26eb3801992",
+    "inc_sha256": "4d37c1492e35e0ba838ed8ee145142cefb1061b2dfbbd2fe0ba7f10bee40fa89"
+  },
+  "hpp_and_inc_byte_identical": true,
+  "generation_time_scope": "Diagnostic source generation only;not runtime performance evidence",
+  "Native": 0,
+  "G_headers_written": false,
+  "game_domain_correction": "No ChessGem directed scene used;diagnostic experiment removed by Root."
+}

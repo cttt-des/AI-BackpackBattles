@@ -1,0 +1,51 @@
+{
+  "driver": {
+    "path": "D:\\mingw64\\bin\\g++.exe",
+    "sha256": "e0fe91a127f5c7b8c161bf66109818a40a9ca93be94d744a3c1686946a8f63d0"
+  },
+  "version": "Using built-in specs.\nCOLLECT_GCC=D:\\mingw64\\bin\\g++.exe\nCOLLECT_LTO_WRAPPER=D:/mingw64/bin/../libexec/gcc/x86_64-w64-mingw32/16.1.0/lto-wrapper.exe\nOFFLOAD_TARGET_NAMES=nvptx-none\nTarget: x86_64-w64-mingw32\nConfigured with: ../configure --prefix=/R/winlibs_staging_ucrt64/inst_gcc-16.1.0/share/gcc --build=x86_64-w64-mingw32 --host=x86_64-w64-mingw32 --enable-offload-targets=nvptx-none --with-pkgversion='MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3' --with-tune=generic --enable-checking=release --enable-threads=posix --disable-sjlj-exceptions --disable-libunwind-exceptions --disable-serial-configure --disable-bootstrap --enable-host-shared --enable-plugin --disable-default-ssp --disable-rpath --disable-libstdcxx-debug --disable-version-specific-runtime-libs --disable-symvers --enable-languages=c,c++,fortran,lto,objc,obj-c++ --disable-gold --disable-nls --disable-stage1-checking --disable-win32-registry --disable-multilib --enable-ld --enable-libquadmath --enable-libada --enable-libssp --enable-libstdcxx --enable-lto --enable-fully-dynamic-string --enable-libgomp --enable-graphite --enable-mingw-wildcard --enable-libstdcxx-time --enable-libstdcxx-pch --with-mpc=/c/Prog/winlibs_staging_ucrt/custombuilt64 --with-mpfr=/c/Prog/winlibs_staging_ucrt/custombuilt64 --with-gmp=/c/Prog/winlibs_staging_ucrt/custombuilt64 --with-isl=/c/Prog/winlibs_staging_ucrt/custombuilt64 --disable-libstdcxx-backtrace --enable-install-libiberty --enable-__cxa_atexit --without-included-gettext --with-diagnostics-color=auto --enable-clocale=generic --enable-libgdiagnostics --with-libiconv --with-system-zlib --with-build-sysroot=/R/winlibs_staging_ucrt64/gcc-16.1.0/build_mingw/mingw-w64 CFLAGS='-I/c/Prog/winlibs_staging_ucrt/custombuilt64/include/libdl-win32   -march=nocona -msahf -mtune=generic -O2 -Wno-error=format' CXXFLAGS='-Wno-int-conversion  -march=nocona -msahf -mtune=generic -O2' LDFLAGS='-pthread -Wl,--no-insert-timestamp -Wl,--dynamicbase -Wl,--high-entropy-va -Wl,--nxcompat -Wl,--tsaware' LD=/c/Prog/winlibs_staging_ucrt/custombuilt64/share/binutils/bin/ld.exe\nThread model: posix\nSupported LTO compression algorithms: zlib zstd\ngcc version 16.1.0 (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3)",
+  "components": {
+    "cc1plus": {
+      "path": "D:\\mingw64\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\cc1plus.exe",
+      "sha256": "07666019a528a7b47a94489737c61a57f04f89698db8e6da8de1cb21ad9741e6"
+    },
+    "lto1": {
+      "path": "D:\\mingw64\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\lto1.exe",
+      "sha256": "a32d97db161d1cc518cc4b3f2ec00a3284d6351c498994c6da127035c3c319dd"
+    },
+    "lto-wrapper": {
+      "path": "D:\\mingw64\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\lto-wrapper.exe",
+      "sha256": "e4e6ad274950317c753709c8aaa75e7652b61f1aa7310419551e27477a8b2124"
+    },
+    "collect2": {
+      "path": "D:\\mingw64\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\collect2.exe",
+      "sha256": "484fe707c567ceb4bbbac960058c1d8c8d6a406b7fcb71078f07e371ab9a3b70"
+    },
+    "as": {
+      "path": "D:\\mingw64\\x86_64-w64-mingw32\\bin\\as.exe",
+      "sha256": "97f3fc918518e7c0d2e0c978648a0683c1067fc5904fb3407996dffc41b9e050"
+    },
+    "ld": {
+      "path": "D:\\mingw64\\x86_64-w64-mingw32\\bin\\ld.exe",
+      "sha256": "01ab0b5d9ebc4816cc02440e52c2478d622105ae55429de2f76ee627a70d4155"
+    },
+    "libgcov.a": {
+      "path": "D:\\mingw64\\lib\\gcc\\x86_64-w64-mingw32\\16.1.0\\libgcov.a",
+      "sha256": "1d96fe3f0f62d25bd843069473daf54f486205caa205ac5728d28ade21a94cd4"
+    },
+    "libgcc.a": {
+      "path": "D:\\mingw64\\lib\\gcc\\x86_64-w64-mingw32\\16.1.0\\libgcc.a",
+      "sha256": "d5ae9529649fb43bc133983d7997b4a91db897c1199c1729d5b999fc5637b966"
+    },
+    "libstdc++.a": {
+      "path": "D:\\mingw64\\lib\\libstdc++.a",
+      "sha256": "e765ce82d63c6c9772a3e2fd6866b1fc256e7ad945d619253a1568b6a6ca3caa"
+    }
+  },
+  "python": {
+    "executable": "C:\\Users\\Windows\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "sha256": "3adbbf2af609e206e3ca18cd55fc7c4b52f5c8bb8218dd99fd5a9e50d7a193cd",
+    "version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "scope": "Actual compiler binaries/static libs preserved;Windows OS and complete system header SDK are external environment,not a hermetic SDK release"
+}

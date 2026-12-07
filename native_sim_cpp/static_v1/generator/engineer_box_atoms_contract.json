@@ -1,0 +1,344 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "item::emitCharge": {
+      "args": [
+        "f64"
+      ],
+      "cpp": "h.rule_engineer_emit_charge({recv}, {arg0})",
+      "external_entry_required": [
+        "emitCharge"
+      ],
+      "phase": "after_setup",
+      "result": "void"
+    }
+  },
+  "cpp_member_includes": [
+    {
+      "path": "engineer_box_atoms.inc",
+      "scope": "inside Runtime after main Host members;generated emitCharge table required",
+      "sha256": "9fcc6ce611a54947a163337597493d1c9453ef069dcb3453117b4988abb22f6a"
+    }
+  ],
+  "engineer_box_closure": {
+    "callback_seed": {
+      "method": "onItemInsideEmittedCharge",
+      "payload": [
+        "item"
+      ],
+      "signal": "charge_emitted",
+      "signal_key": 114
+    },
+    "enabled": true,
+    "execution_domain": "fresh_public_cabi_eb_relay_false",
+    "fixed_false_if": {
+      "effective_source_sha256": "0410b7ed0aeffbd1625aed31f74d6799cac43974f5e34736f68c00016f21bfb5",
+      "if_ast_sha256": "558044269b503d28e51b84fa9ffc04f6c4abc41dbed682d3ac67c41fee1d56fd",
+      "method": "onPrepare",
+      "node_path": "$.body[0]",
+      "owner": "gd_core_items/Exclusive/EngineerBox.gd",
+      "reason": "CoreContext initializes eb_relay_mirrored=false and public wrapper writes false for each fresh battle;no admitted public setter or external Context. Entire exact If is unreachable;not a general Context Null or diagnostic constant.",
+      "receiver_field": "gd_core/CoreItem.gd::ctx"
+    },
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+        "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+        "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+        "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/native_inline_dispatch.hpp",
+        "sha256": "1df5501470b221ce4d6b0b32e11ae24bc9af869005f010919ebef42e47676f15"
+      }
+    ],
+    "owner": "gd_core_items/Exclusive/EngineerBox.gd",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04",
+    "presence": {
+      "declaring_owners": [
+        "gd_core_items/Exclusive/Battery.gd",
+        "gd_core_items/Exclusive/ChargeSplitter.gd",
+        "gd_core_items/Exclusive/CogBadge.gd",
+        "gd_core_items/Exclusive/ConTrapTron.gd",
+        "gd_core_items/Exclusive/Generator.gd",
+        "gd_core_items/Exclusive/LightningStaff.gd",
+        "gd_core_items/Exclusive/ManaCrystal.gd"
+      ],
+      "method": "emitCharge",
+      "registered_ids": [
+        33,
+        84,
+        99,
+        102,
+        198,
+        258,
+        277
+      ],
+      "witnesses": [
+        {
+          "declaring_owner": "gd_core_items/Exclusive/Battery.gd",
+          "script": "gd_core_items/Exclusive/Battery.gd",
+          "wire_id": 33
+        },
+        {
+          "declaring_owner": "gd_core_items/Exclusive/ChargeSplitter.gd",
+          "script": "gd_core_items/Exclusive/ChargeSplitter.gd",
+          "wire_id": 84
+        },
+        {
+          "declaring_owner": "gd_core_items/Exclusive/CogBadge.gd",
+          "script": "gd_core_items/Exclusive/CogBadge.gd",
+          "wire_id": 99
+        },
+        {
+          "declaring_owner": "gd_core_items/Exclusive/ConTrapTron.gd",
+          "script": "gd_core_items/Exclusive/ConTrapTron.gd",
+          "wire_id": 102
+        },
+        {
+          "declaring_owner": "gd_core_items/Exclusive/Generator.gd",
+          "script": "gd_core_items/Exclusive/Generator.gd",
+          "wire_id": 198
+        },
+        {
+          "declaring_owner": "gd_core_items/Exclusive/LightningStaff.gd",
+          "script": "gd_core_items/Exclusive/LightningStaff.gd",
+          "wire_id": 258
+        },
+        {
+          "declaring_owner": "gd_core_items/Exclusive/ManaCrystal.gd",
+          "script": "gd_core_items/Exclusive/ManaCrystal.gd",
+          "wire_id": 277
+        }
+      ]
+    },
+    "reference_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "runtime_cpp": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/engineer_box_atoms.inc",
+        "sha256": "9fcc6ce611a54947a163337597493d1c9453ef069dcb3453117b4988abb22f6a"
+      }
+    ],
+    "runtime_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e"
+  },
+  "entry_points": {
+    "emitCharge": {
+      "args": [
+        "f64"
+      ],
+      "optional": true,
+      "result": "void"
+    }
+  },
+  "fragment_only": true,
+  "helper_signatures": {
+    "gd_core_items/Exclusive/EngineerBox.gd::onItemInsideEmittedCharge": {
+      "args": [
+        "item"
+      ],
+      "result": "void"
+    }
+  },
+  "host_effects_closed": false,
+  "literal_bus_connections": {
+    "core_bus::connectEvent": {
+      "cpp": "h.rule_engineer_bus_connect({recv}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+      "emits_signals": [],
+      "payload": [
+        "item"
+      ],
+      "phase": "after_setup",
+      "receiver_field": "gd_core/CoreItem.gd::ctx",
+      "receiver_path": "ctx.bus",
+      "signals": [
+        "charge_emitted"
+      ],
+      "source_method": "gd_core/CoreEventBus.gd::connectEvent",
+      "source_shape": "nullable_item_literal_self_literal"
+    }
+  },
+  "literal_methods": {
+    "item::has_method": {
+      "cpp": "h.rule_engineer_has_emit_charge({recv})",
+      "emits_signals": [],
+      "keys": {
+        "emitCharge": 0
+      },
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "result": "bool"
+    }
+  },
+  "native_passed": false,
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Fresh public3539 CABI EngineerBox relay family;Source AST leaf bodies remain generated",
+  "source_bindings": {
+    "core_bus::connectEvent": {
+      "effective_source_sha256": "c8dc2795827c6e6e71e627ed5b83e1278324a53322977d14a047c3b6496cf1b2",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_12.cpp",
+          "sha256": "5a2f758498a2cce592d43e53c4ee8f4a9bc71b500a917c22f714cc3f057f9a34"
+        }
+      ],
+      "method": "connectEvent",
+      "method_ast_sha256": "dace990d032338cbda0db4ac0011dd26ff2343e8d91e3f3565ff483b0d053ee0",
+      "source": "gd_core/CoreEventBus.gd"
+    },
+    "engineer_box::callback_seed": {
+      "effective_source_sha256": "0410b7ed0aeffbd1625aed31f74d6799cac43974f5e34736f68c00016f21bfb5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ],
+      "method": "onItemInsideEmittedCharge",
+      "method_ast_sha256": "384302d7ecc408e435cf63964359daa51d432d52074015a92175143961d08c3e",
+      "source": "gd_core_items/Exclusive/EngineerBox.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/Battery.gd": {
+      "effective_source_sha256": "5b59f5865821933e197330df0c8589e1c158afd304f6d6026f86e2e426fa3983",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+      "source": "gd_core_items/Exclusive/Battery.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/ChargeSplitter.gd": {
+      "effective_source_sha256": "6aadc26bff7efa0bdc59928dc46644114aff0243c15b2439a4ccb8b2e0857724",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "79ce918a575cfbb494ad291c9b2b0bb7ae65f2dc10a75e2d6b77170b4eb439da",
+      "source": "gd_core_items/Exclusive/ChargeSplitter.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/CogBadge.gd": {
+      "effective_source_sha256": "9236240f0c548e197501cae0b6fa95fc58263c4adb08e27af11c231671d25540",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+      "source": "gd_core_items/Exclusive/CogBadge.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/ConTrapTron.gd": {
+      "effective_source_sha256": "2bffe46efb42fa31171255bcf2867c4d45e94990f6004d7a19b2fa5fcde7bb2e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_07.cpp",
+          "sha256": "e04cd30a7943699b237e4146ea0a4d457243c2888e885c5ca05947dccb3cfff2"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "79ce918a575cfbb494ad291c9b2b0bb7ae65f2dc10a75e2d6b77170b4eb439da",
+      "source": "gd_core_items/Exclusive/ConTrapTron.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/Generator.gd": {
+      "effective_source_sha256": "e0d6cdac3b1b563671bea9dff63b30bf7544a8b0f94fd20fca50a178170667e6",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_09.cpp",
+          "sha256": "8f9c79ea334aa66daf14db4de92d38790e693c1fb171d42ed08250d7183809cc"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+      "source": "gd_core_items/Exclusive/Generator.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/LightningStaff.gd": {
+      "effective_source_sha256": "9fb25879a0b621d44cf470d87a1ed982a7ff9bcc0274523e78de4913f1960ccc",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "73dc3d162f139dc2ae80fa2f00ee9d722f514738ec497d5eac48f252c5d8a1cd",
+      "source": "gd_core_items/Exclusive/LightningStaff.gd"
+    },
+    "engineer_box::emitCharge::gd_core_items/Exclusive/ManaCrystal.gd": {
+      "effective_source_sha256": "00131c0a1cdda2d5ef21da6e190e1596703b4587c888e8ab61d7e019399213c2",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "3e3e7d4d7e6cc57139d5633eddc2ad794ef8334bda75f4851518b742ddf976c1",
+      "source": "gd_core_items/Exclusive/ManaCrystal.gd"
+    },
+    "engineer_box::fixed_false_if": {
+      "effective_source_sha256": "0410b7ed0aeffbd1625aed31f74d6799cac43974f5e34736f68c00016f21bfb5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        }
+      ],
+      "method": "onPrepare",
+      "method_ast_sha256": "7d2d771f6b21b478483c8ea84757ffe4d0a6c0c1d66df3818241bf1743dfec8b",
+      "source": "gd_core_items/Exclusive/EngineerBox.gd"
+    },
+    "item::emitCharge": {
+      "effective_source_sha256": "5b59f5865821933e197330df0c8589e1c158afd304f6d6026f86e2e426fa3983",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_13.cpp",
+          "sha256": "6a4d15be2fa0fca35e5117b5272988d144b5afb554ee95be6372b407cf666194"
+        }
+      ],
+      "method": "emitCharge",
+      "method_ast_sha256": "79a4224aecd9039faa02a3b9661b94ae6911015e6b8695ea6a663e9c81270248",
+      "source": "gd_core_items/Exclusive/Battery.gd"
+    },
+    "item::has_method": {
+      "effective_source_sha256": "0410b7ed0aeffbd1625aed31f74d6799cac43974f5e34736f68c00016f21bfb5",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_15.cpp",
+          "sha256": "f74c8b1b4dca1102fb8a62dc8198a6a731fe6f1e1cc8d966c95772c2cc5cb1f7"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "canApplyEffect",
+      "method_ast_sha256": "77aef3cb820193edc6fd5fc4115142e162f1be981d472af98aa283861927c59a",
+      "source": "gd_core_items/Exclusive/EngineerBox.gd"
+    }
+  }
+}

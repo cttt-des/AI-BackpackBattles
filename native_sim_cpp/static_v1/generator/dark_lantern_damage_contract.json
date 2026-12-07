@@ -1,0 +1,174 @@
+{
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "dark_lantern_min_damage": {
+    "enabled": true,
+    "domain": "exact_dark_lantern_own_source_min_bound",
+    "kind": 123,
+    "source_universe_sha256": "6cccf196a7abb1192a751f88e3da657d329ba30873c404d558b3aa84dc13fe0c",
+    "lineage": [
+      "gd_core_items/Exclusive/DarkLantern.gd",
+      "gd_core_items/Item.gd",
+      "gd_core/CoreItem.gd"
+    ],
+    "method_ast_sha256": "1e7a5e32aafb458a3fcaf1a3c3e6b52d56a2ea94570f03058c1bed21936a0f0a",
+    "expression_ast_sha256": "3f214895404b591be4b0b9599ef79d91ef53052d07f93bead5b4445f522eb8ed",
+    "ready_ast_sha256": "3aa8e697fe0fb9ade65e1ce54df1b5ddb760d30bf5a625fc1aff992a9f81d537",
+    "source_methods": {
+      "gd_core/CoreItem.gd::getMinDamage": "72582a46bcadad12305157ea44dff8fd769b1542d08a6bc6852af6b957c60d3d",
+      "gd_core/CoreItem.gd::hasCharacter": "7f3b1d4934ad6a456db751de15979779095011123c409f553997067187842f41",
+      "gd_core/CoreItem.gd::canBeEmpowered": "d25aa62b6ecfc7a02b3ffba4aa52d849288a2527b479a332937e1960933fcc52",
+      "gd_core/CoreItem.gd::isWeapon": "979b7ddca4f9f67d11d031d93fb1ec461d218c4e007c1b6004d96c62adc7e9f4",
+      "gd_core/CoreItem.gd::canDamage": "d9a9dbbffef90badff186831f7666cdc80cd835bf4cb01252a60166ae7f5b543",
+      "gd_core/CoreItem.gd::getTypedDamageFactor": "bef807a0333d1ca71480073f3c6dc0aa3002ac5d7a2e59396bd212ccc461497c",
+      "gd_core/CoreItem.gd::character": "ffd935c3b05cb67d34765f6c16783cdbc94a723a6a767a7e354f4b287fd1d501"
+    },
+    "descriptor": {
+      "name": "Dark Lantern",
+      "identifier": "Dark Lantern",
+      "minDam": 5,
+      "maxDam": 5,
+      "cd": 0.0,
+      "extraCds": [],
+      "accuracy": 100.0,
+      "staminaCost": 0.0,
+      "block": 0,
+      "price": 10,
+      "rarity": 5,
+      "classes": 8,
+      "canActivate": true,
+      "chance": 0.0,
+      "chance2": 0.0,
+      "types": [
+        10,
+        25,
+        27
+      ],
+      "tags": 0,
+      "params": [
+        50.0,
+        50.0,
+        1.3,
+        0.0,
+        7.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "namedParams": {
+        "dur_invu": 1.3,
+        "debuffs": 7.0
+      },
+      "gainedStacks": 1792,
+      "removedStacks": 0,
+      "usedStacks": 0,
+      "hasBattleRageEffect": false,
+      "animSpeedMin": 0.8,
+      "animSpeedMax": 1.2,
+      "sceneDepth": 2,
+      "originatingRecipes": [],
+      "animationScene": false,
+      "flickerAni": false,
+      "flickerMinDist": 0.1,
+      "flickerMaxDist": 3.0,
+      "flickerMinSpeed": 0.3,
+      "flickerMaxSpeed": 1.0,
+      "connectorReadyRoll": false,
+      "gemRoll": false,
+      "randomUniquePool": false,
+      "sockets": 1
+    },
+    "binding": {
+      "args": [],
+      "result": "i64",
+      "cpp": "h.rule_dark_lantern_min_damage({self})",
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    },
+    "source_field": {
+      "field_id": "damage_source",
+      "initial_cpp": "no_damage",
+      "storage": "base",
+      "type": "damage_source"
+    },
+    "factory_binding": {
+      "args": [],
+      "cpp": "h.rule_create_damage_source({self})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "owned_source_only_no_scalar_read",
+      "restriction": "single_self_damage_source_assignment",
+      "result": "damage_source"
+    },
+    "set_item_binding": {
+      "args": [
+        "item"
+      ],
+      "cpp": "h.rule_set_damage_source_item({recv}, {arg0})",
+      "emits_signals": [],
+      "phase": "after_setup",
+      "ready_effect": "owned_source_from_common_ready_fields",
+      "result": "damage_source"
+    },
+    "refs": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/dark_lantern_damage_atoms.inc",
+        "sha256": "b4f7fbb704cfbabbc0dee4a8de300fa5ee57a727e5a734f4b16aeb7279b2562e"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/numeric.hpp",
+        "sha256": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/battle_state.hpp",
+        "sha256": "35c6f5c63685d77bf76005b9ffcbb46000fb190fe096401fd35c669cbe8c5fd5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/lifecycle.hpp",
+        "sha256": "44edd7c9324d3d25b4c4e411aeb2fbe2c44e98081ee12cff27e094468103070a"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/kernel_api.cpp",
+        "sha256": "26c3f336013fcddec8ded29c0a5db87a75e82379145204eb6423acbcd56736a5"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/engine_wrapper.cpp",
+        "sha256": "e79389c751de59867441d19ef42c54cf67b4f00c38f34d5929f8c2bea5c0fac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/cooldown_more_atoms_contract.json",
+        "sha256": "223a9b8c65818fb8c700f60038d13cb7a488608ae13eb491118b6a2876a74dc5"
+      }
+    ],
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "std::int64_t item_damage_bound_with_character(Host& h,EntityId id,const Source& s,bool high) {",
+        "sha256": "f843e23bdf6be355b271dc42fcef102bbb4e12cacb0c5615e8dc60876329d65d"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "template<class Host> std::int64_t item_damage_bound(Host& h,EntityId id,const Source& s,bool high) {",
+        "sha256": "16e055beacbb3914addf0022d65e8d0ab403390df4be906ab27425d0fd0383f8"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "DamageId rule_create_damage_source(EntityId self) {",
+        "sha256": "afecfba06ae36e97a911a9159b23655e7d2fd549be3a64ebebb1aadf795953f3"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/host_methods.inc",
+        "marker": "DamageId rule_set_damage_source_item(DamageId handle,EntityId self) {",
+        "sha256": "396896da283b92b27338a577292054f2a11c3dcbb956e6b98a89d1ab419323ad"
+      }
+    ],
+    "proof": "Only actual DarkLantern onReincarnate bare zeroarg call. Source ownership is the existing single ready-owned damageSource;live overrides/bonuses/factors/type order retained. Core character/canBeEmpowered/isWeapon dependencies are actual inherited methods. All CABI setup objects have nonnull character_;therefore hasCharacter equals placed,including an unplaced nongem script constructed in a socket. Placed reuses existing damage bound with compile-time Character=true;unplaced skips exactly character empower/type-factor work with Character=false. Old four-argument damage-bound interface stays Character=true. No arbitrary getter receiver,explicit Source argument,handwritten leaf or always-placed assumption."
+  },
+  "cpp_member_includes": [
+    "dark_lantern_damage_atoms.inc"
+  ]
+}

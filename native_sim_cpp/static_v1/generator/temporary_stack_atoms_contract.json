@@ -1,0 +1,4374 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "gd_core/CoreItem.gd::giveMaxStaminaTemporary": [
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_give_max_stamina_temporary({self}, {arg0}, no_event, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_max_stamina_temporary({self}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "bool"
+        ],
+        "cpp": "h.rule_give_max_stamina_temporary({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "event",
+          "null"
+        ],
+        "cpp": "h.rule_give_max_stamina_temporary({self}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_give_max_stamina_temporary({self}, {arg0}, no_event, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveStacks": [
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, {arg1}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, I64{{0}}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, I64{{0}}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, I64{{0}}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, I64{{0}}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, I64{{0}}, {arg2}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks({self}, {arg0}, I64{{0}}, {arg2}, {arg3})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ],
+    "gd_core/CoreItem.gd::giveStacksTemporary": [
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "i64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "f64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "i64",
+          "bool",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "i64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "f64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "f64",
+          "bool",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "i64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "f64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "bool",
+          "bool",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, {arg1}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "i64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "f64",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, F64{{0.0}}, no_event)",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, {arg3}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "character",
+          "null",
+          "bool",
+          "null",
+          "event"
+        ],
+        "cpp": "h.rule_give_stacks_temporary({self}, {arg0}, I64{{0}}, {arg2}, F64{{0.0}}, {arg4})",
+        "emits_signals": [
+          "character_block_changed",
+          "character_lucky_changed",
+          "character_regeneration_changed",
+          "character_vampirism_changed",
+          "character_spikes_changed",
+          "character_mana_changed",
+          "character_empower_changed",
+          "character_heat_changed",
+          "character_poison_changed",
+          "character_blind_changed",
+          "character_cold_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ],
+    "gd_core/CoreItem.gd::healthToBlock": [
+      {
+        "args": [
+          "i64",
+          "i64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "f64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "i64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "f64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "i64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "f64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "i64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, F64{{0.0}}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, F64{{0.0}}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "f64"
+        ],
+        "cpp": "h.rule_health_to_block({self}, F64{{0.0}}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, F64{{0.0}}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_health_to_block({self}, F64{{0.0}}, {arg1}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "null",
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_health_to_block({self}, F64{{0.0}}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_damaged",
+          "character_block_changed",
+          "gave_block"
+        ],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::selfInflictPoison": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_self_inflict_poison({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "i64",
+          "event"
+        ],
+        "cpp": "h.rule_self_inflict_poison({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_self_inflict_poison({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "f64",
+          "event"
+        ],
+        "cpp": "h.rule_self_inflict_poison({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_self_inflict_poison({self}, {arg0}, no_event)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      },
+      {
+        "args": [
+          "bool",
+          "event"
+        ],
+        "cpp": "h.rule_self_inflict_poison({self}, {arg0}, {arg1})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [
+          "character_poison_changed"
+        ],
+        "phase": "after_setup",
+        "result": "event"
+      }
+    ]
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreBuff.gd::gainStacks": {
+      "cpp_method_range": {
+        "first_line": 6493,
+        "last_line": 6549,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainStacks",
+      "method_ast_sha256": "c2e245fdeb798162e4e087c2f4b0b2c75fc41bb8f29ab820052031480ebfa13d",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreBuff.gd::gainTemporary": {
+      "cpp_method_range": {
+        "first_line": 6550,
+        "last_line": 6847,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainTemporary",
+      "method_ast_sha256": "5ed069ee6f325dd04badedacef666364d2ecb62f2eb6f8b23dc5783e53d6a320",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreBuff.gd::onTimeout": {
+      "cpp_method_range": {
+        "first_line": 7163,
+        "last_line": 7245,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "onTimeout",
+      "method_ast_sha256": "9329b5fda4063f0199a4eaf779a5efb3311f873a1d6c7bdef59335df4b6de147",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreCharacter.gd::gainMaxStaminaTemporary": {
+      "cpp_method_range": {
+        "first_line": 4287,
+        "last_line": 4335,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainMaxStaminaTemporary",
+      "method_ast_sha256": "f338cc7360ffc6250fb21df8e15bee2cdb8d66f9d60c1c7881afd03c83dc1076",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::gainStacks": {
+      "cpp_method_range": {
+        "first_line": 3798,
+        "last_line": 3809,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainStacks",
+      "method_ast_sha256": "5d574cc51b569b8a9988a78b2abc710c314ffcf064ec94ef7eb1835f247b3b01",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::gainStacksTemporary": {
+      "cpp_method_range": {
+        "first_line": 3810,
+        "last_line": 3822,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "gainStacksTemporary",
+      "method_ast_sha256": "653a90daad001dc36ba427b3f273c490bc04f6a3a12a9867b0b3c905ce420462",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::getCurrentHealth": {
+      "cpp_method_range": {
+        "first_line": 2663,
+        "last_line": 2667,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCurrentHealth",
+      "method_ast_sha256": "f6bfa7e185e91e4fe3f75a609729e9700ea0eaf37fc449ad710413057d4da812",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::loseHealth": {
+      "cpp_method_range": {
+        "first_line": 2691,
+        "last_line": 2731,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "loseHealth",
+      "method_ast_sha256": "d8a108ead4099529dfbe043a98198ff32d8756ee4e5db1147c726ce35bc721ae",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCombatLog.gd::createEvent_LoseHealth": {
+      "cpp_method_range": {
+        "first_line": 730,
+        "last_line": 758,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp"
+      },
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "createEvent_LoseHealth",
+      "method_ast_sha256": "6ee9a52aed208e88980b76d23fc16f922e6ef6960f3c49e79fa993fb11c6df9e",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "gd_core/CoreCombatLog.gd::createEvent_TemporaryMaxStamina": {
+      "cpp_method_range": {
+        "first_line": 1165,
+        "last_line": 1187,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp"
+      },
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "createEvent_TemporaryMaxStamina",
+      "method_ast_sha256": "612458e5759982401e5c0814a3ea476a4b59a8d3862c52829ba82801605bbad7",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "gd_core/CoreCombatLog.gd::snapshotCharacterStat": {
+      "cpp_method_range": {
+        "first_line": 1440,
+        "last_line": 1458,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp"
+      },
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotCharacterStat",
+      "method_ast_sha256": "f0872bb6ce3c8ecb89b0076a3347b0d158a53229ab908449fbd45e46796acfd0",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "gd_core/CoreConst.gd::getStacks": {
+      "cpp_method_range": {
+        "first_line": 3057,
+        "last_line": 3060,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "4efa5bb5b7a42da799c28dac25a963320c05e7aacec957e9ae8a73852b1155c1",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreHooks.gd::onMaxStaminaChangedUI": {
+      "cpp_method_range": {
+        "first_line": 670,
+        "last_line": 674,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "onMaxStaminaChangedUI",
+      "method_ast_sha256": "ba785db575d7de7fd8f330c7d3d0f52e70f1ad23a4b2f226a87943555974689d",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreHooks.gd::snapshotCharacterStat": {
+      "cpp_method_range": {
+        "first_line": 737,
+        "last_line": 745,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotCharacterStat",
+      "method_ast_sha256": "5d22649672d283f4ceb5780b4db9b48d18858f1738943b681f916784a75373ec",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreHooks.gd::snapshotItemMetric": {
+      "cpp_method_range": {
+        "first_line": 728,
+        "last_line": 736,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotItemMetric",
+      "method_ast_sha256": "19df8d75e88ad1654f785329374d38d501b5d6e2221b319166de7a48ab910bb2",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreHooks.gd::spawnLabelOnItem": {
+      "cpp_method_range": {
+        "first_line": 675,
+        "last_line": 681,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "spawnLabelOnItem",
+      "method_ast_sha256": "44d50b1ecfd25c14ef50914b344e08f1ba9257be8ffc54b00ea0741d68a66783",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreItem.gd::_init": {
+      "cpp_method_range": {
+        "first_line": 1395,
+        "last_line": 1430,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "_init",
+      "method_ast_sha256": "529f60db180bc0ac00df7e7ae4457c0dcc402fd5f4fffa8203cd70a7c4ec9829",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::addMetric": {
+      "cpp_method_range": {
+        "first_line": 3061,
+        "last_line": 3079,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addMetric",
+      "method_ast_sha256": "e6503b0cb6ba9d28223e8e7b76175aeb1e128df2554bee44eaddd038f126772c",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getMultiMetricIndex": {
+      "cpp_method_range": {
+        "first_line": 3051,
+        "last_line": 3060,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getMultiMetricIndex",
+      "method_ast_sha256": "1a6c67bab98035ed0d6132e950f35beb3d78765d5c8e3e5e7e1296bb35209ab4",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getNextFreeLabelPosition": {
+      "cpp_method_range": {
+        "first_line": 4771,
+        "last_line": 4800,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getNextFreeLabelPosition",
+      "method_ast_sha256": "34a1764f90bbd02162b833027efcb85f81c57cdc174e79923f8c617b928eee20",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveBlock": {
+      "cpp_method_range": {
+        "first_line": 2845,
+        "last_line": 2867,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveBlock",
+      "method_ast_sha256": "03de91da27780bc4ec162ad1d041656d7aa74d12e374dc194a967c1695a64270",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::staminaChanged": {
+      "cpp_method_range": {
+        "first_line": 3116,
+        "last_line": 3127,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "staminaChanged",
+      "method_ast_sha256": "5c8adae0e47416ffd9b3af49219b564e5105c599e6db23dd30abd995a2ab4011",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "excluded": [
+    "multiplyBuffsLimit sorting/overflow/engine RNG chain remains blocked",
+    "giveMaxStaminaTemporary Bool/Null amount and new Int optional-parent/filled signatures remain unadmitted;only exact default I64 row added",
+    "unknown changedbuffPowers keys,container enumeration/customHook/trace observer",
+    "external arbitrary item::method aliases and foreign Character identities",
+    "not a new temporaryMaxStamina lifetime/timer implementation"
+  ],
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside kernel::Runtime after existing Host/Buff/damage;no global include or duplicate business pool",
+    "path": "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc",
+    "requires": [
+      "rule_character virtual entry;rule_give_block source common body",
+      "s.item(self).buff_power[11],item_metrics[8];characters.cur_stamina/temp_max_stamina/cur_health",
+      "stacks.gain with existing shared Buff temporary/reflection/protection/timeout behavior",
+      "create_event,log_event,events::stamina_float;retain_visual_rng/visuals.item_label",
+      "damage::lose_health existing source primitive",
+      "events::stamina_int stores original I64 in existing integer slot;late Float metric conversion stays after log"
+    ],
+    "sha256": "758af7214aba2bb058529c0d8ee460cb6bd9ca46e7cdefb91c2639e3fdfcda91"
+  },
+  "merge_obligations": [
+    "Root reviews and merges fragment;maintain Host/native acceptance flagsfalse until actual case validation.",
+    "Source/CoreHooks installed native empty stat/UI/label hooks and trace-disabled scope remain bound;do not erase virtual character argument evaluations.",
+    "All input argument ANF evaluation stays owned by compiler;Null target does not erase prior effectful arguments.",
+    "Keep existing shared Buff first-pass epoch,live timeout re-read,FIFO and synchronous reflection/label/log ordering;this fragment does not duplicate those paths.",
+    "Use existing direct giveBlock/loseHealth primitive after original source order;do not add activate/death shortcuts or parent substitution.",
+    "Before actual admission Root directed cases should cover temporarynegative/zero/.005/positive,protected/reflected Debuff+parent,Null target with rounded amount FP,negativefilled maxstamina and fractionalhealthToBlock."
+  ],
+  "native_passed": false,
+  "null_and_default_contract": {
+    "amount": "Existing numeric wrappers retain their original domains;giveMaxStaminaTemporary F64 shapes unchanged plus one I64 default row. Bool/Null amount remain closed.",
+    "duration": "I64/F64/Bool/explicitNull selector supported only for giveStacksTemporary;the Null selector maps +0 without entering skipped callee annotation.",
+    "event": "Event/no_event domain,never integer0 placeholder.",
+    "health": "I64/F64/Bool/explicitNull only via explicit source health:Float annotation.",
+    "target": "character handle0/1 or actualNull only;no arbitrary item/foreign object receiver.",
+    "type": "I64/F64/Bool plus explicitNull accepted solely because source type:Int annotation;Float conversion must be representable."
+  },
+  "override_audit": {
+    "effective_definitions": {
+      "getNextFreeLabelPosition": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveMaxStaminaTemporary": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveStacks": [
+        "gd_core/CoreItem.gd"
+      ],
+      "giveStacksTemporary": [
+        "gd_core/CoreItem.gd"
+      ],
+      "healthToBlock": [
+        "gd_core/CoreItem.gd"
+      ],
+      "selfInflictPoison": [
+        "gd_core/CoreItem.gd"
+      ],
+      "staminaChanged": [
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "leaf_overrides_found": false,
+    "scope": "663 effective source definitions only;not all519 body scan"
+  },
+  "pure_validation": {
+    "compilation": false,
+    "dependency_bindings": 22,
+    "directed_model_checks": 14,
+    "directed_models": [
+      {
+        "case": "only exact 5 requested simple common methods",
+        "expected": [
+          "giveMaxStaminaTemporary",
+          "giveStacks",
+          "giveStacksTemporary",
+          "healthToBlock",
+          "selfInflictPoison"
+        ]
+      },
+      {
+        "case": "all 154 overload templates format",
+        "expected": 154
+      },
+      {
+        "case": "explicit Null type maps only annotated Int0",
+        "expected": true
+      },
+      {
+        "case": "max stamina original payload supports Float only",
+        "expected": true
+      },
+      {
+        "case": "health entry is source Float annotation",
+        "expected": true
+      },
+      {
+        "case": "stack type entry is source Int annotation",
+        "expected": true
+      },
+      {
+        "case": "Buff duration conversion is later Float callee",
+        "expected": true
+      },
+      {
+        "case": "LoseHealth event amount truncates at factory only",
+        "expected": true
+      },
+      {
+        "case": "health reward fraction preserves original denominator",
+        "expected": 6
+      },
+      {
+        "case": "fractional loss event truncates negative amount toward zero",
+        "expected": -1
+      },
+      {
+        "case": "negative max stamina preserves current and signed filled metric",
+        "expected": [
+          -2.0,
+          5.0,
+          -2.0
+        ]
+      },
+      {
+        "case": "zero duration remains temporary list but Stack event",
+        "expected": {
+          "event": "Stack",
+          "temporary_list": true
+        }
+      },
+      {
+        "case": "small positive duration is Temporary event,not wrapper early-out",
+        "expected": {
+          "event": "Temporary",
+          "temporary_list": true
+        }
+      },
+      {
+        "case": "common wrappers and label/metric helpers have no leaf overrides",
+        "expected": true
+      }
+    ],
+    "limitations": "Python source/domain/template/model checks only;no C++ execution,whole-fight correctness,FP/RNG byte proof or throughput claim.",
+    "native_calls": 0,
+    "source_bindings": 5,
+    "typed_overloads": 154,
+    "whole_catalog_scan": false
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Five source-bound CoreItem temporary/shared-stack common bodies;no leaf rules or new Buff lifecycle.",
+  "semantics": {
+    "FP": "Operation/annotation points retained;Float type truncation,rounded gain and duration/health casts materialized where later Null/no-op cannot delete original argument work. No new per-call finite/range checks,MXCSR changes,fast-math or numericNull generic conversion. Existing entrance representability/domain obligations remain.",
+    "RNG": "All Buff resistance/reflection/amplification draws,including default0%debuff reflects,stay in shared Buff;max stamina label goes through exact existing visual helper;health loss uses existing damage position/direction/UI/death primitive.",
+    "default_parent": "Default and explicit source Null are no_event. Explicit Event unchanged. No default amount/block/duration invented;filled defaulttrue and explicit Bool/Null only.",
+    "giveMaxStaminaTemporary": "Only F64 raw amount supported to preserve stamina event tag. Nonzero changes tempMax;positive+filled changes cur without immediate clamp. Event20 original parent/item,stamina Float raw amount;two virtual character snapshot arguments before log,then filled signed metric8 with one further virtual character argument,then label slot/two visual draws even negative or filledfalse. Empty UI/stat/label hooks have no extra work. No Timer or finite duration invented.",
+    "giveStacks": "Int type annotation FIRST;amount original numeric >Int0;amount*Float buffPower then round;Null target still performs mul/round but skips Character Int count conversion. Character boundaries remain Entity0/1 or actualNull. Shared Buff owns zero/negative/room/resist/reflection/event/label/recursive order.",
+    "giveStacksTemporary": "Identical to giveStacks until target Character. Valid type then count Int at Character boundary,duration Float only when actual Buff method entered,including count<=0. Original Null duration becomes Float+0 only there. duration<0 permanent;>=0 temporary list;<=0 Stack event otherwise Temporary event. .01 is onTimeout reschedule threshold,NEVER wrapper early-out.",
+    "healthToBlock": "Explicit health Float entry;min(health,virtual character current-Int1). Null current takes source Float min with +0,not early collapse. Positive clamp re-resolves character,existing loseHealth first;ceil((clamp/ORIGINAL health)*ORIGINAL block) then giveBlock(canTrigger=true,ORIGINAL parent),not loss Event. LoseHealth factory Int-coerces signed event amount;state curHealth remains original Float loss.",
+    "selfInflictPoison": "Resolve virtual character BEFORE giveStacks Int type and amount guard;108;original self and parent preserved;Event/Null return.",
+    "signals": "All 11 possible character stack signals for dynamic Int type;selfPoison fixed Poison;healthToBlock CharacterDamaged then shared Block/GaveBlock conditional path. MaxStaminaTemporary log only,no invented signal. Existing Buff emits may recursively invoke listeners and reflect to opponent.",
+    "unknown_type": "Only registered Int100..110 powers can be written in the existing admitted power API. Missing key source amount*Null is Null then round(Null) Float+0;missing Buff prevents duration annotation. No numeric amount*0 replacement. A future arbitrary dictionary/key write invalidates this closed proof."
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::giveMaxStaminaTemporary": {
+      "cpp_method_range": {
+        "first_line": 3754,
+        "last_line": 3762,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveMaxStaminaTemporary",
+      "method_ast_sha256": "6be56cb00e9db85bad6f9defd4908716d83f854c57b94db88ee4d1690dbd6393",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveStacks": {
+      "cpp_method_range": {
+        "first_line": 2818,
+        "last_line": 2830,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveStacks",
+      "method_ast_sha256": "c1e56ef90c2f29c9886898681867d1a24bc111458bfdd290816688eede5bcf03",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::giveStacksTemporary": {
+      "cpp_method_range": {
+        "first_line": 2831,
+        "last_line": 2844,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "giveStacksTemporary",
+      "method_ast_sha256": "63338b5b807e2a24ff9c25c0abaaa02e3e294828ae03be20b179fcd980976da0",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::healthToBlock": {
+      "cpp_method_range": {
+        "first_line": 3954,
+        "last_line": 3967,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "healthToBlock",
+      "method_ast_sha256": "c5c4019d33bef9d33f294bd89454b934f7660269d45d3e0a31d5fa527e366146",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::selfInflictPoison": {
+      "cpp_method_range": {
+        "first_line": 2929,
+        "last_line": 2935,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "selfInflictPoison",
+      "method_ast_sha256": "39bd50b2a84b153c330d445a587fa4973ba87929b0ea9578979c6888f0d5c7e1",
+      "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  }
+}

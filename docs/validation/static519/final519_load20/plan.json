@@ -1,0 +1,32 @@
+{
+  "candidate": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\candidate.dll",
+    "sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912"
+  },
+  "cache": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\cached_real200_jobs.json",
+    "sha256": "a28563936c5f912c1d375843457362568941cd91d8c42020d785dd9dc19f1539"
+  },
+  "driver": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\estimate_final519_load20.py",
+    "sha256": "ee92dacf50b0656f9f7e4f0324b1ad14554eaf311bd96ca98861fd877150361d"
+  },
+  "formula": "log(wall_s)=a+b*background_load_pct;fps20=fps_observed*exp(b*(background_load_pct-20))",
+  "definition": "background_load_pct=system_load_after-100*main_thread_cpu_s/(wall_s*8)",
+  "samples": 24,
+  "fights_per_sample": 200,
+  "workers": 1,
+  "priority": "BelowNormal",
+  "logical_cpus": 8,
+  "warmup_s": 30,
+  "background_workers": 2,
+  "background_period_s": 0.02,
+  "background_phase_s": 10,
+  "background_duties": [
+    0.2,
+    0.85
+  ],
+  "background_max_s": 120,
+  "CPU_affinity": 6,
+  "interpretation": "Empirical background20 estimate,not20% simulation quota;not additional AB evidence"
+}

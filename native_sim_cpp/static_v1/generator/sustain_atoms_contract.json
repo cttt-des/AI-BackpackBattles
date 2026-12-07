@@ -1,0 +1,737 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "character::getBuffStacks": [
+      {
+        "args": [],
+        "cpp": "h.template rule_sustain_sum_stacks<false>({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "character::getDebuffStacks": [
+      {
+        "args": [],
+        "cpp": "h.template rule_sustain_sum_stacks<true>({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "character::getMissingStamina": [
+      {
+        "args": [],
+        "cpp": "h.rule_sustain_missing_stamina({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "character::getStacks": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_sustain_get_stacks({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "character::getStaminaRegeneration": [
+      {
+        "args": [],
+        "cpp": "h.rule_sustain_stamina_regeneration({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "character::getUnhealing": [
+      {
+        "args": [],
+        "cpp": "h.rule_sustain_unhealing({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "character::isFullStamina": [
+      {
+        "args": [],
+        "cpp": "h.rule_sustain_full_stamina({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "bool"
+      }
+    ],
+    "gd_core/CoreItem.gd::checkMana": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_sustain_check_mana({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_sustain_check_mana({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_sustain_check_mana({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_sustain_check_mana_null({self})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      }
+    ],
+    "item::checkMana": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_sustain_check_mana({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_sustain_check_mana({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_sustain_check_mana({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      },
+      {
+        "args": [
+          "null"
+        ],
+        "cpp": "h.rule_sustain_check_mana_null({recv})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "bool"
+      }
+    ]
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreBuff.gd::getStacks": {
+      "cpp_method_range": {
+        "first_line": 6432,
+        "last_line": 6436,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "68a6aaa56cef0923e8de322487a7263031ed37778995eade000a03b8e15ec9e4",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreBuff.gd"
+    },
+    "gd_core/CoreCharacter.gd::getCurrentStamina": {
+      "cpp_method_range": {
+        "first_line": 4214,
+        "last_line": 4218,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCurrentStamina",
+      "method_ast_sha256": "6fb1ad769097dacdc31a88b8b058346f4d22c4805a384228b1fcdd08c2cc4014",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::getMana": {
+      "cpp_method_range": {
+        "first_line": 4078,
+        "last_line": 4082,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getMana",
+      "method_ast_sha256": "ce9f150218025e8023392025b059630341831db6cee4cd62b93f9223d85b9801",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreCharacter.gd::getMaxStamina": {
+      "cpp_method_range": {
+        "first_line": 2807,
+        "last_line": 2811,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getMaxStamina",
+      "method_ast_sha256": "b88446cc6829670bc73a5062db0ff66814e0ec75174602b32060b6ab44e990e9",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreConst.gd::getBuffs": {
+      "cpp_method_range": {
+        "first_line": 3061,
+        "last_line": 3064,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBuffs",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreConst.gd"
+    },
+    "gd_core/CoreConst.gd::getDebuffs": {
+      "cpp_method_range": {
+        "first_line": 3065,
+        "last_line": 3068,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp"
+      },
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getDebuffs",
+      "method_ast_sha256": "151e9152b3de4d4adce3569f5cf26be951111f5d04aa72c3248fa684ff13f706",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreConst.gd"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside kernel::Runtime after common Character helpers",
+    "path": "native_sim_cpp/static_v1/generator/sustain_atoms.inc",
+    "requires": [
+      "rule_character actual virtual leaf entry",
+      "rule_character_require_scalar_result explicit Null fixed-result failure",
+      "authoritative s.characters[].buff[].amount Int64 shared with existing Buff runtime",
+      "Float unhealing_amount/stamina_regen/max_stamina/temp_max_stamina/cur_stamina existing fields",
+      "numeric::add/sub/ge/le preserving static source tags"
+    ],
+    "sha256": "b2da7f0d8304e705d022de1c71581c5df98004585ec606aa44e3b4d51df0d910"
+  },
+  "merge_obligations": [
+    "Root independently reviews/merges new fragment;no wholekind/native passed/admission claim.",
+    "Keep authoritative Buff Int state;do not use metrics/Float counters to sum.",
+    "Keep Null-character Mana false even negative cost;checkMana never consumes or createsEvent.",
+    "Keep getMissingStamina operations before full predicate,not direct current>=max rewrite.",
+    "Preserve actual virtual character closure and setup/lifecycle phases;do not alias inactive/unplaced Gem characters by side.",
+    "Managed Root can reuse shared Buff state evidence and use named Crown/KingGoobert/GoldPan actual fixtures for phase/event/RNG validation."
+  ],
+  "native_passed": false,
+  "null_and_default_contract": {
+    "checkMana_amount": "Required I64/F64/Bool/explicitNull only. ExplicitNull false uses source comparison behavior,not generic numeric0.",
+    "checkMana_self_vs_character": "ActualNull ITEM method receiver producesNull so fixedBool rejects;validItem with Null virtual Character yields legitimate Boolfalse.",
+    "getStacks_key": "Only I64,not a new parameter annotation. Unknown100..110 domain returnsNull at source,explicit fixed-result failure. Float/Bool/Null dictionary key equivalence not assumed.",
+    "getTotalStacks": "Absent source API;no sum Buff+Debuff/Block fabricated.",
+    "other_queries": "No amount/default parameters;all actual Character0/1 or actualNull. Null fixed scalar view rejects."
+  },
+  "override_audit": {
+    "definitions": {
+      "checkMana": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getBuffStacks": [
+        "gd_core/CoreCharacter.gd"
+      ],
+      "getDebuffStacks": [
+        "gd_core/CoreCharacter.gd"
+      ],
+      "getMissingStamina": [
+        "gd_core/CoreCharacter.gd"
+      ],
+      "getStacks": [
+        "gd_core/CoreBuff.gd",
+        "gd_core/CoreCharacter.gd",
+        "gd_core/CoreConst.gd"
+      ],
+      "getStaminaRegeneration": [
+        "gd_core/CoreCharacter.gd"
+      ],
+      "getUnhealing": [
+        "gd_core/CoreCharacter.gd"
+      ],
+      "isFullStamina": [
+        "gd_core/CoreCharacter.gd"
+      ]
+    },
+    "item_leaf_overrides_found": false,
+    "missing_requested_name": "No getTotalStacks method exists in authenticated663 GD or frozenCPP;not fabricated.",
+    "scope": "663 effective source definitions,not519 typed body scan"
+  },
+  "pure_validation": {
+    "compilation": false,
+    "dependency_bindings": 6,
+    "directed_model_checks": 15,
+    "directed_models": [
+      {
+        "case": "eight actual common methods,nine bindings and15forms",
+        "expected": [
+          8,
+          9,
+          15
+        ]
+      },
+      {
+        "case": "no duplicate or preexisting bindings",
+        "expected": true
+      },
+      {
+        "case": "buff excludes Block100",
+        "expected": 728
+      },
+      {
+        "case": "debuff ascending Int list",
+        "expected": [
+          108,
+          109,
+          110
+        ]
+      },
+      {
+        "case": "Int stack sum preserves above2^53",
+        "expected": 9007199254740994
+      },
+      {
+        "case": "fractional mana is checked before Int cost truncation",
+        "expected": false
+      },
+      {
+        "case": "negative mana cost allowed for actual zero-mana Character",
+        "expected": true
+      },
+      {
+        "case": "Null character differs from numeric zero at negative cost",
+        "expected": false
+      },
+      {
+        "case": "explicit Null amount selector not transported",
+        "expected": true
+      },
+      {
+        "case": "source Float field staminaRegen",
+        "expected": "f64"
+      },
+      {
+        "case": "source Float field unhealingAmount",
+        "expected": "f64"
+      },
+      {
+        "case": "missing stamina preserves negative overflow value",
+        "expected": -1.0
+      },
+      {
+        "case": "full stamina compares computed missing <=Int0",
+        "expected": true
+      },
+      {
+        "case": "getStacks numeric annotation is NOT fabricated",
+        "expected": true
+      },
+      {
+        "case": "getTotalStacks absent not invented",
+        "expected": true
+      }
+    ],
+    "limitations": "Only Python source/domain/template/model checks;not native FP/RNG/fullfight or performance proof.",
+    "native_calls": 0,
+    "source_bindings": 9,
+    "typed_overloads": 15,
+    "whole_catalog_scan": false
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Eight source-bound common mana/stack/sustain queries;no consumption,Stats container or fabricated total method.",
+  "semantics": {
+    "FP": "Sum operands remain Int64;no premature Double/Int conversions. Mana comparison follows source Double comparisons rather than exact Int>=. Float query arithmetic order retained;no f32/numericNull0/epsilon/hotfinite checks introduced. Existing representable Int sum/range business domain remains entrance obligation.",
+    "Null": "Every Character fixed scalar getter rejects actualNull result domain through existing helper;returned0 after stop is failure payload only. No arbitrary foreign Character IDs admitted.",
+    "checkMana": "Resolve virtual character once,getMana rawI64,compare ORIGINAL amount with gd_ge numeric Double relational semantics,including I64/I64 comparison converted to Double. No Int amount conversion,buffPower,consumption,Event,label,draw or snapshot. Null CHARACTER returns false via gd_le_slow instead of numericMana0;actualNull ITEM receiver fixed Bool cannot be represented and fails.",
+    "checkMana_Null_amount": "Required but explicitNull amount yields false even nonnull Character;still evaluate original caller expressions and actual virtual character. Skipped getMana field read is pure/noFP/noDispatch. Not optional amountdefault.",
+    "getBuffStacks": "Start Int0,ascending CoreConst.getBuffs101..107,exactInt additions. Excludes Block100;no Float sum or nonnegative clamp.",
+    "getDebuffStacks": "Start Int0,ascending108..110,exactInt additions;no hidden protection/resistance counters added.",
+    "getMissingStamina": "(source getMaxStamina=max_stamina+temp_max_stamina)-getCurrentStamina(cur_stamina),both arithmetic operations preserved. No zero clamp;overflowing current can produce negative missing.",
+    "getStacks": "Only I64 type keys100..110 domain opened,raw current I64 shared Buff amount. Other keytags remain blocked. Missing key actualNull fixedI64 fails unsupported rather than fabricated0.",
+    "getUnhealing_getStaminaRegeneration": "Actual source annotated Float fields returned unchanged,including negative/signedzero;not predicted rates or healing/maxhealth factors.",
+    "isFullStamina": "Compute getMissingStamina then numeric <=Int0. Do not rewrite to current>=max and delete subtraction/FP work.",
+    "signals_rng": "All bodies and dependencies are pure noSignal/noRNG/noevent. checkMana still has actual virtual character dependency,not static char_side."
+  },
+  "source_bindings": {
+    "character::getBuffStacks": {
+      "cpp_method_range": {
+        "first_line": 3731,
+        "last_line": 3745,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBuffStacks",
+      "method_ast_sha256": "f0df78183137de37485e457a45aa98b36ac73985eb8b6b753034f868b1bd6c00",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::getDebuffStacks": {
+      "cpp_method_range": {
+        "first_line": 3746,
+        "last_line": 3760,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getDebuffStacks",
+      "method_ast_sha256": "74966a1fbe035917397407b0b95735b9958514215cb9d64305c65111d1b5c666",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::getMissingStamina": {
+      "cpp_method_range": {
+        "first_line": 4226,
+        "last_line": 4230,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getMissingStamina",
+      "method_ast_sha256": "b48a110fc1f7aa2102ff4b059c81bd61bc4205c0ff908dcfeb4d478cca3aaa65",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::getStacks": {
+      "cpp_method_range": {
+        "first_line": 3714,
+        "last_line": 3730,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getStacks",
+      "method_ast_sha256": "0fc7a0b6de614fc994e725603ae39359d336b828dd04243e680a586923df71c4",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::getStaminaRegeneration": {
+      "cpp_method_range": {
+        "first_line": 4336,
+        "last_line": 4340,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getStaminaRegeneration",
+      "method_ast_sha256": "5708188e7212653ef1ecf495c575ddaa80d65f536a18953bd91e6032f55354fb",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::getUnhealing": {
+      "cpp_method_range": {
+        "first_line": 3150,
+        "last_line": 3154,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getUnhealing",
+      "method_ast_sha256": "7e0d01b925f2987099400279872a918da99fe69f0ec76cfc1c32b0c8d829fc7d",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "character::isFullStamina": {
+      "cpp_method_range": {
+        "first_line": 4231,
+        "last_line": 4235,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp"
+      },
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "isFullStamina",
+      "method_ast_sha256": "58c37dcce23223e75ac29f38b5681c2ceb80a90131abbfb1e71edd500399ac91",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreCharacter.gd"
+    },
+    "gd_core/CoreItem.gd::checkMana": {
+      "cpp_method_range": {
+        "first_line": 3987,
+        "last_line": 3992,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "checkMana",
+      "method_ast_sha256": "4812729dc49b373f42babae044daa99e91e8a7593e6a4285c00dab8c4826e508",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::checkMana": {
+      "cpp_method_range": {
+        "first_line": 3987,
+        "last_line": 3992,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "checkMana",
+      "method_ast_sha256": "4812729dc49b373f42babae044daa99e91e8a7593e6a4285c00dab8c4826e508",
+      "scope": "Fixed source Character/Item common query;no leaf override,container or reflected result admission.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_selection": {
+    "main_at_selection_sha256": "763079d2e54bfba52fb8f3c66fa01d69fabb804126580945594dd703bc2dce03",
+    "note": "Existing report read only;body candidate counts not native coverage/performance.",
+    "preexisting_bindings_replaced": [],
+    "report": "output/_v1110/static_v1/wave1/artifacts/scan_scalar_phase.json",
+    "sha256": "c055f4f336214e3e86eb1377b257f803e7a60c5d75da4b637a3296106c74cd7c"
+  }
+}

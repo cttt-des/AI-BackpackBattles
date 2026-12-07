@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "scope": "Source CoreItem.connectToCharacterBuffs literal callback fanout101..107;not generic strings or Agility Dict support",
+  "fragment_only": true,
+  "native_passed": false,
+  "automatic_admission": false,
+  "cpp_member_includes": [
+    "../generator/character_buff_fanout_atoms.inc"
+  ],
+  "literal_callback_fanouts": {
+    "gd_core/CoreItem.gd::connectToCharacterBuffs": {
+      "source_method": "gd_core/CoreItem.gd::connectToCharacterBuffs",
+      "ordered_types": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "ordered_signals": [
+        "character_lucky_changed",
+        "character_regeneration_changed",
+        "character_vampirism_changed",
+        "character_spikes_changed",
+        "character_mana_changed",
+        "character_empower_changed",
+        "character_heat_changed"
+      ],
+      "payload": [
+        "i64",
+        "event"
+      ],
+      "getter_entry": "character",
+      "execution_domain": "prepare_nonnull_signal_owner",
+      "phase": "after_setup",
+      "forbidden_during_ready": true,
+      "cpp": "h.rule_connect_character_buff({self}, {arg0}, {arg1}, {signal_key}, {callback_id})",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ],
+      "runtime_cpp": [
+        {
+          "path": "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc",
+          "sha256": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713"
+        }
+      ]
+    }
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::connectToCharacterBuffs": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectToCharacterBuffs",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "2d9786883b99d204044c72802282c6d328c25dabb0af4a1da45a7a4603a990a0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_02.cpp",
+          "sha256": "cd1a04c7102c76daf56dda7347168c0b86eaf55e35df1fd0fc7622c2f355a281"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_06.cpp",
+          "sha256": "d3d436d83de7d425ef0a5182a884a90e2b5a9783a30531ad9ae5e328f43b152c"
+        }
+      ]
+    }
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreConst.gd::getBuffs": {
+      "source": "gd_core/CoreConst.gd",
+      "method": "getBuffs",
+      "effective_source_sha256": "a63c014e399b875d9b947477326d04badf69c570936b34918346aade2ec1d606",
+      "method_ast_sha256": "126d0351e23c1d02d1e2e8dc05c9aceac5d1425ec3b23c1e3afba97dd2adeb09"
+    },
+    "gd_core/CoreCharacter.gd::_init": {
+      "source": "gd_core/CoreCharacter.gd",
+      "method": "_init",
+      "effective_source_sha256": "f057357214d169af1ce66114c42286801e69a321e7f1123cfab8f45419d42f15",
+      "method_ast_sha256": "6c406b9c2a0ebce7b81b73eafbe5135a12ea13dc88c5d22668b7910a86532e05"
+    },
+    "gd_core/CoreBuff.gd::init": {
+      "source": "gd_core/CoreBuff.gd",
+      "method": "init",
+      "effective_source_sha256": "52c9da913dc7ccad408df9652e4e1c27a047094af5b0a8629e8c5f72bd94a873",
+      "method_ast_sha256": "4889015c1f917c82db012b9619278e80e164116a079ae884d9d16a660c6138ab"
+    },
+    "gd_core/CoreItem.gd::connectForCombat": {
+      "source": "gd_core/CoreItem.gd",
+      "method": "connectForCombat",
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "method_ast_sha256": "65e89426be738c1957e97aeb3ed6a18794cd22214015e38260e5a9fd7719de3c"
+    }
+  },
+  "input_identity": {
+    "recipe_sha256": "a86b0a56e25929e07fd42bf6f25a3b899dc7b446e079c8592c3227a66de71003",
+    "target_dll_sha256": "3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5",
+    "parser_effective_sha256": "fdc56fd699aca95d38eed5f7b959c3201e8da122b43bf0ec2b34895b708e8b04"
+  },
+  "semantics": {
+    "order": "For Lucky101,Regeneration102,Vampirism103,Spikes104,Mana105,Empower106,Heat107:evaluate virtual character() emitter,evaluate virtual character() signal owner,then connect immediately. Fourteen getter evaluations;no precollection.",
+    "character_domain": "Prepare-only,second getter nonnull. First is independently converted by rule_entity_emitter,including reserved Null;no equality assumption.",
+    "connections": "Existing rule_connect_for_combat keeps self receiver,duplicate append,first signal registration order and synchronous Bus semantics. Creation does not invoke callback.",
+    "callback": "Compile literal callback on actual receiver leaf with real [i64,event] payload,callee annotation/default coercions and return-expression effects. Unknown method/body errors stay blocked.",
+    "lifecycle": "Source helper frame is lexical CoreItem,not caller locals. forbidden_during_ready participates in existing initialized-before-read proof;bridge also rejects before Prepare.",
+    "excluded": "No other fanout family,arbitrary method/signal string,heterogeneous payload,Dict mutation or fake callbacks."
+  },
+  "validation": {
+    "native_calls": 0,
+    "cpp_compiled": false,
+    "whole_rule_scan": false,
+    "source_ir_only": true
+  }
+}

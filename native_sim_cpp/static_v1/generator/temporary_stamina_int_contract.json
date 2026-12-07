@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "fragment_only": true,
+  "production_I64_installed": true,
+  "calls": {
+    "gd_core/CoreItem.gd::giveMaxStaminaTemporary": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_give_max_stamina_temporary({self}, {arg0}, no_event, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "Source_scope": "Only Core default I64 amount;no Bool/Null amount or new optional variants;original unannotated event amount kept Int",
+  "Event_layout_unchanged_64B": true,
+  "stamina_int_bit": 16384,
+  "raw_integer_slot": true,
+  "production_function": {
+    "path": "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc",
+    "marker": "void rule_give_max_stamina_temporary(EntityId self,I64 amount,EventId parent=no_event,bool filled=true)",
+    "sha256": "10cc906b0b51ddd968ffaef9a476f2a5801a7b455118315aaa6265e2255472e2"
+  },
+  "original_F64_function_unchanged": true,
+  "Source_binding": {
+    "cpp_method_range": {
+      "first_line": 3754,
+      "last_line": 3762,
+      "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+    },
+    "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+    "frozen_cpp": [
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+        "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+        "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+      },
+      {
+        "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+        "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+      }
+    ],
+    "method": "giveMaxStaminaTemporary",
+    "method_ast_sha256": "6be56cb00e9db85bad6f9defd4908716d83f854c57b94db88ee4d1690dbd6393",
+    "scope": "Source common body only;virtual character remains generated and shared Buff owns reflection/temporary/timeouts.",
+    "source": "gd_core/CoreItem.gd"
+  },
+  "component_scope": "Original actualF64/proposedI64 component149989;production I64 now bound by exact function+bit normalization;Raw formatter/full360 still pending",
+  "source_patch": {
+    "path": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\stamina_int_source_patch.json",
+    "sha256": "4f7fd6e430a17f8d2a13871690c8597fdfa4981b9d17fe8dd94ea3d371e1bfd5"
+  },
+  "native360_passed": false
+}

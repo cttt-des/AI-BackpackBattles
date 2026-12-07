@@ -1,0 +1,82 @@
+{
+  "attributes": {
+    "damage_source::origin": {
+      "type": "origin",
+      "cpp": "h.rule_source_origin_ref({recv})",
+      "readonly": true,
+      "phase": "after_setup",
+      "ready_effect": "readonly_no_dispatch",
+      "emits_signals": []
+    }
+  },
+  "attribute_source_bindings": {
+    "damage_source::origin": {
+      "source": "gd_core/CoreDamageSource.gd",
+      "field": "origin",
+      "effective_source_sha256": "2c7f0258e0abeacccbe33887c3f3e06c1d3693cbb301e54b5bcb14188812f8d0",
+      "field_ast_sha256": "556e260afd0e50a876851d0611321157fffba507c8788f859fa0123ef604c1d4",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_10.cpp",
+          "sha256": "996b0d01c231d6a1d3021d9bb07f3a7fb89cf8551cd58840b3672114c3c38d8e"
+        }
+      ]
+    }
+  },
+  "source_origin_consumers": {
+    "enabled": true,
+    "domain": "exact_source_origin_consumers",
+    "source_universe_sha256": "fc94777eb5fd46f8088b39ab5784889bb1263fcdce1d1d468a1a08c35a10ea03",
+    "consumers": {
+      "mecha_membership": {
+        "owner": "gd_core_items/Exclusive/MechaBat.gd",
+        "method": "onOpponentDamaged",
+        "source_sha256": "a146008280731478b923b58af53a46585d3dc7d64dfe95e48b1e2c6e3e242052",
+        "expression_ast_sha256": "893bbe3a85b8b612cf97c2920a053f3dfb648bf59aa1054448913eed4328de33"
+      },
+      "piercing_remove_block": {
+        "owner": "gd_core_items/PiercingArrow.gd",
+        "method": "onItemAttacks",
+        "source_sha256": "32a2587ae6295b04b25828b77b664b76b00b7af96db52df10590912f7ce61354",
+        "expression_ast_sha256": "ae6f336d7d66c1dc60e794e3f743c7b2725a5bc391fa56ca57ffeb61be9e43bd"
+      }
+    },
+    "contract_bindings": {
+      "attributes": {
+        "damage_source::origin": "3882585cb27d7c6a03b6556e985a2984a53b34907228d0a91607728318f586e3",
+        "damage_result::damageSource": "8256feb340c8c59663bea0bdb2aa821d003f91b52be36cb9220c21029431b53e"
+      },
+      "calls": {
+        "gd_core/CoreItem.gd::getAffectedItems": "e474621ce1ffb45f8e48d15f29e102991aa43edba3c487ad5d3930ed74bb3a32"
+      }
+    },
+    "runtime_functions": [
+      {
+        "path": "native_sim_cpp/static_v1/runtime/damage_runtime.hpp",
+        "marker": "template<class Host> DamageId take_damage(Host& h,std::uint8_t defender,const Source& incoming,EventId parent) {",
+        "sha256": "cc464e2ac3ff227258dafe3100950fe87c2de8838d2144d01ae113fabc61bcf1"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/runtime/core_runtime.hpp",
+        "marker": "    void emit_damage(EntityId emitter, damage::Signal signal, int id) {",
+        "sha256": "ede7754d6492ed2e3381155ea2e1ff456ced504102aa9a30198a53f84f827f98"
+      }
+    ],
+    "primitive_files": [
+      {
+        "path": "native_sim_cpp/static_v1/generator/damage_source_atoms.inc",
+        "sha256": "56516ed2ba494c2e3627f9c485e5490f99d5890beab28261e7917a6ff2ce644b"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/source_origin_atoms.inc",
+        "sha256": "547116a252b158781ae4afa8151f1d9e7b1146bc3f6f613122de7e6b9c0f9ac5"
+      },
+      {
+        "path": "native_sim_cpp/static_v1/generator/origin_ref.hpp",
+        "sha256": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641"
+      }
+    ],
+    "proof": "Owned Source.origin can also be written by effect update. The actual take_damage allocates a stable Result copy before callbacks, derives a real Item emitter from that copied origin, and emits Item PreDealLate only for that Item. Piercing connects only those actual Item emitters and there is no public callback injection. Existing callbacks never mutate the Result copy origin;Mecha RHS query cannot change that copy. No global Source immutability is assumed."
+  },
+  "native_passed": false
+}

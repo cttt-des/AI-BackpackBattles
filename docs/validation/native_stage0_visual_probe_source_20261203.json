@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "status": "source_prepared_not_built_not_run",
+  "purpose": "Isolated Phase0 diagnostic comparing retained visual RNG/consumption versus the existing stripped visual policy under the SAME shared 60Hz frame driver and nineteen business rules.",
+  "is_production_candidate": false,
+  "grants_strict_A_admission": false,
+  "compilation_performed": false,
+  "native_execution_performed": false,
+  "timing_samples": 0,
+  "original_api": {
+    "path": "native_sim_cpp/stage0/kernel_api.cpp",
+    "sha256": "7a17f0d56cfef4753f41f677183a0748746fc2c8ec6eea3943be7f6495890763",
+    "unchanged": true
+  },
+  "probe_api": {
+    "path": "native_sim_cpp/stage0/kernel_visual_probe.cpp",
+    "sha256": "a89b89eae32166bd7b7bee5288c3e987e907b1398a1aaa8a1899770b0ce781ab",
+    "source_only": true,
+    "line_endings": "LF"
+  },
+  "original_candidate_for_mode0_parity": {
+    "path": "output/_v1110/native_perf50/stage0_impl_finite_20261203/kernel_api_ab_v2/candidate.dll",
+    "sha256": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac"
+  },
+  "shared_source_sha256": {
+    "native_sim_cpp/stage0/core_runtime.hpp": "a6856568ab89f9fd22fc6dd61576134fa8faeb86347a88f2ff1a2caeeb1caf35",
+    "native_sim_cpp/stage0/core_frame.inc": "66a8e796d5394d70019808d0f212316868f3be915cd67f916c9789db46d68966",
+    "native_sim_cpp/stage0/core_des.inc": "5d8a1f3a77a7c82a91525490062e932d9947fa03cef252726fd703b067b03755",
+    "native_sim_cpp/stage0/kernel_api.cpp": "7a17f0d56cfef4753f41f677183a0748746fc2c8ec6eea3943be7f6495890763",
+    "native_sim_cpp/stage0/kernel_observation.hpp": "8b0e64a0d2d68577a64f54e11c3cdc2d5c164200a390d1bdc485e18f11036c26",
+    "native_sim_cpp/stage0/finite_contract.hpp": "2907ee5e569e0664ce611fa4fba44dfbb3537d3c0c2af01d5f0bc1d8d3768b36",
+    "native_sim_cpp/stage0/construction.hpp": "3e1ccddf06820ab46b40580a1904d4f774c7b7fdebb140cf8fa02db0ebbfd25d",
+    "native_sim_cpp/stage0/lifecycle.hpp": "bf66831c4c91e347bf3bb55dc22658a68e509e8dae3a0883d78d85a39646c702",
+    "native_sim_cpp/stage0/item_rules.hpp": "8e74649ea240c6197dfdf6a7d5d464d752242dc3984c5eba044f0e23c29da3c7",
+    "native_sim_cpp/stage0/battle_state.hpp": "508953da105aa84917425781887164cbbd62b556fca335ba9e1e85e4d8d6c032",
+    "native_sim_cpp/stage0/packed_input.hpp": "8808bc7b0b8b45f18f5eae0aca6bd13e95e0ec5036c7ad7543d38b18fe69821d",
+    "native_sim_cpp/stage0/event_runtime.hpp": "d333c996679c8e5e0408c4a549b13f2cc917ea7fd365d05291b0587eef2b1670",
+    "native_sim_cpp/stage0/buff_runtime.hpp": "c765232d9e8d38496613b7ecffe5782a35367eb23c6db495d445da7a723a83ec",
+    "native_sim_cpp/stage0/damage_runtime.hpp": "166779e45c7aa1b1f3aa83a7448781f5082cc937b2d66c5821e10da2750ec9cf",
+    "native_sim_cpp/stage0/frame_runtime.hpp": "fa97c3ec04a3be220f987002ffe89314532c53c6e6146ce3828819ee7a948f13",
+    "native_sim_cpp/stage0/des_runtime.hpp": "e6e92dea5e3f7ac0e717e8dcd9a29003e184a6de47b84afb4eb0a91d8364896e",
+    "native_sim_cpp/stage0/startup_runtime.hpp": "35d048153d865783ed073e0abfeebe998dc095f5d4454d395d68baeadd66205c",
+    "native_sim_cpp/stage0/visual_runtime.hpp": "034b39a598b0d74f1a5b45dc26465341dc8aeb9d5954d03fe3aed0177e0bdadc",
+    "native_sim_cpp/stage0/kernel_result.hpp": "eca70c2f4ccff2196d33b2ae69690157283b09dc85eb92e9728beeb45b4b319c",
+    "native_sim_cpp/stage0/compact_events.hpp": "a0446784b90f0e7e27886316dc723d2c417167e32c8b0ac01091b23f19dc290a",
+    "native_sim_cpp/stage0/rng.hpp": "cc9a4e883c645dbcd24c42b6eee3d2a2987ead69ad553954f0fbdbaa35a3e834"
+  },
+  "patch_verification": {
+    "reversing_allowlisted_edits_exactly_recovers_original_text": true,
+    "performed_without_compiling": true,
+    "original_source_byte_sha256_unchanged": true,
+    "extra_nonallowlisted_edits_found": false
+  },
+  "allowed_diffs": [
+    {
+      "group": "diagnostic_comment",
+      "location": "line1",
+      "change": "Replace the original introductory comment with an isolated visual-probe identifier."
+    },
+    {
+      "group": "probe_local_host_adapter",
+      "location": "kernel_visual_probe.cpp:15",
+      "added_lines": 29,
+      "change": "Add a fieldless VisualProbeRuntime derived from the original kernel::Runtime; inherit its constructor; override only schedule_training and flush_timed; static_assert equal sizeof/alignof. No shared business/frame/timer body is copied."
+    },
+    {
+      "group": "workspace_concrete_host_type",
+      "location": "Workspace and construct_at",
+      "replacement": "kernel::Runtime -> VisualProbeRuntime",
+      "occurrences": 7,
+      "change": "Use the derived concrete Host consistently for aligned storage, typed access, construction and destruction."
+    },
+    {
+      "group": "accept_mode3",
+      "location": "run argument check",
+      "before": "mode < 0 || mode > 2",
+      "after": "mode < 0 || mode > 3"
+    },
+    {
+      "group": "retain_A_native_frame_policy",
+      "location": "run visual initialization",
+      "before": "h->visuals.initialize(mode == 0, true,",
+      "after": "h->visuals.initialize(mode == 0 || mode == 3, true,",
+      "change": "mode3 retains A's native_frame_rng and native_scene_delays; the separate existing retain_visual_rng/visuals.retain_rng expressions remain mode==0."
+    },
+    {
+      "group": "mode3_60Hz_branch",
+      "location": "run branch",
+      "before": "if (mode == 0)",
+      "after": "if (mode == 0 || mode == 3)",
+      "change": "Both execute shared install(empty), frame::start and frame::run. Mode3 never calls run_des."
+    }
+  ],
+  "mode_contract": {
+    "mode0": "Original strict-A retained-visual policy through shared 60Hz driver. New probe DLL must independently match original candidate actual512 blobs before timing; source similarity is not acceptance.",
+    "mode3": "Same original 60Hz public phases, FP32 delayed training queue, native_frame_rng=true/native_scene_delays=true and complete natural terminal. Existing visual-only retain policy is false before assembly and throughout simulation. Business uniform/integer/flip/roll calls remain enabled.",
+    "modes1_2": "Existing base Runtime::run_des member retains base *this and original DES wiring. They are not required comparisons or recertified modes in this visual diagnostic.",
+    "emit_switch": "Unchanged original compact writer, logical events, full per-battle CRC sink and output API. Primary visual comparison should use equal emit settings."
+  },
+  "static_dispatch_audit": [
+    {
+      "entry": "frame::start<VisualProbeRuntime>",
+      "mode3_behavior": "Its direct h.schedule_training calls the local override, preserving the original visuals.call_delayed_host queue even when retain_visual_rng=false.",
+      "why_required": "The inherited Runtime::schedule_training routes false visual policy into des_schedule; a 60Hz run would otherwise never activate.",
+      "shared_source": "native_sim_cpp/stage0/core_frame.inc:30"
+    },
+    {
+      "entry": "frame::run/physics_tick<VisualProbeRuntime>",
+      "mode3_behavior": "Direct h.flush_timed resolves to the local override, which invokes the ORIGINAL visuals.flush_timed FP32 aging/strict<0/captured-limit/live-tail engine.",
+      "why_required": "Base flush_timed has static base *this and calls frame::delayed<Runtime>, whose Clash branch directly uniform(.9,1.0).",
+      "shared_sources": [
+        "native_sim_cpp/stage0/core_frame.inc:42",
+        "native_sim_cpp/stage0/frame_runtime.hpp:149",
+        "native_sim_cpp/stage0/visual_runtime.hpp:230"
+      ]
+    },
+    {
+      "entry": "probe flush_timed Host callback",
+      "mode3_behavior": "Clash returns success without its sole visual uniform draw. Activate calls the ORIGINAL frame::activate<VisualProbeRuntime>; method values beyond Activate are rejected."
+    },
+    {
+      "entry": "mode0 local overrides",
+      "behavior": "When retain_visual_rng=true both overrides immediately delegate to the original Runtime methods; no mode0 callback or RNG operation is intentionally replaced."
+    },
+    {
+      "entry": "inherited startup/lifecycle/dispatch/damage/buff methods",
+      "behavior": "Their compiled base/Construction *this types remain unchanged. They call the same shared headers/rules and see the same retain policy member; the derived adapter does not override business RNG, item effects, damage, timers, logs or terminal methods."
+    },
+    {
+      "entry": "Runtime::death",
+      "mode3_behavior": "Existing false-visual branch sets is_dead, both ended flags, winner and pending_deferred exactly through the existing policy, omitting the visual round sound draw. Shared frame driver and flush_deferred still finish the natural terminal.",
+      "shared_source": "native_sim_cpp/stage0/core_runtime.hpp:405"
+    },
+    {
+      "entry": "Runtime::des_begin",
+      "behavior": "This inherited member instantiates frame::start with Runtime, so modes1/2 preserve base des_schedule routing. Mode3 frame branch does not enter this member."
+    },
+    {
+      "entry": "visual mode flags",
+      "behavior": "Mode3 deliberately retains A's true native_frame_rng instead of using B's false clock flags; visuals.retain_rng independently suppresses visual random calls. All shared 60Hz timer, fatigue, character, item, deferred, idle, timed and motion phases remain executed."
+    }
+  ],
+  "prebuild_and_validation_recommendations": {
+    "status": "recommendations_only_ROOT_must_freeze_and_execute_in_new_managed_scope",
+    "compile": "Compile only kernel_visual_probe.cpp as the API translation unit, replacing kernel_api.cpp in a NEW isolated build. Do not link both same-export API translation units. Reuse exact generated_metadata.hpp identity and shared source hashes; do not patch active source or old build/receipts.",
+    "flags": [
+      "-O3",
+      "-std=c++20",
+      "-march=skylake",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-shared",
+      "-static"
+    ],
+    "mode0_required": "Use actual512-entry calls on all three existing complete variants; compare every400B output byte with identity-bound original97e097cb candidate. Record actual mapped path/SHA, full identities and failures. At least the already frozen prefix should additionally check events, business state, both RNG streams and MXCSR.",
+    "mode3_required": "All nineteen kinds and both full sides/gems retained; every requested battle must reach natural terminal with no unsupported path, timeout, event cap or overflow. Repeat exact fixed inputs and compare complete outputs/metrics/business state/RNG/FP within mode3. Log-on/off checks and full typed event codec roundtrip apply within mode3.",
+    "startup_boundary_checks": "Verify original FP32 training callbacks at1.0/2.5 delays, genuine activation through the60Hz timed queue, then fatigue/opponent/player/deferred phase ordering and full combat-end closure. Never equate a fixed seed or repeated run with RNG-disabled behavior.",
+    "not_required_or_expected": "Mode0 versus mode3 fixed-seed results/RNG/events are not expected bit-identical: removing visual draws changes subsequent business PRNG trajectories. Do not reject intended policy differences or fabricate cross-policy equality."
+  },
+  "timing_preparation_recommendations": {
+    "status": "not_an_executed_or_finalized_timing_plan",
+    "native_owner": "ROOT only, after current formal A timing finishes; no compilation/diagnostics/statistics alongside formal timing.",
+    "comparison": "Same probe DLL, mode0 retained versus mode3 stripped, identical full input batches/seeds/options and equal emit settings, three variants reported separately.",
+    "primary_emit_events": 0,
+    "call_size": 512,
+    "batch_source": "Reuse the exact identity-bound actual512 longcall input blobs, not cached post-assembly states or prior results. Confirm mode3-specific expected outputs before timing.",
+    "control": "New same-condition A/A for both visual policies under actual512 calls. Reuse established error-envelope thresholds and independent process/two-session design; do not inherit the old candidate's A/A receipt.",
+    "formal_shape": "Prospectively freeze12 independent process pairs in two6-pair sessions, balanced ABBA/BAAB, CPU6/SMT7 topology/affinity, BelowNormal, warmup, native interval, memory/CPU/wall/evidence caps and stop conditions before probe timing.",
+    "included_costs": "Fresh copy_scene, Runtime construction, complete assembly and business simulation/natural terminal, result extraction, and any equally requested compact logging/CRC. Python pack/input supply remains outside native call.",
+    "reported": "CPU/wall times and retained/stripped ratios+process-pair intervals for each variant; events/frames/combat-duration distributions as workload context; cycles auxiliary only; preserve every raw sample and failure.",
+    "interpretation": "This is the end-to-end effect of an intentionally changed visual policy, including consequent differences of business random trajectories and fight lengths. It is not a same-event-trace instruction-only cost decomposition, cannot be subtracted mechanically from A/B ratios, and cannot qualify strict A for its2.5x gate."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "AA_control_failure_confirmed_stop_AB;no_candidate_performance_inference",
+  "scope": "Pure read and actual pair_cost/analyze AST execution over saved raw sessions;save captured in memory,print suppressed,boundary replaced only after explicit sealed-identity checks. No worker/DLLload/Native/new timing/gate changes.",
+  "driver": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\final_timing.py",
+    "sha256": "56604864a041722503e4ea48f95143b309c0ec2c341b1dbc740e74c841029ad5"
+  },
+  "engine": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\measure_damage_independent_pairs.py",
+    "sha256": "f17722d5a79ab287ff60307688bfd2b69beccd12d41f840d4fb0b63fd9fc2547"
+  },
+  "plan": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_plan.json",
+    "sha256": "bb795895c3d5b2c27f13c609b9948c0719ced0c7e1cbe9f4e8fb2b8b74568423"
+  },
+  "original_protocol": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\native_perf50\\damage_domain_consumers_20261129\\mirrored_control_r2\\independent_aa_plan.json",
+    "sha256": "bd8a3f2c82c112c4e6e929edd41fef32a5606e8badb9aaa2142842fcd1f020b0"
+  },
+  "gate": {
+    "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_gate.json",
+    "sha256": "23c8984b4b6bfcf882aebd45be01f44ccef1ba564e7aac990915448608d43503"
+  },
+  "sessions": [
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_session_1.json",
+      "sha256": "2fece9eef21730428fe52a310ea46d97979bae35317be576186b9802783204c9"
+    },
+    {
+      "path": "D:\\文件资料\\学习\\自动背包AI\\output\\_v1110\\static_v1\\wave2\\artifacts\\timing_final519\\independent_aa_session_2.json",
+      "sha256": "7dd3c70b58986786a95cefc9ef18941429c3670d9bf06752e041bc3b4c531416"
+    }
+  ],
+  "checks": {
+    "frozen_original_gate_equal": true,
+    "AA_both_arms_same_baseline_DLL": true,
+    "prepared_and_control_seal_SHA_pass": true,
+    "complete_sessions": 2,
+    "all_independent_pairs": 12,
+    "all_raw_windows_checked": 384,
+    "all_window4arms25verified_CPU6": true,
+    "pair_costs_and_reductions_recomputed_exact": true,
+    "actual_analyze_bootstrap_and_gate_recomputed_exact": true,
+    "only_false_check": "cpu_s_block3",
+    "no_AB_session_or_started_output": true
+  },
+  "median_pct": {
+    "cpu_s": 0.931221972770746,
+    "wall_s": 0.10702361293725149,
+    "cycles": 0.12463871123152837
+  },
+  "cpu_block3_interval_pct": [
+    0.11728958836266234,
+    1.3653310241586059
+  ],
+  "reason": "CPU block3 interval strictly above0;original zero-containment rule fails even though median and halfwidth pass. No gate/interface misclassification found.",
+  "conclusion": "Correctly stop at the single frozenAA control. Candidate was not compared:AA uses baseline against itself,so this failure cannot show candidate faster/slower or a performance gain. No resampling or AB under this failed control. All12pairs/raw windows remain unchanged."
+}

@@ -1,0 +1,2402 @@
+{
+  "automatic_admission": false,
+  "calls": {
+    "gd_core/CoreItem.gd::addCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::addCritSeverity": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_add_crit_severity({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_add_crit_severity({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_add_crit_severity({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::addCritTokens": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_add_crit_tokens({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_add_crit_tokens({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_add_crit_tokens({self}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::changeCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::getBaseChance": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_base_chance({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getBaseMaxDamage": [
+      {
+        "args": [],
+        "cpp": "h.template rule_more_base_damage<false>({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getBaseMinDamage": [
+      {
+        "args": [],
+        "cpp": "h.template rule_more_base_damage<true>({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getCritChancePercent": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_crit_chance({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getCritSeverity": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_crit_severity({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "gd_core/CoreItem.gd::getCritTokens": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_crit_tokens({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "gd_core/CoreItem.gd::reduceBonusDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, true, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, true, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, true, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({self}, {arg0}, false, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::reduceCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<false>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<false>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<false>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::reduceMaxDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<false>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<false>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<false>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::reduceMinDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<true>({self}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "gd_core/CoreItem.gd::useCritToken": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_use_crit_token({self})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::addCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::addCritSeverity": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_add_crit_severity({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_add_crit_severity({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_add_crit_severity({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::addCritTokens": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_add_crit_tokens({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_add_crit_tokens({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_add_crit_tokens({recv}, {arg0})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::changeCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::changeStaminaFactor": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_change_stamina_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_change_stamina_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_change_stamina_factor({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::getBaseChance": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_base_chance({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "item::getBaseMaxDamage": [
+      {
+        "args": [],
+        "cpp": "h.template rule_more_base_damage<false>({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "item::getBaseMinDamage": [
+      {
+        "args": [],
+        "cpp": "h.template rule_more_base_damage<true>({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "item::getCritChancePercent": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_crit_chance({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "item::getCritSeverity": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_crit_severity({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "f64"
+      }
+    ],
+    "item::getCritTokens": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_crit_tokens({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "ready_effect": "readonly_no_dispatch",
+        "result": "i64"
+      }
+    ],
+    "item::reduceBonusDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, true, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "i64",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, true, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, true, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, {arg1}, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, true)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "bool"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, {arg2})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool",
+          "null",
+          "null"
+        ],
+        "cpp": "h.rule_more_reduce_bonus_damage({recv}, {arg0}, false, false)",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::reduceCritChancePercent": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<false>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<false>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_change_crit_chance<false>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::reduceMaxDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<false>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<false>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<false>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::reduceMinDamage": [
+      {
+        "args": [
+          "i64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "f64"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      },
+      {
+        "args": [
+          "bool"
+        ],
+        "cpp": "h.template rule_more_reduce_damage_bound<true>({recv}, {arg0})",
+        "dispatches": [
+          "character"
+        ],
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ],
+    "item::useCritToken": [
+      {
+        "args": [],
+        "cpp": "h.rule_more_use_crit_token({recv})",
+        "emits_signals": [],
+        "phase": "after_setup",
+        "result": "void"
+      }
+    ]
+  },
+  "dependency_source_bindings": {
+    "gd_core/CoreCombatLog.gd::snapshotItemTooltipStat": {
+      "cpp_method_range": {
+        "first_line": 1365,
+        "last_line": 1403,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp"
+      },
+      "effective_source_sha256": "1dbc23142c31182e9fdea9ab975f4c187d65e9f4a0b92a51a15cf8f2dd723cb0",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_05.cpp",
+          "sha256": "7b36453e0df25ecd6e9c16e03fc5b425468c56986f7ec6eb76e69e7546cbb325"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotItemTooltipStat",
+      "method_ast_sha256": "f0107ecfaa02b60a23cfd6d7b7facb6c06ea23a6d53f47c66c00cd5c84d60065",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreCombatLog.gd"
+    },
+    "gd_core/CoreHooks.gd::snapshotItemTooltipStat": {
+      "cpp_method_range": {
+        "first_line": 710,
+        "last_line": 718,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "snapshotItemTooltipStat",
+      "method_ast_sha256": "c504e2fb2432811f515a25c3dce782a07488d09dfeca2ff472226464e4780154",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreHooks.gd::spawnLabelOnItem": {
+      "cpp_method_range": {
+        "first_line": 675,
+        "last_line": 681,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp"
+      },
+      "effective_source_sha256": "d9db80b3623afbdb2878366ee345b647889db22a5674330ed6a6f879306be06a",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_14.cpp",
+          "sha256": "ee260132972412b206dc456ea5ab6522c72dd887c1020017e22d2f76a9bdcbe3"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "spawnLabelOnItem",
+      "method_ast_sha256": "44d50b1ecfd25c14ef50914b344e08f1ba9257be8ffc54b00ea0741d68a66783",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreHooks.gd"
+    },
+    "gd_core/CoreItem.gd::getNextFreeLabelPosition": {
+      "cpp_method_range": {
+        "first_line": 4771,
+        "last_line": 4800,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getNextFreeLabelPosition",
+      "method_ast_sha256": "34a1764f90bbd02162b833027efcb85f81c57cdc174e79923f8c617b928eee20",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::spawnLabel": {
+      "cpp_method_range": {
+        "first_line": 4801,
+        "last_line": 4808,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "spawnLabel",
+      "method_ast_sha256": "ceb3f422648d78241eaed2417625f59158665d892e9309378c2ac31fcf6889bd",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "fragment_only": true,
+  "host_effects_closed": false,
+  "host_implementation": {
+    "include_scope": "inside kernel::Runtime after descriptor/services helpers",
+    "path": "native_sim_cpp/static_v1/generator/item_scalar_more_atoms.inc",
+    "requires": [
+      "existing Float bonus_min_damage/bonus_max_damage/removable_damage/crit_chance_percent/crit_severity and Int crit_tokens",
+      "rule_log_snapshot_tooltip with actual virtual character dependency",
+      "retain_visual_rng/visuals.item_label exact slot and2core draws",
+      "rule_item_descriptor/rule_descriptor_scalar<min_damage,max_damage>",
+      "rule_change_stamina_factor common audited body in combat_scalar_atoms.inc"
+    ],
+    "sha256": "05189b0c1240222e650f83ff1318b68af1f1a19a2ea5de622a758d9c75bdc99a"
+  },
+  "merge_obligations": [
+    "Root reviews/merges fragment;no wholefight/admission/native claim.",
+    "Preserve zero reduction snapshots/labels,unlike existing addBonusDamage zero guard.",
+    "Preserve raw Int token arithmetic/mixed Float-before-truncation.",
+    "All active receiver kinds bodyclosed;same-name nonitem domains not aliased.",
+    "No metric getter/descriptor mutation/custom hook/trace observer/new container opened.",
+    "Managed directed verification may reuse existing snapshot/label primitive evidence and add zero reduction/showLabel/removable combinations and fractional token addition."
+  ],
+  "native_passed": false,
+  "null_and_default_contract": {
+    "receiver": "Actual item after setup;voidNull no-op/fixedgetterNullfailure. No forged-ID validation loops.",
+    "reduceBonus_optional": "showLabel/removable defaultBooltrue;explicitBool orNull->false only. Numeric truth argument domains not broadened.",
+    "required_amount": "I64/F64/Bool only;no Null/defaultgetP amount.",
+    "state_lifetime": "Existing common lifecycle fields;no extra state/reset/storage."
+  },
+  "override_audit": {
+    "definitions": {
+      "addCritChancePercent": [
+        "gd_core/CoreDamageSource.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "addCritSeverity": [
+        "gd_core/CoreItem.gd"
+      ],
+      "addCritTokens": [
+        "gd_core/CoreItem.gd"
+      ],
+      "changeCritChancePercent": [
+        "gd_core/CoreItem.gd"
+      ],
+      "changeStaminaFactor": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getBaseChance": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getBaseMaxDamage": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getBaseMinDamage": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getCritChancePercent": [
+        "gd_core/CoreDamageSource.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "getCritSeverity": [
+        "gd_core/CoreItem.gd"
+      ],
+      "getCritTokens": [
+        "gd_core/CoreCharacter.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "getNextFreeLabelPosition": [
+        "gd_core/CoreItem.gd"
+      ],
+      "reduceBonusDamage": [
+        "gd_core/CoreItem.gd"
+      ],
+      "reduceCritChancePercent": [
+        "gd_core/CoreItem.gd"
+      ],
+      "reduceMaxDamage": [
+        "gd_core/CoreItem.gd"
+      ],
+      "reduceMinDamage": [
+        "gd_core/CoreItem.gd"
+      ],
+      "spawnLabel": [
+        "gd_core/CoreHooks.gd",
+        "gd_core/CoreItem.gd"
+      ],
+      "useCritToken": [
+        "gd_core/CoreCharacter.gd",
+        "gd_core/CoreItem.gd"
+      ]
+    },
+    "item_leaf_overrides_found": false,
+    "same_name_other_domains": "CoreCharacter tokens and CoreDamageSource crit methods do not use these item bindings.",
+    "scope": "663 effective class definitions only;not all519 typed build"
+  },
+  "pure_validation": {
+    "compilation": false,
+    "dependency_bindings": 5,
+    "directed_model_checks": 17,
+    "directed_models": [
+      {
+        "case": "15 distinct new CoreItem methods plus one existing common external alias",
+        "expected": 15
+      },
+      {
+        "case": "101 fixed overload forms after source-bound requested additions",
+        "expected": 101
+      },
+      {
+        "case": "reduceBonus source has no amount guard",
+        "expected": true
+      },
+      {
+        "case": "optional showLabel/removable Bool defaulttrue",
+        "expected": true
+      },
+      {
+        "case": "required numeric Null amount not admitted",
+        "expected": true
+      },
+      {
+        "case": "Bool Null selectors not transported",
+        "expected": true
+      },
+      {
+        "case": "token amount truncates AFTER mixed sum",
+        "expected": 1
+      },
+      {
+        "case": "Bool token mixed promotion",
+        "expected": 9007199254740992
+      },
+      {
+        "case": "use token no zero clamp",
+        "expected": -1
+      },
+      {
+        "case": "crit chance field not clamped",
+        "expected": 115.0
+      },
+      {
+        "case": "get clamp result Float at bound per gd_rt mixedbranch",
+        "expected": 100.0
+      },
+      {
+        "case": "getter field source tags",
+        "expected": [
+          "i64",
+          "f64",
+          "f64",
+          "i64",
+          "i64"
+        ]
+      },
+      {
+        "case": "same-name nonitem domains remain unrelated",
+        "expected": true
+      },
+      {
+        "case": "all item leaf overrides absent",
+        "expected": true
+      },
+      {
+        "case": "changeStaminaFactor external alias only,no duplicate common binding",
+        "expected": true
+      },
+      {
+        "case": "baseChance source descriptor Float with no leaf overrides",
+        "expected": true
+      },
+      {
+        "case": "101 total forms after two requested additions",
+        "expected": 101
+      }
+    ],
+    "existing_common_external_aliases": 1,
+    "limitations": "Only Python source/domain/template/model checks;no C++/FP/RNG execution,wholefight correctness or performance evidence.",
+    "native_calls": 0,
+    "new_common_methods": 15,
+    "source_bindings": 31,
+    "typed_overloads": 101,
+    "whole_catalog_scan": false
+  },
+  "reused_host_implementation": {
+    "method": "rule_change_stamina_factor",
+    "path": "native_sim_cpp/static_v1/generator/combat_scalar_atoms.inc",
+    "scope": "Existing implementation unchanged;external alias only adds Null no-op.",
+    "sha256": "81b70e04e0bc4146ac92d5bd5a1b621c83c05f9cd408b29bfaea5ff0e0232c33"
+  },
+  "runtime_dynamic_fallback": false,
+  "schema_version": 1,
+  "scope": "Fifteen new common CoreItem scalar methods plus external alias for already implemented changeStaminaFactor;no leaf/container/runtime changes.",
+  "semantics": {
+    "FP": "No reassociation/pretruncation/f32/clamp/hotfinite checks. Numeric tags preserved through arithmetic,field coercion afterward. Source negative label arg has no numeric observer in empty hook but label work remains. Existing representable scalar entry domains apply;no foreign objects or widened arithmetic domain.",
+    "Null": "Void actualNull receiver skips body after caller argument evaluation. Fixed getters explicit unsupported rather than accepted0. Required unannotated amountNull remains blocked:source old+/-Null then field coerce differs from amount0. Optional Bool explicitNull only mapsfalse at annotated entry.",
+    "base_damage": "Read actual after-setup descriptor min/max,not modified damage rolls. Native registration Int32 stored exactly as catalog Double;existing descriptor helper restores exact source I64;placeholder defaultInt0,actualNull fixed scalar rejects.",
+    "changeStaminaFactor_alias": "Only missing external item alias added. Calls unchanged source-bound common body:(Float old + original amount/Float100),Float assignment,then max(Int0,value) in original operand order (keeps signedzero),then stat2 snapshot/virtual character. ActualNull void receiver skips whole body,including amount conversion. No Null amount or per-call foreign guard introduced.",
+    "crit_chance": "add/change same addition,reduce subtraction;original numeric tag participates before Float field coercion. One stat6 snapshot after assignment;live state unclamped. Getter only clamps Float with Int0/100;gd_rt.cpp mixed clamp returns Float,including endpoints.",
+    "crit_severity": "Float add then field coercion;raw Float getter;no snapshot/label/clamp.",
+    "crit_tokens": "Original amount added to Intold. Int/Int keeps I64;Float/Bool mixed result Float then field Intcoerce. Never pretruncate amount. use subtractInt1 unconditionally,can go negative;raw I64 getter.",
+    "getBaseChance": "Actual descriptor.chance Float via existing descriptor helper;not applyBonusChance/getChance or cached subclass chance. No leaf override;after setup only;placeholder Float0;actualNull fixed result rejected.",
+    "reduceBonusDamage": "Float min-=original amount;Float max-=original amount;removable-=amount iff removable. Always snapshots stat0 then1. Then iff showLabel,source neg(original amount),spawnLabel16:exact label slot+2draws even zero;empty Native hook. NO amount!=0 guard;showLabel independent from removable.",
+    "reduceMinMax": "Selected Float bound subtract then corresponding stat0/1 snapshot;no label or removable update.",
+    "snapshot": "Each tooltip helper still evaluates actual virtual character before installed empty NativeHook. Ordered snapshots retained;no direct Signal/extraRNG."
+  },
+  "source_bindings": {
+    "gd_core/CoreItem.gd::addCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2659,
+        "last_line": 2665,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addCritChancePercent",
+      "method_ast_sha256": "d43c3bfe765ba829e2a4ffb887c61a12860ad259806931e842df5e5212466332",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::addCritSeverity": {
+      "cpp_method_range": {
+        "first_line": 2696,
+        "last_line": 2701,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addCritSeverity",
+      "method_ast_sha256": "cb7c149ed7fbce9c92fbb5a7ccb80f4f116e039767a2b11af2699ebef24569d8",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::addCritTokens": {
+      "cpp_method_range": {
+        "first_line": 2685,
+        "last_line": 2690,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addCritTokens",
+      "method_ast_sha256": "092b01c632ffe7cddcb304313753f0f6f35cbd83c12ef9d429033c6e1c1dfd8e",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::changeCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2673,
+        "last_line": 2679,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "changeCritChancePercent",
+      "method_ast_sha256": "09e4c18cb7666da3d917dbe49b781b4e770a233f9ee316f319e1abd79a281141",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getBaseChance": {
+      "cpp_method_range": {
+        "first_line": 2558,
+        "last_line": 2562,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseChance",
+      "method_ast_sha256": "a0b0f95fdfe7051a2f2512932b99465f924866785c8ba09665c8eefd5a096f68",
+      "scope": "Actual CoreItem scalar body;no leaf override in authenticated source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getBaseMaxDamage": {
+      "cpp_method_range": {
+        "first_line": 2418,
+        "last_line": 2422,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseMaxDamage",
+      "method_ast_sha256": "07ec49de86bb54bc6ad422188840e08c647d884fb4b21d1154a28690c7005936",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getBaseMinDamage": {
+      "cpp_method_range": {
+        "first_line": 2413,
+        "last_line": 2417,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseMinDamage",
+      "method_ast_sha256": "04d7cf496446b3c3f273ea1572ac092e25d8d78f1048d88442e99129338258d8",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2654,
+        "last_line": 2658,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCritChancePercent",
+      "method_ast_sha256": "fb31d44d3bca9f899e9a1c7ff0e9f71d05da7db9849dfea169535829925c1203",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getCritSeverity": {
+      "cpp_method_range": {
+        "first_line": 2702,
+        "last_line": 2706,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCritSeverity",
+      "method_ast_sha256": "35051e35c3d5ddef96d079fd88648938d9c5825f3b2d6d1d79400dd1e01db67d",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::getCritTokens": {
+      "cpp_method_range": {
+        "first_line": 2680,
+        "last_line": 2684,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCritTokens",
+      "method_ast_sha256": "58787c2c5520c4a804f941f409d8a8382ee7a7b9a1e68cc8b664116fa414322f",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::reduceBonusDamage": {
+      "cpp_method_range": {
+        "first_line": 3697,
+        "last_line": 3715,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceBonusDamage",
+      "method_ast_sha256": "2acbc94f79d9baf4bfa6c9631cb65420cd6e8dcdf49547b0a54a337eaef0cbfb",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::reduceCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2666,
+        "last_line": 2672,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceCritChancePercent",
+      "method_ast_sha256": "f046c7cf3413896b6d769aeee3d725b136b5b24d7ec34fec326e32631692b31b",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::reduceMaxDamage": {
+      "cpp_method_range": {
+        "first_line": 3690,
+        "last_line": 3696,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceMaxDamage",
+      "method_ast_sha256": "71db10f4a1cdefd3cddd6963d7d32aee74eda1df6f3c8d3295953f77085c8ac0",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::reduceMinDamage": {
+      "cpp_method_range": {
+        "first_line": 3683,
+        "last_line": 3689,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceMinDamage",
+      "method_ast_sha256": "5a6ca796352f0b7ad94303367253017d4b6ceaa7a15a398589d74c3027df81c2",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "gd_core/CoreItem.gd::useCritToken": {
+      "cpp_method_range": {
+        "first_line": 2691,
+        "last_line": 2695,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "useCritToken",
+      "method_ast_sha256": "8714c631d5ad5baee2d74e089463aa39c609a5f185a46cd70f249f3470e79b71",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::addCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2659,
+        "last_line": 2665,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addCritChancePercent",
+      "method_ast_sha256": "d43c3bfe765ba829e2a4ffb887c61a12860ad259806931e842df5e5212466332",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::addCritSeverity": {
+      "cpp_method_range": {
+        "first_line": 2696,
+        "last_line": 2701,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addCritSeverity",
+      "method_ast_sha256": "cb7c149ed7fbce9c92fbb5a7ccb80f4f116e039767a2b11af2699ebef24569d8",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::addCritTokens": {
+      "cpp_method_range": {
+        "first_line": 2685,
+        "last_line": 2690,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "addCritTokens",
+      "method_ast_sha256": "092b01c632ffe7cddcb304313753f0f6f35cbd83c12ef9d429033c6e1c1dfd8e",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::changeCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2673,
+        "last_line": 2679,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "changeCritChancePercent",
+      "method_ast_sha256": "09e4c18cb7666da3d917dbe49b781b4e770a233f9ee316f319e1abd79a281141",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::changeStaminaFactor": {
+      "cpp_method_range": {
+        "first_line": 3659,
+        "last_line": 3666,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "changeStaminaFactor",
+      "method_ast_sha256": "220235c5c0fad705525e493dbdac072a75ceb7fb18603d526df7c671877b9bd6",
+      "scope": "Actual CoreItem scalar body;no leaf override in authenticated source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getBaseChance": {
+      "cpp_method_range": {
+        "first_line": 2558,
+        "last_line": 2562,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseChance",
+      "method_ast_sha256": "a0b0f95fdfe7051a2f2512932b99465f924866785c8ba09665c8eefd5a096f68",
+      "scope": "Actual CoreItem scalar body;no leaf override in authenticated source definitions.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getBaseMaxDamage": {
+      "cpp_method_range": {
+        "first_line": 2418,
+        "last_line": 2422,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseMaxDamage",
+      "method_ast_sha256": "07ec49de86bb54bc6ad422188840e08c647d884fb4b21d1154a28690c7005936",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getBaseMinDamage": {
+      "cpp_method_range": {
+        "first_line": 2413,
+        "last_line": 2417,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getBaseMinDamage",
+      "method_ast_sha256": "04d7cf496446b3c3f273ea1572ac092e25d8d78f1048d88442e99129338258d8",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2654,
+        "last_line": 2658,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCritChancePercent",
+      "method_ast_sha256": "fb31d44d3bca9f899e9a1c7ff0e9f71d05da7db9849dfea169535829925c1203",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getCritSeverity": {
+      "cpp_method_range": {
+        "first_line": 2702,
+        "last_line": 2706,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCritSeverity",
+      "method_ast_sha256": "35051e35c3d5ddef96d079fd88648938d9c5825f3b2d6d1d79400dd1e01db67d",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::getCritTokens": {
+      "cpp_method_range": {
+        "first_line": 2680,
+        "last_line": 2684,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "getCritTokens",
+      "method_ast_sha256": "58787c2c5520c4a804f941f409d8a8382ee7a7b9a1e68cc8b664116fa414322f",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::reduceBonusDamage": {
+      "cpp_method_range": {
+        "first_line": 3697,
+        "last_line": 3715,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceBonusDamage",
+      "method_ast_sha256": "2acbc94f79d9baf4bfa6c9631cb65420cd6e8dcdf49547b0a54a337eaef0cbfb",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::reduceCritChancePercent": {
+      "cpp_method_range": {
+        "first_line": 2666,
+        "last_line": 2672,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceCritChancePercent",
+      "method_ast_sha256": "f046c7cf3413896b6d769aeee3d725b136b5b24d7ec34fec326e32631692b31b",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::reduceMaxDamage": {
+      "cpp_method_range": {
+        "first_line": 3690,
+        "last_line": 3696,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceMaxDamage",
+      "method_ast_sha256": "71db10f4a1cdefd3cddd6963d7d32aee74eda1df6f3c8d3295953f77085c8ac0",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::reduceMinDamage": {
+      "cpp_method_range": {
+        "first_line": 3683,
+        "last_line": 3689,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "reduceMinDamage",
+      "method_ast_sha256": "5a6ca796352f0b7ad94303367253017d4b6ceaa7a15a398589d74c3027df81c2",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    },
+    "item::useCritToken": {
+      "cpp_method_range": {
+        "first_line": 2691,
+        "last_line": 2695,
+        "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp"
+      },
+      "effective_source_sha256": "c7bd691b0e9236455b3567ce7287765d85e00f66b9bdcb20787759ead8f2277e",
+      "frozen_cpp": [
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gen/shards/shard_00.cpp",
+          "sha256": "1861ed466b996863cb8bceff4b51b54002ff570adde15d750a15c1d3d4cb927b"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.hpp",
+          "sha256": "06fa03f13b844179debf66160dae988a4632b3a8f1dbd256204ddb8561b357f1"
+        },
+        {
+          "path": "native_sim_cpp/versions/1.1.10/gd_rt.cpp",
+          "sha256": "4b1ed4ea1fff8b3fd4d4d9d20fcb95ff7bf50f7ee5da2dfe422ed3aa86e76167"
+        }
+      ],
+      "method": "useCritToken",
+      "method_ast_sha256": "8714c631d5ad5baee2d74e089463aa39c609a5f185a46cd70f249f3470e79b71",
+      "scope": "Exact CoreItem body;other same-name Character/Source domains not aliased.",
+      "source": "gd_core/CoreItem.gd"
+    }
+  },
+  "source_selection": {
+    "existing_main_contract_at_selection_sha256": "0083d6e90c7de825313853f73ab0901b71a7e54df9966c832e14b4ae00223822",
+    "note": "Existing report read only;counts not coverage/gain. Current main checked for duplicates before implementation.",
+    "preexisting_bindings_replaced": [],
+    "report": "output/_v1110/static_v1/wave1/artifacts/scan_dependency_builtin.json",
+    "selected_old_nontrivial_rejections": {
+      "addCritChancePercent": 3,
+      "changeCritChancePercent": 2,
+      "reduceBonusDamage": 4
+    },
+    "sha256": "60f0745e270deb1f01eced97d3dab813c6a51e349af986a6f801ab108fd63630"
+  }
+}
