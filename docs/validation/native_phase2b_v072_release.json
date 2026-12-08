@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "schema": "native-static519-phase2b-v072",
+  "version": "0.7.2",
+  "game_version": "1.1.10",
+  "kernel": "static519-des-b1-mt-snap-pgo-lto",
+  "dll_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
+  "dll_bytes": 19147969,
+  "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+  "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
+  "baseline_v071_dll_sha256": "0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595",
+  "features": [
+    "C++ native multi-threaded batch() via WorkspaceBorrow pool & dynamic atomic work-stealing",
+    "Intra-batch DesOpeningSnapshot reuse for repeated PackedSide pairs (byte-exact with cold build)",
+    "Default training entrypoints stay B1 DES no-log (mode=1, emit_events=0) with logging opt-in preserved"
+  ],
+  "receipts": {
+    "docs/validation/phase2b_v072/determinism_receipt.json": {
+      "path": "docs/validation/phase2b_v072/determinism_receipt.json",
+      "sha256": "86c66829a07921a7283ffb400133a497dc2a37980063fbfb9ac72fd072fb6865",
+      "bytes": 424
+    },
+    "docs/validation/phase2b_v072/timing_ab.json": {
+      "path": "docs/validation/phase2b_v072/timing_ab.json",
+      "sha256": "e4934899db746c9dd8ef8cbaaace723876ceaef6eb071bf9a15a18c35ecd3362",
+      "bytes": 2159
+    }
+  }
+}

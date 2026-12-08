@@ -41,7 +41,9 @@ struct HostRunArgs {
     std::uint64_t* batch_log_events = nullptr;
     bool* encoded = nullptr;
     bool* complete = nullptr;
+    bool* has_state = nullptr;
     std::int32_t* last_error = nullptr;
+    void** snapshot_slot = nullptr;
     bool generated_backend = false;
     bool training = false;
     int mode = 0;
@@ -57,6 +59,7 @@ int run_strict_a(void*& slot, battle::BattleState& state, HostRunArgs& args);
 int run_des_b1(void*& slot, battle::BattleState& state, HostRunArgs& args);
 void destroy_strict_a(void* slot) noexcept;
 void destroy_des_b1(void* slot) noexcept;
+void destroy_des_snapshot(void* slot) noexcept;
 #endif
 
 } // namespace kernel_runner

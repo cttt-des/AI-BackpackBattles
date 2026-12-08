@@ -1,5 +1,6 @@
 #pragma once
 #include "runtime/host_runner_types.hpp"
+#include "runtime/des_snapshot.hpp"
 #include "runtime/kernel_result.hpp"
 #include "runtime/observation.hpp"
 #include "runtime/assembly_observation.hpp"
@@ -48,7 +49,7 @@ void materialize_debug_host(HostRunArgs& args, const Host& h) {
 }
 
 template<class Host>
-int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args) {
+int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args, bool restored_from_snapshot = false) {
     const auto fail = [&](int error) {
         *args.last_error = error;
         if (args.output) std::memset(args.output, 0, sizeof(*args.output));
@@ -59,14 +60,23 @@ int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args) {
     } else {
         h.observer_hook = nullptr;
     }
-    if (args.generated_backend) h.reset_generated_scalar_rules();
-    const bool strict_visual = (args.mode == 0);
-    h.retain_visual_rng = strict_visual;
-    h.visuals.initialize(args.training, args.training, args.training ? (args.options->label_rng_enabled ? 0 : 3) : 0);
-    h.visuals.retain_rng = strict_visual;
-    h.frames.native_frame_rng = strict_visual ? args.training : false;
-    const auto assembled = battle::assemble(*args.scene, state, h);
-    if (!assembled) return fail(-200 - int(assembled.error));
+    if (!restored_from_snapshot) {
+        if (args.generated_backend) h.reset_generated_scalar_rules();
+        const bool strict_visual = (args.mode == 0);
+        h.retain_visual_rng = strict_visual;
+        h.visuals.initialize(args.training, args.training, args.training ? (args.options->label_rng_enabled ? 0 : 3) : 0);
+        h.visuals.retain_rng = strict_visual;
+        h.frames.native_frame_rng = strict_visual ? args.training : false;
+        const auto assembled = battle::assemble(*args.scene, state, h);
+        if (!assembled) return fail(-200 - int(assembled.error));
+        if constexpr (!std::is_same_v<Host, kernel::Runtime>) {
+            if (args.snapshot_slot && args.mode == 1 && !args.request && !args.emit_events && !args.debug_events_requested && h.good()) {
+                if (!*args.snapshot_slot) *args.snapshot_slot = new DesOpeningSnapshot();
+                (void)static_cast<DesOpeningSnapshot*>(*args.snapshot_slot)->capture(
+                    state, h, args.scene->sides[0].source, args.scene->sides[1].source);
+            }
+        }
+    }
     if constexpr (std::is_same_v<Host, kernel::Runtime>) {
         observation::capture(h, observation::post_assembly, -1);
         assembly::candidate::capture(h, 1);
@@ -144,14 +154,37 @@ int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args) {
 template<bool IsStrictA>
 int run_host_impl(void*& slot, battle::BattleState& state, HostRunArgs& args) {
     using Host = kernel::RuntimeImpl<IsStrictA>;
+    if constexpr (!IsStrictA) {
+        if (args.snapshot_slot && *args.snapshot_slot && slot && args.mode == 1 &&
+            !args.request && !args.emit_events && !args.debug_events_requested) {
+            auto* h = static_cast<Host*>(slot);
+            auto* snap = static_cast<DesOpeningSnapshot*>(*args.snapshot_slot);
+            if (h->generated_backend == args.generated_backend &&
+                snap->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
+                if (args.has_state) *args.has_state = true;
+                return execute_host_impl(state, *h, args, true);
+            }
+        }
+    }
+    const auto begun = battle::begin(*args.scene, state, args.training);
+    if (!begun) {
+        *args.last_error = -200 - int(begun.error);
+        if (args.output) std::memset(args.output, 0, sizeof(*args.output));
+        return *args.last_error;
+    }
+    if (args.has_state) *args.has_state = true;
     if (!slot) slot = new Host(state, args.generated_backend);
     else static_cast<Host*>(slot)->reset(args.generated_backend);
-    return execute_host_impl(state, *static_cast<Host*>(slot), args);
+    return execute_host_impl(state, *static_cast<Host*>(slot), args, false);
 }
 
 template<bool IsStrictA>
 void destroy_host_impl(void* slot) noexcept {
     delete static_cast<kernel::RuntimeImpl<IsStrictA>*>(slot);
+}
+
+inline void destroy_des_snapshot_impl(void* slot) noexcept {
+    delete static_cast<DesOpeningSnapshot*>(slot);
 }
 
 } // namespace static_v1::kernel_runner

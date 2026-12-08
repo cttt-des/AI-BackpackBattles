@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "Phase 2A B1 DES training default (no-log) + Strict A (v0.7.0 2604-fight rule kernel); Zero-RNG, Gate 1/2, Gate 3 Tier 2 verified",
-  "dll_sha256": "0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595",
+  "scope": "Phase 2B (native MT batch + intra-batch snapshot reuse) on top of Phase 2A B1 DES + Strict A; determinism & Tier 2 verified",
+  "dll_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {
@@ -28,5 +28,9 @@
   "phase2a_release": {
     "path": "docs/validation/native_phase2a_v071_release.json",
     "sha256": "fc6e3f4e360d233e2086ea0594add7c50fbe03e4efe9f18eccf5a0e08282b20a"
+  },
+  "phase2b_release": {
+    "path": "docs/validation/native_phase2b_v072_release.json",
+    "sha256": "f79c9602736e52850c25b7545fa863f86b3567a68d231edc857cd6499f03fe55"
   }
 }

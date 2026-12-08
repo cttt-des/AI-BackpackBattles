@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "candidate_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\phase2b\\artifacts\\kernel-pgo-lto.dll",
+  "candidate_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
+  "baseline_v071_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+  "baseline_v071_sha256": "0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595",
+  "mt8_distinct200": {
+    "label": "v071_vs_phase2b_mt8_distinct200",
+    "pairs": 12,
+    "n_threads": 8,
+    "repeated": false,
+    "wall_speedup_median": 1.8261157971911575,
+    "wall_speedup_ci95": [
+      1.6841573469178608,
+      2.1324938743567445
+    ],
+    "cpu_ratio_median": 0.4117816091954023,
+    "v071_wall_fights_per_s_median": 843.7335754761458,
+    "phase2b_wall_fights_per_s_median": 1570.2382152887067,
+    "phase2b_wall_fights_per_s_minmax": [
+      1305.6498570206181,
+      1796.0346697562168
+    ]
+  },
+  "st1_repeated10x20": {
+    "label": "v071_vs_phase2b_st1_repeated10x20",
+    "pairs": 12,
+    "n_threads": 1,
+    "repeated": true,
+    "wall_speedup_median": 1.7838762367279788,
+    "wall_speedup_ci95": [
+      1.6333549369553269,
+      1.9083569710316102
+    ],
+    "cpu_ratio_median": 1.7184210526315788,
+    "v071_wall_fights_per_s_median": 1475.4935125860666,
+    "phase2b_wall_fights_per_s_median": 2672.421459334831,
+    "phase2b_wall_fights_per_s_minmax": [
+      2072.5007389765,
+      2818.5151075906506
+    ]
+  },
+  "mt8_repeated10x20": {
+    "label": "v071_vs_phase2b_mt8_repeated10x20",
+    "pairs": 12,
+    "n_threads": 8,
+    "repeated": true,
+    "wall_speedup_median": 3.0985334849956363,
+    "wall_speedup_ci95": [
+      2.9204092439153473,
+      3.23303358425327
+    ],
+    "cpu_ratio_median": 0.5312805474095796,
+    "v071_wall_fights_per_s_median": 1516.9358597923283,
+    "phase2b_wall_fights_per_s_median": 4653.645953780133,
+    "phase2b_wall_fights_per_s_minmax": [
+      3901.384698968758,
+      4880.768916348222
+    ]
+  },
+  "passed": true
+}

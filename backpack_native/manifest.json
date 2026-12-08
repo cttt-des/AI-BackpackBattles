@@ -2,12 +2,12 @@
   "game_version": "1.1.10",
   "library": "libgdcore.dll",
   "verified_fights": 2604,
-  "gate_sha256": "b7964bf3161a88c578f59eb61036a6dcf6fcb3b65c048d8159feb0737b8c4fc5",
+  "gate_sha256": "def3e8c02c610c824c4d455b98720911baf39a5555ac42b8d8f5937938d7c094",
   "sha256": {
     "sim.py": "725039482d7da42a742b7febc934e6f6fd73607718a17f63e4ddfa0654f92e4a",
     "gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
-    "libgdcore.dll": "0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595"
+    "libgdcore.dll": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca"
   },
-  "release_version": "0.7.1",
-  "kernel": "static519-des-b1-pgo-lto"
+  "release_version": "0.7.2",
+  "kernel": "static519-des-b1-mt-snap-pgo-lto"
 }

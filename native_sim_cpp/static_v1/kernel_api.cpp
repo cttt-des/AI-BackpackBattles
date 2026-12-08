@@ -16,15 +16,20 @@
 namespace static_v1::observation { thread_local State state; }
 namespace static_v1::assembly::candidate { thread_local State state; }
 #endif
+#include <algorithm>
 #include <array>
+#include <atomic>
 #include <bit>
 #include <cstdint>
 #include <cstring>
 #include <memory>
+#include <mutex>
 #include <new>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <utility>
+#include <vector>
 #include <vector>
 #include <xmmintrin.h>
 
@@ -588,6 +593,7 @@ inline int run_des_b1(void*& slot,sv::battle::BattleState& state,HostRunArgs& ar
 }
 inline void destroy_strict_a(void* slot) noexcept { destroy_host_impl<true>(slot); }
 inline void destroy_des_b1(void* slot) noexcept { destroy_host_impl<false>(slot); }
+inline void destroy_des_snapshot(void* slot) noexcept { destroy_des_snapshot_impl(slot); }
 }
 #endif
 struct Workspace {
@@ -696,19 +702,22 @@ struct ObservationRun {
     ObservationRun() noexcept { sv::observation::begin_run(); sv::assembly::candidate::begin_run(); }
     ~ObservationRun() { sv::observation::end_run(); }
 };
-int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi::BattleOptions* options,
-        abi::BattleResult* output,bool training,bool emit_events,bool require_natural,
-        const replay::Request* request=nullptr,int mode=0) noexcept {
-    ObservationRun observed_run;
-    invalidate();
-    last_error=0;
+int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::PackedSide* opponent,
+                     const abi::BattleOptions* options,abi::BattleResult* output,bool training,bool emit_events,
+                     bool require_natural,const replay::Request* request,int mode,void** snapshot_slot,
+                     std::int32_t& err_out,bool dbg_events,bool dbg_origins,
+                     std::uint64_t* log_digest,std::uint64_t* log_bytes,std::uint64_t* log_events) noexcept {
+    err_out=0;
+    w.has_state=w.host_current=w.des_current=w.complete=w.encoded=false;
+    w.events_ptr=nullptr;w.des_dispatches=w.des_refreshes=0;
+    w.debug_rows.clear();
+    if(w.log)w.log->reset(false);
     const auto fail=[&](int error) {
-        last_error=error;
+        err_out=error;
         if(output)std::memset(output,0,sizeof(*output));
         return error;
     };
     if(!output||!options||!player||!opponent)return fail(bad_arguments);
-    if(!registry_ready())return fail(last_error);
     try {
         sv::input::SceneView scene;
         const auto input=sv::input::validate_c_api(player,opponent,options,
@@ -717,20 +726,16 @@ int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi:
         if(!business_domain(scene))return fail(unsupported_numeric_domain);
         bool generated_backend=false;
         if(!sv::kernel::select_rule_backend(scene,generated_backend))return fail(-150);
-        if(!workspace)workspace=std::make_unique<Workspace>();
-        auto& w=*workspace;
-        const auto begun=sv::battle::begin(scene,w.state,training);
-        if(!begun)return fail(-200-int(begun.error));
-        w.has_state=true;
         sv::kernel_runner::HostRunArgs args{};
         args.scene=&scene;args.options=options;args.output=output;args.request=request;
         args.host_draws=&w.host_draws;args.log=&w.log;args.debug_rows=&w.debug_rows;
         args.events_ptr=&w.events_ptr;args.des_dispatches=&w.des_dispatches;args.des_refreshes=&w.des_refreshes;
-        args.batch_log_digest=&batch_log_digest;args.batch_log_bytes=&batch_log_bytes;args.batch_log_events=&batch_log_events;
-        args.encoded=&w.encoded;args.complete=&w.complete;args.last_error=&last_error;
+        args.batch_log_digest=log_digest;args.batch_log_bytes=log_bytes;args.batch_log_events=log_events;
+        args.encoded=&w.encoded;args.complete=&w.complete;args.has_state=&w.has_state;
+        args.last_error=&err_out;args.snapshot_slot=snapshot_slot;
         args.generated_backend=generated_backend;args.training=training;args.mode=mode;
         args.emit_events=emit_events;args.require_natural=require_natural;
-        args.debug_events_requested=debug_events_requested;args.debug_origins_requested=debug_origins_requested;
+        args.debug_events_requested=dbg_events;args.debug_origins_requested=dbg_origins;
         args.unsupported_numeric_domain=unsupported_numeric_domain;
         if(mode==0) {
             w.host_current=true;w.des_current=false;
@@ -742,8 +747,47 @@ int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi:
     } catch(const std::bad_alloc&) { return fail(resource_failure); }
       catch(...) { return fail(unexpected_failure); }
 }
+int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi::BattleOptions* options,
+        abi::BattleResult* output,bool training,bool emit_events,bool require_natural,
+        const replay::Request* request=nullptr,int mode=0,void** snapshot_slot=nullptr) noexcept {
+    ObservationRun observed_run;
+    invalidate();
+    last_error=0;
+    const auto fail=[&](int error) {
+        last_error=error;
+        if(output)std::memset(output,0,sizeof(*output));
+        return error;
+    };
+    if(!output||!options||!player||!opponent)return fail(bad_arguments);
+    if(!registry_ready())return fail(last_error);
+    try {
+        if(!workspace)workspace=std::make_unique<Workspace>();
+        return run_in_workspace(*workspace,player,opponent,options,output,training,emit_events,require_natural,
+                                request,mode,snapshot_slot,last_error,debug_events_requested,debug_origins_requested,
+                                &batch_log_digest,&batch_log_bytes,&batch_log_events);
+    } catch(const std::bad_alloc&) { return fail(resource_failure); }
+      catch(...) { return fail(unexpected_failure); }
+}
+std::mutex g_workspace_pool_mu;
+std::vector<std::unique_ptr<Workspace>> g_workspace_pool;
+struct WorkspaceBorrow {
+    std::vector<std::unique_ptr<Workspace>> slots;
+    void acquire(std::size_t n) {
+        std::lock_guard<std::mutex> lk(g_workspace_pool_mu);
+        slots.reserve(n);
+        while(slots.size()<n&&!g_workspace_pool.empty()) {
+            slots.push_back(std::move(g_workspace_pool.back()));
+            g_workspace_pool.pop_back();
+        }
+    }
+    ~WorkspaceBorrow() {
+        std::lock_guard<std::mutex> lk(g_workspace_pool_mu);
+        for(auto& w:slots)if(w)g_workspace_pool.push_back(std::move(w));
+    }
+};
 int batch(const abi::PackedSide* players,const abi::PackedSide* opponents,const abi::BattleOptions* options,
-          abi::BattleResult* outputs,std::int32_t count,bool training,int mode,int emit_events,bool require_natural) noexcept {
+          abi::BattleResult* outputs,std::int32_t count,bool training,int mode,int emit_events,bool require_natural,
+          std::int32_t n_threads=1) noexcept {
     last_error=0;failed_index=-1;batch_log_digest=batch_log_bytes=batch_log_events=0;
     invalidate();
     const auto fail=[&](int error) {
@@ -756,11 +800,71 @@ int batch(const abi::PackedSide* players,const abi::PackedSide* opponents,const 
     if(emit_events!=0&&emit_events!=1)return fail(bad_arguments);
     if(!count)return 0;
     if(!players||!opponents||!options||!outputs)return fail(bad_arguments);
-    for(std::int32_t i=0;i<count;++i) {
-        const auto status=run(players+i,opponents+i,options+i,outputs+i,training,emit_events!=0,require_natural,nullptr,mode);
-        if(status<0){failed_index=i;return fail(status);}
+    if(!registry_ready())return fail(last_error);
+    struct SnapshotGuard {
+        void* slot=nullptr;
+        ~SnapshotGuard() { sv::kernel_runner::destroy_des_snapshot(slot); }
+    };
+    const bool use_snap=(mode==1&&emit_events==0&&!debug_events_requested);
+    if(count<=1||n_threads<=1||emit_events!=0||debug_events_requested||
+       sv::observation::state.enabled||sv::assembly::candidate::state.enabled) {
+        SnapshotGuard snap;
+        for(std::int32_t i=0;i<count;++i) {
+            const auto status=run(players+i,opponents+i,options+i,outputs+i,training,emit_events!=0,require_natural,
+                                  nullptr,mode,use_snap?&snap.slot:nullptr);
+            if(status<0){failed_index=i;return fail(status);}
+        }
+        return count;
     }
-    return count;
+    const std::int32_t workers=std::min<std::int32_t>(std::min<std::int32_t>(n_threads,count),64);
+    std::atomic<std::int32_t> next_idx{0};
+    try {
+        if(!workspace)workspace=std::make_unique<Workspace>();
+        WorkspaceBorrow borrowed;
+        borrowed.acquire(std::size_t(workers-1));
+        while(borrowed.slots.size()<std::size_t(workers-1))
+            borrowed.slots.push_back(std::make_unique<Workspace>());
+        std::vector<std::int32_t> fail_idx(std::size_t(workers),count);
+        std::vector<std::int32_t> fail_err(std::size_t(workers),0);
+        const auto worker_fn=[&](std::int32_t wid,Workspace& w) noexcept {
+            SnapshotGuard snap;
+            std::int32_t local_err=0;
+            for(;;) {
+                const std::int32_t i=next_idx.fetch_add(1,std::memory_order_relaxed);
+                if(i>=count)break;
+                const auto status=run_in_workspace(w,players+i,opponents+i,options+i,outputs+i,
+                    training,false,require_natural,nullptr,mode,use_snap?&snap.slot:nullptr,
+                    local_err,false,false,nullptr,nullptr,nullptr);
+                if(status<0) {
+                    if(i<fail_idx[std::size_t(wid)]) {
+                        fail_idx[std::size_t(wid)]=i;
+                        fail_err[std::size_t(wid)]=status;
+                    }
+                    break;
+                }
+            }
+        };
+        std::vector<std::thread> pool;
+        struct JoinGuard {
+            std::vector<std::thread>& threads;
+            ~JoinGuard() { for(auto& t:threads)if(t.joinable())t.join(); }
+        } guard{pool};
+        pool.reserve(std::size_t(workers-1));
+        for(std::int32_t w=1;w<workers;++w)
+            pool.emplace_back(worker_fn,w,std::ref(*borrowed.slots[std::size_t(w-1)]));
+        worker_fn(0,*workspace);
+        for(auto& t:pool)if(t.joinable())t.join();
+        std::int32_t best_idx=count,best_err=0;
+        for(std::int32_t w=0;w<workers;++w) {
+            if(fail_idx[std::size_t(w)]<best_idx) {
+                best_idx=fail_idx[std::size_t(w)];
+                best_err=fail_err[std::size_t(w)];
+            }
+        }
+        if(best_idx<count){failed_index=best_idx;return fail(best_err);}
+        return count;
+    } catch(const std::bad_alloc&) { return fail(resource_failure); }
+      catch(...) { return fail(resource_failure); }
 }
 int replay_call(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi::BattleOptions* options,
                 abi::BattleResult* output,const replay::Request& request) noexcept {
@@ -1000,13 +1104,11 @@ STATIC_API void gd_sim_run_one_training(const abi::PackedSide* a,const abi::Pack
 }
 STATIC_API void gd_sim_run_batch(std::int32_t n,const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,std::int32_t n_threads) noexcept {
-    // Serial implementation retains the original signature and results. No
-    // thread-speedup capability is claimed by this Phase1 anchor entrance.
-    (void)n_threads;(void)batch(a,b,options,output,n,false,0,0,false);
+    (void)batch(a,b,options,output,n,false,0,0,false,n_threads);
 }
 STATIC_API void gd_sim_run_batch_training(std::int32_t n,const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,std::int32_t n_threads) noexcept {
-    (void)n_threads;(void)batch(a,b,options,output,n,true,1,0,false);
+    (void)batch(a,b,options,output,n,true,1,0,false,n_threads);
 }
 STATIC_API void gd_sim_run_one_replay_v2(const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,const replay::RawReplayInitial* initial) noexcept {
