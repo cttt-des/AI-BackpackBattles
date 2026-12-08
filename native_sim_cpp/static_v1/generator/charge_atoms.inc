@@ -47,6 +47,7 @@ void rule_charge_received(EntityId self,ChargeRef charge) {
     if(self==no_entity)return; // actual void call on Source Null
     auto& item=s.item(self);item.num_charges=numeric::add(item.num_charges,I64{1});
     if(item.charge_received) {
+        des_dirty_entity(self);
         if(const auto callback=generated::dispatch_onChargeReceived<Runtime>[item.item_id])callback(*this,self,charge);
     }
 }
@@ -54,6 +55,7 @@ void rule_charge_left(EntityId self,ChargeRef charge) {
     if(self==no_entity)return;
     auto& item=s.item(self);item.num_charges=numeric::sub(item.num_charges,I64{1});
     if(item.charge_left) {
+        des_dirty_entity(self);
         if(const auto callback=generated::dispatch_onChargeLeft<Runtime>[item.item_id])callback(*this,self,charge);
     }
 }

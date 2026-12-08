@@ -61,6 +61,7 @@ void rule_give_max_stamina_temporary(EntityId self,F64 amount,EventId parent=no_
     character.temp_max_stamina=numeric::as_float(numeric::add(character.temp_max_stamina,amount));
     if(filled&&numeric::gt(amount,I64{0}))
         character.cur_stamina=numeric::as_float(numeric::add(character.cur_stamina,amount));
+    des_dirty_side(static_cast<std::uint8_t>(target));
     // No immediate clamp for negative/overflowing current stamina. The source
     // shared physics consumer handles later clamping at its original phase.
     const auto event_id=create_event(20,events::Origin::item(self),parent);
@@ -73,7 +74,7 @@ void rule_give_max_stamina_temporary(EntityId self,F64 amount,EventId parent=no_
         // staminaChanged(amount:Float,Added_Player:Int0):fixed metric index8,
         // but its character() argument is still evaluated before addMetric.
         (void)rule_character(self);
-        s.item(self).item_metrics[8]=numeric::add(s.item(self).item_metrics[8],amount);
+        if constexpr(IsStrictA)s.item(self).item_metrics[8]=numeric::add(s.item(self).item_metrics[8],amount);
         // snapshotItemMetric is the installed empty NativeHook.
     }
     // Negative amount and filled=false still get the source label slot2draws.
@@ -89,6 +90,7 @@ void rule_give_max_stamina_temporary(EntityId self,I64 amount,EventId parent=no_
     character.temp_max_stamina=numeric::as_float(numeric::add(character.temp_max_stamina,amount));
     if(filled&&numeric::gt(amount,I64{0}))
         character.cur_stamina=numeric::as_float(numeric::add(character.cur_stamina,amount));
+    des_dirty_side(static_cast<std::uint8_t>(target));
     const auto event_id=create_event(20,events::Origin::item(self),parent);
     if(auto* row=event.events.get(event_id)) {row->params=events::stamina_int;row->integer=amount;}
     (void)rule_character(self);
@@ -98,7 +100,7 @@ void rule_give_max_stamina_temporary(EntityId self,I64 amount,EventId parent=no_
         // Source annotated staminaChanged entry BEFORE its character() arg.
         volatile F64 metric_amount=numeric::as_float(amount);
         (void)rule_character(self);
-        s.item(self).item_metrics[8]=numeric::add(s.item(self).item_metrics[8],F64(metric_amount));
+        if constexpr(IsStrictA)s.item(self).item_metrics[8]=numeric::add(s.item(self).item_metrics[8],F64(metric_amount));
     }
     if(retain_visual_rng)checked_visual(visuals.item_label(s,self));
 }

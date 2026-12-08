@@ -13,6 +13,7 @@ EventId rule_character_drain_stamina(EntityId target,N amount,EntityId item,Even
     // its result is therefore Float even when an Int argument wins the tie.
     const F64 drained=numeric::min(character.cur_stamina,amount);
     character.cur_stamina=numeric::sub(character.cur_stamina,drained);
+    des_dirty_side(static_cast<std::uint8_t>(target));
     const auto origin=item==no_entity?events::Origin::none():events::Origin::item(item);
     const auto result=create_event(14,origin,parent,static_cast<int>(target));
     if(auto* row=event.events.get(result)) {

@@ -44,6 +44,7 @@ void rule_thunder_count_speed(F64 scale,dicts::ItemIndexDict counts,
         // Do NOT multiply by0,add/subtract0,filter the target,or report error.
         if(receiver==no_entity)return;
         s.item(receiver).speed_scale=F64{0.0};
+        [&](auto& h_){if constexpr(requires{h_.des_dirty_entity(EntityId{});})h_.des_dirty_entity(receiver);}(*this);
         (void)rule_character(receiver);
         (void)rule_character(receiver);
     }

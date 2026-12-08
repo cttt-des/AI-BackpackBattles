@@ -11,6 +11,7 @@ template<class N> void rule_stun_character_item(EntityId target,N duration,Entit
         return;
     }
     character.stunned_duration=numeric::as_float(numeric::max(character.stunned_duration,duration));
+    [&](auto& h_){if constexpr(requires{h_.des_dirty_side(std::uint8_t{});})h_.des_dirty_side(static_cast<std::uint8_t>(target));}(*this);
     const auto event_id=create_event(9,events::Origin::item(item),parent,target);
     if(auto* row=event.events.get(event_id)) {
         if constexpr(std::is_same_v<N,I64>) {row->params=events::duration_int;row->integer=duration;}

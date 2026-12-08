@@ -152,7 +152,10 @@ template<class Host> void activate(Host& h) {
     if constexpr(requires { h.observe_activation(); })h.observe_activation();
 }
 template<class Host> void delayed(Host& h,TrainingCallback callback) {
-    if (callback==TrainingCallback::Clash) (void)h.uniform(0.9,1.0);
+    if (callback==TrainingCallback::Clash) {
+        if constexpr (requires { h.visual_rng_enabled(); }) { if (h.visual_rng_enabled()) (void)h.uniform(0.9,1.0); }
+        else (void)h.uniform(0.9,1.0);
+    }
     else activate(h);
 }
 template<class Host> void start_fatigue(Host& h) {
@@ -211,7 +214,8 @@ template<class Host> void end_combat(Host& h) {
     b.winner=b.characters[1].cur_health<=0?0:1;
     const int sounds=h.round_sound_count(b.winner==0);
     if (sounds<=0) { h.frame_fail(Error::InvalidSoundCount); return; }
-    (void)h.integer(0,static_cast<std::int64_t>(sounds)-1);
+    if constexpr (requires { h.round_sound(sounds); }) (void)h.round_sound(sounds);
+    else (void)h.integer(0,static_cast<std::int64_t>(sounds)-1);
     f.pending_deferred=true;
 }
 template<class Host> void force_lose(Host& h) {

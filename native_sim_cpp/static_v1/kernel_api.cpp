@@ -3,13 +3,19 @@
 // Fixed registration data: backpack_native/gd_core_runtime.json, raw SHA below.
 // Public registration authenticates only fields carried by that ABI. The caller
 // binds unregistered JSON/geometry provenance using the exported expected SHA.
-#include "runtime/kernel_result.hpp"
+#include "runtime/host_runner_types.hpp"
+#include "runtime/core_runtime.hpp"
 #include "runtime/input_view.hpp"
 #include "runtime/compact_events.hpp"
 #include "runtime/observation.hpp"
 #include "runtime/assembly_observation.hpp"
 #include "runtime/replay_input.hpp"
-#include "runtime/debug_events.hpp"
+#ifndef STATIC_V1_EXTERN_TEMPLATES
+#include "runtime/host_runner.hpp"
+#else
+namespace static_v1::observation { thread_local State state; }
+namespace static_v1::assembly::candidate { thread_local State state; }
+#endif
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -571,23 +577,35 @@ thread_local std::array<bool,catalog::kCharacters.size()> registered_characters{
 thread_local std::uint32_t registered_item_count=0, registered_character_count=0;
 thread_local std::uint64_t batch_log_digest=0,batch_log_bytes=0,batch_log_events=0;
 
-struct DebugRow {
-    std::string line;
-    std::int32_t item_status=0,gem_status=0;
-    const char* identifier=nullptr;
-    const char* gem=nullptr;
-    const char* host=nullptr;
-    std::int32_t cell[3]{},coordinates[4]{};
-};
+using DebugRow=sv::kernel_runner::DebugRow;
+#ifndef STATIC_V1_EXTERN_TEMPLATES
+namespace sv::kernel_runner {
+inline int run_strict_a(void*& slot,sv::battle::BattleState& state,HostRunArgs& args) {
+    return run_host_impl<true>(slot,state,args);
+}
+inline int run_des_b1(void*& slot,sv::battle::BattleState& state,HostRunArgs& args) {
+    return run_host_impl<false>(slot,state,args);
+}
+inline void destroy_strict_a(void* slot) noexcept { destroy_host_impl<true>(slot); }
+inline void destroy_des_b1(void* slot) noexcept { destroy_host_impl<false>(slot); }
+}
+#endif
 struct Workspace {
     sv::battle::BattleState state;
-    std::unique_ptr<sv::kernel::Runtime> host;
+    void* host=nullptr;
+    void* des_host=nullptr;
+    const sv::events::EventStore* events_ptr=nullptr;
     std::unique_ptr<Writer> log;
     replay::HostDrawTable host_draws;
     std::vector<DebugRow> debug_rows;
-    bool has_state=false,host_current=false,complete=false,encoded=false;
+    std::uint64_t des_dispatches=0,des_refreshes=0;
+    bool has_state=false,host_current=false,des_current=false,complete=false,encoded=false;
     // Avoid value-initializing spare state arrays on first workspace creation.
     Workspace() noexcept {}
+    ~Workspace() {
+        sv::kernel_runner::destroy_strict_a(host);
+        sv::kernel_runner::destroy_des_b1(des_host);
+    }
 };
 thread_local std::unique_ptr<Workspace> workspace;
 std::uint64_t bits(double value) noexcept { return std::bit_cast<std::uint64_t>(value); }
@@ -643,24 +661,11 @@ bool replay_domain(const sv::startup::ReplayConfig& config) noexcept {
 }
 void invalidate() noexcept {
     if(!workspace)return;
-    workspace->has_state=workspace->host_current=workspace->complete=workspace->encoded=false;
+    workspace->has_state=workspace->host_current=workspace->des_current=workspace->complete=workspace->encoded=false;
+    workspace->events_ptr=nullptr;
+    workspace->des_dispatches=workspace->des_refreshes=0;
     workspace->debug_rows.clear();
     if(workspace->log)workspace->log->reset(false);
-}
-void materialize_debug(Workspace& w) {
-    if(!debug_events_requested)return;
-    const auto& store=w.host->event.events;
-    w.debug_rows.reserve(store.logged_count);
-    for(std::uint32_t i=0;i<store.logged_count;++i) {
-        const auto& event=*store.get(store.logged[i]);
-        DebugRow row;
-        row.line=sv::debug::line(*w.host,event);
-        if(debug_origins_requested) {
-            row.item_status=sv::debug::item_origin(*w.host,event,&row.identifier,row.cell);
-        }
-        row.gem_status=sv::debug::gem_origin(*w.host,event,&row.gem,&row.host,row.coordinates);
-        w.debug_rows.push_back(std::move(row));
-    }
 }
 std::string recipes(const catalog::ItemMetadata& item) {
     std::string result;
@@ -691,13 +696,9 @@ struct ObservationRun {
     ObservationRun() noexcept { sv::observation::begin_run(); sv::assembly::candidate::begin_run(); }
     ~ObservationRun() { sv::observation::end_run(); }
 };
-void observe(const sv::kernel::Runtime& h,std::uint32_t phase,std::int64_t tick) {
-    if(!phase)sv::observation::before_tick(tick);
-    else sv::observation::capture(h,phase,tick);
-}
 int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi::BattleOptions* options,
         abi::BattleResult* output,bool training,bool emit_events,bool require_natural,
-        const replay::Request* request=nullptr) noexcept {
+        const replay::Request* request=nullptr,int mode=0) noexcept {
     ObservationRun observed_run;
     invalidate();
     last_error=0;
@@ -721,71 +722,23 @@ int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi:
         const auto begun=sv::battle::begin(scene,w.state,training);
         if(!begun)return fail(-200-int(begun.error));
         w.has_state=true;
-        if(!w.host)w.host=std::make_unique<sv::kernel::Runtime>(w.state,generated_backend);
-        else w.host->reset(generated_backend);
-        w.host_current=true;
-        auto& h=*w.host;
-        h.observer_hook=sv::observation::state.enabled?observe:nullptr;
-        if(generated_backend)h.reset_generated_scalar_rules();
-        h.retain_visual_rng=true;
-        // Training wrapper enables both native modes. Ordinary run_one leaves
-        // CoreContext's defaults false/false/label_mode0 intact.
-        h.visuals.initialize(training,training,training?(options->label_rng_enabled?0:3):0);
-        h.visuals.retain_rng=true;
-        h.frames.native_frame_rng=training;
-        const auto assembled=sv::battle::assemble(scene,w.state,h);
-        if(!assembled)return fail(-200-int(assembled.error));
-        sv::observation::capture(h,sv::observation::post_assembly,-1);
-        sv::assembly::candidate::capture(h,1);
-        // Replay conversion belongs after assembly, as in engine_wrapper. In
-        // particular a double->Int pending-order conversion must not shift FP
-        // flags into the earlier assembly snapshot.
-        sv::startup::ReplayConfig config;
-        if(request) {
-            const auto converted=replay::convert(*request,*options,config,&w.host_draws);
-            if(!converted)return fail(-700-int(converted.error));
-            if(!replay_domain(config))return fail(unsupported_numeric_domain);
-        } else w.host_draws.rows.clear();
-        h.install(config);
-        h.install_host_draws(w.host_draws.view(),request&&request->entry==replay::Entry::HostPhases);
-        if(!h.good())return fail(-300-1000*int(h.failure.domain)-int(h.failure.code));
-        sv::observation::capture(h,sv::observation::post_replay_injection,-1);
-        sv::assembly::candidate::capture(h,2);
-        sv::frame::start(h);
-        if(!h.good())return fail(-300-1000*int(h.failure.domain)-int(h.failure.code));
-        sv::observation::capture(h,sv::observation::post_prepare,-1);
-        sv::assembly::candidate::capture(h,3);
-        const auto terminal=sv::frame::run(h);
-        sv::observation::capture(h,sv::observation::post_tick_loop,h.frames.driver_ticks);
-        if(!h.good())return fail(-300-1000*int(h.failure.domain)-int(h.failure.code));
-        if(h.event.error!=sv::events::Error::none||h.event.events.error!=sv::events::Error::none)
-            return fail(-500-int(h.event.error)-int(h.event.events.error));
-        const bool capped=terminal.stop==sv::frame::Stop::MaxTicks||terminal.stop==sv::frame::Stop::TimedOut||
-                          terminal.stop==sv::frame::Stop::EventGate;
-        if(!terminal.natural&&(require_natural||!capped))return fail(-400-int(terminal.stop));
-        if(emit_events) {
-            // Writer's user-provided constructor/reset never zeros its 31.5MB
-            // spare capacity. Allocate it only on an actual emit=1 call.
-            if(!w.log)w.log=std::make_unique<Writer>(true);
-            else w.log->reset(true);
-            const auto status=w.log->write_logged(h.event.events);
-            if(status!=sv::compact_events::Status::ok)return fail(-600-int(status));
-            w.encoded=true;
-            for(std::size_t i=0;i<w.log->size();++i)
-                batch_log_digest=(batch_log_digest^w.log->data()[i])*1099511628211ULL;
-            batch_log_bytes+=w.log->size();batch_log_events+=w.log->count();
+        sv::kernel_runner::HostRunArgs args{};
+        args.scene=&scene;args.options=options;args.output=output;args.request=request;
+        args.host_draws=&w.host_draws;args.log=&w.log;args.debug_rows=&w.debug_rows;
+        args.events_ptr=&w.events_ptr;args.des_dispatches=&w.des_dispatches;args.des_refreshes=&w.des_refreshes;
+        args.batch_log_digest=&batch_log_digest;args.batch_log_bytes=&batch_log_bytes;args.batch_log_events=&batch_log_events;
+        args.encoded=&w.encoded;args.complete=&w.complete;args.last_error=&last_error;
+        args.generated_backend=generated_backend;args.training=training;args.mode=mode;
+        args.emit_events=emit_events;args.require_natural=require_natural;
+        args.debug_events_requested=debug_events_requested;args.debug_origins_requested=debug_origins_requested;
+        args.unsupported_numeric_domain=unsupported_numeric_domain;
+        if(mode==0) {
+            w.host_current=true;w.des_current=false;
+            return sv::kernel_runner::run_strict_a(w.host,w.state,args);
+        } else {
+            w.host_current=false;w.des_current=true;
+            return sv::kernel_runner::run_des_b1(w.des_host,w.state,args);
         }
-        const auto result=sv::kernel::extract(h);
-        materialize_debug(w);
-        sv::observation::capture(h,sv::observation::post_result,h.frames.driver_ticks);
-        static_assert(sizeof(result)==sizeof(*output));
-        std::memcpy(output,&result,sizeof(result));
-        w.complete=true;
-        // The production HostPhases wrapper reports a bad schedule after the
-        // complete battle/result,without clearing those diagnostic results.
-        const int host_status=h.host_draw_status();
-        if(host_status<0) {last_error=host_status;return host_status;}
-        return 1;
     } catch(const std::bad_alloc&) { return fail(resource_failure); }
       catch(...) { return fail(unexpected_failure); }
 }
@@ -799,12 +752,12 @@ int batch(const abi::PackedSide* players,const abi::PackedSide* opponents,const 
         return error;
     };
     if(count<0||count>1024)return fail(bad_arguments);
-    if(mode!=0)return fail(unsupported_mode);
+    if(mode<0||mode>3)return fail(unsupported_mode);
     if(emit_events!=0&&emit_events!=1)return fail(bad_arguments);
     if(!count)return 0;
     if(!players||!opponents||!options||!outputs)return fail(bad_arguments);
     for(std::int32_t i=0;i<count;++i) {
-        const auto status=run(players+i,opponents+i,options+i,outputs+i,training,emit_events!=0,require_natural);
+        const auto status=run(players+i,opponents+i,options+i,outputs+i,training,emit_events!=0,require_natural,nullptr,mode);
         if(status<0){failed_index=i;return fail(status);}
     }
     return count;
@@ -873,7 +826,8 @@ STATIC_API std::int32_t stage0_failed_index() noexcept { return failed_index; }
 STATIC_API std::uint32_t stage0_mxcsr() noexcept { return _mm_getcsr(); }
 STATIC_API std::uint32_t stage0_item_count() noexcept { return workspace&&workspace->has_state?workspace->state.item_count:0; }
 STATIC_API std::uint32_t stage0_event_count() noexcept {
-    return workspace&&workspace->host_current?workspace->host->event.events.logged_count:0;
+    if(!workspace||!workspace->events_ptr)return 0;
+    return (workspace->des_current||workspace->host_current)?workspace->events_ptr->logged_count:0;
 }
 STATIC_API std::int32_t stage0_copy_rng(std::uint64_t* output,std::uint32_t count) noexcept {
     if(!workspace||!workspace->has_state||!output||count!=10)return 0;
@@ -885,8 +839,8 @@ STATIC_API std::int32_t stage0_copy_rng(std::uint64_t* output,std::uint32_t coun
     return 1;
 }
 STATIC_API std::int32_t stage0_copy_event(std::uint32_t index,sv::events::Event* output,std::uint32_t size) noexcept {
-    if(!workspace||!workspace->host_current||!output||size!=sizeof(*output))return 0;
-    const auto& store=workspace->host->event.events;
+    if(!workspace||(!workspace->host_current&&!workspace->des_current)||!workspace->events_ptr||!output||size!=sizeof(*output))return 0;
+    const auto& store=*workspace->events_ptr;
     if(index>=store.logged_count)return 0;
     const auto& e=*store.get(store.logged[index]);
     // Expose semantic fields only; zero padding instead of exporting heap bytes.
@@ -908,12 +862,12 @@ STATIC_API std::int32_t stage0_copy_log(std::uint8_t* output,std::uint64_t capac
 STATIC_API std::uint64_t stage0_batch_log_digest() noexcept { return batch_log_digest; }
 STATIC_API std::uint64_t stage0_batch_log_bytes() noexcept { return batch_log_bytes; }
 STATIC_API std::uint64_t stage0_batch_log_events() noexcept { return batch_log_events; }
-STATIC_API std::uint64_t stage0_dispatches() noexcept { return 0; }
-STATIC_API std::uint64_t stage0_refreshes() noexcept { return 0; }
+STATIC_API std::uint64_t stage0_dispatches() noexcept { return workspace?workspace->des_dispatches:0; }
+STATIC_API std::uint64_t stage0_refreshes() noexcept { return workspace?workspace->des_refreshes:0; }
 STATIC_API std::int32_t stage0_validate_log() noexcept {
-    if(!workspace||!workspace->encoded||!workspace->host_current)return 0;
+    if(!workspace||!workspace->encoded||(!workspace->host_current&&!workspace->des_current))return 0;
     try {
-        const auto& w=*workspace;const auto& store=w.host->event.events;
+        const auto& w=*workspace;if(!w.events_ptr)return 0;const auto& store=*w.events_ptr;
         sv::compact_events::Reader reader(w.log->data(),w.log->size());
         auto replay=std::make_unique<Writer>(true);
         for(std::uint32_t i=0;i<store.logged_count;++i) {
@@ -1042,7 +996,7 @@ STATIC_API void gd_sim_run_one(const abi::PackedSide* a,const abi::PackedSide* b
 }
 STATIC_API void gd_sim_run_one_training(const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output) noexcept {
-    (void)batch(a,b,options,output,1,true,0,0,false);
+    (void)batch(a,b,options,output,1,true,1,0,false);
 }
 STATIC_API void gd_sim_run_batch(std::int32_t n,const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,std::int32_t n_threads) noexcept {
@@ -1052,7 +1006,7 @@ STATIC_API void gd_sim_run_batch(std::int32_t n,const abi::PackedSide* a,const a
 }
 STATIC_API void gd_sim_run_batch_training(std::int32_t n,const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,std::int32_t n_threads) noexcept {
-    (void)n_threads;(void)batch(a,b,options,output,n,true,0,0,false);
+    (void)n_threads;(void)batch(a,b,options,output,n,true,1,0,false);
 }
 STATIC_API void gd_sim_run_one_replay_v2(const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,const replay::RawReplayInitial* initial) noexcept {

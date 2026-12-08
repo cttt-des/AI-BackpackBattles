@@ -22,6 +22,7 @@ void rule_cooldown_more_update_base(EntityId self) {
     const volatile F64 progress=numeric::div(item.trigger_time,item.iteration_cooldown);
     item.iteration_cooldown=rule_adjust_cooldown(self);
     item.trigger_time=numeric::mul(F64(progress),item.iteration_cooldown);
+    des_dirty_entity(self);
     rule_cooldown_more_snapshot(self,I64{9});
     rule_cooldown_more_snapshot(self,I64{4});
 }
@@ -67,6 +68,7 @@ template<bool Percent,class N> void rule_cooldown_more_advance(EntityId self,N a
         const volatile F64 reduction=numeric::mul(amount,speed);
         item.trigger_time=numeric::sub(item.trigger_time,F64(reduction));
     }
+    des_dirty_entity(self);
     while(numeric::le(item.trigger_time,I64{0})) {
         trigger(self); // actual leaf entry,including Card/Hogus/Laboratory/Sloth
         if(!good())return; // sticky failure only;never a new business loop cap

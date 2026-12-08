@@ -7,6 +7,7 @@
 #include "startup_runtime.hpp"
 #include "replay_input.hpp"
 #include "frame_runtime.hpp"
+#include "des_runtime.hpp"
 #include "rule_timers.hpp"
 #include "param_runtime.hpp"
 #include "../generator/typed_arrays.hpp"
@@ -93,13 +94,24 @@ inline bool select_rule_backend(const input::SceneView& scene,bool& generated_ba
     return all_generated||all_anchor;
 }
 
-struct Runtime : Construction {
+template<bool IsStrictA>
+struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runtime, visual::NullRuntime>> {
+    using Runtime = RuntimeImpl<IsStrictA>;
+    using VisualStorage = std::conditional_t<IsStrictA, visual::Runtime, visual::NullRuntime>;
+    using Base = ConstructionBase<VisualStorage>;
+    using Construction = Base;
+    using Base::s; using Base::rules; using Base::visuals; using Base::valid;
+    using Base::rule_error; using Base::failed_entity; using Base::retain_visual_rng;
+    using Base::kind; using Base::p; using Base::owner_type;
+    using Base::char_side; using Base::fail; using Base::create_item_timer;
+    using Base::recalculate_stamina_later; using Base::can_affect; using Base::can_apply_inside;
+    using Base::item_added;
     using ObserverHook=void(*)(const Runtime&,std::uint32_t,std::int64_t);
     ObserverHook observer_hook=nullptr;
     bool generated_backend=false;
     ActiveStorage<item_rules::RuleState> rule_storage;
     parameters::Runtime parameter_storage;
-    visual::Runtime visual_storage;
+    VisualStorage visual_storage;
     events::Runtime event;
     buffs::Runtime stacks;
     damage::RuntimeState<> damage_storage;
@@ -140,9 +152,10 @@ struct Runtime : Construction {
     std::size_t replay_host_next=0;
     bool replay_host_invalid=false;
     std::int64_t event_limit = 500000;
-    explicit Runtime(battle::BattleState& state,bool generated=false) : Construction{state,nullptr,visual_storage} { reset(generated); }
+    explicit RuntimeImpl(battle::BattleState& state,bool generated=false) : Base{state,nullptr,visual_storage} { reset(generated); }
     void reset(bool generated=false) {
-        valid=true;rule_error={};failed_entity=no_entity;retain_visual_rng=true;generated_backend=generated;
+        valid=true;rule_error={};failed_entity=no_entity;retain_visual_rng=IsStrictA;generated_backend=generated;
+        des_scheduler=nullptr;
         observer_hook=nullptr;
         failure={};score={};frames={};fatigue_source={};in_timer=pending_end=false;replay_util_time=0;
         published_fatigue_min_damage=0;
@@ -198,6 +211,7 @@ struct Runtime : Construction {
     }
     template<catalog::ParamGroup G> void modify_param(EntityId self,F64 amount) {
         parameter_storage.change<G,false>(self,amount);
+        des_dirty_entity(self);
     }
     template<catalog::ParamGroup G> void modify_param_add(EntityId self,F64 amount) {
         parameter_storage.change<G,true>(self,amount);
@@ -253,7 +267,9 @@ struct Runtime : Construction {
     void damage_fail(damage::Error error, EntityId id) { stop(Domain::damage, unsigned(error), id); }
     bool finite(double,EntityId=no_entity) const { return true; } // certified finite business domain
     void checked_visual(visual::Status status) {
-        if(status!=visual::Status::ok)stop(Domain::visual,unsigned(status),visuals.failure.entity);
+        if constexpr (IsStrictA) {
+            if(status!=visual::Status::ok)stop(Domain::visual,unsigned(status),visuals.failure.entity);
+        } else { (void)status; }
     }
     double uniform(double lo,double hi) { return s.rng.core.randf_range(lo,hi); }
     double sound_range(double lo,double hi) { return retain_visual_rng?uniform(lo,hi):lo; }
@@ -318,6 +334,7 @@ struct Runtime : Construction {
         auto& c=s.characters[side];
         if(numeric::gt(full_duration,F64{0.0}))c.rage_wait=visual::f32(numeric::as_float(full_duration));
         c.rage_left=c.rage_wait;c.rage_active=true;
+        des_dirty_entity(side);
         const auto ev=create_event(21,item==no_entity?events::Origin::none():events::Origin::item(item),parent);
         if(auto* row=event.events.get(ev)) {
             if constexpr(std::is_same_v<N,I64>) {row->params=events::duration_int;row->integer=full_duration;}
@@ -335,6 +352,7 @@ struct Runtime : Construction {
     }
     void end_battle_rage(std::uint8_t side) {
         s.characters[side].rage_active=false;
+        des_dirty_entity(side);
         const auto ev=create_event(22,events::Origin::buff(22),no_event,side);
         emit(side,unsigned(catalog::signals::Key::battle_rage_ended),ev);
     }
@@ -346,7 +364,7 @@ struct Runtime : Construction {
         const auto& i = rules[id - 2]; // legacy-only overload;generated uses parameter_storage
         return (p(id, index) + i.param_add[group]) * i.param_mult[group];
     }
-    void add_speed(EntityId id, double amount) { if (finite(amount, id)) s.item(id).speed_scale += amount; }
+    void add_speed(EntityId id, double amount) { if (finite(amount, id)) { s.item(id).speed_scale += amount; des_dirty_entity(id); } }
     void add_bonus_chance(EntityId id, double amount) { if (finite(amount, id)) s.item(id).bonus_chance_mult += amount; }
     void add_bonus_damage(EntityId id, double amount) {
         if (!finite(amount, id) || amount == 0) return;
@@ -368,6 +386,7 @@ struct Runtime : Construction {
         if (!event.bus.connect(emitter, unsigned(signal), receiver, unsigned(method))) stop(Domain::event, unsigned(event.bus.error), receiver);
     }
     void dispatch(EntityId receiver, std::uint16_t method, const events::Arguments& args) {
+        des_dirty_entity(receiver);
         if(generated_backend) {
             if(!generated::dispatch_callback(*this,receiver,method,args))stop(Domain::unsupported,222,receiver);
             return;
@@ -418,8 +437,8 @@ struct Runtime : Construction {
         if (auto* row = event.events.get(ev)) { row->params = events::damage_float | events::item_name; row->real = amount; row->parameter_item = buffed; }
         log_event(ev);
     }
-    void set_trigger_time(EntityId id, double value) { s.item(id).trigger_time = value; }
-    void set_iteration_cooldown(EntityId id, double value) { s.item(id).iteration_cooldown = value; }
+    void set_trigger_time(EntityId id, double value) { s.item(id).trigger_time = value; des_dirty_entity(id); }
+    void set_iteration_cooldown(EntityId id, double value) { s.item(id).iteration_cooldown = value; des_dirty_entity(id); }
     void show_cooldown(EntityId, double, bool) {} // NativeHooks snapshots do not consume game state/RNG in this fixture.
     void snapshot_cooldown(EntityId, EventId) {}
     void snapshot_state(EntityId, int, bool) {}
@@ -430,17 +449,24 @@ struct Runtime : Construction {
     bool in_timer_pass() const { return frames.in_timer_pass; }
     bool native_frame_rng() const { return visuals.native_frame_rng; }
     double amplification_chance(EntityId id, int type) const { return id == no_entity ? 0.0 : s.item(id).buff_amplification[type - 100]; }
-    void item_metric(EntityId id, damage::Metric metric, double amount) { s.item(id).item_metrics[unsigned(metric)] += amount; }
+    void item_metric(EntityId id, damage::Metric metric, double amount) {
+        if constexpr (IsStrictA) s.item(id).item_metrics[unsigned(metric)] += amount;
+        else { (void)id; (void)metric; (void)amount; }
+    }
     void heal_metric(std::uint8_t, damage::Origin origin, damage::Metric metric, double amount) {
-        if (origin.kind == damage::OriginKind::Entity && s.valid_item(origin.value)) item_metric(origin.value, metric, amount);
+        if constexpr (IsStrictA) {
+            if (origin.kind == damage::OriginKind::Entity && s.valid_item(origin.value)) item_metric(origin.value, metric, amount);
+        } else { (void)origin; (void)metric; (void)amount; }
     }
     void stack_metric(EntityId id, int type, std::int64_t amount, bool on_player, buffs::Change change) {
-        // Shared Buff producers have already excluded Source Null and supply
-        // a typed Item identity,type100..110 and Added/Removed/Used. Those
-        // closed domains make the existing metric expression exactly14..79.
-        const unsigned change_type = change == buffs::Change::Added ? 0 : change == buffs::Change::Removed ? 2 : 4;
-        const unsigned index = 14 + (change_type + (on_player ? 0 : 1)) * 11 + unsigned(type - 100);
-        s.item(id).item_metrics[index] += std::abs(double(amount));
+        if constexpr (IsStrictA) {
+            // Shared Buff producers have already excluded Source Null and supply
+            // a typed Item identity,type100..110 and Added/Removed/Used. Those
+            // closed domains make the existing metric expression exactly14..79.
+            const unsigned change_type = change == buffs::Change::Added ? 0 : change == buffs::Change::Removed ? 2 : 4;
+            const unsigned index = 14 + (change_type + (on_player ? 0 : 1)) * 11 + unsigned(type - 100);
+            s.item(id).item_metrics[index] += std::abs(double(amount));
+        } else { (void)id; (void)type; (void)amount; (void)on_player; (void)change; }
     }
     void begin_timer_epoch() { ++s.timer_pass_epoch; in_timer = true; }
     void end_timer_epoch() { in_timer = false; }
@@ -448,7 +474,7 @@ struct Runtime : Construction {
         if (!finite(amount, id)) return;
         amount = std::round(amount * s.characters[char_side(id)].temp_max_health_gain);
         if (amount <= 0) return;
-        s.item(id).item_metrics[6] += amount;
+        if constexpr (IsStrictA) s.item(id).item_metrics[6] += amount;
         auto& c = s.characters[char_side(id)]; c.temp_max_health += amount; c.cur_health += amount;
         const auto ev = create_event(19, events::Origin::item(id), parent);
         if (auto* row = event.events.get(ev)) { row->params = events::amount_float; row->real = amount; }
@@ -503,7 +529,8 @@ struct Runtime : Construction {
         if (!s.fight_ended && !s.meta(id).is_bag) {
             const auto ev = create_event(0, events::Origin::item(id));
             emit(id, unsigned(Signal::Activated), ev);
-            i.item_metrics[4] += 1;
+            if constexpr (IsStrictA) i.item_metrics[4] += 1;
+            else if (s.options.record_per_item) i.item_metrics[4] += 1;
         }
         if (retain_visual_rng) {
             checked_visual(visuals.drop_sound(s));
@@ -665,6 +692,7 @@ struct Runtime : Construction {
         timer.time_left = timer.wait_time;
         if (!timer.active) epoch.first = frames.in_timer_pass && epoch.member == s.timer_pass_epoch ? s.timer_pass_epoch : s.timer_pass_epoch + 1;
         timer.active = true;
+        des_dirty_entity(id);
     }
     void stop_item_timer(EntityId id) {
         auto& i = s.item(id);
@@ -672,6 +700,7 @@ struct Runtime : Construction {
         auto& timer = i.timers[0]; auto& epoch = item_epochs[id - 2][0];
         epoch.member = frames.in_timer_pass && timer.active && epoch.first <= s.timer_pass_epoch ? s.timer_pass_epoch : -1;
         timer.active = false; timer.time_left = -1;
+        des_dirty_entity(id);
     }
     void weapon_attack(EntityId id, EventId parent) {
         auto& i = s.item(id); auto& c = s.characters[i.side];
@@ -683,20 +712,24 @@ struct Runtime : Construction {
         const bool sufficient = c.cur_stamina >= cost;
         if (sufficient) c.cur_stamina = std::max(c.cur_stamina - cost, 0.0);
         c.cur_stamina = std::clamp(c.cur_stamina, 0.0, c.max_stamina + c.temp_max_stamina);
+        des_dirty_side(i.side);
         if (!sufficient) {
-            i.item_metrics[7] += 1;
+            if constexpr (IsStrictA) i.item_metrics[7] += 1;
             log_event(create_event(15, events::Origin::item(id), no_event, i.side));
             if (i.owner_type == 1) ++score.out_of_stamina;
             return;
         }
         event.bus.emit(*this, i.side, 97, arguments(no_event, cost));
         event.bus.emit(*this, id, 98, arguments(no_event, cost));
-        i.item_metrics[12] += cost;
+        if constexpr (IsStrictA) i.item_metrics[12] += cost;
         const auto result = damage::item_attack(*this, id, parent);
         if (result >= 0) activate(id, result);
     }
 #include "core_lifecycle.inc"
 #include "core_frame.inc"
+#include "core_des.inc"
 
 };
+using Runtime = RuntimeImpl<true>;
+using DesRuntime = RuntimeImpl<false>;
 }

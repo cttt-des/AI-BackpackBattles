@@ -119,6 +119,9 @@ class Runtime {
                 timer->first_pass = ctx.epoch;
         }
         timer->stopped = false;
+        if constexpr (requires { host.des_dirty_entity(EntityId{}); }) {
+            if (timer->owner != no_entity) host.des_dirty_entity(timer->owner);
+        }
         return status_;
     }
     template<class Host> void timeout(Host& host, TimerId id, Timer& timer) {
@@ -226,6 +229,9 @@ public:
         if (auto* timer = checked(id)) {
             timer->timestamps.clear(); timer->head = 0;
             stop_countdown(host, *timer);
+            if constexpr (requires { host.des_dirty_entity(EntityId{}); }) {
+                if (timer->owner != no_entity) host.des_dirty_entity(timer->owner);
+            }
         }
         return status_;
     }
@@ -248,6 +254,19 @@ public:
             const auto id = list[index];
             tick(host, id, delta);
         }
+        return status_;
+    }
+    void advance_active(F64 dt) noexcept {
+        for (std::size_t i = 0; i < active_objects_; ++i) {
+            auto& timer = *objects_[i];
+            if (!timer.stopped) timer.left -= dt;
+        }
+    }
+    template<class Host> Status fire_due(Host& host, TimerId id) {
+        if (status_ != Status::ok) return status_;
+        auto* timer = checked(id);
+        if (!timer) return status_;
+        if (!timer->stopped) timeout(host, id, *timer);
         return status_;
     }
     static void rebuild_seen() noexcept {} // frozen fn_rebuildSeen is empty

@@ -25,7 +25,8 @@ inline bool top_left(const battle::BattleState& state,EntityId entity,std::int32
     }
     return true;
 }
-inline int item_origin(const kernel::Runtime& h,const events::Event& event,
+template<class Host>
+inline int item_origin(const Host& h,const events::Event& event,
                        const char** identifier,std::int32_t* cell) {
     if(event.origin.kind!=events::OriginKind::entity||!h.s.valid_item(event.origin.entity))return 0;
     const auto id=event.origin.entity;const auto& item=h.s.item(id);
@@ -34,7 +35,8 @@ inline int item_origin(const kernel::Runtime& h,const events::Event& event,
     if(name.empty()||!top_left(h.s,id,cell+1))return -2;
     *identifier=name.data();cell[0]=item.owner_type;return 1;
 }
-inline int gem_origin(const kernel::Runtime& h,const events::Event& event,
+template<class Host>
+inline int gem_origin(const Host& h,const events::Event& event,
                       const char** gem,const char** host,std::int32_t* coords) {
     if(event.origin.kind!=events::OriginKind::entity||!h.s.valid_item(event.origin.entity))return 0;
     const auto id=event.origin.entity;const auto& item=h.s.item(id);
@@ -46,7 +48,8 @@ inline int gem_origin(const kernel::Runtime& h,const events::Event& event,
     if(slot<0||name.empty()||host_name.empty()||!top_left(h.s,item.host,coords+1))return -1;
     *gem=name.data();*host=host_name.data();coords[0]=parent.owner_type;coords[3]=slot;return 1;
 }
-inline std::string line(const kernel::Runtime& h,const events::Event& event) {
+template<class Host>
+inline std::string line(const Host& h,const events::Event& event) {
     using namespace events;
     std::string out="ts=f:"+bits(event.timestamp)+"|type="+std::to_string(event.type)+
         "|id="+std::to_string(event.id)+"|tgt="+std::to_string(event.target)+

@@ -138,7 +138,11 @@ struct State {
     const kernel::Runtime* runtime = nullptr;
     Snapshot snapshots[capacity];
 };
+#ifdef STATIC_V1_EXTERN_TEMPLATES
+extern thread_local State state;
+#else
 inline thread_local State state;
+#endif
 
 inline std::uint32_t read_mxcsr() noexcept {
     asm volatile("" : : : "memory");

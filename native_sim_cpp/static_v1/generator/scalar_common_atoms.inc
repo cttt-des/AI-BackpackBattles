@@ -35,6 +35,7 @@ void rule_scalar_reduce_speed(EntityId self,N amount) {
     if(self==no_entity)return;
     auto& item=s.item(self);
     item.speed_scale=numeric::sub(item.speed_scale,amount);
+    des_dirty_entity(self);
     // The two default-player tooltip snapshots each resolve virtual character
     // AFTER mutation. Their remaining playerId/eventNum reads and empty hook
     // have no state, numeric operation, RNG or emitted event in this domain.

@@ -579,4 +579,83 @@ struct Runtime {
 
 static_assert(max_flickers < no_flicker && max_timed < 65536 && max_motions < 65536);
 static_assert(std::is_trivial_v<Runtime> && std::is_standard_layout_v<Runtime>);
+
+// Lightweight visual-stripped stub for IsStrictA=false (B1 / A_no_visual).
+// Eliminates per-battle zeroing of timed[4096], due_scratch[4096], motions[2048],
+// and flickers[2304], while retaining charge motion and minimal host_timed.
+struct NullRuntime {
+    struct ChargeMotion { EntityId subject; charge::State* charge; };
+    std::vector<ChargeMotion> charge_motions;
+    std::vector<TimedCall> host_timed;
+    bool native_frame_rng = false;
+    bool native_scene_delays = false;
+    int label_mode = 0;
+    bool retain_rng = false;
+    bool critical_after_idle = false;
+    EntityId failure_entity = battle::kNoEntity;
+
+    static constexpr bool good() noexcept { return true; }
+    static constexpr Status status() noexcept { return Status::ok; }
+    void initialize(bool, bool, int label = 0) noexcept {
+        charge_motions.clear();
+        host_timed.clear();
+        native_frame_rng = false;
+        native_scene_delays = false;
+        label_mode = label;
+        retain_rng = false;
+        critical_after_idle = false;
+    }
+    static constexpr Status accept_item_flicker(BattleState&, EntityId) noexcept { return Status::ok; }
+    static constexpr Status restore_engine_rng(BattleState&, const EngineReplay&, bool) noexcept { return Status::ok; }
+    static constexpr Status reset_critical_shake() noexcept { return Status::ok; }
+    static constexpr Status restore_replay_visual(BattleState&, const ReplayVisual&) noexcept { return Status::ok; }
+    Status call_delayed_host(std::uint16_t subject, std::uint16_t method, std::int64_t bind, double delay) {
+        host_timed.push_back({TimedKind::host, subject, method, bind, f32(delay)});
+        return Status::ok;
+    }
+    template<class Fn> Status flush_timed(BattleState&, Fn&& fn) {
+        std::size_t write = 0;
+        for (std::size_t i = 0; i < host_timed.size(); ++i) {
+            auto call = host_timed[i];
+            call.left = f32(call.left - physics_delta);
+            if (call.left < 0.0) {
+                (void)fn(call);
+            } else {
+                host_timed[write++] = call;
+            }
+        }
+        host_timed.resize(write);
+        return Status::ok;
+    }
+    static constexpr Status begin_critical_frame() noexcept { return Status::ok; }
+    static constexpr Status tick_idle(BattleState&, std::uint8_t, double) noexcept { return Status::ok; }
+    static constexpr Status tick_flickers(BattleState&, std::uint8_t, double) noexcept { return Status::ok; }
+    static constexpr Status step_critical_shake(BattleState&) noexcept { return Status::ok; }
+    static constexpr Status run_opening_scene_delays(BattleState&) noexcept { return Status::ok; }
+    Status register_charge_motion(EntityId subject, ChargeRef charge) {
+        if (charge.value) charge_motions.push_back({subject, charge.value});
+        return Status::ok;
+    }
+    template<class Fn> Status tick_motions(BattleState&, double dt, Fn&& fn) {
+        if (charge_motions.empty()) return Status::ok;
+        std::size_t write = 0;
+        for (std::size_t i = 0; i < charge_motions.size(); ++i) {
+            const auto m = charge_motions[i];
+            if (fn(m.subject, ChargeRef{m.charge}, dt)) charge_motions[write++] = m;
+        }
+        charge_motions.resize(write);
+        return Status::ok;
+    }
+    static constexpr Status item_label(BattleState&, EntityId) noexcept { return Status::ok; }
+    static constexpr Status next_item_label_position(BattleState&, EntityId, Point&) noexcept { return Status::ok; }
+    static constexpr Status drop_sound(BattleState&) noexcept { return Status::ok; }
+    static constexpr Status item_activation_scene(BattleState&) noexcept { return Status::ok; }
+    static constexpr Status play_activate(BattleState&, std::uint8_t) noexcept { return Status::ok; }
+    static constexpr Status play_attack(BattleState&, std::uint8_t) noexcept { return Status::ok; }
+    static constexpr Status math_draws(BattleState&, std::int64_t) noexcept { return Status::ok; }
+    static constexpr Status collect_critical_labels(bool) noexcept { return Status::ok; }
+    static constexpr Status buff_label_position(BattleState&, Point&) noexcept { return Status::ok; }
+    static constexpr double buff_label_direction(BattleState&) noexcept { return 1.0; }
+    static int sound_count(std::int32_t char_class, int kind) noexcept { return Runtime::sound_count(char_class, kind); }
+};
 } // namespace static_v1::visual

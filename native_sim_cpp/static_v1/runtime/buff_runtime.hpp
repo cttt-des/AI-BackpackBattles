@@ -130,6 +130,7 @@ struct Runtime {
             if (h.in_timer_pass() && b.timer_member_epoch == epoch) b.timer_first_pass = epoch;
         }
         b.timer.active = true;
+        if constexpr (requires { h.des_dirty_entity(EntityId{}); }) h.des_dirty_entity(static_cast<EntityId>(side));
         return success();
     }
     template<class Host> Outcome stop_timer(Host& h, std::uint8_t side, std::int32_t type) {
@@ -139,6 +140,7 @@ struct Runtime {
         if (h.in_timer_pass() && b.timer.active && b.timer_first_pass <= h.state().timer_pass_epoch)
             b.timer_member_epoch = h.state().timer_pass_epoch;
         b.timer.active = false; b.timer.time_left = -1.0;
+        if constexpr (requires { h.des_dirty_entity(EntityId{}); }) h.des_dirty_entity(static_cast<EntityId>(side));
         return success();
     }
     static void erase(Aux& a, std::int32_t index) noexcept {
@@ -152,6 +154,9 @@ struct Runtime {
         const auto change = b.amount < amount ? b.amount : amount;
         if (change <= 0) return success();
         b.amount -= change;
+        if (type == 107 || type == 110) {
+            if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+        }
         h.buff_counter(side, type);
         if (item == no_entity) return success();
         bool is_player = side == 0;
@@ -227,6 +232,9 @@ struct Runtime {
             // Source returns here, even if a reflected recursive gain is pending.
             if (amount == 0) return success();
             b.amount += amount;
+            if (type == 107 || type == 110) {
+                if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+            }
             h.buff_counter(side, type);
             if (duration < 0.0) b.permanent_stacks += amount;
             else {

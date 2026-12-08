@@ -30,6 +30,7 @@ std::span<const EntityId> ordered_items() { return startup_storage.ordered_items
 void prepare_items() { check_startup(startup_storage.prepare_items(*this)); }
 void activate_begin() { check_startup(startup_storage.activate_begin(*this)); }
 void schedule_training(frame::TrainingCallback callback, double delay) {
+    if constexpr (!IsStrictA) { if (des_scheduler) { des_schedule(callback, delay); return; } }
     checked_visual(visuals.call_delayed_host(65534, unsigned(callback), 0, delay));
 }
 void combat_started() { s.phase = battle::Phase::Activate; }
@@ -241,6 +242,7 @@ void set_cooldown_active(EntityId id, bool active) {
         if (active) i.cooldown_blocked_epoch = s.timer_pass_epoch;
     }
     i.cooldown_active = active;
+    des_dirty_entity(id);
 }
 void activate_cooldown(EntityId id) { set_cooldown_active(id, true); }
 bool check_trigger_count(EntityId id, std::int64_t limit) {
@@ -256,6 +258,7 @@ void rule_base_trigger(EntityId id) {
     const volatile F64 trace_speed=get_speed(id);(void)trace_speed;
     auto& i = s.item(id);
     i.iteration_cooldown = adjust_cooldown(id); i.trigger_time += i.iteration_cooldown;
+    des_dirty_entity(id);
     if(generated_backend)rule_cooldown(id);else item_rules::cooldown(*this,id);
     if (i.double_activation_chance > 0 && flip(i.double_activation_chance)) {
         if(generated_backend)rule_cooldown(id);else item_rules::cooldown(*this,id);

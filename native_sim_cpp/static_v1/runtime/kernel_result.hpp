@@ -4,7 +4,8 @@
 #include <cstring>
 namespace static_v1::kernel {
 using BattleResult=abi::BattleResult;
-inline BattleResult extract(const Runtime& h) {
+template<class Host>
+inline BattleResult extract(const Host& h) {
     BattleResult out; std::memset(&out, 0, sizeof(out));
     const auto& b = h.s; const auto& f = h.frames;
     out.player_wins = b.winner == 0; out.timed_out = f.timed_out; out.formal_ev_capped = f.event_capped;

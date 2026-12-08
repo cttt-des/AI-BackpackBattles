@@ -1480,7 +1480,7 @@
     "storage": []
   },
   "expected": {
-    "version": "0.7.0",
+    "version": "0.7.1",
     "game_version": "1.1.10",
     "runs": 2,
     "wins": 1,
@@ -1488,16 +1488,16 @@
     "results": [
       {
         "seed": 42,
-        "player_wins": true,
-        "combat_time": 40.266668766736984,
-        "events": 2628,
+        "player_wins": false,
+        "combat_time": 48.10000250861049,
+        "events": 3220,
         "timed_out": false
       },
       {
         "seed": 43,
-        "player_wins": false,
-        "combat_time": 51.00000265985727,
-        "events": 3236,
+        "player_wins": true,
+        "combat_time": 38.00000198185444,
+        "events": 2543,
         "timed_out": false
       }
     ]

@@ -287,6 +287,7 @@ template<class N> void rule_character_give_stamina_regeneration(EntityId target,
     if(target>1) {stop(Domain::unsupported,222,target);return;}
     auto& character=s.characters[target];
     character.stamina_regen=numeric::add(character.stamina_regen,amount);
+    des_dirty_side(static_cast<std::uint8_t>(target));
     // CoreCombatLog.snapshotCharacterStat delegates to CoreHooks;the latter
     // is empty in frozen shard14:737 (the log wrapper itself is not empty).
     // No labels,sounds,events or RNG draws are introduced by this wrapper.
@@ -678,12 +679,13 @@ template<class N> void rule_give_stamina(EntityId self,N amount,EventId parent=n
     const auto target=rule_character(self);if(target==no_entity)return;
     auto& c=s.characters[target];c.cur_stamina=numeric::add(c.cur_stamina,amount);
     if(!c.allow_stamina_overflow)c.cur_stamina=std::clamp(c.cur_stamina,0.0,c.max_stamina+c.temp_max_stamina);
+    des_dirty_side(static_cast<std::uint8_t>(target));
     const auto ev=create_event(13,events::Origin::item(self),parent,target);
     if(auto* row=event.events.get(ev)) {
         row->params=events::stamina_float;
         row->real=numeric::div(numeric::floor(numeric::mul(amount,I64{10})),F64{10.0});
     }
-    log_event(ev);s.item(self).item_metrics[8]+=numeric::as_float(amount);
+    log_event(ev);if constexpr(IsStrictA)s.item(self).item_metrics[8]+=numeric::as_float(amount);
     if(retain_visual_rng)checked_visual(visuals.item_label(s,self));
 }
 template<class N> void rule_add_bonus_damage(EntityId self,N damage,bool removable=true) {
@@ -744,12 +746,14 @@ I64 rule_use_stamina_cost(EntityId self,F64 cost) {
     const bool sufficient=c.cur_stamina>=cost;
     if(sufficient)c.cur_stamina=std::max(c.cur_stamina-cost,0.0);
     c.cur_stamina=std::clamp(c.cur_stamina,0.0,c.max_stamina+c.temp_max_stamina);
+    des_dirty_side(i.side);
     if(sufficient) {
         event.bus.emit(*this,i.side,97,arguments(no_event,cost));
-        event.bus.emit(*this,self,98,arguments(no_event,cost));i.item_metrics[12]+=cost;
+        event.bus.emit(*this,self,98,arguments(no_event,cost));if constexpr(IsStrictA)i.item_metrics[12]+=cost;
         return I64{0};
     }
-    i.item_metrics[7]+=1;log_event(create_event(15,events::Origin::item(self),no_event,i.side));
+    if constexpr(IsStrictA)i.item_metrics[7]+=1;
+    log_event(create_event(15,events::Origin::item(self),no_event,i.side));
     snapshot_cooldown(self,no_event);
     if(i.owner_type==1)++score.out_of_stamina;
     return I64{1};
@@ -794,7 +798,9 @@ EventId rule_activate(EntityId self,DamageId result=no_damage,bool consume_anima
     EventId activation=no_event;
     if(!s.fight_ended) {
         if(!s.meta(self).is_bag) {
-            activation=create_event(0,events::Origin::item(self));emit(self,unsigned(Signal::Activated),activation);i.item_metrics[4]+=1;
+            activation=create_event(0,events::Origin::item(self));emit(self,unsigned(Signal::Activated),activation);
+            if constexpr(IsStrictA)i.item_metrics[4]+=1;
+            else if(s.options.record_per_item)i.item_metrics[4]+=1;
         }
         if(rule_has_cooldown(self))snapshot_cooldown(self,activation);
     }

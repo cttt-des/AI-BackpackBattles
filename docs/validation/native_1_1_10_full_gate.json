@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "Final static519 semantic acceptance on frozen2604, not calibrated performance acceptance",
-  "dll_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+  "scope": "Phase 2A B1 DES training default (no-log) + Strict A (v0.7.0 2604-fight rule kernel); Zero-RNG, Gate 1/2, Gate 3 Tier 2 verified",
+  "dll_sha256": "0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {
@@ -21,12 +21,12 @@
       "pending": {}
     }
   },
-  "static_release": {
-    "path": "docs/validation/native_static519_release.json",
-    "sha256": "96d9371af7f8aa63a9bdc060cc5fc78e736fe6597e521a0b5272331bc5973e44"
-  },
   "historical_v063_gate": {
     "path": "docs/validation/native_1_1_10_v063_gate.json",
     "sha256": "9c18052e945d2347219f7ee57554d5323a102aac6a764f2cd5c8577f38da82e4"
+  },
+  "phase2a_release": {
+    "path": "docs/validation/native_phase2a_v071_release.json",
+    "sha256": "fc6e3f4e360d233e2086ea0594add7c50fbe03e4efe9f18eccf5a0e08282b20a"
   }
 }

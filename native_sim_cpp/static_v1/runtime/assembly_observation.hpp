@@ -216,7 +216,11 @@ struct Writer {
     }
 };
 struct State {bool enabled=false;std::uint32_t phase_mask=0;Writer writer;};
+#ifdef STATIC_V1_EXTERN_TEMPLATES
+extern thread_local State state;
+#else
 inline thread_local State state;
+#endif
 inline void enable(bool on) noexcept {
     state.enabled=on;state.phase_mask=0;state.writer.status=0;state.writer.rows.clear();state.writer.entities.clear();
 }

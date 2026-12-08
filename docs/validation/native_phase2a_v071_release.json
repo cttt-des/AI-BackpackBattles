@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "schema": "native-static519-phase2a-v071",
+  "version": "0.7.1",
+  "game_version": "1.1.10",
+  "kernel": "static519-des-b1-pgo-lto",
+  "dll_sha256": "0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595",
+  "dll_bytes": 18284468,
+  "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+  "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
+  "training_default_mode": {
+    "mode": 1,
+    "engine": "FrameGrid60Hz DES (RuntimeImpl<false>)",
+    "emit_events": false
+  },
+  "logging_preserved": [
+    "stage0_run_batch(..., mode, emit_events=1)",
+    "gd_sim_set_dbg_events(1)",
+    "gd_sim_run_one/batch (mode=0 Strict A)"
+  ],
+  "baseline_v070_dll_sha256": "9aa945f028700ae972b69efd29dd9ca254ae717da77de5975ba5955a2e106912",
+  "receipts": {
+    "docs/validation/phase2a_v071/zero_rng_receipt.json": {
+      "path": "docs/validation/phase2a_v071/zero_rng_receipt.json",
+      "sha256": "97679474a80f862a2c82ed1c447851046fc1e42414e3c838ac7000cebb374f44",
+      "bytes": 542
+    },
+    "docs/validation/phase2a_v071/gate1_receipt.json": {
+      "path": "docs/validation/phase2a_v071/gate1_receipt.json",
+      "sha256": "f3e3351b49e91774c89d62e51ea88d76965e8083de6c9d73223573b41a37ef99",
+      "bytes": 572
+    },
+    "docs/validation/phase2a_v071/gate2_receipt.json": {
+      "path": "docs/validation/phase2a_v071/gate2_receipt.json",
+      "sha256": "fbce601e2982492f5b42ded66ade0ddeebb4f7bb0faaefb69eef56ec97a62ab4",
+      "bytes": 767
+    },
+    "docs/validation/phase2a_v071/timing_ab.json": {
+      "path": "docs/validation/phase2a_v071/timing_ab.json",
+      "sha256": "20dcf5f389ac3f836ea2edddb1e8c50c53a4d95cd7aaed87a89a01cc372ef52d",
+      "bytes": 5780
+    }
+  }
+}

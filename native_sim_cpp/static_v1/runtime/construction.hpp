@@ -8,10 +8,11 @@
 
 namespace static_v1::kernel {
 using battle::EntityId;
-struct Construction {
+template<class Visuals = visual::Runtime>
+struct ConstructionBase {
     battle::BattleState& s;
     item_rules::RuleState* rules;
-    visual::Runtime& visuals;
+    Visuals& visuals;
     bool valid = true;
     item_rules::Error rule_error{};
     EntityId failed_entity = battle::kNoEntity;
@@ -71,4 +72,5 @@ struct Construction {
             : battle::item_failure(s, battle::Error::UnknownItem, battle::Phase::Placement, source);
     }
 };
+using Construction = ConstructionBase<visual::Runtime>;
 }
