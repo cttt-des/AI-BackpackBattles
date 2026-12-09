@@ -151,6 +151,9 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
     std::span<const replay_input::HostDraw> replay_host_draws;
     std::size_t replay_host_next=0;
     bool replay_host_invalid=false;
+    static constexpr bool des_host_manages_global_dirty = true;
+    constexpr bool visual_rng_enabled() const noexcept { return IsStrictA && retain_visual_rng; }
+    [[no_unique_address]] std::conditional_t<!IsStrictA, des::Scheduler, des::EmptyScheduler> des_scheduler_storage{};
     std::int64_t event_limit = 500000;
     explicit RuntimeImpl(battle::BattleState& state,bool generated=false) : Base{state,nullptr,visual_storage} { reset(generated); }
     void reset(bool generated=false) {
@@ -237,7 +240,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
     }
     battle::Result ready(battle::BattleState& state,EntityId id) {
         if(!generated_backend)return Construction::ready(state,id);
-        if(retain_visual_rng&&visuals.accept_item_flicker(s,id)!=visual::Status::ok)
+        if(visual_rng_enabled()&&visuals.accept_item_flicker(s,id)!=visual::Status::ok)
             return battle::item_failure(s,battle::Error::HookRejected,battle::Phase::Ready,id);
         rule_ready(id);
         return good()?battle::success(battle::Phase::Ready):battle::item_failure(s,battle::Error::HookRejected,battle::Phase::Ready,id);
@@ -369,7 +372,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
     void add_bonus_damage(EntityId id, double amount) {
         if (!finite(amount, id) || amount == 0) return;
         auto& i = s.item(id); i.bonus_min_damage += amount; i.bonus_max_damage += amount; i.removable_damage += amount;
-        if (retain_visual_rng) checked_visual(visuals.item_label(s, id));
+        if (visual_rng_enabled()) checked_visual(visuals.item_label(s, id));
     }
     void give_buff_power(EntityId id, Buff type, double amount) { s.item(id).buff_power[unsigned(type) - 100] += amount; }
     void change_crit_chance_percent(EntityId id, double amount) { s.item(id).crit_chance_percent += amount; }
@@ -407,6 +410,13 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         auto payload=arguments(id,static_cast<F64>(value));payload.integer=value;return payload;
     }
     void emit(EntityId emitter, std::uint16_t signal, EventId id, double amount = 0, int damage_id = -1) {
+        if (event.mode == events::Logging::instant && !event.bus.has_listeners(emitter, signal)) {
+            if (id != no_event && !fight_ended()) {
+                event.events.log(id);
+                on_log(*event.events.get(id));
+            }
+            return;
+        }
         event.emit(*this, emitter, signal, id, arguments(id, amount, damage_id));
         if (event.error != events::Error::none) stop(Domain::event, unsigned(event.error), emitter);
     }
@@ -479,7 +489,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         const auto ev = create_event(19, events::Origin::item(id), parent);
         if (auto* row = event.events.get(ev)) { row->params = events::amount_float; row->real = amount; }
         emit(static_cast<EntityId>(char_side(id)),105,ev);
-        if (retain_visual_rng) checked_visual(visuals.item_label(s, id));
+        if (visual_rng_enabled()) checked_visual(visuals.item_label(s, id));
     }
     EventId gain(EntityId id, Buff type, double amount, EventId parent = no_event) {
         if (!finite(amount, id) || amount <= 0) return no_event;
@@ -532,7 +542,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
             if constexpr (IsStrictA) i.item_metrics[4] += 1;
             else if (s.options.record_per_item) i.item_metrics[4] += 1;
         }
-        if (retain_visual_rng) {
+        if (visual_rng_enabled()) {
             checked_visual(visuals.drop_sound(s));
             if (s.meta(id).animation_scene) checked_visual(visuals.item_activation_scene(s));
             if (damage_id >= 0) checked_visual(visuals.play_activate(s, char_side(id)));
@@ -550,7 +560,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         if (!damage_storage.results.valid(id)) { stop(Domain::damage, 1); return; }
         damage::make_spectral(damage_storage.results.get(id).source);
     }
-    void play_attack_animation(std::uint8_t side) { if (retain_visual_rng) checked_visual(visuals.play_attack(s, side)); }
+    void play_attack_animation(std::uint8_t side) { if (visual_rng_enabled()) checked_visual(visuals.play_attack(s, side)); }
     void damage_animation(std::uint8_t, damage::Animation) {} // RNG draw/state is done by damage module; hook is empty.
     void damage_label(std::uint8_t, int label, std::int64_t, EntityId id) {
         if (visuals.native_frame_rng && label == 2) checked_visual(visuals.collect_critical_labels(id != no_entity));
@@ -585,12 +595,19 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
             case 109: signal = unsigned(catalog::signals::Key::character_blind_changed); break;
             case 110: signal = unsigned(catalog::signals::Key::character_cold_changed); break;
         }
+        if (signal == events::no_signal || (event.mode == events::Logging::instant && !event.bus.has_listeners(side, signal))) {
+            if (id != no_event && !fight_ended()) {
+                event.events.log(id);
+                on_log(*event.events.get(id));
+            }
+            return;
+        }
         auto payload=integer_arguments(id,delta);
         event.emit(*this,side,signal,id,payload);
         if(event.error!=events::Error::none)stop(Domain::event,unsigned(event.error),side);
     }
     void buff_label(const buffs::Label& value) {
-        if (!retain_visual_rng) return;
+        if (!visual_rng_enabled()) return;
         if (value.kind == buffs::LabelKind::Item) checked_visual(visuals.item_label(s, value.item));
         else {
             visual::Point ignored{}; checked_visual(visuals.buff_label_position(s, ignored));
@@ -634,19 +651,31 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         }
     }
     void emit_damage(EntityId emitter, damage::Signal signal, int id) {
+        const auto sig = damage_signal(signal);
+        if (!event.bus.has_listeners(emitter, sig)) return;
         const auto ev = damage_storage.results.get(id).event;
-        event.bus.emit(*this, emitter, damage_signal(signal), arguments(ev, 0, id));
+        event.bus.emit(*this, emitter, sig, arguments(ev, 0, id));
     }
     void emit_damage_event(std::uint8_t side, int id, EventId ev) {
         emit(side, damage_signal(damage::Signal::CharacterAttacked), ev, 0, id);
     }
     void emit_amount(std::uint8_t side, damage::Signal signal, double amount, EventId ev) {
+        const auto sig = damage_signal(signal);
+        if (!event.bus.has_listeners(side, sig)) return;
         const auto payload=signal==damage::Signal::Overhealed?arguments(ev,amount):integer_arguments(ev,static_cast<I64>(amount));
-        event.bus.emit(*this, side, damage_signal(signal), payload);
+        event.bus.emit(*this, side, sig, payload);
     }
     void emit_amount_event(std::uint8_t side, damage::Signal signal, double amount, EventId ev) {
+        const auto sig = damage_signal(signal);
+        if (event.mode == events::Logging::instant && !event.bus.has_listeners(side, sig)) {
+            if (ev != no_event && !fight_ended()) {
+                event.events.log(ev);
+                on_log(*event.events.get(ev));
+            }
+            return;
+        }
         const auto payload=signal==damage::Signal::Overhealed?arguments(ev,amount):integer_arguments(ev,static_cast<I64>(amount));
-        event.emit(*this,side,damage_signal(signal),ev,payload);
+        event.emit(*this,side,sig,ev,payload);
         if(event.error!=events::Error::none)stop(Domain::event,unsigned(event.error),side);
     }
     void behavior_damage(EntityId id, damage::Behavior behavior, int result) {
@@ -671,7 +700,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         };
         if(!c.invulnerable) {
             start(numeric::as_float(duration));c.invulnerable=true;
-            if(retain_visual_rng)(void)uniform(.9,1.1);
+            if(visual_rng_enabled())(void)uniform(.9,1.1);
         } else start(numeric::add(duration,visual::f32(std::max(0.0,c.invul_left))));
         const auto ev=create_event(7,item==no_entity?events::Origin::none():events::Origin::item(item),parent,side);
         if(auto* e=event.events.get(ev)) {
@@ -712,7 +741,7 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         const bool sufficient = c.cur_stamina >= cost;
         if (sufficient) c.cur_stamina = std::max(c.cur_stamina - cost, 0.0);
         c.cur_stamina = std::clamp(c.cur_stamina, 0.0, c.max_stamina + c.temp_max_stamina);
-        des_dirty_side(i.side);
+        des_dirty_side_stamina(i.side);
         if (!sufficient) {
             if constexpr (IsStrictA) i.item_metrics[7] += 1;
             log_event(create_event(15, events::Origin::item(id), no_event, i.side));

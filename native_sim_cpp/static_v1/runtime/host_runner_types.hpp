@@ -60,6 +60,7 @@ int run_des_b1(void*& slot, battle::BattleState& state, HostRunArgs& args);
 void destroy_strict_a(void* slot) noexcept;
 void destroy_des_b1(void* slot) noexcept;
 void destroy_des_snapshot(void* slot) noexcept;
+bool match_des_snapshot(const void* slot, const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept;
 #endif
 
 } // namespace kernel_runner

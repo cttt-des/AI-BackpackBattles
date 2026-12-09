@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "schema": "native-static519-phase2c-v073",
+  "version": "0.7.3",
+  "game_version": "1.1.10",
+  "kernel": "static519-des-b1-phase2c-mt-snap-pgo-lto",
+  "dll_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "dll_bytes": 18667297,
+  "runtime_raw_sha256": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+  "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
+  "baseline_v072_dll_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
+  "features": [
+    "Step 2C-1: Scheduler::refresh control caching, no-op skip, fine-grained global_dirty_mask_, stamina/speed split side dirtying",
+    "Step 2C-2: Flat strongly-typed DesOpeningSnapshot::Image::restore_to (no std::function, no double ItemState zeroing) and repeated-pair validation dedup",
+    "Step 2C-3: Cold-split startup::Runtime ReplayBuffers (~236 KB) & no-stack ReplayConfig, persistent Scheduler & EventPages pooling",
+    "Step 2C-4: DES Clash startup skip, compile-time visual_rng_enabled folding, devirtualized cooldown/trigger hotpaths, no-listener EventArgs skip, buff gain fast path"
+  ],
+  "receipts": {
+    "docs/validation/phase2c_v073/zero_rng_receipt.json": {
+      "path": "docs/validation/phase2c_v073/zero_rng_receipt.json",
+      "sha256": "322aaf6a525a8eb1ada4f83b9d90d9cde9603af0ba1600dcb2c4571870e119f7",
+      "bytes": 539
+    },
+    "docs/validation/phase2c_v073/gate1_receipt.json": {
+      "path": "docs/validation/phase2c_v073/gate1_receipt.json",
+      "sha256": "d775ce0118135c150214d12334493c2cc138f08d162a231a50f6d8344c63ef3c",
+      "bytes": 569
+    },
+    "docs/validation/phase2c_v073/gate2_receipt.json": {
+      "path": "docs/validation/phase2c_v073/gate2_receipt.json",
+      "sha256": "27d6f3878f5ece022ac448c4fcf5251eae2d5463661dbe12fb40239804853d1c",
+      "bytes": 764
+    },
+    "docs/validation/phase2c_v073/determinism_receipt.json": {
+      "path": "docs/validation/phase2c_v073/determinism_receipt.json",
+      "sha256": "f36591346a12248d185ff8eec59b20f87319cfa96d1a5caa30543e826f90cebd",
+      "bytes": 352
+    },
+    "docs/validation/phase2c_v073/corpus2604_diff_receipt.json": {
+      "path": "docs/validation/phase2c_v073/corpus2604_diff_receipt.json",
+      "sha256": "96962f2230a129450e5133d6354aec349a917a2df68cdf58ece3a6d1278d6557",
+      "bytes": 805
+    },
+    "docs/validation/phase2c_v073/timing_ab.json": {
+      "path": "docs/validation/phase2c_v073/timing_ab.json",
+      "sha256": "59271347553e6c189fcb1ab8bf1f824c2f342eac8fe51dbfc013fe323aeec60c",
+      "bytes": 2069
+    },
+    "docs/validation/phase2c_v073/mt_timing_ab.json": {
+      "path": "docs/validation/phase2c_v073/mt_timing_ab.json",
+      "sha256": "93af0d874b171c43542bac5877ae68bc4db9fbeaa53f5d34d61b6737bd0bbb8a",
+      "bytes": 1613
+    }
+  }
+}

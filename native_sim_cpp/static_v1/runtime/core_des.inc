@@ -16,7 +16,7 @@ double des_clock = 0.0, des_context_origin = 0.0, des_active_context_origin = 0.
 double des_activation_clock = 0.0;
 std::uint64_t des_activation_tick = 0, des_cursor_tick = 0;
 std::int64_t des_context_frame_origin = 0, des_active_frame_origin = 0;
-bool des_activated = false, des_context_pending = false;
+bool des_activated = false, des_context_pending = false, des_step_advanced = false;
 std::vector<std::uint32_t> des_item_orders;
 
 void des_dirty_entity(EntityId id) {
@@ -34,11 +34,33 @@ void des_dirty_side(std::uint8_t side) {
         }
     } else { (void)side; }
 }
-void des_dirty_global() noexcept {
+void des_dirty_side_stamina(std::uint8_t side) {
     if constexpr (!IsStrictA) {
-        if (des_scheduler) des_scheduler->mark_global_dirty();
-    }
+        if (!des_scheduler) return;
+        des_scheduler->mark_entity_dirty(static_cast<EntityId>(side));
+        for (auto id : s.sides[side].inventory) {
+            if (s.meta(id).is_weapon) des_scheduler->mark_entity_dirty(id);
+        }
+    } else { (void)side; }
 }
+void des_dirty_side_speed(std::uint8_t side) {
+    if constexpr (!IsStrictA) {
+        if (!des_scheduler) return;
+        for (auto id : s.sides[side].inventory) {
+            if (s.item(id).cooldown_active) des_scheduler->mark_entity_dirty(id);
+            for (auto gem : gems(id)) {
+                if (gem != no_entity && s.item(gem).cooldown_active) des_scheduler->mark_entity_dirty(gem);
+            }
+        }
+    } else { (void)side; }
+}
+void des_dirty_global(std::uint16_t mask = des::GlobalGroup::All) noexcept {
+    if constexpr (!IsStrictA) {
+        if (des_scheduler) des_scheduler->mark_global_dirty(mask);
+    } else { (void)mask; }
+}
+void des_dirty_fatigue() noexcept { des_dirty_global(des::GlobalGroup::Fatigue); }
+void des_dirty_charge() noexcept { des_dirty_global(des::GlobalGroup::ChargeStep); }
 void des_dirty_all() {
     if constexpr (!IsStrictA) {
         if (des_scheduler) des_scheduler->mark_all_dirty();
@@ -95,17 +117,23 @@ static GridStartupExpiry grid_startup_expiry(double delay, std::uint32_t limit =
 }
 
 void des_schedule(frame::TrainingCallback callback, double delay) {
+    if (callback == frame::TrainingCallback::Clash && !visual_rng_enabled()) return;
     if (!finite(delay) || delay < 0.0 || des_startup_count == 8) {
         des_fail(des::Error::SourceCapacity); return;
     }
     double at = des_clock + delay;
     if (s.training_start) {
-        const auto expiry = grid_startup_expiry(delay);
-        if (expiry.status != GridStartupStatus::ok) {
-            des_fail(expiry.status == GridStartupStatus::non_finite ? des::Error::NonFinite : des::Error::ClockOverflow);
-            return;
+        if (callback == frame::TrainingCallback::Activate && delay == frame::combat_delay) {
+            static constexpr std::uint32_t kActivateSteps = 151;
+            at = des_clock + static_cast<double>(kActivateSteps) * des::grid_delta;
+        } else {
+            const auto expiry = grid_startup_expiry(delay);
+            if (expiry.status != GridStartupStatus::ok) {
+                des_fail(expiry.status == GridStartupStatus::non_finite ? des::Error::NonFinite : des::Error::ClockOverflow);
+                return;
+            }
+            at = des_clock + static_cast<double>(expiry.steps) * des::grid_delta;
         }
-        at = des_clock + static_cast<double>(expiry.steps) * des::grid_delta;
     }
     if (!finite(at)) return;
     des_startup[des_startup_count++] = {callback, at, true};
@@ -116,14 +144,14 @@ des::Initial des_begin(des::Mode) {
     des_active_context_origin = s.time; des_activation_clock = 0.0;
     des_context_frame_origin = des_active_frame_origin = s.frame_counter;
     des_activation_tick = des_cursor_tick = 0;
-    des_activated = des_context_pending = false; des_startup_count = 0;
+    des_activated = des_context_pending = des_step_advanced = false; des_startup_count = 0;
     for (auto& call : des_startup) call = {};
     if (retain_visual_rng || visuals.retain_rng) {
         des_fail(des::Error::InvalidOptions); return {};
     }
     if (startup_storage.phase == startup::Phase::Empty) {
-        startup::ReplayConfig empty{}; install(empty);
-    } else if (startup_storage.phase != startup::Phase::Installed || startup_storage.replay.present) {
+        install_empty();
+    } else if (startup_storage.phase != startup::Phase::Installed || startup_storage.replay_present()) {
         des_fail(des::Error::InvalidOptions); return {};
     }
     if (!good()) return {};
@@ -155,25 +183,30 @@ std::uint64_t des_first_tick(std::int64_t epoch) const {
 }
 
 void des_collect_global(des::Scheduler::Collector& collector) {
+    const auto mask = collector.global_mask();
     if (des_context_pending) {
-        des_add(collector, no_entity, des::Kind::ContextDeferred, 0, 0.0, des::Phase::ContextDeferred, 0,
-                des::Boundary::Inclusive, false);
+        if (mask & des::GlobalGroup::Deferred)
+            des_add(collector, no_entity, des::Kind::ContextDeferred, 0, 0.0, des::Phase::ContextDeferred, 0,
+                    des::Boundary::Inclusive, false);
         return;
     }
-    for (std::uint32_t n = 0; n < des_startup_count; ++n) if (des_startup[n].active) {
-        des_add(collector, no_entity, des::Kind::Startup, n, des_startup[n].at - des_clock,
-                des::Phase::Startup, n, des::Boundary::Inclusive, false);
+    if (mask & des::GlobalGroup::Startup) {
+        for (std::uint32_t n = 0; n < des_startup_count; ++n) if (des_startup[n].active) {
+            des_add(collector, no_entity, des::Kind::Startup, n, des_startup[n].at - des_clock,
+                    des::Phase::Startup, n, des::Boundary::Inclusive, false);
+        }
     }
-    if (des_has_deferred())
+    if ((mask & des::GlobalGroup::Callback) && des_has_deferred())
         des_add(collector, no_entity, des::Kind::Callback, 0, 0.0, des::Phase::Deferred, 0,
                 des::Boundary::Inclusive, false);
-    if (frames.pending_deferred)
+    if ((mask & des::GlobalGroup::Deferred) && frames.pending_deferred)
         des_add(collector, no_entity, des::Kind::EndDeferred, 0, 0.0, des::Phase::EndDeferred, 0,
                 des::Boundary::Inclusive, false);
     if (!des_activated) return;
-    des_add(collector, no_entity, des::Kind::Fatigue, 0, frames.fatigue_next, des::Phase::Fatigue, 0);
+    if (mask & des::GlobalGroup::Fatigue)
+        des_add(collector, no_entity, des::Kind::Fatigue, 0, frames.fatigue_next, des::Phase::Fatigue, 0);
     if constexpr (!IsStrictA) {
-        if (!frames.context_fight_ended && !visuals.charge_motions.empty()) {
+        if ((mask & des::GlobalGroup::ChargeStep) && !frames.context_fight_ended && !visuals.charge_motions.empty()) {
             bool has_charge = false;
             double min_left = 0.0;
             for (const auto& m : visuals.charge_motions) {
@@ -282,6 +315,7 @@ void des_collect(des::Scheduler::Collector& collector) {
 void des_advance(des::Mode, double from, double to) {
     const double dt = to - from;
     if (from != des_clock || !finite(dt) || dt < 0.0) { des_fail(des::Error::ClockDidNotAdvance); return; }
+    des_step_advanced = (dt > 0.0);
     if (des_activated) {
         for (std::uint8_t side = 0; side < 2; ++side) {
             auto& character = s.characters[side];
@@ -305,7 +339,7 @@ void des_advance(des::Mode, double from, double to) {
                 for (auto gem : gems(id)) if (gem != no_entity) advance_item(gem);
             }
             character.stunned_duration = std::max(0.0, character.stunned_duration - dt);
-            if (stunned && character.stunned_duration <= 0.0) des_dirty_side(side);
+            if (stunned && character.stunned_duration <= 0.0) des_dirty_side_speed(side);
             const double limit = character.max_stamina + character.temp_max_stamina;
             if (!finite(limit, side) || limit < 0.0) { des_fail(des::Error::NonFinite); return; }
             character.cur_stamina = std::clamp(character.cur_stamina + character.stamina_regen * dt, 0.0, limit);
@@ -416,7 +450,7 @@ void des_dispatch(const des::Event& due) {
             buff.timer.active = false; buff.timer.time_left = -1.0;
             const auto result = stacks.on_timeout(*this, static_cast<std::uint8_t>(source.owner), 100 + source.slot);
             if (!result) stop(Domain::buff, unsigned(result.status), source.owner);
-            if (source.slot == 7 || source.slot == 10) des_dirty_side(static_cast<std::uint8_t>(source.owner));
+            if (source.slot == 7 || source.slot == 10) des_dirty_side_speed(static_cast<std::uint8_t>(source.owner));
             break;
         }
         case des::Kind::ItemTimer: {
@@ -448,7 +482,7 @@ void des_dispatch(const des::Event& due) {
                 auto& character = s.characters[source.owner];
                 if (source.slot == 0) {
                     character.stunned_duration = 0.0;
-                    des_dirty_side(static_cast<std::uint8_t>(source.owner));
+                    des_dirty_side_speed(static_cast<std::uint8_t>(source.owner));
                 } else if (source.slot == 1) {
                     character.cur_stamina = character.max_stamina + character.temp_max_stamina;
                 } else {
@@ -498,7 +532,25 @@ void des_dispatch(const des::Event& due) {
             break;
         default: des_fail(des::Error::InvalidSource); break;
     }
-    des_dirty_global();
+    // Nested rules can enqueue global work without an explicit dirty mark
+    // (e.g. stamina recalculation). Keep All for every rule-bearing source.
+    // Startup activation already marks all; other startup calls are inert.
+    // Even callback-free ResourceBoundary keeps All: passive countdown/elapsed
+    // arithmetic followed by des_clock + left must retain the full collector's
+    // FP reconstruction points for fatigue and charge (and pending globals).
+    const bool did_advance = des_step_advanced;
+    des_step_advanced = false;
+    if (source.kind != des::Kind::Startup) {
+        std::uint16_t mask = (source.kind == des::Kind::ResourceBoundary)
+            ? 0
+            : static_cast<std::uint16_t>(des::GlobalGroup::Callback | des::GlobalGroup::Deferred);
+        if (did_advance || source.kind == des::Kind::Fatigue) mask |= des::GlobalGroup::Fatigue;
+        if (source.kind == des::Kind::ChargeStep ||
+            (!IsStrictA && !visuals.charge_motions.empty())) {
+            mask |= des::GlobalGroup::ChargeStep;
+        }
+        if (mask) des_dirty_global(mask);
+    }
     frames.in_timer_pass = frames.in_item_pass = false;
 }
 
@@ -513,25 +565,28 @@ des::Outcome run_des(bool full_refresh_mode = false) {
     options.max_ticks = s.options.max_ticks > 0 ? static_cast<std::uint64_t>(s.options.max_ticks) : 20000;
     options.event_gate = s.options.formal_ev_gate > 0 ? static_cast<std::uint64_t>(s.options.formal_ev_gate) : 25000;
     options.max_time = s.options.max_time > 0 ? s.options.max_time : 180.0;
-    des::Scheduler scheduler;
-    struct SchedulerGuard {
-        des::Scheduler*& slot;
-        ~SchedulerGuard() noexcept { slot = nullptr; }
-    } guard{des_scheduler};
-    des_scheduler = &scheduler;
-    const auto outcome = scheduler.run(*this, des::Mode::FrameGrid60Hz, options, full_refresh_mode);
-    des_scheduler = nullptr;
-    s.tick_count = frames.driver_ticks = static_cast<std::int64_t>(outcome.virtual_ticks);
-    frames.event_capped = outcome.stop == des::Stop::EventGate;
-    frames.max_ticks_hit = outcome.stop == des::Stop::MaxTicks;
-    frames.timed_out = outcome.timed_out;
-    frames.stop = outcome.stop == des::Stop::Natural ? frame::Stop::Natural :
-        outcome.stop == des::Stop::TimedOut ? frame::Stop::TimedOut :
-        outcome.stop == des::Stop::EventGate ? frame::Stop::EventGate :
-        outcome.stop == des::Stop::MaxTicks ? frame::Stop::MaxTicks : frame::Stop::Running;
-    frames.phase = frame::Phase::Returned;
-    if (outcome.natural && (s.winner < 0 || s.winner > 1)) {
-        des_fail(des::Error::InvalidTerminal);
+    if constexpr (!IsStrictA) {
+        struct SchedulerGuard {
+            des::Scheduler*& slot;
+            ~SchedulerGuard() noexcept { slot = nullptr; }
+        } guard{des_scheduler};
+        des_scheduler = &des_scheduler_storage;
+        const auto outcome = des_scheduler_storage.run(*this, des::Mode::FrameGrid60Hz, options, full_refresh_mode);
+        des_scheduler = nullptr;
+        s.tick_count = frames.driver_ticks = static_cast<std::int64_t>(outcome.virtual_ticks);
+        frames.event_capped = outcome.stop == des::Stop::EventGate;
+        frames.max_ticks_hit = outcome.stop == des::Stop::MaxTicks;
+        frames.timed_out = outcome.timed_out;
+        frames.stop = outcome.stop == des::Stop::Natural ? frame::Stop::Natural :
+            outcome.stop == des::Stop::TimedOut ? frame::Stop::TimedOut :
+            outcome.stop == des::Stop::EventGate ? frame::Stop::EventGate :
+            outcome.stop == des::Stop::MaxTicks ? frame::Stop::MaxTicks : frame::Stop::Running;
+        frames.phase = frame::Phase::Returned;
+        if (outcome.natural && (s.winner < 0 || s.winner > 1)) {
+            des_fail(des::Error::InvalidTerminal);
+        }
+        return outcome;
+    } else {
+        return {};
     }
-    return outcome;
 }

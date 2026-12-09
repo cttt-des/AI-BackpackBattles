@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "candidate_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "candidate_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "baseline_v072_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+  "baseline_v072_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
+  "total_cases": 2604,
+  "strict_replay_400B_mismatch": 0,
+  "strict_batch_400B_mismatch": 0,
+  "strict_log_digest_mismatch": 0,
+  "b1_batch_400B_mismatch": 0,
+  "b1_log_digest_mismatch": 0,
+  "b1_mt8_vs_mt1_400B_mismatch": 0,
+  "log_validate_fail": 0,
+  "failures": [],
+  "passed": true
+}

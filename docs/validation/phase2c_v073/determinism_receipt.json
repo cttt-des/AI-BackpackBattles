@@ -1,0 +1,12 @@
+{
+  "dll": "output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "dll_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "mt_mismatches": 0,
+  "repeated_pair_snapshot_mismatches": 0,
+  "fail_contract": {
+    "err": -112,
+    "failed_index": 3,
+    "outputs_zeroed": true
+  },
+  "passed": true
+}

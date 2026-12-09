@@ -35,6 +35,8 @@ struct Host {
     std::vector<std::pair<double,double>> advances;
     std::vector<unsigned> entity_collections;
     unsigned global_collections=0, full_collections=0, timeouts=0;
+    std::vector<std::uint16_t> global_masks;
+    std::vector<unsigned> global_visits;
     std::function<void(Host&,const Event&)> action;
     std::function<void(Host&)> timeout_action;
     State& state() { return storage; }
@@ -55,10 +57,18 @@ struct Host {
     }
     void des_collect_global(Scheduler::Collector& c) {
         ++global_collections;
-        for(const auto& n:nodes) if(n.active && n.d.source.owner==no_entity) c.add(n.d);
+        global_masks.push_back(c.global_mask());
+        if(global_visits.size()<nodes.size()) global_visits.resize(nodes.size());
+        for(std::size_t i=0;i<nodes.size();++i) {
+            const auto& n=nodes[i];
+            if(n.d.source.owner==no_entity && (global_group(n.d.source.kind)&c.global_mask())) {
+                ++global_visits[i]; if(n.active) c.add(n.d);
+            }
+        }
     }
     void des_collect(Scheduler::Collector& c) {
         ++full_collections;
+        check(c.global_mask()==GlobalGroup::All,"full reference always collects all groups");
         for(std::uint32_t e=0;e<storage.item_count+2;++e) c.cover(static_cast<EntityId>(e));
         // Deliberately reverse collection order: neither heap insertion order
         // nor dense registration order may affect event ordering.
@@ -426,6 +436,147 @@ void once_and_controls() {
     check(run(kinds,skinds).dispatches==static_cast<unsigned>(Kind::Timeout),"every static-v1 source kind accepted");
 }
 
+void cached_controls_and_noop_refresh() {
+    // Timeout is popped with no host invalidation. A later entity refresh must
+    // neither resurrect it nor lose the cached budget in the full reference.
+    Host a,b; Scheduler sa,sb; a.origin=0;
+    a.nodes={{deadline(2,0,4*grid_delta)}}; b=a;
+    auto o=budget(7); o.max_time=2*grid_delta;
+    auto x=run(a,sa,o),y=run(b,sb,o,true); equivalent(a,b,x,y);
+    check(a.timeouts==1 && x.stop==Stop::MaxTicks && x.timed_out,"popped timeout stays absent after later refresh");
+    check(x.refreshes==2 && y.refreshes==3,"no-op timeout skips collection only in incremental mode");
+    check(a.trace[0].tick==5 && x.virtual_ticks==7,"cached controls retain original timeout and budget horizons");
+
+    // Exercise present -> absent -> present and a changed origin, with many
+    // otherwise redundant controls calls between transitions.
+    Host c,d; Scheduler sc,sd; c.origin=0;
+    for(unsigned i=0;i<4;++i) c.nodes.push_back({deadline(2,i,double(i)*grid_delta)});
+    c.action=[](Host& h,const Event& e) {
+        if(e.deadline.source.slot==0) h.origin.reset();
+        if(e.deadline.source.slot==1) h.origin=e.time;
+        if(e.deadline.source.slot==2) h.origin=0;
+    };
+    d=c; o.max_time=5*grid_delta;
+    x=run(c,sc,o); y=run(d,sd,o,true); equivalent(c,d,x,y);
+    check(c.timeouts==1 && x.virtual_ticks==7,"origin removal/replacement keeps one timeout and budget");
+    check(c.advances[c.advances.size()-2].second==6*grid_delta,"changed origin restores strict timeout tick");
+
+    // All controls cache fields reset at each run(), including after a timeout
+    // and full collection. Reuse different initial/consumed tick horizons.
+    for(bool full:{false,true}) {
+        Scheduler reused;
+        for(unsigned i=0;i<3;++i) {
+            Host h; h.initial={double(i),i}; h.origin=h.initial.time;
+            auto limits=budget(6+i); limits.max_time=grid_delta;
+            const auto out=run(h,reused,limits,full);
+            check(out.stop==Stop::MaxTicks && out.virtual_ticks==6+i && h.timeouts==1,
+                  "battle reset reinstalls budget and timeout caches");
+            same(out.time,double(i)+6*grid_delta,"reused budget has current initial origin");
+        }
+    }
+}
+
+Deadline global_deadline(Kind kind,unsigned slot,double at=0.0,Phase phase=Phase::Motion) {
+    auto d=deadline(no_entity,slot,at,phase); d.source.kind=kind; return d;
+}
+void global_subgroups() {
+    // Each mask owns its complete stale set; unselected pending sources and
+    // dormant history must survive other groups' collection generations.
+    Host a,b; Scheduler sa,sb;
+    a.nodes={{deadline(2,0)},
+             {global_deadline(Kind::ChargeStep,1,4*grid_delta)},
+             {global_deadline(Kind::ChargeStep,2,4*grid_delta)},
+             {global_deadline(Kind::BuffTimer,3,4*grid_delta)},
+             {global_deadline(Kind::Fatigue,4,2*grid_delta)},
+             {global_deadline(Kind::Callback,5,5*grid_delta)},
+             {deadline(2,6,grid_delta)}};
+    a.action=[](Host& h,const Event& e) {
+        if(e.deadline.source.slot==0) {
+            h.nodes[1].active=h.nodes[2].active=h.nodes[3].active=false;
+            h.scheduler->mark_global_dirty(GlobalGroup::ChargeStep);
+            h.scheduler->mark_global_dirty(GlobalGroup::BuffTimer);
+            h.scheduler->mark_global_dirty(0); // Empty mask must not widen.
+        } else if(e.deadline.source.slot==6) {
+            h.nodes[1].active=true; // Reuse dormant dense ID/once history.
+            h.nodes[1].d.at=e.time;
+            h.nodes[1].d.boundary=Boundary::Inclusive;
+            h.scheduler->mark_global_dirty(GlobalGroup::ChargeStep);
+        }
+    };
+    b=a; auto x=run(a,sa),y=run(b,sb,budget(),true); equivalent(a,b,x,y);
+    check(a.global_masks.size()>=3 && a.global_masks[0]==GlobalGroup::All &&
+          a.global_masks[1]==(GlobalGroup::ChargeStep|GlobalGroup::BuffTimer) &&
+          a.global_masks[2]==GlobalGroup::ChargeStep,"dirty masks union and clear between refreshes");
+    std::vector<unsigned> slots;
+    for(const auto& e:a.trace) slots.push_back(e.deadline.source.slot);
+    check(slots==std::vector<unsigned>({0,6,1,4,5}),"subgroups cancel stale IDs and preserve unrelated pending events");
+    check(a.global_visits[1]==a.global_visits[3]+1 && a.global_visits[3]==a.global_visits[4]+1,
+          "only selected global groups are recollected before arbitrary-rule events");
+
+    // Startup's inert calls are isolated; activation must explicitly widen.
+    for(bool activate:{false,true}) {
+        Host h,k; Scheduler sh,sk;
+        h.nodes={{global_deadline(Kind::Startup,0,0,Phase::Startup)},
+                 {global_deadline(Kind::Fatigue,1,2*grid_delta)},
+                 {global_deadline(Kind::Callback,2,0,Phase::Deferred),false}};
+        h.action=[activate](Host& host,const Event& e) {
+            if(activate && e.deadline.source.kind==Kind::Startup) {
+                host.nodes[2].active=true; host.scheduler->mark_all_dirty();
+            }
+        };
+        k=h; const auto p=run(h,sh),q=run(k,sk,budget(),true); equivalent(h,k,p,q);
+        check(h.global_masks[1]==(activate?GlobalGroup::All:GlobalGroup::Startup),
+              "startup isolation and activation-wide invalidation");
+    }
+
+    Host boundary,reference_boundary; Scheduler s_boundary,s_reference_boundary;
+    boundary.nodes={{global_deadline(Kind::ResourceBoundary,0,0,Phase::OpponentCharacter)},
+                    {global_deadline(Kind::ResourceBoundary,1,2*grid_delta,Phase::PlayerCharacter)},
+                    {global_deadline(Kind::Fatigue,2,4*grid_delta,Phase::Fatigue)},
+                    {global_deadline(Kind::Callback,3,5*grid_delta,Phase::Deferred)}};
+    boundary.action=[](Host& h,const Event& e) {
+        if(e.deadline.source.slot==0) h.nodes[1].active=false;
+    };
+    reference_boundary=boundary;
+    const auto bx=run(boundary,s_boundary),by=run(reference_boundary,s_reference_boundary,budget(),true);
+    equivalent(boundary,reference_boundary,bx,by);
+    check(boundary.global_masks[1]==GlobalGroup::ResourceBoundary && boundary.trace.size()==3,
+          "resource boundary collects its group, cancels stale sibling, preserves fatigue/callback");
+
+    // Every arbitrary-rule global event can create another group even without
+    // an explicit host mark. Deferred group membership is shared by both kinds.
+    for(auto kind:{Kind::RuleTimer,Kind::ChargeStep,Kind::Fatigue,Kind::Callback,
+                   Kind::EndDeferred,Kind::ContextDeferred,Kind::BuffTimer,Kind::CharacterRage}) {
+        Host h,k; Scheduler sh,sk;
+        h.nodes={{global_deadline(kind,0)},
+                 {global_deadline(Kind::ChargeStep,1,0,Phase::ContextDeferred),false},
+                 {global_deadline(Kind::Callback,2,0,Phase::Deferred),false},
+                 {global_deadline(Kind::EndDeferred,3,4*grid_delta,Phase::EndDeferred)}};
+        h.action=[](Host& host,const Event& e) {
+            if(e.deadline.source.slot==0) {
+                host.nodes[1].active=host.nodes[2].active=true;
+                host.nodes[3].active=false;
+            }
+        };
+        k=h; const auto p=run(h,sh),q=run(k,sk,budget(),true); equivalent(h,k,p,q);
+        check(h.global_masks[1]==GlobalGroup::All && h.trace.size()==3,
+              "arbitrary nested global rules collect all and delete cross-group stale events");
+    }
+
+    // One-argument legacy global collectors may ignore the mask. Collector
+    // filtering still prevents unrelated upserts and stale cleanup.
+    struct Legacy : Host {
+        void des_collect_global(Scheduler::Collector& c) {
+            for(const auto& n:nodes) if(n.active && n.d.source.owner==no_entity) c.add(n.d);
+        }
+    } legacy;
+    legacy.nodes={{global_deadline(Kind::Startup,0,0,Phase::Startup)},
+                  {global_deadline(Kind::Fatigue,1,3*grid_delta)}};
+    Host reference=legacy; Scheduler sl,sr; legacy.scheduler=&sl;
+    const auto p=sl.run(legacy,budget()),q=run(reference,sr,budget(),true); equivalent(legacy,reference,p,q);
+    check(legacy.trace.size()==2,"legacy collector preserves unrelated global sources");
+}
+
 void rejected_contracts() {
     auto rejected=[](Host h,Error expected,Options o=budget()) {
         Scheduler s; const auto result=run(h,s,o);
@@ -478,7 +629,7 @@ void rejected_contracts() {
 int main() {
     try {
         quantization(); ordering_and_batching(); heap_cases(); differential_machine();
-        once_and_controls(); rejected_contracts();
+        once_and_controls(); cached_controls_and_noop_refresh(); global_subgroups(); rejected_contracts();
         std::printf("{\"passed\":true,\"checks\":%u,\"scope\":\"static_v1 FrameGrid60Hz dense incremental DES\","
                     "\"actual_dll_differential\":false,\"complete_battle\":false,\"wave_accepted\":false}\n",checks);
         return 0;

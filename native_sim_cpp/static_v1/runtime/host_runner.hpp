@@ -81,13 +81,16 @@ int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args, bo
         observation::capture(h, observation::post_assembly, -1);
         assembly::candidate::capture(h, 1);
     }
-    startup::ReplayConfig config;
     if (args.request) {
+        startup::ReplayConfig config;
         const auto converted = replay_input::convert(*args.request, *args.options, config, args.host_draws);
         if (!converted) return fail(-700 - int(converted.error));
         if (!replay_domain(config)) return fail(args.unsupported_numeric_domain);
-    } else args.host_draws->rows.clear();
-    h.install(config);
+        h.install(config);
+    } else {
+        args.host_draws->rows.clear();
+        h.install_empty();
+    }
     h.install_host_draws(args.host_draws->view(), args.request && args.request->entry == replay_input::Entry::HostPhases);
     if (!h.good()) return fail(-300 - 1000 * int(h.failure.domain) - int(h.failure.code));
     if constexpr (std::is_same_v<Host, kernel::Runtime>) {
@@ -159,12 +162,40 @@ int run_host_impl(void*& slot, battle::BattleState& state, HostRunArgs& args) {
             !args.request && !args.emit_events && !args.debug_events_requested) {
             auto* h = static_cast<Host*>(slot);
             auto* snap = static_cast<DesOpeningSnapshot*>(*args.snapshot_slot);
-            if (h->generated_backend == args.generated_backend &&
-                snap->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
+            if (snap->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
                 if (args.has_state) *args.has_state = true;
                 return execute_host_impl(state, *h, args, true);
             }
         }
+    }
+    if (!args.scene->validated) {
+        input::SceneView validated_scene;
+        const auto input = input::validate_c_api(
+            args.scene->sides[0].source, args.scene->sides[1].source, args.options,
+            {kernel::admitted_kinds, catalog::kDefaultSockets}, input::Limits{}, validated_scene);
+        if (!input) {
+            *args.last_error = -100 - int(input.error);
+            if (args.output) std::memset(args.output, 0, sizeof(*args.output));
+            return *args.last_error;
+        }
+        bool generated_backend = false;
+        if (!kernel::select_rule_backend(validated_scene, generated_backend)) {
+            *args.last_error = -150;
+            if (args.output) std::memset(args.output, 0, sizeof(*args.output));
+            return *args.last_error;
+        }
+        args.generated_backend = generated_backend;
+        const auto begun = battle::begin(validated_scene, state, args.training);
+        if (!begun) {
+            *args.last_error = -200 - int(begun.error);
+            if (args.output) std::memset(args.output, 0, sizeof(*args.output));
+            return *args.last_error;
+        }
+        if (args.has_state) *args.has_state = true;
+        if (!slot) slot = new Host(state, args.generated_backend);
+        else static_cast<Host*>(slot)->reset(args.generated_backend);
+        const_cast<input::SceneView&>(*args.scene) = validated_scene;
+        return execute_host_impl(state, *static_cast<Host*>(slot), args, false);
     }
     const auto begun = battle::begin(*args.scene, state, args.training);
     if (!begun) {
@@ -185,6 +216,11 @@ void destroy_host_impl(void* slot) noexcept {
 
 inline void destroy_des_snapshot_impl(void* slot) noexcept {
     delete static_cast<DesOpeningSnapshot*>(slot);
+}
+
+inline bool match_des_snapshot_impl(const void* slot, const abi::PackedSide* player,
+                                    const abi::PackedSide* opponent) noexcept {
+    return slot && static_cast<const DesOpeningSnapshot*>(slot)->matches(player, opponent);
 }
 
 } // namespace static_v1::kernel_runner

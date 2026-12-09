@@ -4,8 +4,9 @@
 #include "event_bus.hpp"
 #include "../catalog/signals.hpp"
 #include <cstdint>
-#include <deque>
+#include <memory>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 namespace static_v1::events {
@@ -39,10 +40,49 @@ enum class Error : std::uint8_t {
     none,event_capacity,log_capacity,invalid_event,connection_capacity,
     list_capacity,signal_capacity,queue_capacity,map_capacity,
 };
+struct EventPages {
+    static constexpr std::size_t page_size = 256;
+    std::vector<std::unique_ptr<Event[]>> pages_;
+    std::size_t count_ = 0;
+    EventPages() = default;
+    EventPages(const EventPages&) = delete;
+    EventPages& operator=(const EventPages&) = delete;
+    EventPages(EventPages&& other) noexcept : pages_(std::move(other.pages_)), count_(std::exchange(other.count_, 0)) {}
+    EventPages& operator=(EventPages&& other) noexcept {
+        if (this != &other) { pages_ = std::move(other.pages_); count_ = std::exchange(other.count_, 0); }
+        return *this;
+    }
+    void clear() noexcept { count_ = 0; }
+    std::size_t size() const noexcept { return count_; }
+    bool empty() const noexcept { return count_ == 0; }
+    Event& operator[](std::size_t index) noexcept { return pages_[index / page_size][index % page_size]; }
+    const Event& operator[](std::size_t index) const noexcept { return pages_[index / page_size][index % page_size]; }
+    void push_back(const Event& ev) {
+        if (count_ / page_size == pages_.size()) pages_.push_back(std::unique_ptr<Event[]>(new Event[page_size]));
+        (*this)[count_++] = ev;
+    }
+    template<class Elem, class Store>
+    struct Iter {
+        Store* store = nullptr;
+        std::size_t idx = 0;
+        Elem& operator*() const noexcept { return (*store)[idx]; }
+        Elem* operator->() const noexcept { return &(*store)[idx]; }
+        Iter& operator++() noexcept { ++idx; return *this; }
+        bool operator==(const Iter& o) const noexcept { return idx == o.idx; }
+        bool operator!=(const Iter& o) const noexcept { return idx != o.idx; }
+    };
+    using iterator = Iter<Event, EventPages>;
+    using const_iterator = Iter<const Event, const EventPages>;
+    iterator begin() noexcept { return {this, 0}; }
+    iterator end() noexcept { return {this, count_}; }
+    const_iterator begin() const noexcept { return {this, 0}; }
+    const_iterator end() const noexcept { return {this, count_}; }
+};
+
 struct EventStore {
-    // deque keeps an outer callback's record address stable during synchronous
-    // creation of nested events. Reset touches exactly the previous live count.
-    std::deque<Event> values;
+    // Fixed 256-entry pages keep synchronous record addresses stable while
+    // retaining peak allocations across resets.
+    EventPages values;
     std::vector<EventId> logged;
     std::uint32_t count=0,logged_count=0;
     Error error=Error::none;
@@ -84,6 +124,9 @@ struct Bus {
     }
     void disconnect_all() { impl.disconnect_all(); }
     int signal_id(std::uint16_t key) const { return impl.signal_id(key); }
+    bool has_listeners(EntityId source,std::uint16_t signal) const noexcept {
+        return source!=null_source&&impl.has_listeners(emitter(source),signal);
+    }
     template<class Host> void emit(Host& host,EntityId source,std::uint16_t signal,const Arguments& args) {
         if(source==null_source)return;
         impl.emit(host,emitter(source),signal,args);
@@ -111,10 +154,12 @@ struct Runtime {
     }
     template<class Host> void flush(Host& host) {
         mode=Logging::instant;
+        if(pending.empty())return;
         // A separate captured array is required: callbacks may enqueue/flush a
         // new delayed batch without invalidating this emission's live records.
         std::vector<Pending> captured;captured.swap(pending);
         for(const auto& p:captured)emit_and_log(host,p.emitter,p.signal,p.event,p.arguments);
+        if(pending.empty()){captured.clear();pending.swap(captured);}
     }
 };
 static_assert(std::is_trivially_copyable_v<Event>&&std::is_standard_layout_v<Event>);

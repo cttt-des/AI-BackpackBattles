@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "candidate_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "candidate_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "baseline_v072_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+  "baseline_v072_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
+  "st1_distinct200": {
+    "label": "v072_vs_phase2c_st1_distinct200",
+    "pairs": 12,
+    "cpu_core": 2,
+    "repeated": false,
+    "cpu_speedup_median": 1.2857402031930334,
+    "cpu_speedup_ci95": [
+      1.2223295116568311,
+      1.367456940999199
+    ],
+    "wall_speedup_median": 1.3153544524856156,
+    "wall_speedup_ci95": [
+      1.2035855075426924,
+      1.4457395736631906
+    ],
+    "cycles_speedup_median": 1.2920134178825537,
+    "cycles_speedup_ci95": [
+      1.2187840814924151,
+      1.3659677599182294
+    ],
+    "v072_wall_fights_per_s_median": 658.1998589181308,
+    "phase2c_wall_fights_per_s_median": 891.152096230793,
+    "phase2c_wall_fights_per_s_minmax": [
+      507.11713543541316,
+      963.723867574849
+    ]
+  },
+  "st1_repeated10x20": {
+    "label": "v072_vs_phase2c_st1_repeated10x20",
+    "pairs": 12,
+    "cpu_core": 2,
+    "repeated": true,
+    "cpu_speedup_median": 1.4226190476190477,
+    "cpu_speedup_ci95": [
+      1.341160695752648,
+      1.476635397043445
+    ],
+    "wall_speedup_median": 1.3891842808525139,
+    "wall_speedup_ci95": [
+      1.3564896918797429,
+      1.4246145389947518
+    ],
+    "cycles_speedup_median": 1.3851475696638125,
+    "cycles_speedup_ci95": [
+      1.365395177863931,
+      1.4143923670152292
+    ],
+    "v072_wall_fights_per_s_median": 2759.5162804666456,
+    "phase2c_wall_fights_per_s_median": 3806.8528831041913,
+    "phase2c_wall_fights_per_s_minmax": [
+      3642.368577700677,
+      3960.356828043364
+    ]
+  },
+  "passed": true
+}

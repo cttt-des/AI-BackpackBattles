@@ -130,7 +130,8 @@ void parity_sequence(Workspace& reused,Lineup& lineup,bool training) {
     auto initial=options();reused.assemble(lineup,initial,training);
     DesOpeningSnapshot snap;check(snap.capture(*reused.state,*reused.host),"capture post-assembly");
     check(snap.matches(*reused.state,*reused.host,&lineup.player.packed,&lineup.opponent.packed),"same instance and keys match");
-    check(!snap.matches(&lineup.opponent.packed,&lineup.player.packed),"swapped side keys rejected");
+    if(std::memcmp(&lineup.player.packed,&lineup.opponent.packed,sizeof(abi::PackedSide))!=0)
+        check(!snap.matches(&lineup.opponent.packed,&lineup.player.packed),"swapped side keys rejected");
     bool seed_dependent=false;
     for(std::size_t i=0;i<reused.state->item_count;++i)
         seed_dependent=seed_dependent || reused.state->meta(reused.state->items[i].id).script==
@@ -160,7 +161,8 @@ void parity_sequence(Workspace& reused,Lineup& lineup,bool training) {
     Workspace other;other.assemble(lineup,initial,training);
     check(!snap.restore(*other.state,*other.host,initial),"cross-instance restore rejected");
     check(!snap.restore(*reused.state,*other.host,initial),"cross-runtime restore rejected");
-    check(!snap.restore(*reused.state,*reused.host,initial,&lineup.opponent.packed,&lineup.player.packed),"wrong explicit keys rejected");
+    if(std::memcmp(&lineup.player.packed,&lineup.opponent.packed,sizeof(abi::PackedSide))!=0)
+        check(!snap.restore(*reused.state,*reused.host,initial,&lineup.opponent.packed,&lineup.player.packed),"wrong explicit keys rejected");
     check(snap.restore(*reused.state,*reused.host,initial),"negative attempts retain valid snapshot");
     check(snap.restore(*reused.state,*reused.host,reused.state->options),"options may alias the destination options");
     reused.host->event.events.create(0,1,events::Origin::none());
@@ -290,6 +292,61 @@ void artificial_storage_and_transients() {
     check(s.characters[0].cur_health==170,"character values restored");
     check(snap.restore(s,h,o),"repeat synthetic restore is idempotent");
 }
+
+void recapture_storage_and_value_keys() {
+    Lineup empty({},{});Workspace w;const auto o=options();w.assemble(empty,o);
+    auto& s=*w.state;auto& h=*w.host;
+    // Pool sizes are captured independently of the generated dispatch metadata.
+    auto& pool=h.scalar_storage.pool_0;
+    check(h.scalar_storage.active_layouts.empty()&&h.scalar_storage.counts[0]==0,
+        "empty lineup has no scalar dispatch metadata");
+    check(pool.reset(1),"independently populated scalar pool");
+    std::memset(static_cast<void*>(pool.data()),0xa5,sizeof(pool[0]));
+    std::vector<unsigned char> scalar_bytes(sizeof(pool[0]));
+    std::memcpy(scalar_bytes.data(),pool.data(),scalar_bytes.size());
+    auto array=need(h.generated_item_arrays.make_empty());
+    check(arrays::append(array,EntityId{2})==arrays::Status::ok,"recapture array populated");
+    DesOpeningSnapshot snap;check(snap.capture(s,h),"capture independent scalar pool");
+    check(pool.reset(2),"pollute scalar pool size");
+    std::memset(static_cast<void*>(pool.data()),0x5a,2*sizeof(pool[0]));arrays::clear(array);
+    check(snap.restore(s,h,o),"restore independent scalar pool");
+    check(pool.size()==1&&std::memcmp(pool.data(),scalar_bytes.data(),scalar_bytes.size())==0,
+        "scalar object bytes including padding restored");
+    check(h.scalar_storage.active_layouts.empty()&&h.scalar_storage.counts[0]==0,
+        "scalar dispatch metadata restored independently");
+    check(array.node->length==1&&array.node->slots[0]==2,"populated image array restored");
+
+    abi::PackedSide player{},opponent{};
+    std::memcpy(&player,&empty.player.packed,sizeof(player));
+    std::memcpy(&opponent,&empty.opponent.packed,sizeof(opponent));
+    check(snap.matches(s,h,&player,&opponent),"equal PackedSide value keys at different addresses match");
+    player.health+=1;
+    check(!snap.matches(&player,&opponent),"different PackedSide value key rejected");
+    player.health-=1;
+    check(snap.restore(s,h,o,&player,&opponent),"restore with equal PackedSide value keys");
+    check(s.sides[0].input.source==&player&&s.sides[1].input.source==&opponent,
+        "restore rebinds borrowed source pointers to explicit value keys");
+
+    // Replace the same image with an empty assembly, retaining allocated nodes.
+    pool.clear(); // This deliberately unregistered pool is outside reset's layout list.
+    w.assemble(empty,o);check(snap.capture(s,h),"replace populated image with empty image");
+    check(pool.reset(1),"post-empty-capture scalar tail");
+    auto tail=need(h.generated_item_arrays.make_empty());
+    check(arrays::append(tail,EntityId{9})==arrays::Status::ok,"post-empty-capture array tail");
+    const auto empty_dicts=h.generated_item_dicts.active_dicts();
+    auto dict=need(h.generated_item_dicts.make_empty());
+    check(dicts::set(dict,EntityId{9},EntityId{8})==dicts::Status::ok,"post-empty-capture dictionary tail");
+    const auto charge=h.generated_charge_storage.make();
+    check(charge.value!=nullptr,"post-empty-capture charge tail");charge.value->callback_delays={9};
+    for(unsigned repeat=0;repeat<2;++repeat) {
+        check(snap.restore(s,h,o),"repeat restore of replacement empty image");
+        check(pool.size()==0&&h.generated_item_arrays.active_arrays()==0&&tail.node->length==0,
+            "empty image clears scalar and array active tails");
+        check(h.generated_item_dicts.active_dicts()==empty_dicts&&dict.node->length==0&&
+            !charge.value->active&&charge.value->callback_delays.empty(),
+            "empty image clears dictionary and charge tails");
+    }
+}
 } // namespace
 
 int main() {
@@ -302,6 +359,7 @@ int main() {
         parity_sequence(reused,rich,true);
         replace_lineup();
         artificial_storage_and_transients();
+        recapture_storage_and_value_keys();
         std::printf("{\"passed\":true,\"checks\":%u,\"fights\":%u,\"result_bytes\":400,\"scope\":\"in-place DES opening snapshot;generated cold/restore parity and directed storage\"}\n",checks,fights);
         return 0;
     } catch(const std::exception& error) {

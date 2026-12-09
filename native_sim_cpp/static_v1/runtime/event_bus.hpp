@@ -136,6 +136,11 @@ public:
         const auto mapping = entry(emitter, key);
         return mapping.epoch == connection_epoch_ ? lists_[mapping.list].values.size() : 0;
     }
+    bool has_listeners(EntityId emitter, SignalKey key) const noexcept {
+        if (emitter == no_entity || !configured(emitter, key)) return false;
+        const auto mapping = entry(emitter, key);
+        return mapping.epoch == connection_epoch_ && !lists_[mapping.list].values.empty();
+    }
 
     template<class Host>
     void emit(Host& host, EntityId emitter, SignalKey key, const EventArgs& arguments) {

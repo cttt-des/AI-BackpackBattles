@@ -229,6 +229,7 @@ F64 rule_base_get_cooldown(EntityId self) const {
     return (item.stat_display_override_mask&16)&&numeric::truth(value)?value:item.base_cooldown_override;
 }
 F64 rule_get_cooldown(EntityId self) {
+    if (generated_backend) return rule_base_get_cooldown(self);
     return generated::dispatch_getCooldown<Runtime>[s.item(self).item_id](*this,self);
 }
 F64 rule_adjust_cooldown(EntityId self) {
@@ -287,7 +288,7 @@ template<class N> void rule_character_give_stamina_regeneration(EntityId target,
     if(target>1) {stop(Domain::unsupported,222,target);return;}
     auto& character=s.characters[target];
     character.stamina_regen=numeric::add(character.stamina_regen,amount);
-    des_dirty_side(static_cast<std::uint8_t>(target));
+    des_dirty_side_stamina(static_cast<std::uint8_t>(target));
     // CoreCombatLog.snapshotCharacterStat delegates to CoreHooks;the latter
     // is empty in frozen shard14:737 (the log wrapper itself is not empty).
     // No labels,sounds,events or RNG draws are introduced by this wrapper.
@@ -400,7 +401,7 @@ void rule_base_item_added(EntityId self,EntityId target) {
     auto& i=s.item(self);bool add[4];
     // Query all four colors BEFORE the first synchronous callback.
     for(std::uint8_t color=0;color<4;++color)
-        add[color]=!i.affected[color].contains(target)&&rule_is_item_affected(self,target,color);
+        add[color]=geometry::cached_points(s,self,color).count!=0&&!i.affected[color].contains(target)&&rule_is_item_affected(self,target,color);
     for(std::uint8_t color=0;color<4;++color)if(add[color]) {
         if(!i.affected[color].push_unique(target)){stop(Domain::capacity,201,self);return;}
         rule_affected_added(self,target,color);
@@ -670,7 +671,7 @@ template<class N> void rule_give_max_health(EntityId self,N amount,EventId paren
     const auto ev=create_event(19,events::Origin::item(self),parent);
     if(auto* row=event.events.get(ev)){row->params=events::amount_float;row->real=gained;}
     emit(target,static_cast<std::uint16_t>(catalog::signals::SignalKey::temporary_max_health_changed),ev);
-    if(retain_visual_rng)checked_visual(visuals.item_label(s,self));
+    if(visual_rng_enabled())checked_visual(visuals.item_label(s,self));
 }
 void rule_give_max_health_default(EntityId self,EventId parent=no_event) {
     rule_give_max_health(self,this->template modified_param<catalog::ParamKey::maxhealth>(self),parent);
@@ -679,14 +680,14 @@ template<class N> void rule_give_stamina(EntityId self,N amount,EventId parent=n
     const auto target=rule_character(self);if(target==no_entity)return;
     auto& c=s.characters[target];c.cur_stamina=numeric::add(c.cur_stamina,amount);
     if(!c.allow_stamina_overflow)c.cur_stamina=std::clamp(c.cur_stamina,0.0,c.max_stamina+c.temp_max_stamina);
-    des_dirty_side(static_cast<std::uint8_t>(target));
+    des_dirty_side_stamina(static_cast<std::uint8_t>(target));
     const auto ev=create_event(13,events::Origin::item(self),parent,target);
     if(auto* row=event.events.get(ev)) {
         row->params=events::stamina_float;
         row->real=numeric::div(numeric::floor(numeric::mul(amount,I64{10})),F64{10.0});
     }
     log_event(ev);if constexpr(IsStrictA)s.item(self).item_metrics[8]+=numeric::as_float(amount);
-    if(retain_visual_rng)checked_visual(visuals.item_label(s,self));
+    if(visual_rng_enabled())checked_visual(visuals.item_label(s,self));
 }
 template<class N> void rule_add_bonus_damage(EntityId self,N damage,bool removable=true) {
     if(numeric::eq(damage,I64{0}))return;
@@ -694,7 +695,7 @@ template<class N> void rule_add_bonus_damage(EntityId self,N damage,bool removab
     i.bonus_max_damage=numeric::add(i.bonus_max_damage,damage);
     if(removable) {
         i.removable_damage=numeric::add(i.removable_damage,damage);
-        if(retain_visual_rng) {
+        if(visual_rng_enabled()) {
             visual::Point point{};
             const auto status=visuals.next_item_label_position(s,self,point);
             const volatile F64 x=point.x,y=point.y;
@@ -746,7 +747,7 @@ I64 rule_use_stamina_cost(EntityId self,F64 cost) {
     const bool sufficient=c.cur_stamina>=cost;
     if(sufficient)c.cur_stamina=std::max(c.cur_stamina-cost,0.0);
     c.cur_stamina=std::clamp(c.cur_stamina,0.0,c.max_stamina+c.temp_max_stamina);
-    des_dirty_side(i.side);
+    des_dirty_side_stamina(i.side);
     if(sufficient) {
         event.bus.emit(*this,i.side,97,arguments(no_event,cost));
         event.bus.emit(*this,self,98,arguments(no_event,cost));if constexpr(IsStrictA)i.item_metrics[12]+=cost;
@@ -807,7 +808,7 @@ EventId rule_activate(EntityId self,DamageId result=no_damage,bool consume_anima
     // consume_animation is passed to the source UI-only animation hook;its
     // retained native RNG is the same scene/sound path for these four kinds.
     (void)consume_animation;
-    if(retain_visual_rng) {
+    if(visual_rng_enabled()) {
         generated::dispatch_playActivationSound<Runtime>[i.item_id](*this,self);
         if(play_animation&&s.meta(self).animation_scene)checked_visual(visuals.item_activation_scene(s));
         if(result!=no_damage)checked_visual(visuals.play_activate(s,char_side(self)));
@@ -815,7 +816,7 @@ EventId rule_activate(EntityId self,DamageId result=no_damage,bool consume_anima
     return activation;
 }
 void rule_base_drop_sound(EntityId) {
-    if(retain_visual_rng)checked_visual(visuals.drop_sound(s));
+    if(visual_rng_enabled())checked_visual(visuals.drop_sound(s));
 }
 #include "consume_dispatch_atoms.inc"
 

@@ -127,6 +127,13 @@ public:
     bool reset(std::size_t count) noexcept {
         return reset(count,[](T&,std::size_t) noexcept {});
     }
+    bool prepare_for_overwrite(std::size_t count) noexcept {
+        if(!reserve(count))return false;
+        for(std::size_t i=constructed_;i<count;++i) {
+            std::construct_at(data_+i);++constructed_;
+        }
+        count_=count;return true;
+    }
     void clear() noexcept {count_=0;}
     T* data() noexcept{return data_;}
     const T* data() const noexcept{return data_;}

@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "Phase 2B (native MT batch + intra-batch snapshot reuse) on top of Phase 2A B1 DES + Strict A; determinism & Tier 2 verified",
-  "dll_sha256": "1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca",
+  "scope": "Phase 2C single-core deep optimizations on top of Phase 2B MT+snapshot + Phase 2A B1 DES + Strict A; 2604 diff vs v0.7.2, determinism, Gate 2, and 1t/8t Tier 2 verified",
+  "dll_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {
@@ -32,5 +32,9 @@
   "phase2b_release": {
     "path": "docs/validation/native_phase2b_v072_release.json",
     "sha256": "f79c9602736e52850c25b7545fa863f86b3567a68d231edc857cd6499f03fe55"
+  },
+  "phase2c_release": {
+    "path": "docs/validation/native_phase2c_v073_release.json",
+    "sha256": "1511044df38fb2e96970251a572e79d85cf71b550cb1ddaaeb87f6a098f15f39"
   }
 }

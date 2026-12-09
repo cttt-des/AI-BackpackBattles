@@ -4,7 +4,7 @@ from functools import lru_cache
 import hashlib
 import json
 
-__version__ = '0.7.2'
+__version__ = '0.7.3'
 
 
 @lru_cache(maxsize=1)

@@ -1,6 +1,5 @@
 #pragma once
 #include "core_runtime.hpp"
-#include <functional>
 #include <memory>
 #include <stdexcept>
 
@@ -154,240 +153,318 @@ inline void copy_item(battle::ItemState& to, const battle::ItemState& from) {
     constexpr auto tail = offsetof(battle::ItemState, timer_count);
     std::memcpy(dst + tail, src + tail, sizeof(to) - tail);
 }
-struct Image {
-    std::vector<std::function<void()>> writes;
-    template<class T> void save(T& destination) {
-        writes.emplace_back([&destination, value = destination] { destination = value; });
-    }
-    // One erased byte-copy closure avoids instantiating vector/function
-    // ownership machinery separately for all 492 trivial scalar pool types.
-    void active_bytes(void* destination, const void* source, std::size_t count,
-                      std::size_t width, void (*write)(void*, const void*, std::size_t)) {
-        std::vector<unsigned char> values(count * width);
-        if (!values.empty()) std::memcpy(values.data(), source, values.size());
-        writes.emplace_back([destination, count, write, values = std::move(values)] {
-            write(destination, values.data(), count);
-        });
-    }
-    template<class T> void active(ActiveStorage<T>& destination) {
-        static_assert(std::is_trivially_copyable_v<T>);
-        active_bytes(&destination, destination.data(), destination.size(), sizeof(T),
-            [](void* object, const void* bytes, std::size_t count) {
-                auto& storage = *static_cast<ActiveStorage<T>*>(object);
-                require(storage.reset(count));
-                if (count) std::memcpy(storage.data(), bytes, count * sizeof(T));
-            });
-    }
-    template<class T> void list(GrowingList<T>& destination) {
-        auto values = std::make_shared<GrowingList<T>>();
-        require(values->copy_active_from(destination));
-        writes.emplace_back([&destination, values] { require(destination.copy_active_from(*values)); });
-    }
-    template<class Nodes, class Count> void pool(Nodes& nodes, Count& count) {
-        using Node = typename Nodes::value_type::element_type;
-        std::vector<Node> values;
+// Statically typed transfers preserve live object bytes, including scalar
+// padding, without inspecting inactive capacity or retaining destinations.
+template<class T> void copy_active(ActiveStorage<T>& to, const ActiveStorage<T>& from) {
+    if (to.size() == 0 && from.size() == 0) return;
+    require(to.reset(from.size()));
+    if (from.size()) std::memcpy(to.data(), from.data(), from.size() * sizeof(T));
+}
+template<class Nodes> struct PoolImage {
+    using Node = typename std::remove_cvref_t<Nodes>::value_type::element_type;
+    std::vector<Node> values;
+    void capture_from(const std::remove_cvref_t<Nodes>& nodes, std::size_t count) {
         values.reserve(count);
         for (std::size_t i = 0; i < count; ++i) values.push_back(clone_node(*nodes[i]));
-        writes.emplace_back([&nodes, &count, values = std::move(values)] {
-            if (nodes.size() < values.size()) throw std::logic_error("expired DES pool");
-            const auto old = count;
-            for (std::size_t i = 0; i < values.size(); ++i) write_node(*nodes[i], values[i]);
-            for (std::size_t i = values.size(); i < old; ++i) clear_node(*nodes[i]);
-            count = values.size();
-        });
     }
-    void battle_state(battle::BattleState& s) {
-        save(s.schema_version); save(s.phase); save(s.options); save(s.training_start); save(s.rng);
-        for (auto& c : s.characters) save(c);
-        auto items = std::make_shared<OwnedActiveStorage<battle::ItemState>>();
-        require(items->reset(s.item_count));
-        for (std::size_t i = 0; i < s.item_count; ++i) copy_item((*items)[i], s.items[i]);
-        writes.emplace_back([&s, items] {
-            for (std::size_t i = items->size(); i < s.items.size(); ++i) s.items[i].reset_for_reuse();
-            require(s.items.reset(items->size()));
-            for (std::size_t i = 0; i < items->size(); ++i) copy_item(s.items[i], (*items)[i]);
-        });
-        save(s.item_count);
-        for (auto& side : s.sides) {
-            save(side.input); list(side.inventory); list(side.ordered);
-            list(side.filled_cells); list(side.bag_cells);
-            save(side.cells); save(side.computed_geometry); save(side.cell_count);
-        }
-        for (auto& order : s.ordered_items) list(order);
-        save(s.time); save(s.combat_time); save(s.max_time); save(s.fatigue_counter); save(s.fatigue_damage);
-        save(s.frame_counter); save(s.tick_count); save(s.timer_pass_epoch);
-        save(s.activated); save(s.fight_ended); save(s.global_chain_open); save(s.winner);
-        save(s.descriptor_epochs); save(s.descriptor_epoch);
-    }
-    void runtime(kernel::DesRuntime& h) {
-        save(h.generated_backend);
-        active(h.rule_storage); active(h.item_epochs); active(h.generated_source_handles);
-        active(field<param_entities>(h.parameter_storage));
-        active(field<param_modifiers>(h.parameter_storage)); save(field<param_extra>(h.parameter_storage));
-        save(h.scalar_actual_kinds); active(h.scalar_storage.local_slots);
-        save(h.scalar_storage.counts); save(h.scalar_storage.active_layouts);
-        static_assert(std::tuple_size_v<decltype(generated::ScalarStorage::counts)> == 492,
-                      "Extend the snapshot's generated scalar pool inventory");
-        // Explicit current ScalarStorage inventory (492 pools). Extend when regenerated.
-        active(h.scalar_storage.pool_0); active(h.scalar_storage.pool_1); active(h.scalar_storage.pool_2); active(h.scalar_storage.pool_3);
-        active(h.scalar_storage.pool_4); active(h.scalar_storage.pool_5); active(h.scalar_storage.pool_6); active(h.scalar_storage.pool_7);
-        active(h.scalar_storage.pool_8); active(h.scalar_storage.pool_9); active(h.scalar_storage.pool_10); active(h.scalar_storage.pool_11);
-        active(h.scalar_storage.pool_12); active(h.scalar_storage.pool_13); active(h.scalar_storage.pool_14); active(h.scalar_storage.pool_15);
-        active(h.scalar_storage.pool_16); active(h.scalar_storage.pool_17); active(h.scalar_storage.pool_18); active(h.scalar_storage.pool_19);
-        active(h.scalar_storage.pool_20); active(h.scalar_storage.pool_21); active(h.scalar_storage.pool_22); active(h.scalar_storage.pool_23);
-        active(h.scalar_storage.pool_24); active(h.scalar_storage.pool_25); active(h.scalar_storage.pool_26); active(h.scalar_storage.pool_27);
-        active(h.scalar_storage.pool_28); active(h.scalar_storage.pool_29); active(h.scalar_storage.pool_30); active(h.scalar_storage.pool_31);
-        active(h.scalar_storage.pool_32); active(h.scalar_storage.pool_33); active(h.scalar_storage.pool_34); active(h.scalar_storage.pool_35);
-        active(h.scalar_storage.pool_36); active(h.scalar_storage.pool_37); active(h.scalar_storage.pool_38); active(h.scalar_storage.pool_39);
-        active(h.scalar_storage.pool_40); active(h.scalar_storage.pool_41); active(h.scalar_storage.pool_42); active(h.scalar_storage.pool_43);
-        active(h.scalar_storage.pool_44); active(h.scalar_storage.pool_45); active(h.scalar_storage.pool_46); active(h.scalar_storage.pool_47);
-        active(h.scalar_storage.pool_48); active(h.scalar_storage.pool_49); active(h.scalar_storage.pool_50); active(h.scalar_storage.pool_51);
-        active(h.scalar_storage.pool_52); active(h.scalar_storage.pool_53); active(h.scalar_storage.pool_54); active(h.scalar_storage.pool_55);
-        active(h.scalar_storage.pool_56); active(h.scalar_storage.pool_57); active(h.scalar_storage.pool_58); active(h.scalar_storage.pool_59);
-        active(h.scalar_storage.pool_60); active(h.scalar_storage.pool_61); active(h.scalar_storage.pool_62); active(h.scalar_storage.pool_63);
-        active(h.scalar_storage.pool_64); active(h.scalar_storage.pool_65); active(h.scalar_storage.pool_66); active(h.scalar_storage.pool_67);
-        active(h.scalar_storage.pool_68); active(h.scalar_storage.pool_69); active(h.scalar_storage.pool_70); active(h.scalar_storage.pool_71);
-        active(h.scalar_storage.pool_72); active(h.scalar_storage.pool_73); active(h.scalar_storage.pool_74); active(h.scalar_storage.pool_75);
-        active(h.scalar_storage.pool_76); active(h.scalar_storage.pool_77); active(h.scalar_storage.pool_78); active(h.scalar_storage.pool_79);
-        active(h.scalar_storage.pool_80); active(h.scalar_storage.pool_81); active(h.scalar_storage.pool_82); active(h.scalar_storage.pool_83);
-        active(h.scalar_storage.pool_84); active(h.scalar_storage.pool_85); active(h.scalar_storage.pool_86); active(h.scalar_storage.pool_87);
-        active(h.scalar_storage.pool_88); active(h.scalar_storage.pool_89); active(h.scalar_storage.pool_90); active(h.scalar_storage.pool_91);
-        active(h.scalar_storage.pool_92); active(h.scalar_storage.pool_93); active(h.scalar_storage.pool_94); active(h.scalar_storage.pool_95);
-        active(h.scalar_storage.pool_96); active(h.scalar_storage.pool_97); active(h.scalar_storage.pool_98); active(h.scalar_storage.pool_99);
-        active(h.scalar_storage.pool_100); active(h.scalar_storage.pool_101); active(h.scalar_storage.pool_102); active(h.scalar_storage.pool_103);
-        active(h.scalar_storage.pool_104); active(h.scalar_storage.pool_105); active(h.scalar_storage.pool_106); active(h.scalar_storage.pool_107);
-        active(h.scalar_storage.pool_108); active(h.scalar_storage.pool_109); active(h.scalar_storage.pool_110); active(h.scalar_storage.pool_111);
-        active(h.scalar_storage.pool_112); active(h.scalar_storage.pool_113); active(h.scalar_storage.pool_114); active(h.scalar_storage.pool_115);
-        active(h.scalar_storage.pool_116); active(h.scalar_storage.pool_117); active(h.scalar_storage.pool_118); active(h.scalar_storage.pool_119);
-        active(h.scalar_storage.pool_120); active(h.scalar_storage.pool_121); active(h.scalar_storage.pool_122); active(h.scalar_storage.pool_123);
-        active(h.scalar_storage.pool_124); active(h.scalar_storage.pool_125); active(h.scalar_storage.pool_126); active(h.scalar_storage.pool_127);
-        active(h.scalar_storage.pool_128); active(h.scalar_storage.pool_129); active(h.scalar_storage.pool_130); active(h.scalar_storage.pool_131);
-        active(h.scalar_storage.pool_132); active(h.scalar_storage.pool_133); active(h.scalar_storage.pool_134); active(h.scalar_storage.pool_135);
-        active(h.scalar_storage.pool_136); active(h.scalar_storage.pool_137); active(h.scalar_storage.pool_138); active(h.scalar_storage.pool_139);
-        active(h.scalar_storage.pool_140); active(h.scalar_storage.pool_141); active(h.scalar_storage.pool_142); active(h.scalar_storage.pool_143);
-        active(h.scalar_storage.pool_144); active(h.scalar_storage.pool_145); active(h.scalar_storage.pool_146); active(h.scalar_storage.pool_147);
-        active(h.scalar_storage.pool_148); active(h.scalar_storage.pool_149); active(h.scalar_storage.pool_150); active(h.scalar_storage.pool_151);
-        active(h.scalar_storage.pool_152); active(h.scalar_storage.pool_153); active(h.scalar_storage.pool_154); active(h.scalar_storage.pool_155);
-        active(h.scalar_storage.pool_156); active(h.scalar_storage.pool_157); active(h.scalar_storage.pool_158); active(h.scalar_storage.pool_159);
-        active(h.scalar_storage.pool_160); active(h.scalar_storage.pool_161); active(h.scalar_storage.pool_162); active(h.scalar_storage.pool_163);
-        active(h.scalar_storage.pool_164); active(h.scalar_storage.pool_165); active(h.scalar_storage.pool_166); active(h.scalar_storage.pool_167);
-        active(h.scalar_storage.pool_168); active(h.scalar_storage.pool_169); active(h.scalar_storage.pool_170); active(h.scalar_storage.pool_171);
-        active(h.scalar_storage.pool_172); active(h.scalar_storage.pool_173); active(h.scalar_storage.pool_174); active(h.scalar_storage.pool_175);
-        active(h.scalar_storage.pool_176); active(h.scalar_storage.pool_177); active(h.scalar_storage.pool_178); active(h.scalar_storage.pool_179);
-        active(h.scalar_storage.pool_180); active(h.scalar_storage.pool_181); active(h.scalar_storage.pool_182); active(h.scalar_storage.pool_183);
-        active(h.scalar_storage.pool_184); active(h.scalar_storage.pool_185); active(h.scalar_storage.pool_186); active(h.scalar_storage.pool_187);
-        active(h.scalar_storage.pool_188); active(h.scalar_storage.pool_189); active(h.scalar_storage.pool_190); active(h.scalar_storage.pool_191);
-        active(h.scalar_storage.pool_192); active(h.scalar_storage.pool_193); active(h.scalar_storage.pool_194); active(h.scalar_storage.pool_195);
-        active(h.scalar_storage.pool_196); active(h.scalar_storage.pool_197); active(h.scalar_storage.pool_198); active(h.scalar_storage.pool_199);
-        active(h.scalar_storage.pool_200); active(h.scalar_storage.pool_201); active(h.scalar_storage.pool_202); active(h.scalar_storage.pool_203);
-        active(h.scalar_storage.pool_204); active(h.scalar_storage.pool_205); active(h.scalar_storage.pool_206); active(h.scalar_storage.pool_207);
-        active(h.scalar_storage.pool_208); active(h.scalar_storage.pool_209); active(h.scalar_storage.pool_210); active(h.scalar_storage.pool_211);
-        active(h.scalar_storage.pool_212); active(h.scalar_storage.pool_213); active(h.scalar_storage.pool_214); active(h.scalar_storage.pool_215);
-        active(h.scalar_storage.pool_216); active(h.scalar_storage.pool_217); active(h.scalar_storage.pool_218); active(h.scalar_storage.pool_219);
-        active(h.scalar_storage.pool_220); active(h.scalar_storage.pool_221); active(h.scalar_storage.pool_222); active(h.scalar_storage.pool_223);
-        active(h.scalar_storage.pool_224); active(h.scalar_storage.pool_225); active(h.scalar_storage.pool_226); active(h.scalar_storage.pool_227);
-        active(h.scalar_storage.pool_228); active(h.scalar_storage.pool_229); active(h.scalar_storage.pool_230); active(h.scalar_storage.pool_231);
-        active(h.scalar_storage.pool_232); active(h.scalar_storage.pool_233); active(h.scalar_storage.pool_234); active(h.scalar_storage.pool_235);
-        active(h.scalar_storage.pool_236); active(h.scalar_storage.pool_237); active(h.scalar_storage.pool_238); active(h.scalar_storage.pool_239);
-        active(h.scalar_storage.pool_240); active(h.scalar_storage.pool_241); active(h.scalar_storage.pool_242); active(h.scalar_storage.pool_243);
-        active(h.scalar_storage.pool_244); active(h.scalar_storage.pool_245); active(h.scalar_storage.pool_246); active(h.scalar_storage.pool_247);
-        active(h.scalar_storage.pool_248); active(h.scalar_storage.pool_249); active(h.scalar_storage.pool_250); active(h.scalar_storage.pool_251);
-        active(h.scalar_storage.pool_252); active(h.scalar_storage.pool_253); active(h.scalar_storage.pool_254); active(h.scalar_storage.pool_255);
-        active(h.scalar_storage.pool_256); active(h.scalar_storage.pool_257); active(h.scalar_storage.pool_258); active(h.scalar_storage.pool_259);
-        active(h.scalar_storage.pool_260); active(h.scalar_storage.pool_261); active(h.scalar_storage.pool_262); active(h.scalar_storage.pool_263);
-        active(h.scalar_storage.pool_264); active(h.scalar_storage.pool_265); active(h.scalar_storage.pool_266); active(h.scalar_storage.pool_267);
-        active(h.scalar_storage.pool_268); active(h.scalar_storage.pool_269); active(h.scalar_storage.pool_270); active(h.scalar_storage.pool_271);
-        active(h.scalar_storage.pool_272); active(h.scalar_storage.pool_273); active(h.scalar_storage.pool_274); active(h.scalar_storage.pool_275);
-        active(h.scalar_storage.pool_276); active(h.scalar_storage.pool_277); active(h.scalar_storage.pool_278); active(h.scalar_storage.pool_279);
-        active(h.scalar_storage.pool_280); active(h.scalar_storage.pool_281); active(h.scalar_storage.pool_282); active(h.scalar_storage.pool_283);
-        active(h.scalar_storage.pool_284); active(h.scalar_storage.pool_285); active(h.scalar_storage.pool_286); active(h.scalar_storage.pool_287);
-        active(h.scalar_storage.pool_288); active(h.scalar_storage.pool_289); active(h.scalar_storage.pool_290); active(h.scalar_storage.pool_291);
-        active(h.scalar_storage.pool_292); active(h.scalar_storage.pool_293); active(h.scalar_storage.pool_294); active(h.scalar_storage.pool_295);
-        active(h.scalar_storage.pool_296); active(h.scalar_storage.pool_297); active(h.scalar_storage.pool_298); active(h.scalar_storage.pool_299);
-        active(h.scalar_storage.pool_300); active(h.scalar_storage.pool_301); active(h.scalar_storage.pool_302); active(h.scalar_storage.pool_303);
-        active(h.scalar_storage.pool_304); active(h.scalar_storage.pool_305); active(h.scalar_storage.pool_306); active(h.scalar_storage.pool_307);
-        active(h.scalar_storage.pool_308); active(h.scalar_storage.pool_309); active(h.scalar_storage.pool_310); active(h.scalar_storage.pool_311);
-        active(h.scalar_storage.pool_312); active(h.scalar_storage.pool_313); active(h.scalar_storage.pool_314); active(h.scalar_storage.pool_315);
-        active(h.scalar_storage.pool_316); active(h.scalar_storage.pool_317); active(h.scalar_storage.pool_318); active(h.scalar_storage.pool_319);
-        active(h.scalar_storage.pool_320); active(h.scalar_storage.pool_321); active(h.scalar_storage.pool_322); active(h.scalar_storage.pool_323);
-        active(h.scalar_storage.pool_324); active(h.scalar_storage.pool_325); active(h.scalar_storage.pool_326); active(h.scalar_storage.pool_327);
-        active(h.scalar_storage.pool_328); active(h.scalar_storage.pool_329); active(h.scalar_storage.pool_330); active(h.scalar_storage.pool_331);
-        active(h.scalar_storage.pool_332); active(h.scalar_storage.pool_333); active(h.scalar_storage.pool_334); active(h.scalar_storage.pool_335);
-        active(h.scalar_storage.pool_336); active(h.scalar_storage.pool_337); active(h.scalar_storage.pool_338); active(h.scalar_storage.pool_339);
-        active(h.scalar_storage.pool_340); active(h.scalar_storage.pool_341); active(h.scalar_storage.pool_342); active(h.scalar_storage.pool_343);
-        active(h.scalar_storage.pool_344); active(h.scalar_storage.pool_345); active(h.scalar_storage.pool_346); active(h.scalar_storage.pool_347);
-        active(h.scalar_storage.pool_348); active(h.scalar_storage.pool_349); active(h.scalar_storage.pool_350); active(h.scalar_storage.pool_351);
-        active(h.scalar_storage.pool_352); active(h.scalar_storage.pool_353); active(h.scalar_storage.pool_354); active(h.scalar_storage.pool_355);
-        active(h.scalar_storage.pool_356); active(h.scalar_storage.pool_357); active(h.scalar_storage.pool_358); active(h.scalar_storage.pool_359);
-        active(h.scalar_storage.pool_360); active(h.scalar_storage.pool_361); active(h.scalar_storage.pool_362); active(h.scalar_storage.pool_363);
-        active(h.scalar_storage.pool_364); active(h.scalar_storage.pool_365); active(h.scalar_storage.pool_366); active(h.scalar_storage.pool_367);
-        active(h.scalar_storage.pool_368); active(h.scalar_storage.pool_369); active(h.scalar_storage.pool_370); active(h.scalar_storage.pool_371);
-        active(h.scalar_storage.pool_372); active(h.scalar_storage.pool_373); active(h.scalar_storage.pool_374); active(h.scalar_storage.pool_375);
-        active(h.scalar_storage.pool_376); active(h.scalar_storage.pool_377); active(h.scalar_storage.pool_378); active(h.scalar_storage.pool_379);
-        active(h.scalar_storage.pool_380); active(h.scalar_storage.pool_381); active(h.scalar_storage.pool_382); active(h.scalar_storage.pool_383);
-        active(h.scalar_storage.pool_384); active(h.scalar_storage.pool_385); active(h.scalar_storage.pool_386); active(h.scalar_storage.pool_387);
-        active(h.scalar_storage.pool_388); active(h.scalar_storage.pool_389); active(h.scalar_storage.pool_390); active(h.scalar_storage.pool_391);
-        active(h.scalar_storage.pool_392); active(h.scalar_storage.pool_393); active(h.scalar_storage.pool_394); active(h.scalar_storage.pool_395);
-        active(h.scalar_storage.pool_396); active(h.scalar_storage.pool_397); active(h.scalar_storage.pool_398); active(h.scalar_storage.pool_399);
-        active(h.scalar_storage.pool_400); active(h.scalar_storage.pool_401); active(h.scalar_storage.pool_402); active(h.scalar_storage.pool_403);
-        active(h.scalar_storage.pool_404); active(h.scalar_storage.pool_405); active(h.scalar_storage.pool_406); active(h.scalar_storage.pool_407);
-        active(h.scalar_storage.pool_408); active(h.scalar_storage.pool_409); active(h.scalar_storage.pool_410); active(h.scalar_storage.pool_411);
-        active(h.scalar_storage.pool_412); active(h.scalar_storage.pool_413); active(h.scalar_storage.pool_414); active(h.scalar_storage.pool_415);
-        active(h.scalar_storage.pool_416); active(h.scalar_storage.pool_417); active(h.scalar_storage.pool_418); active(h.scalar_storage.pool_419);
-        active(h.scalar_storage.pool_420); active(h.scalar_storage.pool_421); active(h.scalar_storage.pool_422); active(h.scalar_storage.pool_423);
-        active(h.scalar_storage.pool_424); active(h.scalar_storage.pool_425); active(h.scalar_storage.pool_426); active(h.scalar_storage.pool_427);
-        active(h.scalar_storage.pool_428); active(h.scalar_storage.pool_429); active(h.scalar_storage.pool_430); active(h.scalar_storage.pool_431);
-        active(h.scalar_storage.pool_432); active(h.scalar_storage.pool_433); active(h.scalar_storage.pool_434); active(h.scalar_storage.pool_435);
-        active(h.scalar_storage.pool_436); active(h.scalar_storage.pool_437); active(h.scalar_storage.pool_438); active(h.scalar_storage.pool_439);
-        active(h.scalar_storage.pool_440); active(h.scalar_storage.pool_441); active(h.scalar_storage.pool_442); active(h.scalar_storage.pool_443);
-        active(h.scalar_storage.pool_444); active(h.scalar_storage.pool_445); active(h.scalar_storage.pool_446); active(h.scalar_storage.pool_447);
-        active(h.scalar_storage.pool_448); active(h.scalar_storage.pool_449); active(h.scalar_storage.pool_450); active(h.scalar_storage.pool_451);
-        active(h.scalar_storage.pool_452); active(h.scalar_storage.pool_453); active(h.scalar_storage.pool_454); active(h.scalar_storage.pool_455);
-        active(h.scalar_storage.pool_456); active(h.scalar_storage.pool_457); active(h.scalar_storage.pool_458); active(h.scalar_storage.pool_459);
-        active(h.scalar_storage.pool_460); active(h.scalar_storage.pool_461); active(h.scalar_storage.pool_462); active(h.scalar_storage.pool_463);
-        active(h.scalar_storage.pool_464); active(h.scalar_storage.pool_465); active(h.scalar_storage.pool_466); active(h.scalar_storage.pool_467);
-        active(h.scalar_storage.pool_468); active(h.scalar_storage.pool_469); active(h.scalar_storage.pool_470); active(h.scalar_storage.pool_471);
-        active(h.scalar_storage.pool_472); active(h.scalar_storage.pool_473); active(h.scalar_storage.pool_474); active(h.scalar_storage.pool_475);
-        active(h.scalar_storage.pool_476); active(h.scalar_storage.pool_477); active(h.scalar_storage.pool_478); active(h.scalar_storage.pool_479);
-        active(h.scalar_storage.pool_480); active(h.scalar_storage.pool_481); active(h.scalar_storage.pool_482); active(h.scalar_storage.pool_483);
-        active(h.scalar_storage.pool_484); active(h.scalar_storage.pool_485); active(h.scalar_storage.pool_486); active(h.scalar_storage.pool_487);
-        active(h.scalar_storage.pool_488); active(h.scalar_storage.pool_489); active(h.scalar_storage.pool_490); active(h.scalar_storage.pool_491);
-        list(h.thor_effect_sources.rows); save(h.thor_effect_sources.ready_limit);
-        pool(field<timer_nodes>(h.generated_timers), field<timer_active>(h.generated_timers));
-        pool(field<timer_owners>(h.generated_timers), field<timer_owner_active>(h.generated_timers));
-        save(field<timer_status>(h.generated_timers));
-        pool(field<items_nodes>(h.generated_item_arrays), field<items_active>(h.generated_item_arrays));
-pool(field<ints_nodes>(h.generated_int_arrays), field<ints_active>(h.generated_int_arrays));
-pool(field<chess_nodes>(h.generated_chess_cells), field<chess_active>(h.generated_chess_cells));
-pool(field<item_dict_nodes>(h.generated_item_dicts), field<item_dict_active>(h.generated_item_dicts));
-pool(field<float_dict_nodes>(h.generated_float_dicts), field<float_dict_active>(h.generated_float_dicts));
-pool(field<index_dict_nodes>(h.generated_item_index_dicts), field<index_dict_active>(h.generated_item_index_dicts));
-pool(field<bool_dict_nodes>(h.generated_item_bool_dicts), field<bool_dict_active>(h.generated_item_bool_dicts));
-pool(field<rope_dict_nodes>(h.generated_rope_float_dicts), field<rope_dict_active>(h.generated_rope_float_dicts));
-pool(field<charge_nodes>(h.generated_charge_storage), field<charge_active>(h.generated_charge_storage));
-pool(field<dynamic_nodes>(h.generated_dynamic_types), field<dynamic_active>(h.generated_dynamic_types));
-pool(field<ring_array_nodes>(h.generated_ring_effect_arrays), field<ring_array_active>(h.generated_ring_effect_arrays));
-pool(field<ring_map_nodes>(h.generated_ring_effect_maps), field<ring_map_active>(h.generated_ring_effect_maps));
-        auto& descriptors = field<descriptor_store>(h.generated_descriptor_collections);
-        pool(field<ints_nodes>(descriptors), field<ints_active>(descriptors));
-        save(field<dynamic_slots>(h.generated_dynamic_types));
-        // Ring records have index handles; record addresses never escape.
-        auto& records = field<ring_records>(h.generated_ring_effect_records);
-        auto& count = field<ring_record_active>(h.generated_ring_effect_records);
-        std::vector<ring_effects::Record> saved(records.begin(), records.begin() + count);
-        writes.emplace_back([&records, &count, saved = std::move(saved)] {
-            if (records.size() < saved.size()) records.resize(saved.size());
-            std::copy(saved.begin(), saved.end(), records.begin());
-            for (auto i = saved.size(); i < count; ++i) records[i] = {};
-            count = saved.size();
-        });
-        active(field<bag_slots>(h.generated_bag_arrays)); active(field<affected_slots>(h.generated_affected_arrays));
-        save(h.context_cube_advanced); save(h.context_rope_speedups); save(h.generated_dict_status);
-        save(h.generated_sandbag_active); save(h.particle_draw_state); save(h.particle_mega_literal);
-        save(h.fatigue_source); save(h.published_fatigue_min_damage); save(h.event.bus);
-        save(h.event_limit);
+    template<class Count> void restore_to(std::remove_cvref_t<Nodes>& nodes, Count& count) const {
+        if (nodes.size() < values.size()) throw std::logic_error("expired DES pool");
+        const auto old = count;
+        for (std::size_t i = 0; i < values.size(); ++i) write_node(*nodes[i], values[i]);
+        for (std::size_t i = values.size(); i < old; ++i) clear_node(*nodes[i]);
+        count = values.size();
     }
 };
+#define STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(X) \
+    X(pool_0) X(pool_1) X(pool_2) X(pool_3) \
+    X(pool_4) X(pool_5) X(pool_6) X(pool_7) \
+    X(pool_8) X(pool_9) X(pool_10) X(pool_11) \
+    X(pool_12) X(pool_13) X(pool_14) X(pool_15) \
+    X(pool_16) X(pool_17) X(pool_18) X(pool_19) \
+    X(pool_20) X(pool_21) X(pool_22) X(pool_23) \
+    X(pool_24) X(pool_25) X(pool_26) X(pool_27) \
+    X(pool_28) X(pool_29) X(pool_30) X(pool_31) \
+    X(pool_32) X(pool_33) X(pool_34) X(pool_35) \
+    X(pool_36) X(pool_37) X(pool_38) X(pool_39) \
+    X(pool_40) X(pool_41) X(pool_42) X(pool_43) \
+    X(pool_44) X(pool_45) X(pool_46) X(pool_47) \
+    X(pool_48) X(pool_49) X(pool_50) X(pool_51) \
+    X(pool_52) X(pool_53) X(pool_54) X(pool_55) \
+    X(pool_56) X(pool_57) X(pool_58) X(pool_59) \
+    X(pool_60) X(pool_61) X(pool_62) X(pool_63) \
+    X(pool_64) X(pool_65) X(pool_66) X(pool_67) \
+    X(pool_68) X(pool_69) X(pool_70) X(pool_71) \
+    X(pool_72) X(pool_73) X(pool_74) X(pool_75) \
+    X(pool_76) X(pool_77) X(pool_78) X(pool_79) \
+    X(pool_80) X(pool_81) X(pool_82) X(pool_83) \
+    X(pool_84) X(pool_85) X(pool_86) X(pool_87) \
+    X(pool_88) X(pool_89) X(pool_90) X(pool_91) \
+    X(pool_92) X(pool_93) X(pool_94) X(pool_95) \
+    X(pool_96) X(pool_97) X(pool_98) X(pool_99) \
+    X(pool_100) X(pool_101) X(pool_102) X(pool_103) \
+    X(pool_104) X(pool_105) X(pool_106) X(pool_107) \
+    X(pool_108) X(pool_109) X(pool_110) X(pool_111) \
+    X(pool_112) X(pool_113) X(pool_114) X(pool_115) \
+    X(pool_116) X(pool_117) X(pool_118) X(pool_119) \
+    X(pool_120) X(pool_121) X(pool_122) X(pool_123) \
+    X(pool_124) X(pool_125) X(pool_126) X(pool_127) \
+    X(pool_128) X(pool_129) X(pool_130) X(pool_131) \
+    X(pool_132) X(pool_133) X(pool_134) X(pool_135) \
+    X(pool_136) X(pool_137) X(pool_138) X(pool_139) \
+    X(pool_140) X(pool_141) X(pool_142) X(pool_143) \
+    X(pool_144) X(pool_145) X(pool_146) X(pool_147) \
+    X(pool_148) X(pool_149) X(pool_150) X(pool_151) \
+    X(pool_152) X(pool_153) X(pool_154) X(pool_155) \
+    X(pool_156) X(pool_157) X(pool_158) X(pool_159) \
+    X(pool_160) X(pool_161) X(pool_162) X(pool_163) \
+    X(pool_164) X(pool_165) X(pool_166) X(pool_167) \
+    X(pool_168) X(pool_169) X(pool_170) X(pool_171) \
+    X(pool_172) X(pool_173) X(pool_174) X(pool_175) \
+    X(pool_176) X(pool_177) X(pool_178) X(pool_179) \
+    X(pool_180) X(pool_181) X(pool_182) X(pool_183) \
+    X(pool_184) X(pool_185) X(pool_186) X(pool_187) \
+    X(pool_188) X(pool_189) X(pool_190) X(pool_191) \
+    X(pool_192) X(pool_193) X(pool_194) X(pool_195) \
+    X(pool_196) X(pool_197) X(pool_198) X(pool_199) \
+    X(pool_200) X(pool_201) X(pool_202) X(pool_203) \
+    X(pool_204) X(pool_205) X(pool_206) X(pool_207) \
+    X(pool_208) X(pool_209) X(pool_210) X(pool_211) \
+    X(pool_212) X(pool_213) X(pool_214) X(pool_215) \
+    X(pool_216) X(pool_217) X(pool_218) X(pool_219) \
+    X(pool_220) X(pool_221) X(pool_222) X(pool_223) \
+    X(pool_224) X(pool_225) X(pool_226) X(pool_227) \
+    X(pool_228) X(pool_229) X(pool_230) X(pool_231) \
+    X(pool_232) X(pool_233) X(pool_234) X(pool_235) \
+    X(pool_236) X(pool_237) X(pool_238) X(pool_239) \
+    X(pool_240) X(pool_241) X(pool_242) X(pool_243) \
+    X(pool_244) X(pool_245) X(pool_246) X(pool_247) \
+    X(pool_248) X(pool_249) X(pool_250) X(pool_251) \
+    X(pool_252) X(pool_253) X(pool_254) X(pool_255) \
+    X(pool_256) X(pool_257) X(pool_258) X(pool_259) \
+    X(pool_260) X(pool_261) X(pool_262) X(pool_263) \
+    X(pool_264) X(pool_265) X(pool_266) X(pool_267) \
+    X(pool_268) X(pool_269) X(pool_270) X(pool_271) \
+    X(pool_272) X(pool_273) X(pool_274) X(pool_275) \
+    X(pool_276) X(pool_277) X(pool_278) X(pool_279) \
+    X(pool_280) X(pool_281) X(pool_282) X(pool_283) \
+    X(pool_284) X(pool_285) X(pool_286) X(pool_287) \
+    X(pool_288) X(pool_289) X(pool_290) X(pool_291) \
+    X(pool_292) X(pool_293) X(pool_294) X(pool_295) \
+    X(pool_296) X(pool_297) X(pool_298) X(pool_299) \
+    X(pool_300) X(pool_301) X(pool_302) X(pool_303) \
+    X(pool_304) X(pool_305) X(pool_306) X(pool_307) \
+    X(pool_308) X(pool_309) X(pool_310) X(pool_311) \
+    X(pool_312) X(pool_313) X(pool_314) X(pool_315) \
+    X(pool_316) X(pool_317) X(pool_318) X(pool_319) \
+    X(pool_320) X(pool_321) X(pool_322) X(pool_323) \
+    X(pool_324) X(pool_325) X(pool_326) X(pool_327) \
+    X(pool_328) X(pool_329) X(pool_330) X(pool_331) \
+    X(pool_332) X(pool_333) X(pool_334) X(pool_335) \
+    X(pool_336) X(pool_337) X(pool_338) X(pool_339) \
+    X(pool_340) X(pool_341) X(pool_342) X(pool_343) \
+    X(pool_344) X(pool_345) X(pool_346) X(pool_347) \
+    X(pool_348) X(pool_349) X(pool_350) X(pool_351) \
+    X(pool_352) X(pool_353) X(pool_354) X(pool_355) \
+    X(pool_356) X(pool_357) X(pool_358) X(pool_359) \
+    X(pool_360) X(pool_361) X(pool_362) X(pool_363) \
+    X(pool_364) X(pool_365) X(pool_366) X(pool_367) \
+    X(pool_368) X(pool_369) X(pool_370) X(pool_371) \
+    X(pool_372) X(pool_373) X(pool_374) X(pool_375) \
+    X(pool_376) X(pool_377) X(pool_378) X(pool_379) \
+    X(pool_380) X(pool_381) X(pool_382) X(pool_383) \
+    X(pool_384) X(pool_385) X(pool_386) X(pool_387) \
+    X(pool_388) X(pool_389) X(pool_390) X(pool_391) \
+    X(pool_392) X(pool_393) X(pool_394) X(pool_395) \
+    X(pool_396) X(pool_397) X(pool_398) X(pool_399) \
+    X(pool_400) X(pool_401) X(pool_402) X(pool_403) \
+    X(pool_404) X(pool_405) X(pool_406) X(pool_407) \
+    X(pool_408) X(pool_409) X(pool_410) X(pool_411) \
+    X(pool_412) X(pool_413) X(pool_414) X(pool_415) \
+    X(pool_416) X(pool_417) X(pool_418) X(pool_419) \
+    X(pool_420) X(pool_421) X(pool_422) X(pool_423) \
+    X(pool_424) X(pool_425) X(pool_426) X(pool_427) \
+    X(pool_428) X(pool_429) X(pool_430) X(pool_431) \
+    X(pool_432) X(pool_433) X(pool_434) X(pool_435) \
+    X(pool_436) X(pool_437) X(pool_438) X(pool_439) \
+    X(pool_440) X(pool_441) X(pool_442) X(pool_443) \
+    X(pool_444) X(pool_445) X(pool_446) X(pool_447) \
+    X(pool_448) X(pool_449) X(pool_450) X(pool_451) \
+    X(pool_452) X(pool_453) X(pool_454) X(pool_455) \
+    X(pool_456) X(pool_457) X(pool_458) X(pool_459) \
+    X(pool_460) X(pool_461) X(pool_462) X(pool_463) \
+    X(pool_464) X(pool_465) X(pool_466) X(pool_467) \
+    X(pool_468) X(pool_469) X(pool_470) X(pool_471) \
+    X(pool_472) X(pool_473) X(pool_474) X(pool_475) \
+    X(pool_476) X(pool_477) X(pool_478) X(pool_479) \
+    X(pool_480) X(pool_481) X(pool_482) X(pool_483) \
+    X(pool_484) X(pool_485) X(pool_486) X(pool_487) \
+    X(pool_488) X(pool_489) X(pool_490) X(pool_491)
+struct Image {
+    // Typed owners hold only the original snapshot inventory. Captured handles
+    // still point to the live workspace, never to these owned copies.
+    battle::BattleState battle_;
+    generated::ScalarStorage scalar_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().generated_backend)> generated_backend_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().rule_storage)> rule_storage_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().item_epochs)> item_epochs_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().generated_source_handles)> generated_source_handles_;
+    std::remove_cvref_t<decltype(field<param_entities>(std::declval<kernel::DesRuntime&>().parameter_storage))> param_entities_;
+    std::remove_cvref_t<decltype(field<param_modifiers>(std::declval<kernel::DesRuntime&>().parameter_storage))> param_modifiers_;
+    std::remove_cvref_t<decltype(field<param_extra>(std::declval<kernel::DesRuntime&>().parameter_storage))> param_extra_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().scalar_actual_kinds)> scalar_actual_kinds_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().thor_effect_sources.rows)> thor_effect_sources_rows_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().thor_effect_sources.ready_limit)> thor_effect_sources_ready_limit_;
+    PoolImage<std::remove_cvref_t<decltype(field<timer_nodes>(std::declval<kernel::DesRuntime&>().generated_timers))>> timer_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<timer_owners>(std::declval<kernel::DesRuntime&>().generated_timers))>> timer_owners_;
+    std::remove_cvref_t<decltype(field<timer_status>(std::declval<kernel::DesRuntime&>().generated_timers))> timer_status_;
+    PoolImage<std::remove_cvref_t<decltype(field<items_nodes>(std::declval<kernel::DesRuntime&>().generated_item_arrays))>> items_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<ints_nodes>(std::declval<kernel::DesRuntime&>().generated_int_arrays))>> ints_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<chess_nodes>(std::declval<kernel::DesRuntime&>().generated_chess_cells))>> chess_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<item_dict_nodes>(std::declval<kernel::DesRuntime&>().generated_item_dicts))>> item_dict_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<float_dict_nodes>(std::declval<kernel::DesRuntime&>().generated_float_dicts))>> float_dict_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<index_dict_nodes>(std::declval<kernel::DesRuntime&>().generated_item_index_dicts))>> index_dict_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<bool_dict_nodes>(std::declval<kernel::DesRuntime&>().generated_item_bool_dicts))>> bool_dict_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<rope_dict_nodes>(std::declval<kernel::DesRuntime&>().generated_rope_float_dicts))>> rope_dict_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<charge_nodes>(std::declval<kernel::DesRuntime&>().generated_charge_storage))>> charge_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<dynamic_nodes>(std::declval<kernel::DesRuntime&>().generated_dynamic_types))>> dynamic_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<ring_array_nodes>(std::declval<kernel::DesRuntime&>().generated_ring_effect_arrays))>> ring_array_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<ring_map_nodes>(std::declval<kernel::DesRuntime&>().generated_ring_effect_maps))>> ring_map_nodes_;
+    PoolImage<std::remove_cvref_t<decltype(field<ints_nodes>(field<descriptor_store>(std::declval<kernel::DesRuntime&>().generated_descriptor_collections)))>> descriptor_nodes_;
+    std::remove_cvref_t<decltype(field<dynamic_slots>(std::declval<kernel::DesRuntime&>().generated_dynamic_types))> dynamic_slots_;
+    std::remove_cvref_t<decltype(field<bag_slots>(std::declval<kernel::DesRuntime&>().generated_bag_arrays))> bag_slots_;
+    std::remove_cvref_t<decltype(field<affected_slots>(std::declval<kernel::DesRuntime&>().generated_affected_arrays))> affected_slots_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().context_cube_advanced)> context_cube_advanced_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().context_rope_speedups)> context_rope_speedups_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().generated_dict_status)> generated_dict_status_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().generated_sandbag_active)> generated_sandbag_active_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().particle_draw_state)> particle_draw_state_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().particle_mega_literal)> particle_mega_literal_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().fatigue_source)> fatigue_source_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().published_fatigue_min_damage)> published_fatigue_min_damage_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().event.bus)> event_bus_;
+    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().event_limit)> event_limit_;
+    std::vector<ring_effects::Record> ring_records_;
+    static_assert(std::tuple_size_v<decltype(generated::ScalarStorage::counts)> == 492,
+                  "Extend the snapshot's generated scalar pool inventory");
+    void battle_state(battle::BattleState& s) {
+        battle_.schema_version = s.schema_version; battle_.phase = s.phase; battle_.options = s.options; battle_.training_start = s.training_start; battle_.rng = s.rng;
+        for (unsigned i = 0; i < 2; ++i) battle_.characters[i] = s.characters[i];
+        require(battle_.items.reset(s.item_count));
+        for (std::size_t i = 0; i < s.item_count; ++i) copy_item(battle_.items[i], s.items[i]);
+        battle_.item_count = s.item_count;
+        for (unsigned i = 0; i < 2; ++i) {
+            auto& side = s.sides[i]; auto& saved = battle_.sides[i];
+            saved.input = side.input; require(saved.inventory.copy_active_from(side.inventory)); require(saved.ordered.copy_active_from(side.ordered));
+            require(saved.filled_cells.copy_active_from(side.filled_cells)); require(saved.bag_cells.copy_active_from(side.bag_cells));
+            saved.cells = side.cells; saved.computed_geometry = side.computed_geometry; saved.cell_count = side.cell_count;
+        }
+        for (unsigned i = 0; i < 2; ++i) require(battle_.ordered_items[i].copy_active_from(s.ordered_items[i]));
+        battle_.time = s.time; battle_.combat_time = s.combat_time; battle_.max_time = s.max_time; battle_.fatigue_counter = s.fatigue_counter; battle_.fatigue_damage = s.fatigue_damage;
+        battle_.frame_counter = s.frame_counter; battle_.tick_count = s.tick_count; battle_.timer_pass_epoch = s.timer_pass_epoch;
+        battle_.activated = s.activated; battle_.fight_ended = s.fight_ended; battle_.global_chain_open = s.global_chain_open; battle_.winner = s.winner;
+        battle_.descriptor_epochs = s.descriptor_epochs; battle_.descriptor_epoch = s.descriptor_epoch;
+    }
+    void runtime(kernel::DesRuntime& h) {
+        generated_backend_ = h.generated_backend;
+        copy_active(rule_storage_, h.rule_storage); copy_active(item_epochs_, h.item_epochs); copy_active(generated_source_handles_, h.generated_source_handles);
+        copy_active(param_entities_, field<param_entities>(h.parameter_storage));
+        copy_active(param_modifiers_, field<param_modifiers>(h.parameter_storage)); param_extra_ = field<param_extra>(h.parameter_storage);
+        scalar_actual_kinds_ = h.scalar_actual_kinds; copy_active(scalar_.local_slots, h.scalar_storage.local_slots);
+        scalar_.counts = h.scalar_storage.counts; scalar_.active_layouts = h.scalar_storage.active_layouts;
+        // Actual pool sizes are independent of counts/active_layouts.
+#define STATIC_V1_DES_CAPTURE_POOL(name) copy_active(scalar_.name, h.scalar_storage.name);
+        STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(STATIC_V1_DES_CAPTURE_POOL)
+#undef STATIC_V1_DES_CAPTURE_POOL
+        require(thor_effect_sources_rows_.copy_active_from(h.thor_effect_sources.rows)); thor_effect_sources_ready_limit_ = h.thor_effect_sources.ready_limit;
+        timer_nodes_.capture_from(field<timer_nodes>(h.generated_timers), field<timer_active>(h.generated_timers));
+        timer_owners_.capture_from(field<timer_owners>(h.generated_timers), field<timer_owner_active>(h.generated_timers));
+        timer_status_ = field<timer_status>(h.generated_timers);
+        items_nodes_.capture_from(field<items_nodes>(h.generated_item_arrays), field<items_active>(h.generated_item_arrays));
+        ints_nodes_.capture_from(field<ints_nodes>(h.generated_int_arrays), field<ints_active>(h.generated_int_arrays));
+        chess_nodes_.capture_from(field<chess_nodes>(h.generated_chess_cells), field<chess_active>(h.generated_chess_cells));
+        item_dict_nodes_.capture_from(field<item_dict_nodes>(h.generated_item_dicts), field<item_dict_active>(h.generated_item_dicts));
+        float_dict_nodes_.capture_from(field<float_dict_nodes>(h.generated_float_dicts), field<float_dict_active>(h.generated_float_dicts));
+        index_dict_nodes_.capture_from(field<index_dict_nodes>(h.generated_item_index_dicts), field<index_dict_active>(h.generated_item_index_dicts));
+        bool_dict_nodes_.capture_from(field<bool_dict_nodes>(h.generated_item_bool_dicts), field<bool_dict_active>(h.generated_item_bool_dicts));
+        rope_dict_nodes_.capture_from(field<rope_dict_nodes>(h.generated_rope_float_dicts), field<rope_dict_active>(h.generated_rope_float_dicts));
+        charge_nodes_.capture_from(field<charge_nodes>(h.generated_charge_storage), field<charge_active>(h.generated_charge_storage));
+        dynamic_nodes_.capture_from(field<dynamic_nodes>(h.generated_dynamic_types), field<dynamic_active>(h.generated_dynamic_types));
+        ring_array_nodes_.capture_from(field<ring_array_nodes>(h.generated_ring_effect_arrays), field<ring_array_active>(h.generated_ring_effect_arrays));
+        ring_map_nodes_.capture_from(field<ring_map_nodes>(h.generated_ring_effect_maps), field<ring_map_active>(h.generated_ring_effect_maps));
+        descriptor_nodes_.capture_from(field<ints_nodes>(field<descriptor_store>(h.generated_descriptor_collections)), field<ints_active>(field<descriptor_store>(h.generated_descriptor_collections)));
+        dynamic_slots_ = field<dynamic_slots>(h.generated_dynamic_types);
+        const auto& records = field<ring_records>(h.generated_ring_effect_records);
+        const auto count = field<ring_record_active>(h.generated_ring_effect_records);
+        ring_records_.assign(records.begin(), records.begin() + count);
+        copy_active(bag_slots_, field<bag_slots>(h.generated_bag_arrays)); copy_active(affected_slots_, field<affected_slots>(h.generated_affected_arrays));
+        context_cube_advanced_ = h.context_cube_advanced; context_rope_speedups_ = h.context_rope_speedups; generated_dict_status_ = h.generated_dict_status;
+        generated_sandbag_active_ = h.generated_sandbag_active; particle_draw_state_ = h.particle_draw_state; particle_mega_literal_ = h.particle_mega_literal;
+        fatigue_source_ = h.fatigue_source; published_fatigue_min_damage_ = h.published_fatigue_min_damage; event_bus_ = h.event.bus;
+        event_limit_ = h.event_limit;
+    }
+    // Keep the original write order, active-prefix copies, and tail resets.
+    void restore_to(battle::BattleState& s, kernel::DesRuntime& h) const {
+        s.schema_version = battle_.schema_version; s.phase = battle_.phase; s.options = battle_.options; s.training_start = battle_.training_start; s.rng = battle_.rng;
+        for (unsigned i = 0; i < 2; ++i) s.characters[i] = battle_.characters[i];
+        if (s.items.size() > battle_.items.size()) {
+            for (std::size_t i = battle_.items.size(); i < s.items.size(); ++i) s.items[i].reset_for_reuse();
+        }
+        require(s.items.prepare_for_overwrite(battle_.items.size()));
+        for (std::size_t i = 0; i < battle_.items.size(); ++i) copy_item(s.items[i], battle_.items[i]);
+        s.item_count = battle_.item_count;
+        for (unsigned i = 0; i < 2; ++i) {
+            auto& side = s.sides[i]; const auto& saved = battle_.sides[i];
+            side.input = saved.input; require(side.inventory.copy_active_from(saved.inventory)); require(side.ordered.copy_active_from(saved.ordered));
+            require(side.filled_cells.copy_active_from(saved.filled_cells)); require(side.bag_cells.copy_active_from(saved.bag_cells));
+            side.cells = saved.cells; side.computed_geometry = saved.computed_geometry; side.cell_count = saved.cell_count;
+        }
+        for (unsigned i = 0; i < 2; ++i) require(s.ordered_items[i].copy_active_from(battle_.ordered_items[i]));
+        s.time = battle_.time; s.combat_time = battle_.combat_time; s.max_time = battle_.max_time; s.fatigue_counter = battle_.fatigue_counter; s.fatigue_damage = battle_.fatigue_damage;
+        s.frame_counter = battle_.frame_counter; s.tick_count = battle_.tick_count; s.timer_pass_epoch = battle_.timer_pass_epoch;
+        s.activated = battle_.activated; s.fight_ended = battle_.fight_ended; s.global_chain_open = battle_.global_chain_open; s.winner = battle_.winner;
+        s.descriptor_epochs = battle_.descriptor_epochs; s.descriptor_epoch = battle_.descriptor_epoch;
+        h.generated_backend = generated_backend_;
+        copy_active(h.rule_storage, rule_storage_); copy_active(h.item_epochs, item_epochs_); copy_active(h.generated_source_handles, generated_source_handles_);
+        copy_active(field<param_entities>(h.parameter_storage), param_entities_);
+        copy_active(field<param_modifiers>(h.parameter_storage), param_modifiers_); field<param_extra>(h.parameter_storage) = param_extra_;
+        h.scalar_actual_kinds = scalar_actual_kinds_; copy_active(h.scalar_storage.local_slots, scalar_.local_slots);
+        h.scalar_storage.counts = scalar_.counts; h.scalar_storage.active_layouts = scalar_.active_layouts;
+#define STATIC_V1_DES_RESTORE_POOL(name) copy_active(h.scalar_storage.name, scalar_.name);
+        STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(STATIC_V1_DES_RESTORE_POOL)
+#undef STATIC_V1_DES_RESTORE_POOL
+        require(h.thor_effect_sources.rows.copy_active_from(thor_effect_sources_rows_)); h.thor_effect_sources.ready_limit = thor_effect_sources_ready_limit_;
+        timer_nodes_.restore_to(field<timer_nodes>(h.generated_timers), field<timer_active>(h.generated_timers));
+        timer_owners_.restore_to(field<timer_owners>(h.generated_timers), field<timer_owner_active>(h.generated_timers));
+        field<timer_status>(h.generated_timers) = timer_status_;
+        items_nodes_.restore_to(field<items_nodes>(h.generated_item_arrays), field<items_active>(h.generated_item_arrays));
+        ints_nodes_.restore_to(field<ints_nodes>(h.generated_int_arrays), field<ints_active>(h.generated_int_arrays));
+        chess_nodes_.restore_to(field<chess_nodes>(h.generated_chess_cells), field<chess_active>(h.generated_chess_cells));
+        item_dict_nodes_.restore_to(field<item_dict_nodes>(h.generated_item_dicts), field<item_dict_active>(h.generated_item_dicts));
+        float_dict_nodes_.restore_to(field<float_dict_nodes>(h.generated_float_dicts), field<float_dict_active>(h.generated_float_dicts));
+        index_dict_nodes_.restore_to(field<index_dict_nodes>(h.generated_item_index_dicts), field<index_dict_active>(h.generated_item_index_dicts));
+        bool_dict_nodes_.restore_to(field<bool_dict_nodes>(h.generated_item_bool_dicts), field<bool_dict_active>(h.generated_item_bool_dicts));
+        rope_dict_nodes_.restore_to(field<rope_dict_nodes>(h.generated_rope_float_dicts), field<rope_dict_active>(h.generated_rope_float_dicts));
+        charge_nodes_.restore_to(field<charge_nodes>(h.generated_charge_storage), field<charge_active>(h.generated_charge_storage));
+        dynamic_nodes_.restore_to(field<dynamic_nodes>(h.generated_dynamic_types), field<dynamic_active>(h.generated_dynamic_types));
+        ring_array_nodes_.restore_to(field<ring_array_nodes>(h.generated_ring_effect_arrays), field<ring_array_active>(h.generated_ring_effect_arrays));
+        ring_map_nodes_.restore_to(field<ring_map_nodes>(h.generated_ring_effect_maps), field<ring_map_active>(h.generated_ring_effect_maps));
+        descriptor_nodes_.restore_to(field<ints_nodes>(field<descriptor_store>(h.generated_descriptor_collections)), field<ints_active>(field<descriptor_store>(h.generated_descriptor_collections)));
+        field<dynamic_slots>(h.generated_dynamic_types) = dynamic_slots_;
+        // Index handles permit record growth; node pools stay in place.
+        auto& records = field<ring_records>(h.generated_ring_effect_records);
+        auto& count = field<ring_record_active>(h.generated_ring_effect_records);
+        if (records.size() < ring_records_.size()) records.resize(ring_records_.size());
+        std::copy(ring_records_.begin(), ring_records_.end(), records.begin());
+        for (auto i = ring_records_.size(); i < count; ++i) records[i] = {};
+        count = ring_records_.size();
+        copy_active(field<bag_slots>(h.generated_bag_arrays), bag_slots_); copy_active(field<affected_slots>(h.generated_affected_arrays), affected_slots_);
+        h.context_cube_advanced = context_cube_advanced_; h.context_rope_speedups = context_rope_speedups_; h.generated_dict_status = generated_dict_status_;
+        h.generated_sandbag_active = generated_sandbag_active_; h.particle_draw_state = particle_draw_state_; h.particle_mega_literal = particle_mega_literal_;
+        h.fatigue_source = fatigue_source_; h.published_fatigue_min_damage = published_fatigue_min_damage_; h.event.bus = event_bus_;
+        h.event_limit = event_limit_;
+    }
+};
+#undef STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS
 inline void reset_combat(kernel::DesRuntime& h) {
     h.valid = true; h.rule_error = {}; h.failed_entity = no_entity;
     h.retain_visual_rng = false; h.observer_hook = nullptr;
@@ -525,7 +602,7 @@ public:
         if (!matches(s, h, player, opponent) || h.des_scheduler) return false;
         const auto next_options = options; // May alias s.options.
         try {
-            for (const auto& write : image_->writes) write();
+            image_->restore_to(s, h);
             s.sides[0].input.source = player;
             s.sides[1].input.source = opponent;
             s.options = next_options;

@@ -203,6 +203,7 @@ template<class Host> void advance_time(Host& h,double amount) {
     if (new_time>0) f.fatigue_next=static_cast<double>(static_cast<float>(new_time));
     else { start_fatigue(h); f.fatigue_next=f.fatigue_interval; }
     finite(h,f.fatigue_next);
+    if constexpr (requires { h.des_dirty_fatigue(); }) h.des_dirty_fatigue();
 }
 inline bool has_fatigue_started(const FrameState& f) { return f.fatigue_counter>0; }
 inline double effective_time(const FrameState& f) { return (combat_delay+f.combat_time)+f.time_advance; }

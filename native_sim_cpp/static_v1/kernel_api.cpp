@@ -20,6 +20,7 @@ namespace static_v1::assembly::candidate { thread_local State state; }
 #include <array>
 #include <atomic>
 #include <bit>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <memory>
@@ -29,7 +30,6 @@ namespace static_v1::assembly::candidate { thread_local State state; }
 #include <string_view>
 #include <thread>
 #include <utility>
-#include <vector>
 #include <vector>
 #include <xmmintrin.h>
 
@@ -594,6 +594,9 @@ inline int run_des_b1(void*& slot,sv::battle::BattleState& state,HostRunArgs& ar
 inline void destroy_strict_a(void* slot) noexcept { destroy_host_impl<true>(slot); }
 inline void destroy_des_b1(void* slot) noexcept { destroy_host_impl<false>(slot); }
 inline void destroy_des_snapshot(void* slot) noexcept { destroy_des_snapshot_impl(slot); }
+inline bool match_des_snapshot(const void* slot,const abi::PackedSide* player,const abi::PackedSide* opponent) noexcept {
+    return match_des_snapshot_impl(slot,player,opponent);
+}
 }
 #endif
 struct Workspace {
@@ -720,12 +723,26 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
     if(!output||!options||!player||!opponent)return fail(bad_arguments);
     try {
         sv::input::SceneView scene;
-        const auto input=sv::input::validate_c_api(player,opponent,options,
-            {sv::kernel::admitted_kinds,catalog::kDefaultSockets},sv::input::Limits{},scene);
-        if(!input)return fail(-100-int(input.error));
-        if(!business_domain(scene))return fail(unsupported_numeric_domain);
         bool generated_backend=false;
-        if(!sv::kernel::select_rule_backend(scene,generated_backend))return fail(-150);
+        const bool snap_fast=(mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_slot&&*snapshot_slot&&
+                              sv::kernel_runner::match_des_snapshot(*snapshot_slot,player,opponent));
+        if(snap_fast) {
+            const auto effective=[](double value) {
+                return (bits(value)>>63)!=0||sv::rng_entry::argument(value)==sv::rng_entry::Status::ok;
+            };
+            if(!std::isfinite(options->custom_health_multiplier)||!std::isfinite(options->max_time))
+                return fail(-100-int(sv::input::Error::non_finite));
+            if(!effective(options->custom_health_multiplier)||!effective(options->max_time))
+                return fail(unsupported_numeric_domain);
+            scene.sides[0].source=player;scene.sides[1].source=opponent;
+            scene.options=options;scene.validated=false;
+        } else {
+            const auto input=sv::input::validate_c_api(player,opponent,options,
+                {sv::kernel::admitted_kinds,catalog::kDefaultSockets},sv::input::Limits{},scene);
+            if(!input)return fail(-100-int(input.error));
+            if(!business_domain(scene))return fail(unsupported_numeric_domain);
+            if(!sv::kernel::select_rule_backend(scene,generated_backend))return fail(-150);
+        }
         sv::kernel_runner::HostRunArgs args{};
         args.scene=&scene;args.options=options;args.output=output;args.request=request;
         args.host_draws=&w.host_draws;args.log=&w.log;args.debug_rows=&w.debug_rows;

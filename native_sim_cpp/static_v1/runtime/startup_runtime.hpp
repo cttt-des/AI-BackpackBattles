@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <memory>
 #include <span>
 #include <type_traits>
 #include <vector>
@@ -76,19 +77,27 @@ struct ReplayConfig {
 // Host.item_prepare may delegate to prepare_common_item; do not execute both
 // this helper and a second existing common implementation for the same item.
 struct Runtime {
-    ReplayConfig replay;
+    struct ColdReplayBuffers {
+        ReplayConfig replay{};
+        visual::ReplayFlicker flicker_views[max_replay_flickers]{};
+        visual::ReplayPending pending_views[max_replay_pending]{};
+    };
+    std::unique_ptr<ColdReplayBuffers> cold;
     // Actual logical order,including partial/duplicate recorded entries.
     // Its owning backing is not a trivially-copyable Runtime snapshot.
     battle::ItemList combined;
-    // Pointer-bearing views are execution scratch, never input authority.
-    visual::ReplayFlicker flicker_views[max_replay_flickers];
-    visual::ReplayPending pending_views[max_replay_pending];
     Status error;
     Phase phase;
     EntityId error_entity;
     bool track_hidden_log, preordered;
 
+    bool replay_present() const noexcept { return cold && cold->replay.present; }
+    ColdReplayBuffers& ensure_cold() {
+        if (!cold) cold = std::make_unique<ColdReplayBuffers>();
+        return *cold;
+    }
     void reset() noexcept {
+        if (cold) cold->replay.present = false;
         combined.clear();error=Status::ok;phase=Phase::Empty;error_entity=battle::kNoEntity;
         track_hidden_log=preordered=false;
     }
@@ -141,6 +150,19 @@ struct Runtime {
                 return Status::non_finite;
         return Status::ok;
     }
+    template<class Host> Status install_empty(Host& h) {
+        if (!good()) return error;
+        auto& b = h.state();
+        if (phase != Phase::Empty || b.phase != battle::Phase::AfterAssembly)
+            return fail(Status::invalid_phase);
+        if (b.schema_version != 1) return fail(Status::uncommitted_state);
+        if (cold) cold->replay.present = false;
+        if (b.options.has_rng_state) b.rng.core.set_state(b.options.rng_state);
+        if (!check_host(h)) return error;
+        b.phase = battle::Phase::ReplayInstall;
+        phase = Phase::Installed;
+        return error;
+    }
     template<class Host> Status install_replay(Host& h, const ReplayConfig& config) {
         if (!good()) return error;
         auto& b = h.state();
@@ -149,6 +171,15 @@ struct Runtime {
         if (b.schema_version != 1) return fail(Status::uncommitted_state);
         const auto status = validate_config(config, b);
         if (status != Status::ok) return fail(status);
+        if (!config.present) {
+            if (cold) cold->replay.present = false;
+            if (b.options.has_rng_state) b.rng.core.set_state(b.options.rng_state);
+            if (!check_host(h)) return error;
+            b.phase = battle::Phase::ReplayInstall;
+            phase = Phase::Installed;
+            return error;
+        }
+        auto& replay = ensure_cold().replay;
         replay.present=config.present;replay.has_rng_state=config.has_rng_state;replay.rng_state=config.rng_state;
         replay.has_activation_rng_state=config.has_activation_rng_state;replay.activation_rng_state=config.activation_rng_state;
         replay.idle[0]=config.idle[0];replay.idle[1]=config.idle[1];replay.util_time=config.util_time;
@@ -161,10 +192,9 @@ struct Runtime {
         // Ordinary options injection precedes setReplayInitial, even without a
         // ReplayInitial. Assembly deliberately stopped before this source point.
         if (b.options.has_rng_state) b.rng.core.set_state(b.options.rng_state);
-        if (replay.present)
-            h.configure_replay_modes(replay.engine.present, replay.scene_delays,
-                                    replay.engine.present ? replay.engine.label_mode : -1,
-                                    replay.util_time);
+        h.configure_replay_modes(replay.engine.present, replay.scene_delays,
+                                replay.engine.present ? replay.engine.label_mode : -1,
+                                replay.util_time);
         if (!check_host(h)) return error;
         b.phase = battle::Phase::ReplayInstall;
         phase = Phase::Installed;
@@ -317,7 +347,7 @@ struct Runtime {
         }
         // These are CoreCombat.startBattle points, after all ordering and before
         // training callDelayed registration and prepareItems in the frame module.
-        h.restore_engine_rng(replay.engine,false);
+        h.restore_engine_rng(replay_present() ? cold->replay.engine : visual::EngineReplay{},false);
         h.reset_critical_shake();
         if (!check_host(h)) return false;
         track_hidden_log = h.prepare_hidden_log(ordered_items());
@@ -384,15 +414,18 @@ struct Runtime {
         if (!good()) return error;
         if (phase != Phase::Prepared) return fail(Status::invalid_phase);
         auto& b = h.state(); b.phase = battle::Phase::Activate;
-        h.restore_engine_rng(replay.engine,true);
+        h.restore_engine_rng(replay_present() ? cold->replay.engine : visual::EngineReplay{},true);
         if (!check_host(h)) return error;
-        if (replay.present && replay.has_buff_state) {
-            for (std::uint8_t side = 0; side < 2; ++side)
-                for (std::uint16_t n = 0; n < replay.buff_count; ++n) if (replay.buffs[n].side == side)
-                    b.characters[side].buff[replay.buffs[n].type-100].permanent_stacks = replay.buffs[n].permanent;
-        }
-        if (replay.present && replay.has_activation_rng_state) b.rng.core.set_state(replay.activation_rng_state);
-        if (replay.present) {
+        if (replay_present()) {
+            const auto& replay = cold->replay;
+            auto* flicker_views = cold->flicker_views;
+            auto* pending_views = cold->pending_views;
+            if (replay.has_buff_state) {
+                for (std::uint8_t side = 0; side < 2; ++side)
+                    for (std::uint16_t n = 0; n < replay.buff_count; ++n) if (replay.buffs[n].side == side)
+                        b.characters[side].buff[replay.buffs[n].type-100].permanent_stacks = replay.buffs[n].permanent;
+            }
+            if (replay.has_activation_rng_state) b.rng.core.set_state(replay.activation_rng_state);
             for (std::uint16_t n = 0; n < replay.pending_count; ++n)
                 pending_views[n] = {replay.pending[n].order,replay.pending[n].left,replay.pending[n].first_physics};
             for (std::uint16_t n = 0; n < replay.flicker_count; ++n) {

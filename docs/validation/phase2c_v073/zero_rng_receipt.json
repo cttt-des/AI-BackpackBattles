@@ -1,0 +1,25 @@
+{
+  "dll": "output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "mismatches": 0,
+  "passed": true,
+  "details": [
+    {
+      "name": "stamina_weapon_fatigue",
+      "ok": true,
+      "ticks_b1": 2131,
+      "ticks_anv": 2131,
+      "ev_b1": 160,
+      "ev_anv": 160,
+      "inc_vs_full_ok": true
+    },
+    {
+      "name": "heal_poison_timer_speed",
+      "ok": true,
+      "ticks_b1": 2011,
+      "ticks_anv": 2011,
+      "ev_b1": 94,
+      "ev_anv": 94,
+      "inc_vs_full_ok": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Backpack Battles AI（背包乱斗 AI）
 
-面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.2**，战斗内核面向游戏 **1.1.10**。
+面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.3**，战斗内核面向游戏 **1.1.10**。
 
 ## 原版解包源码在哪里
 
@@ -44,7 +44,7 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 模块 | 入口 | 状态与适用范围 |
 |---|---|---|
-| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.2，1.1.10 C++ 内核；Strict A + Phase 2A B1 DES + Phase 2B 批内多线程与开局快照复用 |
+| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.3，1.1.10 C++ 内核；Strict A + Phase 2A/2B 多线程快照 + Phase 2C 单核深度优化 |
 | 自动游玩 | `launcher.py`、`core/`、`gui/` | 游戏状态读取、启发式操作与桌面面板；升级游戏后需复核内存布局 |
 | 真实战报导出 | `combatlog_exporter.py` | 从运行中游戏读取事件和阵容，输出游戏格式战报与 JSON |
 | 对局操作记录 | `core/recorder.py`、`core/store.py`、`tools/corpus_*.py` | 记录并折叠买卖、刷新、锁定、合成与开战状态 |
@@ -60,18 +60,20 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 历史“1690 场三方对齐”指旧管线的 914 基线加 776 扩样；新版的 2604 场是 914 基线加 1690 扩展。
 
-## v0.7.2 Phase 2B 原生批内多线程与开局快照复用
+## v0.7.3 Phase 2C 单核深度优化与完整 2604 差分回归收口
 
-本版在 v0.7.1（Phase 2A B1 DES 训练加速内核，`0666ca71a53cd8e33142cd8a274685a9e04093c159fa9b6b7d093557ae1b4595`）基础上合入 **Phase 2B**，DLL SHA-256 为 `1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca`（3-TU PGO+LTO 构建）：
+本版在 v0.7.2（`1488935ee6293ffcfdaa0032402be8660ce1b1ca49ba2b39e5793d37c1543aca`）基础上合入 **Phase 2C** 全部单核深度优化，DLL SHA-256 为 `8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de`（3-TU PGO+LTO 构建）：
 
-- **C++ 原生批内多线程并发**：`gd_sim_run_batch` / `gd_sim_run_batch_training` 现正式启用 `n_threads`（通过 `WorkspaceBorrow` 池与原子任务窃取并发调度，Strict A 与 B1 下 2/4/8 线程 vs 单线程 200 场 400B 逐字节 0 失配）。
-- **批内确定性开局快照复用（`DesOpeningSnapshot`）**：单次 `batch()` 内自动识别重复 `PackedSide` 对，原位恢复开局装配状态并重放种子，批结束即销毁；10 阵容 × 20 种子下与冷建 400B 逐字节 0 失配。
-- **Gate Tier 2 实测吞吐（12 对独立进程 ABBA，对比 v0.7.1）**：
-  - 200 组不同阵容（`n_threads=8`）：墙钟中位加速 **1.826×**，吞吐中位 **1,570.24 场/秒**（1,305.65 ~ 1,796.03 场/秒）；
-  - 10 阵容 × 20 种子（单线程快照复用）：墙钟中位加速 **1.784×**，吞吐中位 **2,672.42 场/秒**（2,072.50 ~ 2,818.52 场/秒）；
-  - 10 阵容 × 20 种子（8 线程 + 快照复用）：墙钟中位加速 **3.099×**，吞吐中位 **4,653.65 场/秒**（3,901.38 ~ 4,880.77 场/秒）。
+- **调度与内存布局优化**：`Scheduler::refresh` 控制源去重、空刷跳过及精密脏掩码（全局 `global_dirty_mask_` 子组 + `des_dirty_side` 按耐力/冷却拆分）；`DesOpeningSnapshot` 改用强类型扁平还原并取消 `ItemState` 双重清零；`DesRuntime` 剥离 236 KB 冷回放区并取消每局 117 KB 栈构造，跨局持久化复用 `des::Scheduler` 与 256 项页池 `EventPages`。
+- **热路径去虚化与剪枝**：跳过 DES 空 `Clash` 启动回调；编译期折叠 `visual_rng_enabled()`；去虚化 `dispatch_getCooldown`（519/519）与 `trigger`（508/519）；无监听事件提前跳过参数构造；拆分 `buffs::Runtime::gain` 永久正面 Buff 快速路径，并在 `rule_base_item_added` 先判非空影响几何点位。
+- **回归与一致性保障**：2,604/2,604 标准语料 vs v0.7.2 在 Strict-A 回放、Strict-A 批量（400B 与事件摘要）、B1 DES 批量（400B 与事件摘要）及 `n_threads=1 vs 8` 下 **0 失配**；4 项核心 C++ 单元测试、Zero-RNG、`--determinism` 与 5,000 场 Gate 2（`max_dkw=0.0108`）全通过。
+- **Gate Tier 2 实测吞吐（12 对独立进程 ABBA，对比 v0.7.2）**：
+  - 单核 200 组不同阵容（`n_threads=1`）：墙钟中位加速 **1.315×**（CPU **1.286×**），吞吐中位 **891.15 场/秒**（最高 963.72 场/秒）；
+  - 单核 10 阵容 × 20 种子（`n_threads=1`）：墙钟中位加速 **1.389×**（CPU **1.423×**），吞吐中位 **3,806.85 场/秒**（最高 3,960.36 场/秒）；
+  - 8 线程 200 组不同阵容（`n_threads=8`）：墙钟中位加速 **1.339×**，吞吐中位 **2,656.35 场/秒**（最高 3,001.80 场/秒）；
+  - 8 线程 10 阵容 × 20 种子（`n_threads=8`）：墙钟中位加速 **1.232×**，吞吐中位 **6,008.17 场/秒**（最高 6,527.93 场/秒）。
 
-详情见 [v0.7.2 发布说明](docs/release_v0.7.2.md) 与 [Phase 2B 发布证据](docs/validation/native_phase2b_v072_release.json)（历史说明见 [v0.7.1](docs/release_v0.7.1.md) / [v0.7.0](docs/release_v0.7.0.md)）。源码、可复用构建与验证工具和紧凑证据进入 Git；本机原始录制、PGO profiles、原始日志与过程构建目录保留在忽略目录中，不随源码克隆。
+详情见 [v0.7.3 发布说明](docs/release_v0.7.3.md) 与 [Phase 2C 发布证据](docs/validation/native_phase2c_v073_release.json)（历史说明见 [v0.7.2](docs/release_v0.7.2.md) / [v0.7.1](docs/release_v0.7.1.md) / [v0.7.0](docs/release_v0.7.0.md)）。源码、可复用构建与验证工具和紧凑证据进入 Git；本机原始录制、PGO profiles、原始日志与过程构建目录保留在忽略目录中，不随源码克隆。
 
 ## 下载与运行
 
@@ -79,19 +81,20 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 组件 | 下载与用途 |
 |---|---|
-| v0.7.2 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/backpack_battles_sim-0.7.2-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（含 Phase 2B 批内多线程与开局快照复用） |
+| v0.7.3 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/backpack_battles_sim-0.7.3-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（含 Phase 2C 单核深度优化与多线程/快照复用） |
+| v0.7.2 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/backpack_battles_sim-0.7.2-cp314-cp314-win_amd64.whl)；Phase 2B 批内多线程与开局快照复用 |
 | v0.7.1 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.1/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.1/backpack_battles_sim-0.7.1-cp314-cp314-win_amd64.whl)；Phase 2A B1 DES 训练加速 |
 | v0.7.0 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/backpack_battles_sim-0.7.0-cp314-cp314-win_amd64.whl)；Phase 1 静态内核 |
 | v0.5.4 旧模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.5.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.5.4/backpack_battles_sim-0.5.4-cp314-cp314-win_amd64.whl)；旧 Python/Cython 内核及游戏格式战报 |
 | v0.4.0 自动游玩 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.4.0/BackpackAI.exe)；历史 GUI 发布包 |
 | v0.3.1 战报导出器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.3.1/BackpackCombatLog_v0.3.1.exe)；真实战斗日志与阵容导出 |
 
-v0.7.2 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
+v0.7.3 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
 
 打开原生模拟器 EXE，选择双方 v3/v4 阵容 JSON、起始种子与场数，即可计算胜率并保存逐场结果。Python 调用方式：
 
 ```powershell
-pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/backpack_battles_sim-0.7.2-cp314-cp314-win_amd64.whl"
+pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/backpack_battles_sim-0.7.3-cp314-cp314-win_amd64.whl"
 ```
 
 ```python
@@ -121,7 +124,7 @@ python -m simulator.simulate player.json opponent.json --runs 100
 
 旧内核支持事件 JSON、中英文游戏格式战报、`run_mc_pool` 和 `run_mc_mem`；构建见 [Cython 用法](docs/build_cython_用法.md)。
 
-从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/native-runtime-1.1.10-v0.7.0.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。训练后端默认从前一目录加载，原生 GUI 从后一目录加载；二者必须与清单哈希一致。DLL 不再作为 Git 源码提交。
+从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/native-runtime-1.1.10-v0.7.3.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。训练后端默认从前一目录加载，原生 GUI 从后一目录加载；二者必须与清单哈希一致。DLL 不再作为 Git 源码提交。
 
 ## 采集、记录与训练
 
@@ -206,6 +209,6 @@ python output/_v1110/run_native_managed.py tools/verify_native_release.py
 | 训练与样本 | [训练路径](docs/训练路径规划.md)、[初步报告](trainer/训练初步报告.md)、[标尺任务](docs/摆盘标尺样本采集_开发任务书.md) |
 | 格式与记录器 | [架构](docs/simulator_architecture.md)、[语料格式](docs/corpus_official_format.md)、[记录器](docs/recorder_design.md) |
 | 机制与历史验证 | [gd_core 真值](docs/gd_core_truth.md)、[机制真值](docs/engine_truth.md)、[RNG](docs/rng_truth.md)、[np24](docs/np24_fix.md) |
-| 构建与发布 | [v0.7.0](docs/release_v0.7.0.md)、[v0.7.0 验收](docs/release_v0.7.0_verification.json)、[v0.6.2](docs/release_v0.6.2.md)、[Cython](docs/build_cython_用法.md) |
+| 构建与发布 | [v0.7.3](docs/release_v0.7.3.md)、[v0.7.2](docs/release_v0.7.2.md)、[v0.7.0](docs/release_v0.7.0.md)、[v0.7.0 验收](docs/release_v0.7.0_verification.json)、[v0.6.2](docs/release_v0.6.2.md)、[Cython](docs/build_cython_用法.md) |
 
 历史文档保留当时的版本和结论。本项目用于学习研究。

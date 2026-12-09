@@ -8,6 +8,7 @@ void check_startup(startup::Status status) {
     if (status != startup::Status::ok) stop(Domain::startup, unsigned(status), startup_storage.error_entity);
 }
 void install(const startup::ReplayConfig& replay) { check_startup(startup_storage.install_replay(*this, replay)); }
+void install_empty() { check_startup(startup_storage.install_empty(*this)); }
 void configure_replay_modes(bool native_frame, bool scene_delays, int label_mode, double util_time) {
     visuals.native_frame_rng = native_frame; visuals.native_scene_delays = scene_delays;
     if (label_mode >= 0) visuals.label_mode = label_mode;
@@ -41,6 +42,7 @@ void step_critical_shake() { rule_particle_step();checked_visual(visuals.step_cr
 void run_opening_scene_delays() { checked_visual(visuals.run_opening_scene_delays(s)); }
 void rule_register_charge_motion(EntityId self,ChargeRef charge) {
     checked_visual(visuals.register_charge_motion(self,charge));
+    if constexpr (!IsStrictA) des_dirty_charge();
 }
 void tick_motion(double dt) {
     checked_visual(visuals.tick_motions(s,dt,[this](EntityId self,ChargeRef charge,double delta) {
@@ -265,8 +267,21 @@ void rule_base_trigger(EntityId id) {
     }
 }
 void trigger(EntityId id) {
-    if(generated_backend)generated::dispatch_trigger<Runtime>[s.item(id).item_id](*this,id);
-    else rule_base_trigger(id);
+    static constexpr std::array<bool, catalog::kItemCount> kCustomTriggerKinds = [] {
+        std::array<bool, catalog::kItemCount> custom{};
+        for (std::size_t idx : {0u, 125u, 225u, 227u, 239u, 248u, 373u, 404u, 461u, 462u, 508u}) {
+            custom[idx] = true;
+        }
+        return custom;
+    }();
+    if (generated_backend) {
+        const auto kind_id = static_cast<std::size_t>(s.item(id).item_id);
+        if (kCustomTriggerKinds[kind_id]) {
+            generated::dispatch_trigger<Runtime>[kind_id](*this, id);
+            return;
+        }
+    }
+    rule_base_trigger(id);
 }
 void item_tick(EntityId id, double dt) {
     auto& i = s.item(id);

@@ -1,0 +1,17 @@
+{
+  "dll": "output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "dll_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "n_cases": 200,
+  "strict_vs_v070_mismatch": 0,
+  "inc_vs_full_mismatch": 0,
+  "emit0_vs_emit1_mismatch": 0,
+  "log_validate_fail": 0,
+  "lcs_median": 0.9814772292384233,
+  "lcs_p5": 0.5001257229067136,
+  "lcs_min": 0.04229983879634605,
+  "win_match_rate": 0.95,
+  "end_frame_mean_bias": -9.06,
+  "event_count_rel_mean_bias": -0.0023622878714087006,
+  "failures": [],
+  "passed": false
+}

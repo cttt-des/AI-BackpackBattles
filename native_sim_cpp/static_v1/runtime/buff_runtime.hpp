@@ -155,7 +155,8 @@ struct Runtime {
         if (change <= 0) return success();
         b.amount -= change;
         if (type == 107 || type == 110) {
-            if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+            if constexpr (requires { h.des_dirty_side_speed(std::uint8_t{}); }) h.des_dirty_side_speed(side);
+            else if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
         }
         h.buff_counter(side, type);
         if (item == no_entity) return success();
@@ -172,17 +173,14 @@ struct Runtime {
         return success(event);
     }
 
-    template<class Host> Outcome gain(Host& h, std::uint8_t side, std::int32_t type,
-        std::int64_t amount, double duration = -1.0, EntityId item = no_entity,
-        EventId parent = no_event, bool reflected_input = false) {
-        if (!validate(h, side, type, item)) return success();
-        if (amount <= 0) return success();
+    template<class Host>
+    [[gnu::noinline]] Outcome gain_cold(Host& h, std::uint8_t side, std::int32_t type,
+        std::int64_t amount, double duration, EntityId item,
+        EventId parent, bool reflected_input, double total_resist) {
         auto& b = h.state().characters[side].buff[type - 100];
         auto& character = h.state().characters[side];
         auto& a = aux[side][type - 100];
         std::int64_t resisted = 0;
-        double total_resist = b.resist_chance_percent;
-        if (item != no_entity && !reflected_input) total_resist = total_resist - h.amplification_chance(item, type);
         const auto original_amount = amount; // range(amount) length is captured.
         if (total_resist > 0.0) {
             for (std::int64_t n = 0; n < original_amount; ++n) if (h.flip_percent(total_resist)) ++resisted;
@@ -233,7 +231,8 @@ struct Runtime {
             if (amount == 0) return success();
             b.amount += amount;
             if (type == 107 || type == 110) {
-                if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+                if constexpr (requires { h.des_dirty_side_speed(std::uint8_t{}); }) h.des_dirty_side_speed(side);
+                else if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
             }
             h.buff_counter(side, type);
             if (duration < 0.0) b.permanent_stacks += amount;
@@ -268,6 +267,40 @@ struct Runtime {
             const auto recursive = gain(h, static_cast<std::uint8_t>(1 - side), type, reflected,
                                          duration, item, parent, true);
             if (!recursive) return recursive;
+        }
+        return success(event);
+    }
+
+    template<class Host> Outcome gain(Host& h, std::uint8_t side, std::int32_t type,
+        std::int64_t amount, double duration = -1.0, EntityId item = no_entity,
+        EventId parent = no_event, bool reflected_input = false) {
+        if (!validate(h, side, type, item)) return success();
+        if (amount <= 0) return success();
+        auto& b = h.state().characters[side].buff[type - 100];
+        double total_resist = b.resist_chance_percent;
+        if (item != no_entity && !reflected_input) total_resist = total_resist - h.amplification_chance(item, type);
+        if (!is_buff(type) || duration >= 0.0 || reflected_input || total_resist != 0.0) {
+            return gain_cold(h, side, type, amount, duration, item, parent, reflected_input, total_resist);
+        }
+        const auto room = b.max_stacks - b.amount;
+        if (amount > room) amount = room;
+        if (amount == 0) return success();
+        b.amount += amount;
+        if (type == 107) {
+            if constexpr (requires { h.des_dirty_side_speed(std::uint8_t{}); }) h.des_dirty_side_speed(side);
+            else if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+        }
+        h.buff_counter(side, type);
+        b.permanent_stacks += amount;
+        EventId event = no_event;
+        if (item != no_entity) {
+            h.stack_metric(item, type, amount, side == 0, Change::Added);
+            event = h.create_stack_event({duration <= 0.0 ? EventKind::Stack : EventKind::Temporary,
+                side, type, item, parent, amount, duration, false, false});
+            if (event == no_event) return fail(Status::event_failure, side, type);
+            h.buff_label({LabelKind::Item, side, type, item, amount, side != h.item_side(item)});
+            h.emit_stack_changed(side, type, amount, event);
+            if (!good()) return success();
         }
         return success(event);
     }
