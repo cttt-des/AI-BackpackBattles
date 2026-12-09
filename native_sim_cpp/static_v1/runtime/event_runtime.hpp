@@ -85,6 +85,7 @@ struct EventStore {
     EventPages values;
     std::vector<EventId> logged;
     std::uint32_t count=0,logged_count=0;
+    bool record_logged=true;
     Error error=Error::none;
     void reset() { values.clear();logged.clear();count=logged_count=0;error=Error::none; }
     EventId create(double timestamp,std::int32_t type,Origin origin,
@@ -96,7 +97,7 @@ struct EventStore {
     }
     Event* get(EventId id) { return id==no_event?nullptr:&values[std::size_t(id-1)]; }
     const Event* get(EventId id) const { return id==no_event?nullptr:&values[std::size_t(id-1)]; }
-    bool log(EventId id) { logged.push_back(id);++logged_count;return true; }
+    bool log(EventId id) { if(record_logged)logged.push_back(id);++logged_count;return true; }
 };
 struct Bus {
     static_v1::EventBus impl;
@@ -126,6 +127,10 @@ struct Bus {
     int signal_id(std::uint16_t key) const { return impl.signal_id(key); }
     bool has_listeners(EntityId source,std::uint16_t signal) const noexcept {
         return source!=null_source&&impl.has_listeners(emitter(source),signal);
+    }
+    void restore_from(const Bus& src) {
+        impl.restore_from(src.impl);
+        global=src.global; context=src.context; null_source=src.null_source; error=src.error;
     }
     template<class Host> void emit(Host& host,EntityId source,std::uint16_t signal,const Arguments& args) {
         if(source==null_source)return;

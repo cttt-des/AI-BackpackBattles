@@ -9,9 +9,11 @@ template<class N> void rule_remove_block_more(EntityId self,N amount,EventId par
     // Source observes the returned Event AFTER synchronous changed callbacks.
     // Count actual event amount,not the requested loss or a before/after Buff
     // delta. Integer negation precedes the common metric Float projection.
-    const I64 damage=numeric::neg(event.events.get(changed)->integer);
-    auto& metric=s.item(self).item_metrics[0];
-    metric=numeric::as_float(numeric::add(metric,damage));
+    if constexpr(IsStrictA) {
+        const I64 damage=numeric::neg(event.events.get(changed)->integer);
+        auto& metric=s.item(self).item_metrics[0];
+        metric=numeric::as_float(numeric::add(metric,damage));
+    }
     // addMetric's installed snapshotItemMetric NativeHook is empty.
 }
 

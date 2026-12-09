@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "candidate_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "candidate_sha256": "8b2dfc0cf52eeb4e47073c63065e61812028914a6ba93380716f8b70fe8ba9c0",
+  "baseline_v072_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+  "baseline_v072_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "mt8_distinct200": {
+    "label": "v072_vs_phase2c_mt8_distinct200",
+    "pairs": 12,
+    "n_threads": 8,
+    "repeated": false,
+    "wall_speedup_median": 1.364246307759399,
+    "wall_speedup_ci95": [
+      1.3072365476254977,
+      1.560615467063642
+    ],
+    "cpu_ratio_median": 1.4192708333333335,
+    "v072_wall_fights_per_s_median": 2677.59677707863,
+    "phase2c_wall_fights_per_s_median": 3849.3473981491497,
+    "phase2c_wall_fights_per_s_minmax": [
+      3075.4645967821984,
+      4253.871022590801
+    ]
+  },
+  "mt8_repeated10x20": {
+    "label": "v072_vs_phase2c_mt8_repeated10x20",
+    "pairs": 12,
+    "n_threads": 8,
+    "repeated": true,
+    "wall_speedup_median": 1.4993083591530159,
+    "wall_speedup_ci95": [
+      1.4403898866198062,
+      1.579846296237288
+    ],
+    "cpu_ratio_median": 1.6275862068965519,
+    "v072_wall_fights_per_s_median": 6575.961864543435,
+    "phase2c_wall_fights_per_s_median": 9658.804318454157,
+    "phase2c_wall_fights_per_s_minmax": [
+      9022.970226532889,
+      10882.295730879063
+    ]
+  },
+  "passed": true
+}

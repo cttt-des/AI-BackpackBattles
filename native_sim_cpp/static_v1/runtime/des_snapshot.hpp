@@ -344,6 +344,7 @@ struct Image {
     std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().event.bus)> event_bus_;
     std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().event_limit)> event_limit_;
     std::vector<ring_effects::Record> ring_records_;
+    std::vector<std::uint16_t> non_empty_pools_;
     static_assert(std::tuple_size_v<decltype(generated::ScalarStorage::counts)> == 492,
                   "Extend the snapshot's generated scalar pool inventory");
     void battle_state(battle::BattleState& s) {
@@ -357,6 +358,7 @@ struct Image {
             saved.input = side.input; require(saved.inventory.copy_active_from(side.inventory)); require(saved.ordered.copy_active_from(side.ordered));
             require(saved.filled_cells.copy_active_from(side.filled_cells)); require(saved.bag_cells.copy_active_from(side.bag_cells));
             saved.cells = side.cells; saved.computed_geometry = side.computed_geometry; saved.cell_count = side.cell_count;
+            saved.fast_grid = side.fast_grid; saved.fast_grid_count = side.fast_grid_count;
         }
         for (unsigned i = 0; i < 2; ++i) require(battle_.ordered_items[i].copy_active_from(s.ordered_items[i]));
         battle_.time = s.time; battle_.combat_time = s.combat_time; battle_.max_time = s.max_time; battle_.fatigue_counter = s.fatigue_counter; battle_.fatigue_damage = s.fatigue_damage;
@@ -371,10 +373,18 @@ struct Image {
         copy_active(param_modifiers_, field<param_modifiers>(h.parameter_storage)); param_extra_ = field<param_extra>(h.parameter_storage);
         scalar_actual_kinds_ = h.scalar_actual_kinds; copy_active(scalar_.local_slots, h.scalar_storage.local_slots);
         scalar_.counts = h.scalar_storage.counts; scalar_.active_layouts = h.scalar_storage.active_layouts;
-        // Actual pool sizes are independent of counts/active_layouts.
-#define STATIC_V1_DES_CAPTURE_POOL(name) copy_active(scalar_.name, h.scalar_storage.name);
+        non_empty_pools_.clear();
+        constexpr int kCapBase = __COUNTER__ + 1;
+#define STATIC_V1_DES_CAPTURE_POOL(name) { \
+        constexpr std::uint16_t kIdx = static_cast<std::uint16_t>(__COUNTER__ - kCapBase); \
+        if (h.scalar_storage.name.size() != 0) { \
+            non_empty_pools_.push_back(kIdx); \
+            copy_active(scalar_.name, h.scalar_storage.name); \
+        } \
+    }
         STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(STATIC_V1_DES_CAPTURE_POOL)
 #undef STATIC_V1_DES_CAPTURE_POOL
+        static_assert(__COUNTER__ - kCapBase == 492);
         require(thor_effect_sources_rows_.copy_active_from(h.thor_effect_sources.rows)); thor_effect_sources_ready_limit_ = h.thor_effect_sources.ready_limit;
         timer_nodes_.capture_from(field<timer_nodes>(h.generated_timers), field<timer_active>(h.generated_timers));
         timer_owners_.capture_from(field<timer_owners>(h.generated_timers), field<timer_owner_active>(h.generated_timers));
@@ -417,6 +427,7 @@ struct Image {
             side.input = saved.input; require(side.inventory.copy_active_from(saved.inventory)); require(side.ordered.copy_active_from(saved.ordered));
             require(side.filled_cells.copy_active_from(saved.filled_cells)); require(side.bag_cells.copy_active_from(saved.bag_cells));
             side.cells = saved.cells; side.computed_geometry = saved.computed_geometry; side.cell_count = saved.cell_count;
+            side.fast_grid = saved.fast_grid; side.fast_grid_count = saved.fast_grid_count;
         }
         for (unsigned i = 0; i < 2; ++i) require(s.ordered_items[i].copy_active_from(battle_.ordered_items[i]));
         s.time = battle_.time; s.combat_time = battle_.combat_time; s.max_time = battle_.max_time; s.fatigue_counter = battle_.fatigue_counter; s.fatigue_damage = battle_.fatigue_damage;
@@ -428,10 +439,28 @@ struct Image {
         copy_active(field<param_entities>(h.parameter_storage), param_entities_);
         copy_active(field<param_modifiers>(h.parameter_storage), param_modifiers_); field<param_extra>(h.parameter_storage) = param_extra_;
         h.scalar_actual_kinds = scalar_actual_kinds_; copy_active(h.scalar_storage.local_slots, scalar_.local_slots);
+        if (h.scalar_storage.active_layouts != scalar_.active_layouts) {
+            for (const auto group : h.scalar_storage.active_layouts) {
+                constexpr int kClrBase = __COUNTER__ + 1;
+                switch (group) {
+#define STATIC_V1_DES_CLEAR_POOL(name) case (__COUNTER__ - kClrBase): h.scalar_storage.name.clear(); break;
+                    STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(STATIC_V1_DES_CLEAR_POOL)
+#undef STATIC_V1_DES_CLEAR_POOL
+                }
+                static_assert(__COUNTER__ - kClrBase == 492);
+            }
+        }
+        if (h.scalar_storage.pool_0.size() != 0 && scalar_.pool_0.size() == 0) h.scalar_storage.pool_0.clear();
         h.scalar_storage.counts = scalar_.counts; h.scalar_storage.active_layouts = scalar_.active_layouts;
-#define STATIC_V1_DES_RESTORE_POOL(name) copy_active(h.scalar_storage.name, scalar_.name);
-        STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(STATIC_V1_DES_RESTORE_POOL)
+        for (const auto group : non_empty_pools_) {
+            constexpr int kResBase = __COUNTER__ + 1;
+            switch (group) {
+#define STATIC_V1_DES_RESTORE_POOL(name) case (__COUNTER__ - kResBase): copy_active(h.scalar_storage.name, scalar_.name); break;
+                STATIC_V1_DES_SNAPSHOT_SCALAR_POOLS(STATIC_V1_DES_RESTORE_POOL)
 #undef STATIC_V1_DES_RESTORE_POOL
+            }
+            static_assert(__COUNTER__ - kResBase == 492);
+        }
         require(h.thor_effect_sources.rows.copy_active_from(thor_effect_sources_rows_)); h.thor_effect_sources.ready_limit = thor_effect_sources_ready_limit_;
         timer_nodes_.restore_to(field<timer_nodes>(h.generated_timers), field<timer_active>(h.generated_timers));
         timer_owners_.restore_to(field<timer_owners>(h.generated_timers), field<timer_owner_active>(h.generated_timers));
@@ -460,7 +489,7 @@ struct Image {
         copy_active(field<bag_slots>(h.generated_bag_arrays), bag_slots_); copy_active(field<affected_slots>(h.generated_affected_arrays), affected_slots_);
         h.context_cube_advanced = context_cube_advanced_; h.context_rope_speedups = context_rope_speedups_; h.generated_dict_status = generated_dict_status_;
         h.generated_sandbag_active = generated_sandbag_active_; h.particle_draw_state = particle_draw_state_; h.particle_mega_literal = particle_mega_literal_;
-        h.fatigue_source = fatigue_source_; h.published_fatigue_min_damage = published_fatigue_min_damage_; h.event.bus = event_bus_;
+        h.fatigue_source = fatigue_source_; h.published_fatigue_min_damage = published_fatigue_min_damage_; h.event.bus.restore_from(event_bus_);
         h.event_limit = event_limit_;
     }
 };

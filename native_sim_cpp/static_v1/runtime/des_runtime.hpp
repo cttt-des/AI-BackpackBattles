@@ -227,7 +227,7 @@ struct EmptyScheduler {};
 // uses earliest_tick/phase/order. Host sets phase-observable clocks on dispatch.
 // No external mutation during run(). B1 omits visual RNG by Host policy.
 class Scheduler {
-    struct EntitySources { std::vector<SourceId> ids; std::uint8_t dirty=0, covered=0; };
+    struct EntitySources { std::vector<SourceId> ids; SourceId cooldown_id=no_source; std::uint8_t dirty=0, covered=0; };
     SourceHeap heap_;
     std::vector<EntitySources> entities_;
     std::vector<SourceId> globals_;
@@ -253,7 +253,11 @@ class Scheduler {
         return d.boundary==Boundary::Strict?sample>d.at:sample>=d.at;
     }
     std::uint64_t quantize(const Deadline& d) {
-        const double ratio=(d.at-initial_.time)/grid_delta;
+        if(cursor_valid_ && cursor_.tick>0 && d.at==out_.time && d.boundary==Boundary::Inclusive) {
+            if(grid_time(cursor_.tick)>=d.at && !is_due(grid_time(cursor_.tick-1),d)) return cursor_.tick;
+        }
+        static constexpr double kInvGridDelta=1.0/grid_delta;
+        const double ratio=(d.at-initial_.time)*kInvGridDelta;
         if(!std::isfinite(ratio)) { reject(Error::ClockOverflow); return 0; }
         if(ratio<=0.0) return 1;
         if(ratio>=static_cast<double>(std::uint64_t(1)<<52)) {
@@ -287,7 +291,17 @@ class Scheduler {
         // unrelated heap entries and their collected generation untouched.
         if(owner==no_entity && !(global_group(d.source.kind)&global_mask)) return;
         auto& ids=owner==no_entity?globals_:entities_[owner].ids;
-        const auto id=identify(d.source,ids);
+        SourceId id=no_source;
+        if(d.source.kind==Kind::ItemCooldown && owner!=no_entity) {
+            auto& slot=entities_[owner].cooldown_id;
+            if(slot!=no_source) id=slot;
+            else {
+                id=identify(d.source,ids);
+                if(id!=no_source) slot=id;
+            }
+        } else {
+            id=identify(d.source,ids);
+        }
         if(id==no_source) return;
         auto& entry=heap_.source(id);
         if(entry.collected==generation_) { reject(Error::DuplicateSource); return; }
@@ -439,7 +453,7 @@ public:
         // Only previously constructed/registered prefixes are reset, never capacity.
         heap_.reset();
         for(std::size_t n=0;n<max_entities_used_;++n) {
-            entities_[n].ids.clear(); entities_[n].dirty=0; entities_[n].covered=0;
+            entities_[n].ids.clear(); entities_[n].cooldown_id=no_source; entities_[n].dirty=0; entities_[n].covered=0;
         }
         max_entities_used_=0;
         globals_.clear(); dirty_entities_.clear(); pending_entities_.clear();

@@ -55,6 +55,10 @@ inline bool can_apply_inside(const BattleState& s, EntityId bag, EntityId target
 }
 
 inline EntityId spatial_lookup(const SideState& side, Cell cell) noexcept {
+    if (side.fast_grid_count == side.filled_cells.count && side.filled_cells.count > 0) {
+        if (static_cast<std::uint16_t>(cell.x) < 16u && static_cast<std::uint16_t>(cell.y) < 16u)
+            return side.fast_grid[static_cast<std::size_t>(cell.y) * 16u + static_cast<std::size_t>(cell.x)];
+    }
     for (std::uint32_t i = 0; i < side.filled_cells.count; ++i)
         if (side.filled_cells[i].cell == cell) return side.filled_cells[i].entity;
     return kNoEntity;
@@ -65,6 +69,13 @@ inline bool spatial_set(GrowingList<SpatialEntry>& map,
         if (map[i].cell == cell) { map[i].entity = id; return true; }
     }
     return map.push({cell, id});
+}
+inline bool spatial_set_filled(SideState& side, Cell cell, EntityId id) noexcept {
+    if (!spatial_set(side.filled_cells, cell, id)) return false;
+    if (static_cast<std::uint16_t>(cell.x) < 16u && static_cast<std::uint16_t>(cell.y) < 16u)
+        side.fast_grid[static_cast<std::size_t>(cell.y) * 16u + static_cast<std::size_t>(cell.x)] = id;
+    side.fast_grid_count = side.filled_cells.count;
+    return true;
 }
 inline Result items_in_cells(const BattleState& s, std::uint8_t side_index,
                              Span cells, ItemList& out) noexcept {
@@ -270,8 +281,8 @@ template<class Hooks> Result place_item(BattleState& s, EntityId id, Hooks& hook
     auto& side = s.sides[item.side];
     const bool bag = s.meta(id).is_bag;
     for (std::uint32_t n = 0; n < item.occupied.count; ++n) {
-        if (!spatial_set(bag ? side.bag_cells : side.filled_cells,
-                         side.cells[item.occupied.offset + n], id))
+        const auto cell = side.cells[item.occupied.offset + n];
+        if (bag ? !spatial_set(side.bag_cells, cell, id) : !spatial_set_filled(side, cell, id))
             return item_failure(s, Error::GeometryCapacity, Phase::Placement, id);
     }
     if (!side.inventory.push(id)) return item_failure(s, Error::EntityCapacity, Phase::Placement, id);

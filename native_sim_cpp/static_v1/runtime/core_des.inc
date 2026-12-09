@@ -17,6 +17,7 @@ double des_activation_clock = 0.0;
 std::uint64_t des_activation_tick = 0, des_cursor_tick = 0;
 std::int64_t des_context_frame_origin = 0, des_active_frame_origin = 0;
 bool des_activated = false, des_context_pending = false, des_step_advanced = false;
+bool des_callback_queued = false, des_deferred_queued = false;
 std::vector<std::uint32_t> des_item_orders;
 
 void des_dirty_entity(EntityId id) {
@@ -38,9 +39,6 @@ void des_dirty_side_stamina(std::uint8_t side) {
     if constexpr (!IsStrictA) {
         if (!des_scheduler) return;
         des_scheduler->mark_entity_dirty(static_cast<EntityId>(side));
-        for (auto id : s.sides[side].inventory) {
-            if (s.meta(id).is_weapon) des_scheduler->mark_entity_dirty(id);
-        }
     } else { (void)side; }
 }
 void des_dirty_side_speed(std::uint8_t side) {
@@ -145,6 +143,7 @@ des::Initial des_begin(des::Mode) {
     des_context_frame_origin = des_active_frame_origin = s.frame_counter;
     des_activation_tick = des_cursor_tick = 0;
     des_activated = des_context_pending = des_step_advanced = false; des_startup_count = 0;
+    des_callback_queued = des_deferred_queued = false;
     for (auto& call : des_startup) call = {};
     if (retain_visual_rng || visuals.retain_rng) {
         des_fail(des::Error::InvalidOptions); return {};
@@ -196,12 +195,18 @@ void des_collect_global(des::Scheduler::Collector& collector) {
                     des::Phase::Startup, n, des::Boundary::Inclusive, false);
         }
     }
-    if ((mask & des::GlobalGroup::Callback) && des_has_deferred())
-        des_add(collector, no_entity, des::Kind::Callback, 0, 0.0, des::Phase::Deferred, 0,
-                des::Boundary::Inclusive, false);
-    if ((mask & des::GlobalGroup::Deferred) && frames.pending_deferred)
-        des_add(collector, no_entity, des::Kind::EndDeferred, 0, 0.0, des::Phase::EndDeferred, 0,
-                des::Boundary::Inclusive, false);
+    if (mask & des::GlobalGroup::Callback) {
+        des_callback_queued = des_has_deferred();
+        if (des_callback_queued)
+            des_add(collector, no_entity, des::Kind::Callback, 0, 0.0, des::Phase::Deferred, 0,
+                    des::Boundary::Inclusive, false);
+    }
+    if (mask & des::GlobalGroup::Deferred) {
+        des_deferred_queued = frames.pending_deferred;
+        if (des_deferred_queued)
+            des_add(collector, no_entity, des::Kind::EndDeferred, 0, 0.0, des::Phase::EndDeferred, 0,
+                    des::Boundary::Inclusive, false);
+    }
     if (!des_activated) return;
     if (mask & des::GlobalGroup::Fatigue)
         des_add(collector, no_entity, des::Kind::Fatigue, 0, frames.fatigue_next, des::Phase::Fatigue, 0);
@@ -232,7 +237,7 @@ void des_collect_entity(EntityId entity, des::Scheduler::Collector& collector) {
         const auto& character = s.characters[side];
         const auto timer_phase = side ? des::Phase::OpponentTimers : des::Phase::PlayerTimers;
         const auto character_phase = side ? des::Phase::OpponentCharacter : des::Phase::PlayerCharacter;
-        if (character.tick_timer_active)
+        if (character.tick_timer_active && (character.buff[2].amount > 0 || character.buff[8].amount > 0))
             des_add(collector, side, des::Kind::CharacterSecondTick, 0, character.tick_timer_left, timer_phase, 0);
         if (character.rage_active)
             des_add(collector, side, des::Kind::CharacterRage, 0, character.rage_left, timer_phase, 1);
@@ -293,17 +298,6 @@ void des_collect_entity(EntityId entity, des::Scheduler::Collector& collector) {
         des_add(collector, entity, des::Kind::ItemCooldown, 0, item.trigger_time / speed, item_phase, order,
                 des::Boundary::Inclusive, true, first);
     }
-    if (s.meta(entity).is_weapon && character.stamina_regen != 0.0) {
-        const double cost = des_weapon_cost(entity);
-        const double limit = character.max_stamina + character.temp_max_stamina;
-        if (!std::isfinite(cost)) { des_fail(des::Error::NonFinite); return; }
-        if (cost >= 0.0 && cost <= limit &&
-            ((character.stamina_regen > 0.0 && character.cur_stamina < cost) ||
-             (character.stamina_regen < 0.0 && character.cur_stamina > cost)))
-            des_add(collector, entity, des::Kind::ResourceBoundary, 0,
-                    (cost - character.cur_stamina) / character.stamina_regen, character_phase, 2 + order,
-                    des::Boundary::Inclusive);
-    }
 }
 
 void des_collect(des::Scheduler::Collector& collector) {
@@ -320,7 +314,15 @@ void des_advance(des::Mode, double from, double to) {
         for (std::uint8_t side = 0; side < 2; ++side) {
             auto& character = s.characters[side];
             const bool stunned = character.stunned_duration > 0.0;
-            if (character.tick_timer_active) character.tick_timer_left -= dt;
+            if (character.tick_timer_active) {
+                character.tick_timer_left -= dt;
+                if (character.buff[2].amount <= 0 && character.buff[8].amount <= 0) {
+                    while (character.tick_timer_left < 0.0) {
+                        character.tick_timer_left += 1.0;
+                        ++character.tick_counter;
+                    }
+                }
+            }
             if (character.rage_active) character.rage_left -= dt;
             if (character.invul_active) character.invul_left -= dt;
             if (character.auto_rage_active) character.auto_rage_left -= dt;
@@ -538,13 +540,14 @@ void des_dispatch(const des::Event& due) {
     // Even callback-free ResourceBoundary keeps All: passive countdown/elapsed
     // arithmetic followed by des_clock + left must retain the full collector's
     // FP reconstruction points for fatigue and charge (and pending globals).
-    const bool did_advance = des_step_advanced;
     des_step_advanced = false;
     if (source.kind != des::Kind::Startup) {
-        std::uint16_t mask = (source.kind == des::Kind::ResourceBoundary)
-            ? 0
-            : static_cast<std::uint16_t>(des::GlobalGroup::Callback | des::GlobalGroup::Deferred);
-        if (did_advance || source.kind == des::Kind::Fatigue) mask |= des::GlobalGroup::Fatigue;
+        std::uint16_t mask = 0;
+        if (source.kind != des::Kind::ResourceBoundary) {
+            if (des_has_deferred() || des_callback_queued) mask |= des::GlobalGroup::Callback;
+            if (frames.pending_deferred || des_context_pending || des_deferred_queued) mask |= des::GlobalGroup::Deferred;
+        }
+        if (source.kind == des::Kind::Fatigue) mask |= des::GlobalGroup::Fatigue;
         if (source.kind == des::Kind::ChargeStep ||
             (!IsStrictA && !visuals.charge_motions.empty())) {
             mask |= des::GlobalGroup::ChargeStep;

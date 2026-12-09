@@ -731,13 +731,16 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         timer.active = false; timer.time_left = -1;
         des_dirty_entity(id);
     }
+    static constexpr bool strict_a = IsStrictA;
     void weapon_attack(EntityId id, EventId parent) {
         auto& i = s.item(id); auto& c = s.characters[i.side];
         const double cost = (i.stat_display_override_mask & 4) && i.stat_display_overrides[2] != 0
             ? i.stat_display_overrides[2] : s.meta(id).stamina_cost * i.stamina_factor;
-        c.allow_stamina_overflow = true;
-        event.bus.emit(*this, i.side, 96, arguments(no_event, cost));
-        c.allow_stamina_overflow = false;
+        if (event.bus.has_listeners(i.side, 96)) {
+            c.allow_stamina_overflow = true;
+            event.bus.emit(*this, i.side, 96, arguments(no_event, cost));
+            c.allow_stamina_overflow = false;
+        }
         const bool sufficient = c.cur_stamina >= cost;
         if (sufficient) c.cur_stamina = std::max(c.cur_stamina - cost, 0.0);
         c.cur_stamina = std::clamp(c.cur_stamina, 0.0, c.max_stamina + c.temp_max_stamina);
@@ -748,8 +751,8 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
             if (i.owner_type == 1) ++score.out_of_stamina;
             return;
         }
-        event.bus.emit(*this, i.side, 97, arguments(no_event, cost));
-        event.bus.emit(*this, id, 98, arguments(no_event, cost));
+        if (event.bus.has_listeners(i.side, 97)) event.bus.emit(*this, i.side, 97, arguments(no_event, cost));
+        if (event.bus.has_listeners(id, 98)) event.bus.emit(*this, id, 98, arguments(no_event, cost));
         if constexpr (IsStrictA) i.item_metrics[12] += cost;
         const auto result = damage::item_attack(*this, id, parent);
         if (result >= 0) activate(id, result);

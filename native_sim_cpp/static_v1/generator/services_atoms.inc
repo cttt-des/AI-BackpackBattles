@@ -8,13 +8,8 @@ I64 rule_character_player_id(EntityId target) {
     if(target==no_entity) {stop(Domain::unsupported,740);return 0;}
     return I64(target);
 }
-void rule_log_snapshot_tooltip(CombatLogRef,EntityId item,I64,
-        bool default_player=true) {
-    // snapshotItemTooltipStat calls the actual virtual character() when its
-    // optional playerId is Null. Other work is read-only Int/identity locals
-    // and the installed empty NativeHooks.snapshotItemTooltipStat body.
-    if(default_player&&item!=no_entity)(void)rule_character(item);
-}
+void rule_log_snapshot_tooltip(CombatLogRef,EntityId,I64,
+        bool=true) {}
 template<class N> EventId rule_log_create_damage_buff(CombatLogRef,EntityId item,
         EntityId buffed,N amount,I64 player,EventId parent=no_event) {
     const auto id=create_event(16,item==no_entity?events::Origin::none():events::Origin::item(item),

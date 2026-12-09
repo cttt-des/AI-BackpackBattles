@@ -50,6 +50,7 @@ void materialize_debug_host(HostRunArgs& args, const Host& h) {
 
 template<class Host>
 int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args, bool restored_from_snapshot = false) {
+    h.event.events.record_logged = (args.record_logged || args.emit_events || args.debug_events_requested);
     const auto fail = [&](int error) {
         *args.last_error = error;
         if (args.output) std::memset(args.output, 0, sizeof(*args.output));

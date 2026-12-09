@@ -71,7 +71,7 @@ struct RngStream {
         const uint64_t distance = static_cast<uint64_t>(high) - static_cast<uint64_t>(low);
         if (distance > static_cast<uint64_t>(std::numeric_limits<int64_t>::max())) return false;
         const uint32_t draw = pcg.next_u32();
-        result = static_cast<int64_t>(draw % (distance + 1ULL)) + low;
+        result = distance == 0 ? low : static_cast<int64_t>(draw % (distance + 1ULL)) + low;
         return true;
     }
     double randf() {

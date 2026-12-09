@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "Phase 2C single-core deep optimizations on top of Phase 2B MT+snapshot + Phase 2A B1 DES + Strict A; 2604 diff vs v0.7.2, determinism, Gate 2, and 1t/8t Tier 2 verified",
-  "dll_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "scope": "Batch A + Batch B single-core & DES scheduler optimizations on top of v0.7.3; StrictA 2604/2604 zero-mismatch, B1 Gate 2 (5000 fights), Zero-RNG, 8 unit tests, and 1t/8t Tier 2 verified",
+  "dll_sha256": "8b2dfc0cf52eeb4e47073c63065e61812028914a6ba93380716f8b70fe8ba9c0",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {

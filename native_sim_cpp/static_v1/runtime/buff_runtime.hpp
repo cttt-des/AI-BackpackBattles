@@ -174,7 +174,13 @@ struct Runtime {
     }
 
     template<class Host>
-    [[gnu::noinline]] Outcome gain_cold(Host& h, std::uint8_t side, std::int32_t type,
+    [[gnu::noinline]] Outcome gain_reflected(Host& h, std::uint8_t side, std::int32_t type,
+        std::int64_t amount, double duration, EntityId item, EventId parent) {
+        return gain(h, side, type, amount, duration, item, parent, true);
+    }
+
+    template<class Host>
+    Outcome gain_cold(Host& h, std::uint8_t side, std::int32_t type,
         std::int64_t amount, double duration, EntityId item,
         EventId parent, bool reflected_input, double total_resist) {
         auto& b = h.state().characters[side].buff[type - 100];
@@ -191,9 +197,16 @@ struct Runtime {
         std::int64_t reflected = 0;
         if (!is_buff(type)) {
             if (!reflected_input) {
-                // Do not skip even 0%/100%: CoreRng.flipPercent always draws.
-                for (std::int64_t n = 0; n < amount; ++n)
-                    if (h.flip_percent(b.reflect_chance_percent)) ++reflected;
+                if constexpr (!requires { Host::strict_a; } || Host::strict_a) {
+                    // Do not skip even 0%/100%: CoreRng.flipPercent always draws.
+                    for (std::int64_t n = 0; n < amount; ++n)
+                        if (h.flip_percent(b.reflect_chance_percent)) ++reflected;
+                } else {
+                    if (b.reflect_chance_percent > 0.0) {
+                        for (std::int64_t n = 0; n < amount; ++n)
+                            if (h.flip_percent(b.reflect_chance_percent)) ++reflected;
+                    }
+                }
                 left -= reflected;
                 const auto by_stacks = left > 0 ?
                     (left < character.debuff_reflect_stacks ? left : character.debuff_reflect_stacks) : 0;
@@ -233,6 +246,8 @@ struct Runtime {
             if (type == 107 || type == 110) {
                 if constexpr (requires { h.des_dirty_side_speed(std::uint8_t{}); }) h.des_dirty_side_speed(side);
                 else if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+            } else if ((type == 102 || type == 108) && b.amount == amount) {
+                if constexpr (requires { h.des_dirty_entity(EntityId{}); }) h.des_dirty_entity(static_cast<EntityId>(side));
             }
             h.buff_counter(side, type);
             if (duration < 0.0) b.permanent_stacks += amount;
@@ -264,8 +279,8 @@ struct Runtime {
             }
         }
         if (reflected > 0) {
-            const auto recursive = gain(h, static_cast<std::uint8_t>(1 - side), type, reflected,
-                                         duration, item, parent, true);
+            const auto recursive = gain_reflected(h, static_cast<std::uint8_t>(1 - side), type, reflected,
+                                                  duration, item, parent);
             if (!recursive) return recursive;
         }
         return success(event);
@@ -289,6 +304,8 @@ struct Runtime {
         if (type == 107) {
             if constexpr (requires { h.des_dirty_side_speed(std::uint8_t{}); }) h.des_dirty_side_speed(side);
             else if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
+        } else if (type == 102 && b.amount == amount) {
+            if constexpr (requires { h.des_dirty_entity(EntityId{}); }) h.des_dirty_entity(static_cast<EntityId>(side));
         }
         h.buff_counter(side, type);
         b.permanent_stacks += amount;

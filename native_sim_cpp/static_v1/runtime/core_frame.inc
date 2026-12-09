@@ -257,7 +257,9 @@ void rule_base_trigger(EntityId id) {
     // Frozen shard00:2275 retains getSpeed even with diagnostic tracing off.
     // Preserve its scalar FP evaluation,including exception state,when the
     // computed speed is otherwise unused by this trigger's body.
-    const volatile F64 trace_speed=get_speed(id);(void)trace_speed;
+    if constexpr (IsStrictA) {
+        const volatile F64 trace_speed=get_speed(id);(void)trace_speed;
+    }
     auto& i = s.item(id);
     i.iteration_cooldown = adjust_cooldown(id); i.trigger_time += i.iteration_cooldown;
     des_dirty_entity(id);

@@ -47,7 +47,8 @@ void rule_chess_grid_clear(InventoryRef grid,EntityId actor) noexcept {
     // lookup/spans are authenticated;there is no repeated hot class/range gate.
     const auto occupied=s.item(actor).occupied; // Source captured old Array len
     const auto& source_side=s.sides[s.item(actor).side];
-    auto& map=s.sides[std::size_t(grid.side)].filled_cells;
+    auto& grid_side=s.sides[std::size_t(grid.side)];
+    auto& map=grid_side.filled_cells;
     for(std::uint32_t c=0;c<occupied.count;++c) {
         const auto point=source_side.cells[occupied.offset+c];
         for(std::uint32_t n=0;n<map.count;++n) {
@@ -57,11 +58,14 @@ void rule_chess_grid_clear(InventoryRef grid,EntityId actor) noexcept {
                     // item.occupied or delete keys now owned by another actor.
                     for(std::uint32_t k=n+1;k<map.count;++k)map[k-1]=map[k];
                     --map.count;
+                    if(grid_side.fast_grid_count&&static_cast<std::uint16_t>(point.x)<16u&&static_cast<std::uint16_t>(point.y)<16u)
+                        grid_side.fast_grid[static_cast<std::size_t>(point.y)*16u+static_cast<std::size_t>(point.x)]=battle::kNoEntity;
                 }
                 break;
             }
         }
     }
+    if(grid_side.fast_grid_count)grid_side.fast_grid_count=map.count;
 }
 
 void rule_chess_grid_move_one(InventoryRef grid,EntityId actor,
@@ -80,7 +84,7 @@ void rule_chess_grid_move_one(InventoryRef grid,EntityId actor,
     const battle::Cell point{static_cast<std::int16_t>(destination.vector.x),
                              static_cast<std::int16_t>(destination.vector.y)};
     rule_chess_grid_clear(grid,actor);
-    if(!battle::spatial_set(s.sides[std::size_t(grid.side)].filled_cells,point,actor)) {
+    if(!battle::spatial_set_filled(s.sides[std::size_t(grid.side)],point,actor)) {
         stop(Domain::capacity,1111,actor);return;
     }
     const auto offset=static_cast<std::uint32_t>(storage.cells.size());

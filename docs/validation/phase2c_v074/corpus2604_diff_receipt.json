@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "candidate_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "candidate_sha256": "8b2dfc0cf52eeb4e47073c63065e61812028914a6ba93380716f8b70fe8ba9c0",
+  "baseline_v072_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+  "baseline_v072_sha256": "8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de",
+  "total_cases": 2604,
+  "strict_replay_400B_mismatch": 0,
+  "strict_batch_400B_mismatch": 0,
+  "strict_log_digest_mismatch": 0,
+  "b1_batch_400B_mismatch": 2597,
+  "b1_log_digest_mismatch": 0,
+  "b1_mt8_vs_mt1_400B_mismatch": 0,
+  "log_validate_fail": 0,
+  "failures": [
+    {
+      "case_id": "run985_r12",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run986_r12",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run988_r15",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run989_r18",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run991_r18",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run995_r18",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run996_r18",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run997_r11",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run100786_r10_o604537_r10",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    },
+    {
+      "case_id": "run100786_r15_o101593_r15",
+      "kind": "b1_batch_400B",
+      "rc_b": 1,
+      "rc_c": 1
+    }
+  ],
+  "passed": false
+}

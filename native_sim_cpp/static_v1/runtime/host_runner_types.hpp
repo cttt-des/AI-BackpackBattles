@@ -51,6 +51,7 @@ struct HostRunArgs {
     bool require_natural = false;
     bool debug_events_requested = false;
     bool debug_origins_requested = false;
+    bool record_logged = true;
     std::int32_t unsupported_numeric_domain = -105;
 };
 

@@ -26,13 +26,11 @@ EventId rule_character_drain_stamina(EntityId target,N amount,EntityId item,Even
     // Source logs BEFORE item.staminaChanged. This remains true for delayed
     // logging and fight-ended suppression. There is no zero/negative early out.
     log_event(result);
-    if(item!=no_entity) {
-        // staminaChanged(Float,Removed_Opponent=3,false) computes metric 8+3.
-        // Its playerId expression still invokes the actual virtual getter even
-        // though the public native snapshotItemMetric hook is empty.
-        (void)rule_character(item);
-        auto& metric=s.item(item).item_metrics[11];
-        metric=numeric::add(metric,drained);
+    if constexpr(IsStrictA) {
+        if(item!=no_entity) {
+            auto& metric=s.item(item).item_metrics[11];
+            metric=numeric::add(metric,drained);
+        }
     }
     return result;
 }

@@ -238,6 +238,7 @@ struct ComputedGeometry {
     bool cache_materialized=false;
 };
 struct SideState {
+    static constexpr std::int16_t fast_grid_dim = 16;
     input::SideView input;
     ItemList inventory, ordered;
     SpatialList filled_cells, bag_cells;
@@ -246,8 +247,20 @@ struct SideState {
     std::vector<Cell> cells;
     std::vector<ComputedGeometry> computed_geometry;
     std::uint32_t cell_count = 0;
+    std::array<EntityId, 256> fast_grid{};
+    std::uint32_t fast_grid_count = 0;
+    SideState() noexcept { fast_grid.fill(kNoEntity); }
     void reset() noexcept {
         input = {};
+        if (fast_grid_count) {
+            for (std::uint32_t i = 0; i < filled_cells.count; ++i) {
+                const auto c = filled_cells[i].cell;
+                if (static_cast<std::uint16_t>(c.x) < 16u && static_cast<std::uint16_t>(c.y) < 16u) {
+                    fast_grid[static_cast<std::size_t>(c.y) * 16u + static_cast<std::size_t>(c.x)] = kNoEntity;
+                }
+            }
+            fast_grid_count = 0;
+        }
         inventory.clear(); ordered.clear(); filled_cells.clear(); bag_cells.clear();
         cells.clear(); cell_count = 0; computed_geometry.clear();
     }

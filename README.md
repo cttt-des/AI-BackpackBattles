@@ -1,6 +1,6 @@
 # Backpack Battles AI（背包乱斗 AI）
 
-面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.3**，战斗内核面向游戏 **1.1.10**。
+面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.4**，战斗内核面向游戏 **1.1.10**。
 
 ## 原版解包源码在哪里
 
@@ -44,7 +44,7 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 模块 | 入口 | 状态与适用范围 |
 |---|---|---|
-| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.3，1.1.10 C++ 内核；Strict A + Phase 2A/2B 多线程快照 + Phase 2C 单核深度优化 |
+| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.4，1.1.10 C++ 内核；Strict A + Phase 2A/2B/2C + Batch A/B 深度优化 |
 | 自动游玩 | `launcher.py`、`core/`、`gui/` | 游戏状态读取、启发式操作与桌面面板；升级游戏后需复核内存布局 |
 | 真实战报导出 | `combatlog_exporter.py` | 从运行中游戏读取事件和阵容，输出游戏格式战报与 JSON |
 | 对局操作记录 | `core/recorder.py`、`core/store.py`、`tools/corpus_*.py` | 记录并折叠买卖、刷新、锁定、合成与开战状态 |
@@ -59,6 +59,21 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 [静态内核发布证据](docs/validation/native_static519_release.json) · [稳定内核逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [优化经验与当前结论](docs/C++模拟器优化经验总结.md)
 
 历史“1690 场三方对齐”指旧管线的 914 基线加 776 扩样；新版的 2604 场是 914 基线加 1690 扩展。
+
+## v0.7.4 Batch A + Batch B 单核与调度器深度优化（StrictA 零偏移）
+
+本版在 v0.7.3（`8e38322f579365667ac2bc245b5dccec5286ab32bf5fcac4f5d3b0ab741120de`）基础上合入 **Batch A** 与 **Batch B** 全部优化，DLL SHA-256 为 `8b2dfc0cf52eeb4e47073c63065e61812028914a6ba93380716f8b70fe8ba9c0`（3-TU PGO+LTO 构建）：
+
+- **Batch A（冷装配 / 快照 / 事件总线 / 规则去虚化）**：`SideState` 新增 16×16 `fast_grid` 空间索引与 `rule_bag_contains` 直接求交；`DesOpeningSnapshot` 稀疏池还原及 `count > 1` 守卫；`EventBus` 128 位掩码与增量快照还原；批量去虚化 492/492 透传表并解除 `gain_cold` 内联阻塞；B1 移除 `volatile trace_speed`、死指标写入与 `logged.push_back`；合并 `item_damage_bounds` 并补齐 `repeated10x20` PGO 剖面。
+- **Batch B（DES 调度器瘦身 + B1 跳过 0% 空抽 RNG）**：`Scheduler::identify` `cooldown_id` $O(1)$ 槽位化、`quantize` 乘法快取；移除无用武器 `ResourceBoundary`；`Callback`/`Deferred`/`Fatigue` 精细脏标与 `CharacterSecondTick` 惰性激活；仅在 B1（`!strict_a`）跳过 `0%` `double_attack_effect_chance` 与 `reflect_chance_percent` 空抽。
+- **回归与一致性保障**：2,604/2,604 语料 vs v0.7.3 在 Strict-A 回放、Strict-A 批量及 B1 8 线程 vs 单线程下 **0 失配**；Zero-RNG（0 失配）、8 项核心 C++ 单元测试与 5,000 场 Gate 2（`win_diff_mean = -0.0102`、`max_dkw = 0.0122`）全通过。
+- **Gate Tier 2 实测吞吐（12 对独立进程 ABBA，对比 v0.7.3）**：
+  - 单核 200 组不同阵容（`n_threads=1`）：墙钟中位加速 **1.389×**（CPU **1.388×**），吞吐中位 **1,596.4 场/秒**（最高 1,683.3 场/秒）；
+  - 单核 10 阵容 × 20 种子（`n_threads=1`）：墙钟中位加速 **1.465×**（CPU **1.438×**、Cycles **1.488×**），吞吐中位 **6,590.7 场/秒**（最高 6,961.6 场/秒）；
+  - 8 线程 200 组不同阵容（`n_threads=8`）：墙钟中位加速 **1.364×**，吞吐中位 **3,849.3 场/秒**（最高 4,253.9 场/秒）；
+  - 8 线程 10 阵容 × 20 种子（`n_threads=8`）：墙钟中位加速 **1.499×**，吞吐中位 **9,658.8 场/秒**（最高 10,882.3 场/秒）。
+
+详情见 [v0.7.4 发布说明](docs/release_v0.7.4.md) 与 [v0.7.4 验证收据](docs/validation/phase2c_v074/)。
 
 ## v0.7.3 Phase 2C 单核深度优化与完整 2604 差分回归收口
 
@@ -81,6 +96,7 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 组件 | 下载与用途 |
 |---|---|
+| v0.7.4 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/backpack_battles_sim-0.7.4-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（Batch A+B 单核与调度器深度优化，StrictA 零偏移） |
 | v0.7.3 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/backpack_battles_sim-0.7.3-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（含 Phase 2C 单核深度优化与多线程/快照复用） |
 | v0.7.2 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/backpack_battles_sim-0.7.2-cp314-cp314-win_amd64.whl)；Phase 2B 批内多线程与开局快照复用 |
 | v0.7.1 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.1/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.1/backpack_battles_sim-0.7.1-cp314-cp314-win_amd64.whl)；Phase 2A B1 DES 训练加速 |
@@ -89,12 +105,12 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 | v0.4.0 自动游玩 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.4.0/BackpackAI.exe)；历史 GUI 发布包 |
 | v0.3.1 战报导出器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.3.1/BackpackCombatLog_v0.3.1.exe)；真实战斗日志与阵容导出 |
 
-v0.7.3 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
+v0.7.4 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
 
 打开原生模拟器 EXE，选择双方 v3/v4 阵容 JSON、起始种子与场数，即可计算胜率并保存逐场结果。Python 调用方式：
 
 ```powershell
-pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/backpack_battles_sim-0.7.3-cp314-cp314-win_amd64.whl"
+pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/backpack_battles_sim-0.7.4-cp314-cp314-win_amd64.whl"
 ```
 
 ```python

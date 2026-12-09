@@ -213,15 +213,25 @@ bool rule_base_is_battle_rage_item(EntityId self) const { return s.meta(self).ha
 bool rule_base_has_cooldown(EntityId self) const { return s.meta(self).cooldown!=0.0; }
 bool rule_base_can_be_empowered(EntityId self) { return rule_base_is_weapon(self)&&rule_can_damage(self); }
 
-EntityId rule_character(EntityId self) { return generated::dispatch_character<Runtime>[s.item(self).item_id](*this,self); }
-EntityId rule_opponent(EntityId self) { return generated::dispatch_opponent<Runtime>[s.item(self).item_id](*this,self); }
-bool rule_has_type(EntityId self,I64 type) { return generated::dispatch_hasType<Runtime>[s.item(self).item_id](*this,self,type); }
-bool rule_is_weapon(EntityId self) { return generated::dispatch_isWeapon<Runtime>[s.item(self).item_id](*this,self); }
+EntityId rule_character(EntityId self) {
+    if (s.item(self).host == no_entity) return rule_base_character(self);
+    return generated::dispatch_character<Runtime>[s.item(self).item_id](*this,self);
+}
+EntityId rule_opponent(EntityId self) { return rule_base_opponent(self); }
+bool rule_has_type(EntityId self,I64 type) {
+    const auto kind=s.item(self).item_id;
+    if (kind==273||kind==459) return generated::dispatch_hasType<Runtime>[kind](*this,self,type);
+    return rule_dynamic_base_has_type(self,type);
+}
+bool rule_is_weapon(EntityId self) { return rule_base_is_weapon(self); }
 bool rule_is_bag(EntityId self) { return generated::dispatch_isBag<Runtime>[s.item(self).item_id](*this,self); }
-bool rule_is_owned_by_opponent(EntityId self) { return generated::dispatch_isOwnedByOpponent<Runtime>[s.item(self).item_id](*this,self); }
+bool rule_is_owned_by_opponent(EntityId self) {
+    if (s.item(self).host == no_entity) return rule_base_is_owned_by_opponent(self);
+    return generated::dispatch_isOwnedByOpponent<Runtime>[s.item(self).item_id](*this,self);
+}
 bool rule_can_damage(EntityId self) { return generated::dispatch_canDamage<Runtime>[s.item(self).item_id](*this,self); }
-bool rule_can_activate(EntityId self) { return generated::dispatch_canActivate<Runtime>[s.item(self).item_id](*this,self); }
-bool rule_can_be_empowered(EntityId self) { return generated::dispatch_canBeEmpowered<Runtime>[s.item(self).item_id](*this,self); }
+bool rule_can_activate(EntityId self) { return rule_base_can_activate(self); }
+bool rule_can_be_empowered(EntityId self) { return rule_base_can_be_empowered(self); }
 bool rule_has_cooldown(EntityId self) { return generated::dispatch_hasCooldown<Runtime>[s.item(self).item_id](*this,self); }
 F64 rule_base_get_cooldown(EntityId self) const {
     const auto& item=s.item(self);
@@ -371,7 +381,7 @@ void rule_ready(EntityId self) { generated::dispatch__readyInit<Runtime>[s.item(
 void rule_prepare(EntityId self) { generated::dispatch_prepare<Runtime>[s.item(self).item_id](*this,self); }
 void rule_pre_combat_start(EntityId self) { generated::dispatch_preCombatStart<Runtime>[s.item(self).item_id](*this,self); }
 void rule_combat_start(EntityId self) { generated::dispatch_combatStart<Runtime>[s.item(self).item_id](*this,self); }
-void rule_post_combat_start(EntityId self) { generated::dispatch_postCombatStart<Runtime>[s.item(self).item_id](*this,self); }
+void rule_post_combat_start(EntityId self) { rule_base_post_combat_start(self); }
 void rule_combat_end(EntityId self) { generated::dispatch_combatEnd<Runtime>[s.item(self).item_id](*this,self); }
 void rule_cooldown(EntityId self) { generated::dispatch_doCooldownEffect<Runtime>[s.item(self).item_id](*this,self); }
 I64 rule_trigger_priority(EntityId self) { return generated::dispatch_getTriggerPriority<Runtime>[s.item(self).item_id](*this,self); }
@@ -424,6 +434,12 @@ void rule_base_item_removed(EntityId self,EntityId target) {
 bool rule_bag_contains(EntityId self,EntityId target) {
     // Same Source getter/header as a saved derived field,including a fresh
     // grid Array whenever the canonical cache has been cleared to empty.
+    const auto& bag=s.item(self);
+    if(!bag.inside_cached) {
+        const auto& other=s.item(target);
+        if(!bag.placed||!other.placed||bag.side!=other.side||s.meta(target).is_bag)return false;
+        return battle::cell_intersection(s.sides[bag.side],bag.occupied,other.occupied);
+    }
     return rule_array_value(arrays::contains(rule_bag_get_items_inside(self),target));
 }
 void rule_bag_item_added(EntityId self,EntityId target) {
@@ -641,8 +657,11 @@ template<class N> EventId rule_give_block(EntityId self,N amount,bool can_trigge
     if(!result){stop(Domain::buff,unsigned(result.status),self);return no_event;}
     if(result.event!=no_event) {
         if(can_trigger) {
-            const auto* row=event.events.get(result.event);
-            event.bus.emit(*this,self,static_cast<std::uint16_t>(catalog::signals::SignalKey::gave_block),integer_arguments(result.event,row?row->integer:I64{0}));
+            constexpr auto sig=static_cast<std::uint16_t>(catalog::signals::SignalKey::gave_block);
+            if(event.bus.has_listeners(self,sig)) {
+                const auto* row=event.events.get(result.event);
+                event.bus.emit(*this,self,sig,integer_arguments(result.event,row?row->integer:I64{0}));
+            }
         } else log_event(result.event);
     }
     return result.event;
@@ -666,7 +685,7 @@ template<class N> void rule_give_max_health(EntityId self,N amount,EventId paren
     auto& c=s.characters[target];
     const auto gained=std::round(numeric::mul(amount,c.temp_max_health_gain));
     if(gained<=0.0)return;
-    s.item(self).item_metrics[6]+=gained;
+    if constexpr(IsStrictA)s.item(self).item_metrics[6]+=gained;
     c.temp_max_health+=gained;c.cur_health+=gained;
     const auto ev=create_event(19,events::Origin::item(self),parent);
     if(auto* row=event.events.get(ev)){row->params=events::amount_float;row->real=gained;}
@@ -743,14 +762,17 @@ I64 rule_use_stamina(EntityId self) {
 }
 I64 rule_use_stamina_cost(EntityId self,F64 cost) {
     auto& i=s.item(self);auto& c=s.characters[i.side];
-    c.allow_stamina_overflow=true;event.bus.emit(*this,i.side,96,arguments(no_event,cost));c.allow_stamina_overflow=false;
+    if(event.bus.has_listeners(i.side,96)) {
+        c.allow_stamina_overflow=true;event.bus.emit(*this,i.side,96,arguments(no_event,cost));c.allow_stamina_overflow=false;
+    }
     const bool sufficient=c.cur_stamina>=cost;
     if(sufficient)c.cur_stamina=std::max(c.cur_stamina-cost,0.0);
     c.cur_stamina=std::clamp(c.cur_stamina,0.0,c.max_stamina+c.temp_max_stamina);
     des_dirty_side_stamina(i.side);
     if(sufficient) {
-        event.bus.emit(*this,i.side,97,arguments(no_event,cost));
-        event.bus.emit(*this,self,98,arguments(no_event,cost));if constexpr(IsStrictA)i.item_metrics[12]+=cost;
+        if(event.bus.has_listeners(i.side,97))event.bus.emit(*this,i.side,97,arguments(no_event,cost));
+        if(event.bus.has_listeners(self,98))event.bus.emit(*this,self,98,arguments(no_event,cost));
+        if constexpr(IsStrictA)i.item_metrics[12]+=cost;
         return I64{0};
     }
     if constexpr(IsStrictA)i.item_metrics[7]+=1;
@@ -790,7 +812,9 @@ void rule_behavior_damage(EntityId self,damage::Behavior behavior,DamageId resul
 void rule_remove_block(EntityId self,F64 amount) {
     const auto result=stacks.lose(*this,1-char_side(self),100,numeric::as_int(amount),self,no_event,false);
     if(!result){stop(Domain::buff,unsigned(result.status),self);return;}
-    if(const auto* row=event.events.get(result.event))s.item(self).item_metrics[0]+=-static_cast<double>(row->integer);
+    if constexpr(IsStrictA) {
+        if(const auto* row=event.events.get(result.event))s.item(self).item_metrics[0]+=-static_cast<double>(row->integer);
+    }
 }
 EventId rule_activate(EntityId self,DamageId result=no_damage,bool consume_animation=false,bool play_animation=true) {
     auto& i=s.item(self);

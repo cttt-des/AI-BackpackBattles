@@ -137,6 +137,12 @@ inline Points cached_points(const battle::BattleState& s,EntityId id,std::uint8_
     const auto& points=record.cached_points[color];return {nullptr,points.data(),points.size()};
 }
 inline EntityId spatial_lookup(const battle::SideState& side,CellF64 cell) noexcept {
+    if(side.fast_grid_count==side.filled_cells.count&&side.filled_cells.count>0) {
+        if(cell.x>=0.0&&cell.x<16.0&&cell.y>=0.0&&cell.y<16.0) {
+            const int ix=static_cast<int>(cell.x),iy=static_cast<int>(cell.y);
+            if(F64(ix)==cell.x&&F64(iy)==cell.y)return side.fast_grid[static_cast<std::size_t>(iy)*16u+static_cast<std::size_t>(ix)];
+        }
+    }
     for(std::uint32_t n=0;n<side.filled_cells.count;++n) {
         const auto& row=side.filled_cells[n];
         if(F64(row.cell.x)==cell.x&&F64(row.cell.y)==cell.y)return row.entity;

@@ -95,7 +95,9 @@ template<std::size_t Capacity=0> struct Pool {
     DamageId allocate(const Source& source,std::uint8_t defender) {
         if (count==Capacity || count>static_cast<std::uint32_t>(std::numeric_limits<DamageId>::max())) return no_damage;
         const auto id=static_cast<DamageId>(count++);
-        rows[id]=Result{}; rows[id].source=source; rows[id].defender_side=defender; rows[id].event=no_event;
+        auto& r=rows[id];
+        r.source=source; r.damage=0; r.health_damage=0; r.damage_reduction=0;
+        r.event=no_event; r.defender_side=defender; r.hit=false; r.critical=false;
         return id;
     }
     bool valid(DamageId id) const { return id>=0 && static_cast<std::uint32_t>(id)<count; }
@@ -150,7 +152,8 @@ template<> struct Pool<0> {
         rows.ensure(count);
         const auto id=static_cast<DamageId>(count);
         auto& row=rows[count];
-        row=Result{};row.source=source;row.defender_side=defender;row.event=no_event;
+        row.source=source;row.damage=0;row.health_damage=0;row.damage_reduction=0;
+        row.event=no_event;row.defender_side=defender;row.hit=false;row.critical=false;
         ++count;
         return id;
     }
@@ -307,13 +310,45 @@ std::int64_t item_damage_bound_with_character(Host& h,EntityId id,const Source& 
 template<class Host> std::int64_t item_damage_bound(Host& h,EntityId id,const Source& s,bool high) {
     return item_damage_bound_with_character<true>(h,id,s,high);
 }
+template<class Host>
+bool item_damage_bounds(Host& h,EntityId id,const Source& s,std::int64_t& low_out,std::int64_t& high_out) {
+    const auto& i=h.state().item(id); const auto& c=h.state().characters[i.side]; const auto& m=h.state().meta(id);
+    const bool ov_low=(i.stat_display_override_mask&1u) && i.stat_display_overrides[0]!=0.0;
+    const bool ov_high=(i.stat_display_override_mask&2u) && i.stat_display_overrides[1]!=0.0;
+    if (ov_low) {
+        integer_value(h,i.stat_display_overrides[0],low_out,id);
+    }
+    if (ov_high) {
+        integer_value(h,i.stat_display_overrides[1],high_out,id);
+    }
+    if (ov_low && ov_high) return true;
+    double empower=0.0, factor=1.0;
+    if (m.is_weapon && (m.min_damage>0 || (m.tags&1u)))
+        empower=static_cast<double>(c.buff[6].amount)*c.empower_damage;
+    for (std::uint8_t n=0;n<s.type_count;++n) {
+        if (!battle::supported_damage_type(s.types[n])) { h.damage_fail(Error::MissingDamageType,id); return false; }
+        factor=factor+c.typed_damage_factors[s.types[n]];
+    }
+    if (!ov_low) {
+        double lo=std::ceil(m.min_damage+i.bonus_min_damage)+empower;
+        lo=maximum(std::round(lo*factor*i.bonus_damage_factor),0.0);
+        integer_value(h,lo,low_out,id);
+    }
+    if (!ov_high) {
+        double hi=std::ceil(m.max_damage+i.bonus_max_damage)+empower;
+        hi=maximum(std::round(hi*factor*i.bonus_damage_factor),0.0);
+        integer_value(h,hi,high_out,id);
+    }
+    return true;
+}
 template<class Host> std::int64_t rand_damage(Host& h,Source& s) {
     const bool item=h.state().valid_item(s.origin);
     if (item) {
         auto& i=h.state().item(s.origin);
         s.crit_chance=clamp(i.crit_chance_percent,0.0,100.0);
         if (is_attack(s)) {
-            const auto low=item_damage_bound(h,s.origin,s,false), high=item_damage_bound(h,s.origin,s,true);
+            std::int64_t low=0, high=0;
+            if (!item_damage_bounds(h,s.origin,s,low,high)) return 0;
             if (!set_damage(h,s,static_cast<double>(low),static_cast<double>(high))) return 0;
         }
         std::int64_t low,high;
@@ -406,19 +441,25 @@ template<class Host> DamageId take_damage(Host& h,std::uint8_t defender,const So
     if (!validate_source(h,incoming)) return no_damage;
     // fromDamageSource coerces both typed integer bounds independently; unlike
     // setDamage it does not treat a zero max as an omitted argument.
-    auto copied=incoming;
     std::int64_t copied_low,copied_high;
     if (!integer_value(h,incoming.min_damage,copied_low,incoming.origin) ||
         !integer_value(h,incoming.max_damage,copied_high,incoming.origin)) return no_damage;
-    copied.min_damage=static_cast<double>(copied_low); copied.max_damage=static_cast<double>(copied_high);
     auto& pool=h.damage_state().results;
-    const auto id=pool.allocate(copied,defender);
+    const auto id=pool.allocate(incoming,defender);
     if (id==no_damage) { h.damage_fail(Error::Capacity,incoming.origin); return no_damage; }
     auto& r=pool.get(id); auto& s=r.source; auto& c=h.state().characters[defender];
+    s.min_damage=static_cast<double>(copied_low); s.max_damage=static_cast<double>(copied_high);
     if (c.is_dead) return id;
     const EntityId item=h.state().valid_item(s.origin)?s.origin:no_entity;
     int effect_count=1;
-    if (item!=no_entity) effect_count+=h.flip(h.state().item(item).double_attack_effect_chance)?1:0;
+    if (item!=no_entity) {
+        if constexpr (!requires { Host::strict_a; } || Host::strict_a) {
+            effect_count+=h.flip(h.state().item(item).double_attack_effect_chance)?1:0;
+        } else {
+            const double chance=h.state().item(item).double_attack_effect_chance;
+            if (chance>0.0 && h.flip(chance)) ++effect_count;
+        }
+    }
     if (flag(s,CanMiss)) {
         r.hit=h.roll_percent(c.accuracy_rng,s.accuracy);
         if (r.hit && c.dodge_stacks>0) {
@@ -452,8 +493,10 @@ template<class Host> DamageId take_damage(Host& h,std::uint8_t defender,const So
                 else make_critical(h,r);
             }
         }
-        const double resistance=clamp(c.damage_resistance/100.0,-10.0,1.0);
-        if (!integer_value(h,std::round(static_cast<double>(r.damage)*(1.0-resistance)),r.damage,item)) return id;
+        if (c.damage_resistance!=0.0) {
+            const double resistance=clamp(c.damage_resistance/100.0,-10.0,1.0);
+            if (!integer_value(h,std::round(static_cast<double>(r.damage)*(1.0-resistance)),r.damage,item)) return id;
+        }
         if (is_attack(r.source) && !subtract(h,r.damage,c.damage_reduction,r.damage,item)) return id;
         if (c.invulnerable) r.damage=0;
         h.emit_damage(defender,Signal::PreTake,id);
@@ -470,18 +513,20 @@ template<class Host> DamageId take_damage(Host& h,std::uint8_t defender,const So
             const auto block=c.buff[0].amount;
             if (r.damage>block) {
                 if (!subtract(h,r.health_damage,block,r.health_damage,item)) return id;
-                h.lose_block(defender,block);
-            } else { h.lose_block(defender,r.damage); r.health_damage=0; }
+                if (block>0) h.lose_block(defender,block);
+            } else { if (r.damage>0) h.lose_block(defender,r.damage); r.health_damage=0; }
         }
         c.cur_health=c.cur_health-static_cast<double>(r.health_damage);
         if (!finite(h,c.cur_health,item)) return id;
-        const int label=r.was_critical()?2:has_type(s,Type::Fatigue)?99:has_type(s,Type::Poison)?108:has_type(s,Type::Spikes)?104:1;
-        if (item!=no_entity) item_label_position(h);
-        h.damage_label(defender,label,r.damage,item);
-        if (h.damage_state().animation[defender]!=Animation::Poison) {
-            h.damage_state().animation[defender]=r.health_damage==0?Animation::Block:has_type(s,Type::Fatigue)?Animation::Fatigue:Animation::Hit;
-            if (visual_enabled(h)) (void)h.uniform(0.9,1.1);
-            h.damage_animation(defender,has_type(s,Type::Fatigue)?Animation::Fatigue:Animation::Hit);
+        if constexpr (!requires { Host::strict_a; } || Host::strict_a) {
+            const int label=r.was_critical()?2:has_type(s,Type::Fatigue)?99:has_type(s,Type::Poison)?108:has_type(s,Type::Spikes)?104:1;
+            if (item!=no_entity) item_label_position(h);
+            h.damage_label(defender,label,r.damage,item);
+            if (h.damage_state().animation[defender]!=Animation::Poison) {
+                h.damage_state().animation[defender]=r.health_damage==0?Animation::Block:has_type(s,Type::Fatigue)?Animation::Fatigue:Animation::Hit;
+                if (visual_enabled(h)) (void)h.uniform(0.9,1.1);
+                h.damage_animation(defender,has_type(s,Type::Fatigue)?Animation::Fatigue:Animation::Hit);
+            }
         }
     } else {
         if (item!=no_entity) item_label_position(h);
