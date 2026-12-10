@@ -185,7 +185,6 @@ struct ItemState {
     DamageSourceState damage_source;
     double last_activation_time, last_trigger_time, trigger_time, iteration_cooldown;
     std::int64_t activations_this_frame, triggers_this_frame, trigger_count;
-    double item_metrics[kItemMetricCount], buff_label_timestamps[5];
     double stat_display_overrides[kItemStatCount];
     std::uint16_t stat_display_override_mask;
     std::int64_t cooldown_changed_epoch, cooldown_blocked_epoch;
@@ -194,6 +193,7 @@ struct ItemState {
     bool flicker_pending;
     double flicker_delay;
     std::uint32_t deferred_flags;
+    double item_metrics[kItemMetricCount], buff_label_timestamps[5];
     // List members own storage. Only the disjoint POD regions are zeroed;
     // inactive timer slots remain untouched and list capacities survive reuse.
     ItemState() noexcept { reset_for_reuse(); }

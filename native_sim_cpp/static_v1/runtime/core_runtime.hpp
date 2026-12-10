@@ -537,10 +537,19 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         if (s.time > i.last_activation_time) { i.activations_this_frame = 1; i.last_activation_time = s.time; }
         else if (++i.activations_this_frame > 3) return;
         if (!s.fight_ended && !s.meta(id).is_bag) {
-            const auto ev = create_event(0, events::Origin::item(id));
-            emit(id, unsigned(Signal::Activated), ev);
-            if constexpr (IsStrictA) i.item_metrics[4] += 1;
-            else if (s.options.record_per_item) i.item_metrics[4] += 1;
+            if constexpr (!IsStrictA) {
+                if (!event.events.record_logged && !event.bus.has_listeners(id, unsigned(Signal::Activated))) {
+                    if (++event.events.logged_count > event_limit) stop(Domain::capacity, 1);
+                } else {
+                    const auto ev = create_event(0, events::Origin::item(id));
+                    emit(id, unsigned(Signal::Activated), ev);
+                }
+                if (s.options.record_per_item) i.item_metrics[4] += 1;
+            } else {
+                const auto ev = create_event(0, events::Origin::item(id));
+                emit(id, unsigned(Signal::Activated), ev);
+                i.item_metrics[4] += 1;
+            }
         }
         if (visual_rng_enabled()) {
             checked_visual(visuals.drop_sound(s));
@@ -597,6 +606,12 @@ struct RuntimeImpl : ConstructionBase<std::conditional_t<IsStrictA, visual::Runt
         }
         if (signal == events::no_signal || (event.mode == events::Logging::instant && !event.bus.has_listeners(side, signal))) {
             if (id != no_event && !fight_ended()) {
+                if constexpr (!IsStrictA) {
+                    if (!event.events.record_logged) {
+                        if (++event.events.logged_count > event_limit) stop(Domain::capacity, 1);
+                        return;
+                    }
+                }
                 event.events.log(id);
                 on_log(*event.events.get(id));
             }

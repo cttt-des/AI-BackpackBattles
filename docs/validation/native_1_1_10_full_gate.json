@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "Batch A + Batch B single-core & DES scheduler optimizations on top of v0.7.3; StrictA 2604/2604 zero-mismatch, B1 Gate 2 (5000 fights), Zero-RNG, 8 unit tests, and 1t/8t Tier 2 verified",
-  "dll_sha256": "8b2dfc0cf52eeb4e47073c63065e61812028914a6ba93380716f8b70fe8ba9c0",
+  "scope": "v0.7.5 DES active-cooldown & single-item refresh fast paths, dispatch_callback pointer table, hasCooldown devirt, and ItemState 680B B1 snapshot trim on top of v0.7.4; 2604/2604 zero-mismatch vs v0.7.4, Zero-RNG, Gate 2, and 1t/8t Tier 2 verified",
+  "dll_sha256": "5fc0a25cdaba73a7f9a7e7c2b06d203f833ce79411e3d1f748851020eccc2886",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "candidate_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "candidate_sha256": "5fc0a25cdaba73a7f9a7e7c2b06d203f833ce79411e3d1f748851020eccc2886",
+  "baseline_v072_dll": "D:\\\u6587\u4ef6\u8d44\u6599\\\u5b66\u4e60\\\u81ea\u52a8\u80cc\u5305AI\\backpack_native\\libgdcore.dll",
+  "baseline_v072_sha256": "8b2dfc0cf52eeb4e47073c63065e61812028914a6ba93380716f8b70fe8ba9c0",
+  "st1_distinct200": {
+    "label": "v072_vs_phase2c_st1_distinct200",
+    "pairs": 12,
+    "cpu_core": 2,
+    "repeated": false,
+    "cpu_speedup_median": 1.08,
+    "cpu_speedup_ci95": [
+      1.050815573115321,
+      1.0994598304934158
+    ],
+    "wall_speedup_median": 1.062342475063092,
+    "wall_speedup_ci95": [
+      1.0178858357069804,
+      1.0997908164024313
+    ],
+    "cycles_speedup_median": 1.0591477437781838,
+    "cycles_speedup_ci95": [
+      1.0376898963097168,
+      1.0933386664685354
+    ],
+    "v072_wall_fights_per_s_median": 1881.2436557080287,
+    "phase2c_wall_fights_per_s_median": 1983.163836457858,
+    "phase2c_wall_fights_per_s_minmax": [
+      1744.8371903218097,
+      2027.6176733729037
+    ]
+  },
+  "st1_repeated10x20": {
+    "label": "v072_vs_phase2c_st1_repeated10x20",
+    "pairs": 12,
+    "cpu_core": 2,
+    "repeated": true,
+    "cpu_speedup_median": 1.1666666666666667,
+    "cpu_speedup_ci95": [
+      1.08853486536762,
+      1.2003540235212689
+    ],
+    "wall_speedup_median": 1.1028769186463394,
+    "wall_speedup_ci95": [
+      1.0866924466464405,
+      1.217528075082432
+    ],
+    "cycles_speedup_median": 1.1004021500753653,
+    "cycles_speedup_ci95": [
+      1.0854523107726568,
+      1.1634166030100948
+    ],
+    "v072_wall_fights_per_s_median": 7633.654324430161,
+    "phase2c_wall_fights_per_s_median": 8504.20142697744,
+    "phase2c_wall_fights_per_s_minmax": [
+      8158.13733395669,
+      8941.954420208755
+    ]
+  },
+  "passed": true
+}

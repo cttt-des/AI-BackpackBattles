@@ -237179,328 +237179,331 @@ template<class Host> inline constexpr std::array<PlacementTail<Host>,519> dispat
 &rule_AceofSpades_b76b4b3eaf__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_Anvil_241bf4a75f__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_BagofGiving_4145136a2c__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_BerserkerBag_e1683b118f__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_BoxofProsperity_6341412386__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_DarkestLotus_ccf7dc0f67__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_DemonicFlask_3f718ac64c__placement_tail<Host>, nullptr, nullptr, &rule_DivinePotion_395d833dbe__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_EngineerBag2_449621d2c3__placement_tail<Host>, &rule_EngineerBox_dfb883ac9c__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_FannyPack_956dda5a67__placement_tail<Host>, nullptr, &rule_FirePit_4ca586102d__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_HealthPotion_ee22262ad0__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_HeroicPotion_482344b369__placement_tail<Host>, nullptr, &rule_Holdall_f8e17ead3e__placement_tail<Host>, &rule_HoloFireLizard_f2e0c1aaf6__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_Joker_a0f8c8a680__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_Bag_edc26a8422__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_LightningPotion_f3ea9e9c3e__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_ManaPotion_354b00971b__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_PestilenceFlask_20e4156783__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_PortableAltar_88bbeb9f17__placement_tail<Host>, nullptr, &rule_PotionBelt_ac7a3ef1d5__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_ProtectivePurse_9f9db3f1b9__placement_tail<Host>, nullptr, nullptr, &rule_PuzzlebagJ_f4aaf58874__placement_tail<Host>, &rule_PuzzlebagL_2de1e33a85__placement_tail<Host>, &rule_PuzzlebagS_61e578c8bd__placement_tail<Host>, &rule_PuzzlebagT_d557cac2c5__placement_tail<Host>, &rule_PuzzlebagZ_e447cdb287__placement_tail<Host>, &rule_Puzzlebox_f3fd141ebb__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_RainbowPotion_996333b280__placement_tail<Host>, &rule_RandomLoadoutBag_c403f5dee2__placement_tail<Host>, &rule_RangerBag_21e98213c7__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_RelicCase_2226705048__placement_tail<Host>, nullptr, nullptr, &rule_Reverse_ef5350bc01__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_ScholarBag_9a8559169f__placement_tail<Host>, nullptr, nullptr, nullptr, &rule_SewingCase_a1dd335d23__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_StaminaSack_d8155ffde1__combined_placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_StoneSkinPotion_1fbc33afcb__placement_tail<Host>, nullptr, &rule_StorageCoffin_2dc30e79d4__placement_tail<Host>, &rule_StrongDemonicFlask_dc3ca01a9a__placement_tail<Host>, &rule_StrongDivinePotion_a875d966bd__placement_tail<Host>, &rule_StrongHealthPotion_9db91d2e49__placement_tail<Host>, &rule_HeroicPotion_482344b369__placement_tail<Host>, &rule_ManaPotion_354b00971b__placement_tail<Host>, &rule_StrongPestilenceFlask_da7a68b971__placement_tail<Host>, &rule_StrongStoneSkinPotion_0e95cf56e9__placement_tail<Host>, &rule_StrongVampiricPotion_9eb00fb4d8__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, &rule_TheFool_62efe3fda1__placement_tail<Host>, &rule_TheLovers_b123f344d1__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_Toolbox_6981c36258__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_VampiricPotion_74c5c3e58c__placement_tail<Host>, nullptr, nullptr, &rule_VineweaveBasket_b2ddd53bc1__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &rule_White_EyesBlueDragon_589bd64eb6__placement_tail<Host>, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr
 };
 template<class Host> inline bool dispatch_callback(Host& h,EntityId receiver,MethodId method,const EventArgs& args) {
-    switch(method) {
-        case 0: rule_AcornCollar_2092aae261__onLuckyChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 1: rule_AmuletofAgility_ffd1aadfdf__onBuffTimeout_callback(h, receiver); return true;
-        case 2: rule_AmuletofAgility_f4963cdd5d__onBuffChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 3: rule_AmuletofAlchemy_31cdb0ed2f__triggerNextPotion_callback(h, receiver); return true;
-        case 4: rule_AmuletofAlchemy_ca12568867__onPotionEmptied_callback(h, receiver, args.origin); return true;
-        case 5: rule_AmuletofDarkness_bb1882eae3__onOpponentDamaged_callback(h, receiver, args.damage); return true;
-        case 6: rule_AmuletofDarkness_b7dea8f3a5__onItemActivated_callback(h, receiver, args.event); return true;
-        case 7: rule_AmuletofLight_4d0e4054ff__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 8: rule_AmuletofLight_c2be342180__onItemActivated_callback(h, receiver, args.event); return true;
-        case 9: rule_AmuletofSteel_aeef82c4e2__onItemGaveBlock_callback(h, receiver, args.integer, args.event); return true;
-        case 10: rule_AngelCrystal_6dcc19372c__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 11: rule_ArcaneBoots_2be0776e6d__onSpeedTimerTimeout_callback(h, receiver); return true;
-        case 12: rule_ArcaneBoots_189c19e2bf__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 13: rule_ArtifactStoneCold_8375cd0095__onAffectedWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 14: rule_ArtifactStoneDeath_3c115c41a9__onFatigueDamageChanged_callback(h, receiver); return true;
-        case 15: rule_ArtifactStoneHeat_7b54cf74b4__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 16: rule_Automanaton_b3cd9d4806__onDmgReductionTimerTimeout_callback(h, receiver); return true;
-        case 17: rule_Automanaton_624e575128__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 18: rule_BadgerRune_e2baf93892__onAttack_callback(h, receiver, args.damage); return true;
-        case 19: rule_BadgerRune_e2baf93892__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 20: rule_BadgerSpirit_a7035609b6__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 21: rule_BagofGiving_712ec14d1c__onItemInsideActivated_callback(h, receiver, args.event); return true;
-        case 22: rule_Bazooka_cf17f61a4b__onLuckChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 23: rule_BerserkerBag_29b5614f24__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 24: rule_BerserkerBag_7bee4a55bd__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 25: rule_BerserkerBag_7bee4a55bd__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 26: rule_BigBloodthorne_a0e75b53a1__empowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 27: rule_BigBloodthorne_aeaaeffd96__onVampirismChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 28: rule_BigBloodthorne_aeaaeffd96__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 29: rule_BionicArmor_dff732bbe0__onHealOrBlockChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 30: rule_BismuthCube_85f6efb58f__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 31: rule_BlackKing_b1694d0d2d__onAnyPieceCaptured_callback(h, receiver, args.origin, args.secondary); return true;
-        case 32: rule_BlackRook_2a2d2bcb1c__buffEnded_callback(h, receiver); return true;
-        case 33: rule_BloodGoobert_813d5c25c7__onItemActivated_callback(h, receiver, args.event); return true;
-        case 34: rule_Bloodthorne_669cce6c35__onVampirismChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 35: rule_Bloodthorne_669cce6c35__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 36: rule_BloodyDagger_14cc093e3f__onStun_callback(h, receiver, args.event); return true;
-        case 37: rule_BowandArrow_e3163f1124__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 38: rule_BrassKnuckles_c99742a12e__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 39: rule_BrassKnuckles_c99742a12e__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 40: rule_BroccoliGoobert_979e930717__onItemActivated_callback(h, receiver, args.event); return true;
-        case 41: rule_Broccotree_c3fe33bf11__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 42: rule_Broom_6abad98355__onAttacked_callback(h, receiver, args.damage); return true;
-        case 43: rule_BurningBanner_d438f07e1b__onItemActivated_callback(h, receiver, args.event); return true;
-        case 44: rule_BurningBlade_5d246e0e82__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 45: rule_BurningCoal_a9a34fe8db__preAttack_callback(h, receiver, args.damage); return true;
-        case 46: rule_BurningSpikes_656d7d0777__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 47: rule_BurningSword_92b8e2e42a__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 48: rule_BustedBlade_c6db547eeb__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 49: rule_BustedBlade_c6db547eeb__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 50: rule_BustedBlade_301097bc31__onEmpowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 51: rule_CapofBrilliance_3a8a1047f8__buffEnded_callback(h, receiver); return true;
-        case 52: rule_CarrotGoobert_b46e331f7f__onParticleTimeout_callback(h, receiver); return true;
-        case 53: rule_CarrotGoobert_75a303356a__onItemActivated_callback(h, receiver, args.event); return true;
-        case 54: rule_ChainWhip_dd64b13161__onOpponentBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 55: rule_CheeseGoobert_47b40cb9b1__onItemActivated_callback(h, receiver, args.event); return true;
-        case 56: rule_ChiliGoobert_c5560304f3__onItemActivated_callback(h, receiver, args.event); return true;
-        case 57: rule_Amethyst_9a328cfd0c__onAttack_callback(h, receiver, args.damage); return true;
-        case 58: rule_Emerald_271b74c1b3__onAttack_callback(h, receiver, args.damage); return true;
-        case 59: rule_Ruby_40a592ffec__onAttack_callback(h, receiver, args.damage); return true;
-        case 60: rule_Sapphire_1c3a6b0ccb__preAttack_callback(h, receiver, args.damage); return true;
-        case 61: rule_Sapphire_1c3a6b0ccb__onAttack_callback(h, receiver, args.damage); return true;
-        case 62: rule_Sapphire_807b40cbdb__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 63: rule_ChromeCube_c2381ea470__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 64: rule_ClawsofAttack_6166689049__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 65: rule_ConTrapTron_c8815114cb__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 66: rule_CorruptedCrystal_fad6475b80__onOpponentDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 67: rule_CorruptedCrystal_fad6475b80__onOpponentDebuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 68: rule_CriticalPoison_91bf632d10__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 69: rule_CriticalPoison_8167dce770__onLuckChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 70: rule_CritwoodStaff_f9280417f8__buffEnded_callback(h, receiver); return true;
-        case 71: rule_Crown_bdfe4fceb5__buffEnded_callback(h, receiver); return true;
-        case 72: rule_Crown_ce3448724c__checkTrigger_callback(h, receiver, args.integer, args.event); return true;
-        case 73: rule_Crown_592a249810__onInvuEnded_callback(h, receiver, args.event); return true;
-        case 74: rule_Cubert_bbc1258f37__onItemActivated1_callback(h, receiver, args.event); return true;
-        case 75: rule_Cubert_bbc1258f37__onItemActivated2_callback(h, receiver, args.event); return true;
-        case 76: rule_CupcakeGoobert_8b541f7af6__onItemActivated_callback(h, receiver, args.event); return true;
-        case 77: rule_CupcakeStaff_a653475b20__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 78: rule_CursedDagger_62e036c939__onOpponentDebuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 79: rule_CursedDagger_c36f388a24__onStun_callback(h, receiver, args.event); return true;
-        case 80: rule_CursedHairComb_6914df67ee__onAffectedAttacked_callback(h, receiver, args.damage); return true;
-        case 81: rule_Dagger_8e915acacb__onStun_callback(h, receiver, args.event); return true;
-        case 82: rule_Daggerang_c3285f0199__onStun_callback(h, receiver, args.event); return true;
-        case 83: rule_DancingDragon_bd7c2a1cdd__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 84: rule_DancingDragon_bd7c2a1cdd__onLuckyChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 85: rule_DarkLantern_26dd4fe96f__invuEnded_callback(h, receiver); return true;
-        case 86: rule_DarkLantern_3b12558065__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 87: rule_DarkLantern_5722cd52e8__onReincarnate_callback(h, receiver, args.event); return true;
-        case 88: rule_Darksaber_16952052bc__onDebuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 89: rule_DeathScythe_e9b74450d5__onOpponentPoisonChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 90: rule_DeerTotem_39d1af81ce__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 91: rule_DeerTotem_39d1af81ce__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 92: rule_DemonicFlask_17063cfa84__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 93: rule_DevouringSphere_586f437c35__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 94: rule_DevouringSphere_586f437c35__onOpponentBlindChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 95: rule_DivinePotion_1e4d3f7a1d__debuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 96: rule_DjinnLamp_8ea5bbabdc__checkStacks_callback(h, receiver, args.integer, args.event); return true;
-        case 97: rule_DoubleAxe_010396e719__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 98: rule_DraconicOrb_dc94208346__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 99: rule_DragonClaws_2b17257267__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 100: rule_DragonClaws_2b17257267__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 101: rule_DragonKnight_9f6289af87__onItemActivated_callback(h, receiver, args.event); return true;
-        case 102: rule_DragonNest_7b0968b154__onDragonAttacked_callback(h, receiver, args.damage); return true;
-        case 103: rule_DragonSet_7d16c2b27c__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 104: rule_DragonSet_7d16c2b27c__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 105: rule_DragonSet_e627f07fa4__onOpponentDamaged_callback(h, receiver, args.damage); return true;
-        case 106: rule_DragonscaleArmor_281c21fa69__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 107: rule_DragonscaleArmor_281c21fa69__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 108: rule_DragonskinBoots_2ec0236b54__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 109: rule_ElephantRune_ccda82d941__removeDebuffResistance_callback(h, receiver); return true;
-        case 110: rule_ElephantRune_060aab8046__onAttack_callback(h, receiver, args.damage); return true;
-        case 111: rule_EngineerBox_04a1fd0edc__onChargeTimerTimeout_callback(h, receiver); return true;
-        case 112: rule_EngineerBox_74835d0f92__onItemInsideEmittedCharge_callback(h, receiver, args.origin); return true;
-        case 113: rule_EvilCap_c0316ab619__buffEnded_callback(h, receiver); return true;
-        case 114: rule_EvilHat_2ab1553ff8__onDebuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 115: rule_EvilHat_2ab1553ff8__onOpponentBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 116: rule_ExtraAngy_794eea3c94__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 117: rule_ExtraAngy_794eea3c94__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 118: rule_FalseLife_30824bd13b__onOverheal_callback(h, receiver, args.amount, args.event); return true;
-        case 119: rule_ForestDragon_81bee3d3e2__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 120: rule_ForgingHammer_dd569e36c6__onEmpowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 121: rule_FriendlyFire_7b8c402522__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 122: rule_FrogPrince_aa49561011__buffEnded_callback(h, receiver); return true;
-        case 123: rule_FrogPrince_1f30279ff4__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 124: rule_Frostbite_74909cf183__onVampirismChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 125: rule_Frostbite_74909cf183__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 126: rule_FrozenBuckler_1477a81854__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 127: rule_FrozenBuckler_1477a81854__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 128: rule_FrozenFlame_b13ea19d35__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 129: rule_FrozenFlame_b13ea19d35__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 130: rule_FullBodyProtection_98424fe5c5__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 131: rule_GoldCube_cdc77c9641__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 132: rule_Goobert_b359f9e5fb__onItemActivated_callback(h, receiver, args.event); return true;
-        case 133: rule_Greatsword_8f90f79a6b__empowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 134: rule_HealthPotion_7c77d6309c__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 135: rule_HeartContainer_39eb286847__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 136: rule_HeartShield_83db96601a__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 137: rule_HeartShield_b00c8a1329__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 138: rule_HeartShield_b55d0acf28__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 139: rule_HeartofDarkness_416e85c94b__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 140: rule_HeartoftheCards_4f3ed8c6b8__onCardRevealed_callback(h, receiver, args.event); return true;
-        case 141: rule_Hedgehog_47b7a558bb__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 142: rule_HeroShield_6c3c8dce43__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 143: rule_HeroShield_6c3c8dce43__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 144: rule_HeroicPotion_3a01379399__checkStamina_callback(h, receiver, args.amount); return true;
-        case 145: rule_HolyCollar_e32afacf29__onItemActivated_callback(h, receiver, args.event); return true;
-        case 146: rule_HolyCollar_981b71c682__onLuckyOrRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 147: rule_HolySpear_dbeb1a6159__buffEnded_callback(h, receiver); return true;
-        case 148: rule_HolySpear_8b899a114b__checkTrigger_callback(h, receiver, args.integer, args.event); return true;
-        case 149: rule_HolySpear_6793485880__onInvuEnded_callback(h, receiver, args.event); return true;
-        case 150: rule_HungryBlade_fc7159264d__onVampirismChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 151: rule_HyperHedgehog_2d676134f0__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 152: rule_IceDragon_c65c5ccbe1__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 153: rule_IceFlower_991e28c8e9__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 154: rule_IceFlower_a16a0e861d__onShieldOrArmorActivated_callback(h, receiver, args.event); return true;
-        case 155: rule_InnerPower_b8cc6144cb__onLuckChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 156: rule_InnerPower_b8cc6144cb__onEmpowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 157: rule_InvestmentOpportunity_a6aa63a79a__onBuffChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 158: rule_KingCrown_f9db767176__buffEnded_callback(h, receiver); return true;
-        case 159: rule_KingCrown_ae79fdfb02__checkTrigger_callback(h, receiver, args.integer, args.event); return true;
-        case 160: rule_KingCrown_f5294cd445__onInvuEnded_callback(h, receiver, args.event); return true;
-        case 161: rule_KingGoobert_a7ab1691fb__buffEnded_callback(h, receiver); return true;
-        case 162: rule_KingGoobert_81550e63c8__onItemActivated_callback(h, receiver, args.event); return true;
-        case 163: rule_LeafBadge_ddd80988b2__onLuckyChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 164: rule_LeatherBoots_a8fdd4640c__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 165: rule_LeatherHelm_109984f99d__buffEnded_callback(h, receiver); return true;
-        case 166: rule_LightGoobert_c7d4c619d3__onParticleTimeout_callback(h, receiver); return true;
-        case 167: rule_LightGoobert_ea0149890e__onItemActivated_callback(h, receiver, args.event); return true;
-        case 168: rule_Lightsaber_ce99497d8f__onBlindingLightTimeout_callback(h, receiver); return true;
-        case 169: rule_Lightsaber_2745ad2da5__onBlindingLightEnded_callback(h, receiver, args.event); return true;
-        case 170: rule_Lightsaber_952b5ce504__onOpponentBlindChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 171: rule_Lightsaber_952b5ce504__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 172: rule_LuckyBow_f4889529c7__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 173: rule_LumpofCoal_7f063906ad__preAttack_callback(h, receiver, args.damage); return true;
-        case 174: rule_MagicCollar_e508dae4dc__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 175: rule_MagicRing_6864e937a1__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 176: rule_MagicRing_6864e937a1__onOppoDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 177: rule_ManaOrb_be1c35aa8a__onItemActivated_callback(h, receiver, args.event); return true;
-        case 178: rule_ManaOrb_d539b14c64__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 179: rule_ManaPotion_777df0d209__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 180: rule_ManaPotion_777df0d209__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 181: rule_Manathirst_1e8286beac__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 182: rule_MechaBat_c3bccf6380__onOpponentDamaged_callback(h, receiver, args.damage); return true;
-        case 183: rule_MegaClover_c968712fbe__onLuckyChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 184: rule_MercuryElemental_4cf9ff66a9__onOpponentAttacked_callback(h, receiver, args.damage); return true;
-        case 185: rule_MercuryElemental_c79771bb95__onStaminaUsed_callback(h, receiver, args.amount); return true;
-        case 186: rule_MoltenDagger_6b7253494c__onStun_callback(h, receiver, args.event); return true;
-        case 187: rule_MoltenGreatsword_cc91ca0396__empowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 188: rule_MoonShield_57ea58818d__onItemGaveBlock_callback(h, receiver, args.integer, args.event); return true;
-        case 189: rule_MoonShield_1b222c790d__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 190: rule_MoonShield_1b222c790d__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 191: rule_MrStruggles_c245fc68f0__onSpeedbuffTimeout_callback(h, receiver); return true;
-        case 192: rule_MrStruggles_32ec0215d2__onDebuffed_callback(h, receiver, args.integer, args.event); return true;
-        case 193: rule_MrStruggles_32ec0215d2__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 194: rule_NoRushPlease_5dd89c1942__buffEnded_callback(h, receiver); return true;
-        case 195: rule_ObsidianDragon_75da15ef68__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 196: rule_Pandamonium_38c8e8cc48__onFoodActivated_callback(h, receiver, args.event); return true;
-        case 197: rule_PerpetuumMobile_78995182c4__onBuffChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 198: rule_PerpetuumMobile_b81e6ee331__onStaminaUsed_callback(h, receiver, args.amount); return true;
-        case 199: rule_PestilenceFlask_e49ac41101__onOpponentHeal_callback(h, receiver, args.integer, args.event); return true;
-        case 200: rule_Phoenix_0e68bcd3c9__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 201: rule_Phoenix2_aab2e53d0e__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 202: rule_PiercingArrow_78c6908ebf__onItemAttacks_callback(h, receiver, args.damage); return true;
-        case 203: rule_PiercingArrow_032b771d75__onItemActivated_callback(h, receiver, args.event); return true;
-        case 204: rule_PineProtector_690c7b28ea__onItemActivated_callback(h, receiver, args.event); return true;
-        case 205: rule_PineProtector_edf709e743__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 206: rule_PineProtector_edf709e743__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 207: rule_PoisonBow_51e1448dd0__onOpponentPoisonChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 208: rule_PoisonBow_954ef4e843__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 209: rule_PoisonDagger_475ebf3673__onStun_callback(h, receiver, args.event); return true;
-        case 210: rule_PoisonFrog_5208e57d17__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 211: rule_PoisonGoobert_d9e856010b__onItemActivated_callback(h, receiver, args.event); return true;
-        case 212: rule_PoisonGrenade_4f696f69d3__onLuckChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 213: rule_PoisonIvy_7801b350d6__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 214: rule_PoisonIvy_7801b350d6__onOpponentPoisonChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 215: rule_Pop_9b784459f1__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 216: rule_Pot_96d8c226c6__onPotionTriggered_callback(h, receiver, args.origin); return true;
-        case 217: rule_PotionBelt_600829d4ea__onPotionEmptied_callback(h, receiver, args.origin); return true;
-        case 218: rule_PoweroftheMoon_57402dc194__onFatigueStarted_callback(h, receiver); return true;
-        case 219: rule_PoweroftheMoon_ddcc52a940__onMoonArmorActivated_callback(h, receiver, args.event); return true;
-        case 220: rule_PoweroftheMoon_ddcc52a940__onMoonShiedActivated_callback(h, receiver, args.event); return true;
-        case 221: rule_Pumpkin_79ee63db63__onFatigueStarted_callback(h, receiver); return true;
-        case 222: rule_PuzzlebagT_7276994a2b__onBuffChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 223: rule_RainbowGoobert_1185756a48__onItemActivated_callback(h, receiver, args.event); return true;
-        case 224: rule_RainbowGoobertAdventurer_51b0b0e935__onItemActivated_callback(h, receiver, args.event); return true;
-        case 225: rule_RainbowGoobertBerserker_f766c34f7e__onItemActivated_callback(h, receiver, args.event); return true;
-        case 226: rule_RainbowGoobertEngineer_df2096f2e4__onItemActivated_callback(h, receiver, args.event); return true;
-        case 227: rule_RainbowGoobertMage_458afb16ea__onItemActivated_callback(h, receiver, args.event); return true;
-        case 228: rule_RainbowGoobertPyromancer_909831cadc__onItemActivated_callback(h, receiver, args.event); return true;
-        case 229: rule_RainbowGoobertRanger_71c20624a6__onItemActivated_callback(h, receiver, args.event); return true;
-        case 230: rule_RainbowPotion_0396aff2a7__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 231: rule_RangerBag_ade9249435__onLuckyChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 232: rule_Rope_d9dae3b6c8__onSpeedTimeout_callback(h, receiver); return true;
-        case 233: rule_Rope_af0c78c4c3__onTriggerItemActivated_callback(h, receiver, args.event); return true;
-        case 234: rule_RubyChonk_6a37f78440__onHeatChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 235: rule_Sandbag_d767f7d683__buffEnded_callback(h, receiver); return true;
-        case 236: rule_Scissorswords_d450317717__onBlindingLightTimeout_callback(h, receiver); return true;
-        case 237: rule_Scissorswords_b31f65e2ac__onBlindingLightEnded_callback(h, receiver, args.event); return true;
-        case 238: rule_Scissorswords_570e11f568__onOpponentBlindChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 239: rule_Scissorswords_570e11f568__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 240: rule_ShieldofValor_b1530fe6e2__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 241: rule_ShieldofValor_b1530fe6e2__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 242: rule_ShinyMantle_daadb97b65__buffEnded_callback(h, receiver); return true;
-        case 243: rule_ShinyMantle_d1b1765a26__onInvuStarted_callback(h, receiver, args.event); return true;
-        case 244: rule_Skull_1f2dedbcae__onOpponentDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 245: rule_Skull_5344be8167__onAttack_callback(h, receiver, args.damage); return true;
-        case 246: rule_SmellyBarrier_b19cf6bb8a__onItemGaveBlock_callback(h, receiver, args.integer, args.event); return true;
-        case 247: rule_Snake_b6d0a757e1__onLuckyChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 248: rule_Solaris_6b4bab3e90__onShieldBlocked_callback(h, receiver, args.damage); return true;
-        case 249: rule_Solaris_0f128eb5d7__onArmorUsedHeat_callback(h, receiver, args.event); return true;
-        case 250: rule_SpectralDagger_124a4e85f9__onStun_callback(h, receiver, args.event); return true;
-        case 251: rule_SpellScrollIce_5a5476f814__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 252: rule_SpellScrollIce_2893b3c463__onShieldOrArmorActivated_callback(h, receiver, args.event); return true;
-        case 253: rule_SpellScrollNature_d6f1085a51__onItemUsedStamina_callback(h, receiver, args.amount); return true;
-        case 254: rule_SpicyBanana_3658c8e99c__onBananaActivated_callback(h, receiver, args.event); return true;
-        case 255: rule_SpicyBanana_dbf0dd5872__onStaminaUsed_callback(h, receiver, args.amount); return true;
-        case 256: rule_SpikedCollar_c85420242f__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 257: rule_SpikedShield_7c4b2255dc__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 258: rule_SpikedShield_7c4b2255dc__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 259: rule_SpikedWall_e58ac71233__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 260: rule_SpikedWall_e58ac71233__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 261: rule_SpiritBells_c2218e0f7e__buffEnded_callback(h, receiver); return true;
-        case 262: rule_StaffofUnhealing_b1e83cb8cf__buffEnded_callback(h, receiver); return true;
-        case 263: rule_SteelGoobert_c081e08400__onItemActivated_callback(h, receiver, args.event); return true;
-        case 264: rule_StoneArmor_5ffcc80058__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 265: rule_StoneGloves_cb81213acd__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 266: rule_StoneGolem_802adc5118__onRegenChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 267: rule_StoneHelm_dbe6bddaba__buffEnded_callback(h, receiver); return true;
-        case 268: rule_StoneShoes_fb9401c5a9__onBuffTimeout_callback(h, receiver); return true;
-        case 269: rule_StoneShoes_8e7f543b74__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 270: rule_StoneSkinPotion_af0eccb4d3__onBlockChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 271: rule_Stoned_df6eafdabd__onBlockChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 272: rule_Stoned_df6eafdabd__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 273: rule_Stoned_b477a0d518__onStoneAttacked_callback(h, receiver, args.damage); return true;
-        case 274: rule_StorageCoffin_cd60a71d76__onItemActivated_callback(h, receiver, args.event); return true;
-        case 275: rule_StrongDemonicFlask_0326574576__healingReductionTimeout_callback(h, receiver); return true;
-        case 276: rule_StrongDemonicFlask_25787144eb__onPlayerDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 277: rule_StrongDemonicFlask_25787144eb__onOpponentDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 278: rule_StrongDivinePotion_86ebbba341__debuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 279: rule_StrongHealthPotion_b3b3805da2__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 280: rule_StrongPestilenceFlask_2aa1891606__poisonTimerTimeout_callback(h, receiver); return true;
-        case 281: rule_StrongPestilenceFlask_852cdb9a7f__onOpponentHeal_callback(h, receiver, args.integer, args.event); return true;
-        case 282: rule_StrongStoneSkinPotion_f170b91c81__onBlockChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 283: rule_StrongVampiricPotion_57d1d4fb0d__onLifestealTimeout_callback(h, receiver); return true;
-        case 284: rule_StrongVampiricPotion_9c0a6d5e7e__onPlayerDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 285: rule_StrongVampiricPotion_f60537c20b__onOpponentDamaged_callback(h, receiver, args.damage); return true;
-        case 286: rule_SunShield_f1721ea4d5__onItemGaveBlock_callback(h, receiver, args.integer, args.event); return true;
-        case 287: rule_SunShield_5aaf06fdfd__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 288: rule_SunShield_5aaf06fdfd__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 289: rule_ThornBow_d3eb0cb47e__onWeaponAttacked_callback(h, receiver, args.damage); return true;
-        case 290: rule_ThornWhip_be20556c05__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 291: rule_Thornbloom_004e087226__onEmpowerChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 292: rule_Thornbloom_004e087226__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 293: rule_Thornburst_20bcb739ed__onSpikesChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 294: rule_ThunderDrake_73bee1fe60__onBuffEnded_callback(h, receiver); return true;
-        case 295: rule_TigerRune_d3a0f7a84a__preAttack_callback(h, receiver, args.damage); return true;
-        case 296: rule_TigerRune_e768410e48__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 297: rule_Toad_66854becdd__onBuffsChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 298: rule_ToastGoobert_7d75ba0679__onItemActivated_callback(h, receiver, args.event); return true;
-        case 299: rule_Toolbox_b8535dff38__onOpponentDamaged_callback(h, receiver, args.damage); return true;
-        case 300: rule_Turtle_a7bc37ba5c__buffEnded_callback(h, receiver); return true;
-        case 301: rule_Twine_7bc397cd03__onTriggerItemActivated_callback(h, receiver, args.event); return true;
-        case 302: rule_Ukulele_ced68d2c80__onItemActivated_callback(h, receiver, args.event); return true;
-        case 303: rule_VampiricCollar_f3b856568b__onVampirismChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 304: rule_VampiricCollar_7aa9330faf__onOpponentAttacked_callback(h, receiver, args.damage); return true;
-        case 305: rule_VampiricPotion_06debb6662__onPlayerDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 306: rule_VampiricScythe_7cb186c68c__onVampirismChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 307: rule_WaterElemental_257ad79c1d__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 308: rule_WhiteKing_f1a879d5c2__onAnyPieceCaptured_callback(h, receiver, args.origin, args.secondary); return true;
-        case 309: rule_WhiteRook_1f6f05b688__buffEnded_callback(h, receiver); return true;
-        case 310: rule_WingedBoots_d2a7617a37__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 311: rule_Wisp_8385250964__onAttack_callback(h, receiver, args.damage); return true;
-        case 312: rule_WolfBadge_c7c1a0f453__onDamaged_callback(h, receiver, args.integer, args.event); return true;
-        case 313: rule_WolfBadge_d523ae6530__onBattleRageStarted_callback(h, receiver, args.event); return true;
-        case 314: rule_WolfBadge_d523ae6530__onBattleRageEnded_callback(h, receiver, args.event); return true;
-        case 315: rule_Wolpertinger_0c2847a41a__onBuffChanged_callback(h, receiver, args.integer, args.event); return true;
-        case 316: rule_WoodenBuckler_a11003c470__preTakeDamage_callback(h, receiver, args.damage); return true;
-        case 317: rule_WoodenBuckler_a11003c470__onCharacterAttacked_callback(h, receiver, args.damage); return true;
-        case 318: rule_YggdrasilLeaf_98f4af830b__onManaChanged_callback(h, receiver, args.integer, args.event); return true;
-        default:return false;
-    }
+    using Fn = void(*)(Host&, EntityId, const EventArgs&);
+    static constexpr std::array<Fn, 319> kTable = {
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AcornCollar_2092aae261__onLuckyChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofAgility_ffd1aadfdf__onBuffTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofAgility_f4963cdd5d__onBuffChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofAlchemy_31cdb0ed2f__triggerNextPotion_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofAlchemy_ca12568867__onPotionEmptied_callback(h, receiver, args.origin); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofDarkness_bb1882eae3__onOpponentDamaged_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofDarkness_b7dea8f3a5__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofLight_4d0e4054ff__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofLight_c2be342180__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AmuletofSteel_aeef82c4e2__onItemGaveBlock_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_AngelCrystal_6dcc19372c__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ArcaneBoots_2be0776e6d__onSpeedTimerTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ArcaneBoots_189c19e2bf__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ArtifactStoneCold_8375cd0095__onAffectedWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ArtifactStoneDeath_3c115c41a9__onFatigueDamageChanged_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ArtifactStoneHeat_7b54cf74b4__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Automanaton_b3cd9d4806__onDmgReductionTimerTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Automanaton_624e575128__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BadgerRune_e2baf93892__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BadgerRune_e2baf93892__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BadgerSpirit_a7035609b6__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BagofGiving_712ec14d1c__onItemInsideActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Bazooka_cf17f61a4b__onLuckChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BerserkerBag_29b5614f24__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BerserkerBag_7bee4a55bd__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BerserkerBag_7bee4a55bd__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BigBloodthorne_a0e75b53a1__empowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BigBloodthorne_aeaaeffd96__onVampirismChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BigBloodthorne_aeaaeffd96__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BionicArmor_dff732bbe0__onHealOrBlockChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BismuthCube_85f6efb58f__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BlackKing_b1694d0d2d__onAnyPieceCaptured_callback(h, receiver, args.origin, args.secondary); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BlackRook_2a2d2bcb1c__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BloodGoobert_813d5c25c7__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Bloodthorne_669cce6c35__onVampirismChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Bloodthorne_669cce6c35__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BloodyDagger_14cc093e3f__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BowandArrow_e3163f1124__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BrassKnuckles_c99742a12e__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BrassKnuckles_c99742a12e__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BroccoliGoobert_979e930717__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Broccotree_c3fe33bf11__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Broom_6abad98355__onAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BurningBanner_d438f07e1b__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BurningBlade_5d246e0e82__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BurningCoal_a9a34fe8db__preAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BurningSpikes_656d7d0777__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BurningSword_92b8e2e42a__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BustedBlade_c6db547eeb__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BustedBlade_c6db547eeb__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_BustedBlade_301097bc31__onEmpowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CapofBrilliance_3a8a1047f8__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CarrotGoobert_b46e331f7f__onParticleTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CarrotGoobert_75a303356a__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ChainWhip_dd64b13161__onOpponentBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CheeseGoobert_47b40cb9b1__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ChiliGoobert_c5560304f3__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Amethyst_9a328cfd0c__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Emerald_271b74c1b3__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Ruby_40a592ffec__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Sapphire_1c3a6b0ccb__preAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Sapphire_1c3a6b0ccb__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Sapphire_807b40cbdb__onManaChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ChromeCube_c2381ea470__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ClawsofAttack_6166689049__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ConTrapTron_c8815114cb__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CorruptedCrystal_fad6475b80__onOpponentDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CorruptedCrystal_fad6475b80__onOpponentDebuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CriticalPoison_91bf632d10__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CriticalPoison_8167dce770__onLuckChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CritwoodStaff_f9280417f8__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Crown_bdfe4fceb5__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Crown_ce3448724c__checkTrigger_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Crown_592a249810__onInvuEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Cubert_bbc1258f37__onItemActivated1_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Cubert_bbc1258f37__onItemActivated2_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CupcakeGoobert_8b541f7af6__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CupcakeStaff_a653475b20__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CursedDagger_62e036c939__onOpponentDebuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CursedDagger_c36f388a24__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_CursedHairComb_6914df67ee__onAffectedAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Dagger_8e915acacb__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Daggerang_c3285f0199__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DancingDragon_bd7c2a1cdd__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DancingDragon_bd7c2a1cdd__onLuckyChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DarkLantern_26dd4fe96f__invuEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DarkLantern_3b12558065__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DarkLantern_5722cd52e8__onReincarnate_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Darksaber_16952052bc__onDebuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DeathScythe_e9b74450d5__onOpponentPoisonChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DeerTotem_39d1af81ce__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DeerTotem_39d1af81ce__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DemonicFlask_17063cfa84__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DevouringSphere_586f437c35__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DevouringSphere_586f437c35__onOpponentBlindChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DivinePotion_1e4d3f7a1d__debuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DjinnLamp_8ea5bbabdc__checkStacks_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DoubleAxe_010396e719__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DraconicOrb_dc94208346__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonClaws_2b17257267__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonClaws_2b17257267__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonKnight_9f6289af87__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonNest_7b0968b154__onDragonAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonSet_7d16c2b27c__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonSet_7d16c2b27c__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonSet_e627f07fa4__onOpponentDamaged_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonscaleArmor_281c21fa69__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonscaleArmor_281c21fa69__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_DragonskinBoots_2ec0236b54__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ElephantRune_ccda82d941__removeDebuffResistance_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ElephantRune_060aab8046__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_EngineerBox_04a1fd0edc__onChargeTimerTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_EngineerBox_74835d0f92__onItemInsideEmittedCharge_callback(h, receiver, args.origin); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_EvilCap_c0316ab619__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_EvilHat_2ab1553ff8__onDebuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_EvilHat_2ab1553ff8__onOpponentBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ExtraAngy_794eea3c94__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ExtraAngy_794eea3c94__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FalseLife_30824bd13b__onOverheal_callback(h, receiver, args.amount, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ForestDragon_81bee3d3e2__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ForgingHammer_dd569e36c6__onEmpowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FriendlyFire_7b8c402522__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FrogPrince_aa49561011__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FrogPrince_1f30279ff4__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Frostbite_74909cf183__onVampirismChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Frostbite_74909cf183__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FrozenBuckler_1477a81854__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FrozenBuckler_1477a81854__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FrozenFlame_b13ea19d35__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FrozenFlame_b13ea19d35__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_FullBodyProtection_98424fe5c5__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_GoldCube_cdc77c9641__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Goobert_b359f9e5fb__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Greatsword_8f90f79a6b__empowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HealthPotion_7c77d6309c__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeartContainer_39eb286847__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeartShield_83db96601a__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeartShield_b00c8a1329__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeartShield_b55d0acf28__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeartofDarkness_416e85c94b__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeartoftheCards_4f3ed8c6b8__onCardRevealed_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Hedgehog_47b7a558bb__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeroShield_6c3c8dce43__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeroShield_6c3c8dce43__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HeroicPotion_3a01379399__checkStamina_callback(h, receiver, args.amount); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HolyCollar_e32afacf29__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HolyCollar_981b71c682__onLuckyOrRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HolySpear_dbeb1a6159__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HolySpear_8b899a114b__checkTrigger_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HolySpear_6793485880__onInvuEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HungryBlade_fc7159264d__onVampirismChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_HyperHedgehog_2d676134f0__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_IceDragon_c65c5ccbe1__onOpponentColdChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_IceFlower_991e28c8e9__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_IceFlower_a16a0e861d__onShieldOrArmorActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_InnerPower_b8cc6144cb__onLuckChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_InnerPower_b8cc6144cb__onEmpowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_InvestmentOpportunity_a6aa63a79a__onBuffChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_KingCrown_f9db767176__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_KingCrown_ae79fdfb02__checkTrigger_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_KingCrown_f5294cd445__onInvuEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_KingGoobert_a7ab1691fb__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_KingGoobert_81550e63c8__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LeafBadge_ddd80988b2__onLuckyChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LeatherBoots_a8fdd4640c__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LeatherHelm_109984f99d__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LightGoobert_c7d4c619d3__onParticleTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LightGoobert_ea0149890e__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Lightsaber_ce99497d8f__onBlindingLightTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Lightsaber_2745ad2da5__onBlindingLightEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Lightsaber_952b5ce504__onOpponentBlindChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Lightsaber_952b5ce504__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LuckyBow_f4889529c7__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_LumpofCoal_7f063906ad__preAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MagicCollar_e508dae4dc__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MagicRing_6864e937a1__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MagicRing_6864e937a1__onOppoDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ManaOrb_be1c35aa8a__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ManaOrb_d539b14c64__onManaChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ManaPotion_777df0d209__onManaChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ManaPotion_777df0d209__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Manathirst_1e8286beac__onManaChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MechaBat_c3bccf6380__onOpponentDamaged_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MegaClover_c968712fbe__onLuckyChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MercuryElemental_4cf9ff66a9__onOpponentAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MercuryElemental_c79771bb95__onStaminaUsed_callback(h, receiver, args.amount); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MoltenDagger_6b7253494c__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MoltenGreatsword_cc91ca0396__empowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MoonShield_57ea58818d__onItemGaveBlock_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MoonShield_1b222c790d__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MoonShield_1b222c790d__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MrStruggles_c245fc68f0__onSpeedbuffTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MrStruggles_32ec0215d2__onDebuffed_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_MrStruggles_32ec0215d2__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_NoRushPlease_5dd89c1942__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ObsidianDragon_75da15ef68__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Pandamonium_38c8e8cc48__onFoodActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PerpetuumMobile_78995182c4__onBuffChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PerpetuumMobile_b81e6ee331__onStaminaUsed_callback(h, receiver, args.amount); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PestilenceFlask_e49ac41101__onOpponentHeal_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Phoenix_0e68bcd3c9__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Phoenix2_aab2e53d0e__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PiercingArrow_78c6908ebf__onItemAttacks_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PiercingArrow_032b771d75__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PineProtector_690c7b28ea__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PineProtector_edf709e743__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PineProtector_edf709e743__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonBow_51e1448dd0__onOpponentPoisonChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonBow_954ef4e843__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonDagger_475ebf3673__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonFrog_5208e57d17__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonGoobert_d9e856010b__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonGrenade_4f696f69d3__onLuckChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonIvy_7801b350d6__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoisonIvy_7801b350d6__onOpponentPoisonChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Pop_9b784459f1__onManaChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Pot_96d8c226c6__onPotionTriggered_callback(h, receiver, args.origin); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PotionBelt_600829d4ea__onPotionEmptied_callback(h, receiver, args.origin); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoweroftheMoon_57402dc194__onFatigueStarted_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoweroftheMoon_ddcc52a940__onMoonArmorActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PoweroftheMoon_ddcc52a940__onMoonShiedActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Pumpkin_79ee63db63__onFatigueStarted_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_PuzzlebagT_7276994a2b__onBuffChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobert_1185756a48__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobertAdventurer_51b0b0e935__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobertBerserker_f766c34f7e__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobertEngineer_df2096f2e4__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobertMage_458afb16ea__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobertPyromancer_909831cadc__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowGoobertRanger_71c20624a6__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RainbowPotion_0396aff2a7__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RangerBag_ade9249435__onLuckyChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Rope_d9dae3b6c8__onSpeedTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Rope_af0c78c4c3__onTriggerItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_RubyChonk_6a37f78440__onHeatChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Sandbag_d767f7d683__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Scissorswords_d450317717__onBlindingLightTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Scissorswords_b31f65e2ac__onBlindingLightEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Scissorswords_570e11f568__onOpponentBlindChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Scissorswords_570e11f568__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ShieldofValor_b1530fe6e2__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ShieldofValor_b1530fe6e2__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ShinyMantle_daadb97b65__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ShinyMantle_d1b1765a26__onInvuStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Skull_1f2dedbcae__onOpponentDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Skull_5344be8167__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SmellyBarrier_b19cf6bb8a__onItemGaveBlock_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Snake_b6d0a757e1__onLuckyChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Solaris_6b4bab3e90__onShieldBlocked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Solaris_0f128eb5d7__onArmorUsedHeat_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpectralDagger_124a4e85f9__onStun_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpellScrollIce_5a5476f814__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpellScrollIce_2893b3c463__onShieldOrArmorActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpellScrollNature_d6f1085a51__onItemUsedStamina_callback(h, receiver, args.amount); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpicyBanana_3658c8e99c__onBananaActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpicyBanana_dbf0dd5872__onStaminaUsed_callback(h, receiver, args.amount); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpikedCollar_c85420242f__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpikedShield_7c4b2255dc__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpikedShield_7c4b2255dc__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpikedWall_e58ac71233__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpikedWall_e58ac71233__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SpiritBells_c2218e0f7e__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StaffofUnhealing_b1e83cb8cf__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SteelGoobert_c081e08400__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneArmor_5ffcc80058__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneGloves_cb81213acd__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneGolem_802adc5118__onRegenChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneHelm_dbe6bddaba__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneShoes_fb9401c5a9__onBuffTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneShoes_8e7f543b74__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StoneSkinPotion_af0eccb4d3__onBlockChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Stoned_df6eafdabd__onBlockChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Stoned_df6eafdabd__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Stoned_b477a0d518__onStoneAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StorageCoffin_cd60a71d76__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongDemonicFlask_0326574576__healingReductionTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongDemonicFlask_25787144eb__onPlayerDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongDemonicFlask_25787144eb__onOpponentDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongDivinePotion_86ebbba341__debuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongHealthPotion_b3b3805da2__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongPestilenceFlask_2aa1891606__poisonTimerTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongPestilenceFlask_852cdb9a7f__onOpponentHeal_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongStoneSkinPotion_f170b91c81__onBlockChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongVampiricPotion_57d1d4fb0d__onLifestealTimeout_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongVampiricPotion_9c0a6d5e7e__onPlayerDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_StrongVampiricPotion_f60537c20b__onOpponentDamaged_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SunShield_f1721ea4d5__onItemGaveBlock_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SunShield_5aaf06fdfd__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_SunShield_5aaf06fdfd__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ThornBow_d3eb0cb47e__onWeaponAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ThornWhip_be20556c05__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Thornbloom_004e087226__onEmpowerChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Thornbloom_004e087226__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Thornburst_20bcb739ed__onSpikesChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ThunderDrake_73bee1fe60__onBuffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_TigerRune_d3a0f7a84a__preAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_TigerRune_e768410e48__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Toad_66854becdd__onBuffsChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_ToastGoobert_7d75ba0679__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Toolbox_b8535dff38__onOpponentDamaged_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Turtle_a7bc37ba5c__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Twine_7bc397cd03__onTriggerItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Ukulele_ced68d2c80__onItemActivated_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_VampiricCollar_f3b856568b__onVampirismChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_VampiricCollar_7aa9330faf__onOpponentAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_VampiricPotion_06debb6662__onPlayerDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_VampiricScythe_7cb186c68c__onVampirismChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WaterElemental_257ad79c1d__onManaChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WhiteKing_f1a879d5c2__onAnyPieceCaptured_callback(h, receiver, args.origin, args.secondary); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WhiteRook_1f6f05b688__buffEnded_callback(h, receiver); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WingedBoots_d2a7617a37__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Wisp_8385250964__onAttack_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WolfBadge_c7c1a0f453__onDamaged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WolfBadge_d523ae6530__onBattleRageStarted_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WolfBadge_d523ae6530__onBattleRageEnded_callback(h, receiver, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_Wolpertinger_0c2847a41a__onBuffChanged_callback(h, receiver, args.integer, args.event); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WoodenBuckler_a11003c470__preTakeDamage_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_WoodenBuckler_a11003c470__onCharacterAttacked_callback(h, receiver, args.damage); },
+        +[](Host& h, EntityId receiver, const EventArgs& args) { rule_YggdrasilLeaf_98f4af830b__onManaChanged_callback(h, receiver, args.integer, args.event); },
+    };
+    if (method >= kTable.size()) return false;
+    kTable[method](h, receiver, args);
+    return true;
 }
 inline constexpr std::array<bool, 519> body_closed = {
 true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true

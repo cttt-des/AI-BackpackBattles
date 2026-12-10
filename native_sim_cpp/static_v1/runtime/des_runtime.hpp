@@ -276,6 +276,17 @@ class Scheduler {
         else ids.push_back(id);
         return id;
     }
+    void schedule_event(SourceId id, const Deadline& d, SourceHeap::Entry& entry) {
+        Event event{}; event.deadline=d;
+        auto tick=std::max(quantize(d),d.earliest_tick);
+        if(out_.error!=Error::None) return;
+        if(d.once_per_grid_tick && entry.fired && tick<=entry.last_fired_tick) tick=entry.last_fired_tick+1;
+        tick=std::max(tick,cursor_.tick);
+        if(cursor_valid_ && tick==cursor_.tick && !cursor_less(cursor_,event)) ++tick;
+        event.tick=tick; event.time=grid_time(tick);
+        if(!std::isfinite(event.time)) { reject(Error::ClockOverflow); return; }
+        heap_.upsert(id,event);
+    }
     void add(const Deadline& d,EntityId scope,bool full,std::uint16_t global_mask) {
         if(out_.error!=Error::None) return;
         const auto owner=d.source.owner;
@@ -306,15 +317,7 @@ class Scheduler {
         auto& entry=heap_.source(id);
         if(entry.collected==generation_) { reject(Error::DuplicateSource); return; }
         entry.collected=generation_;
-        Event event{}; event.deadline=d;
-        auto tick=std::max(quantize(d),d.earliest_tick);
-        if(out_.error!=Error::None) return;
-        if(d.once_per_grid_tick && entry.fired && tick<=entry.last_fired_tick) tick=entry.last_fired_tick+1;
-        tick=std::max(tick,cursor_.tick);
-        if(cursor_valid_ && tick==cursor_.tick && !cursor_less(cursor_,event)) ++tick;
-        event.tick=tick; event.time=grid_time(tick);
-        if(!std::isfinite(event.time)) { reject(Error::ClockOverflow); return; }
-        heap_.upsert(id,event);
+        schedule_event(id, d, entry);
     }
     void remove_stale(const std::vector<SourceId>& ids) {
         for(auto id:ids) if(heap_.source(id).collected!=generation_) heap_.remove(id);
@@ -526,6 +529,23 @@ public:
                 }
             }
             if(!host.good()) { reject(Error::HostFailure); break; }
+            if constexpr(requires(EntityId o, Deadline& d) { host.des_fast_cooldown_deadline(o, d); }) {
+                if(!full_refresh_mode && event.deadline.source.kind==Kind::ItemCooldown &&
+                   global_dirty_mask_==0 && dirty_entities_.size()==1 &&
+                   dirty_entities_[0]==event.deadline.source.owner && pending_entities_.empty() &&
+                   std::size_t(host.state().item_count)+2==entity_count_) {
+                    const EntityId owner=event.deadline.source.owner;
+                    auto& es=entities_[owner];
+                    Deadline fast_d{};
+                    if(es.ids.size()==1 && es.cooldown_id!=no_source &&
+                       host.des_fast_cooldown_deadline(owner, fast_d)) {
+                        es.dirty=0; dirty_entities_.clear(); ++out_.refreshes;
+                        schedule_event(es.cooldown_id, fast_d, heap_.source(es.cooldown_id));
+                        if(out_.error==Error::None) controls(host.des_combat_origin());
+                        continue;
+                    }
+                }
+            }
             if(full_refresh_mode || global_dirty_mask_!=0 || !dirty_entities_.empty() || !pending_entities_.empty() ||
                std::size_t(host.state().item_count)+2!=entity_count_)
                 refresh(host,full_refresh_mode);

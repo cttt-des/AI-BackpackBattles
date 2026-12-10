@@ -232,7 +232,14 @@ bool rule_is_owned_by_opponent(EntityId self) {
 bool rule_can_damage(EntityId self) { return generated::dispatch_canDamage<Runtime>[s.item(self).item_id](*this,self); }
 bool rule_can_activate(EntityId self) { return rule_base_can_activate(self); }
 bool rule_can_be_empowered(EntityId self) { return rule_base_can_be_empowered(self); }
-bool rule_has_cooldown(EntityId self) { return generated::dispatch_hasCooldown<Runtime>[s.item(self).item_id](*this,self); }
+bool rule_has_cooldown(EntityId self) {
+    const auto& item=s.item(self);
+    if (item.host==no_entity && item.item_id!=273 && item.item_id!=459 &&
+        item.item_id!=27 && item.item_id!=151 && item.item_id!=399) {
+        return rule_base_has_cooldown(self);
+    }
+    return generated::dispatch_hasCooldown<Runtime>[item.item_id](*this,self);
+}
 F64 rule_base_get_cooldown(EntityId self) const {
     const auto& item=s.item(self);
     const F64 value=item.stat_display_overrides[4];
@@ -823,9 +830,17 @@ EventId rule_activate(EntityId self,DamageId result=no_damage,bool consume_anima
     EventId activation=no_event;
     if(!s.fight_ended) {
         if(!s.meta(self).is_bag) {
-            activation=create_event(0,events::Origin::item(self));emit(self,unsigned(Signal::Activated),activation);
-            if constexpr(IsStrictA)i.item_metrics[4]+=1;
-            else if(s.options.record_per_item)i.item_metrics[4]+=1;
+            if constexpr (!IsStrictA) {
+                if (!event.events.record_logged && !event.bus.has_listeners(self, unsigned(Signal::Activated))) {
+                    if (++event.events.logged_count > event_limit) stop(Domain::capacity, 1);
+                } else {
+                    activation=create_event(0,events::Origin::item(self));emit(self,unsigned(Signal::Activated),activation);
+                }
+                if(s.options.record_per_item)i.item_metrics[4]+=1;
+            } else {
+                activation=create_event(0,events::Origin::item(self));emit(self,unsigned(Signal::Activated),activation);
+                i.item_metrics[4]+=1;
+            }
         }
         if(rule_has_cooldown(self))snapshot_cooldown(self,activation);
     }

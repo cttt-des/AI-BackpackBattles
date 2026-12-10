@@ -19,6 +19,7 @@ std::int64_t des_context_frame_origin = 0, des_active_frame_origin = 0;
 bool des_activated = false, des_context_pending = false, des_step_advanced = false;
 bool des_callback_queued = false, des_deferred_queued = false;
 std::vector<std::uint32_t> des_item_orders;
+std::vector<EntityId> des_cooldown_items;
 
 void des_dirty_entity(EntityId id) {
     if constexpr (!IsStrictA) {
@@ -144,6 +145,7 @@ des::Initial des_begin(des::Mode) {
     des_activation_tick = des_cursor_tick = 0;
     des_activated = des_context_pending = des_step_advanced = false; des_startup_count = 0;
     des_callback_queued = des_deferred_queued = false;
+    des_cooldown_list_valid = false; des_cooldown_items.clear();
     for (auto& call : des_startup) call = {};
     if (retain_visual_rng || visuals.retain_rng) {
         des_fail(des::Error::InvalidOptions); return {};
@@ -300,6 +302,25 @@ void des_collect_entity(EntityId entity, des::Scheduler::Collector& collector) {
     }
 }
 
+bool des_fast_cooldown_deadline(EntityId entity, des::Deadline& d) const {
+    if (!generated_backend || !s.valid_item(entity) || generated_timers.owner_list(entity) != nullptr)
+        return false;
+    const auto& item = s.item(entity);
+    const auto side = item.side;
+    if (!item.cooldown_active || s.characters[side].stunned_duration > 0.0) return false;
+    const double speed = item.placed ? get_speed(entity) : 1.0;
+    if (!std::isfinite(speed) || speed <= 0.0) return false;
+    const std::uint32_t order = entity < des_item_orders.size() ? des_item_orders[entity] : static_cast<std::uint32_t>(entity);
+    const auto item_phase = side ? des::Phase::OpponentItems : des::Phase::PlayerItems;
+    std::uint64_t first = 0;
+    if (item.cooldown_blocked_epoch >= 0) first = des_first_tick(item.cooldown_blocked_epoch + 1);
+    d.source = {entity, des::Kind::ItemCooldown, 0};
+    d.at = des_clock + item.trigger_time / speed;
+    d.phase = item_phase; d.order = order; d.boundary = des::Boundary::Inclusive;
+    d.once_per_grid_tick = true; d.earliest_tick = first;
+    return true;
+}
+
 void des_collect(des::Scheduler::Collector& collector) {
     des_collect_global(collector);
     const std::uint32_t n_entities = static_cast<std::uint32_t>(s.item_count) + 2;
@@ -311,6 +332,7 @@ void des_advance(des::Mode, double from, double to) {
     if (from != des_clock || !finite(dt) || dt < 0.0) { des_fail(des::Error::ClockDidNotAdvance); return; }
     des_step_advanced = (dt > 0.0);
     if (des_activated) {
+        const bool side_stunned[2] = {s.characters[0].stunned_duration > 0.0, s.characters[1].stunned_duration > 0.0};
         for (std::uint8_t side = 0; side < 2; ++side) {
             auto& character = s.characters[side];
             const bool stunned = character.stunned_duration > 0.0;
@@ -327,18 +349,18 @@ void des_advance(des::Mode, double from, double to) {
             if (character.invul_active) character.invul_left -= dt;
             if (character.auto_rage_active) character.auto_rage_left -= dt;
             for (auto& buff : character.buff) if (buff.timer.active) buff.timer.time_left -= dt;
-            for (auto id : s.sides[side].inventory) {
-                const auto advance_item = [&](EntityId item_id) {
-                    auto& item = s.item(item_id);
-                    if (!generated_backend) {
+            if (!generated_backend) {
+                for (auto id : s.sides[side].inventory) {
+                    const auto advance_item = [&](EntityId item_id) {
+                        auto& item = s.item(item_id);
                         for (std::uint8_t n = 0; n < item.timer_count; ++n)
                             if (item.timers[n].active) item.timers[n].time_left -= dt;
-                    }
-                    if (item.cooldown_active && !stunned)
-                        item.trigger_time -= dt * (item.placed ? get_speed(item_id) : 1.0);
-                };
-                advance_item(id);
-                for (auto gem : gems(id)) if (gem != no_entity) advance_item(gem);
+                        if (item.cooldown_active && !stunned)
+                            item.trigger_time -= dt * (item.placed ? get_speed(item_id) : 1.0);
+                    };
+                    advance_item(id);
+                    for (auto gem : gems(id)) if (gem != no_entity) advance_item(gem);
+                }
             }
             character.stunned_duration = std::max(0.0, character.stunned_duration - dt);
             if (stunned && character.stunned_duration <= 0.0) des_dirty_side_speed(side);
@@ -347,7 +369,26 @@ void des_advance(des::Mode, double from, double to) {
             character.cur_stamina = std::clamp(character.cur_stamina + character.stamina_regen * dt, 0.0, limit);
             if (!finite(character.cur_stamina, side)) return;
         }
-        if (generated_backend) generated_timers.advance_active(dt);
+        if (generated_backend) {
+            if (!des_cooldown_list_valid) {
+                des_cooldown_items.clear();
+                for (std::uint8_t s_idx = 0; s_idx < 2; ++s_idx) {
+                    for (auto id : s.sides[s_idx].inventory) {
+                        if (s.item(id).cooldown_active) des_cooldown_items.push_back(id);
+                        for (auto gem : gems(id)) {
+                            if (gem != no_entity && s.item(gem).cooldown_active) des_cooldown_items.push_back(gem);
+                        }
+                    }
+                }
+                des_cooldown_list_valid = true;
+            }
+            for (auto item_id : des_cooldown_items) {
+                auto& item = s.item(item_id);
+                if (item.cooldown_active && !side_stunned[item.side])
+                    item.trigger_time -= dt * (item.placed ? get_speed(item_id) : 1.0);
+            }
+            generated_timers.advance_active(dt);
+        }
         frames.fatigue_next -= dt;
         if constexpr (!IsStrictA) {
             for (const auto& m : visuals.charge_motions) {

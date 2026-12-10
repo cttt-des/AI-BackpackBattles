@@ -237,8 +237,12 @@ double adjust_cooldown(EntityId id) {
     const auto cd = (i.stat_display_override_mask & 16) && i.stat_display_overrides[4] != 0 ? i.stat_display_overrides[4] : i.base_cooldown_override;
     return cd * uniform(i.owner_type == 3 && s.options.below_master ? .975 : .95, 1.05);
 }
+bool des_cooldown_list_valid = false;
 void set_cooldown_active(EntityId id, bool active) {
     auto& i = s.item(id);
+    if constexpr (!IsStrictA) {
+        if (i.cooldown_active != active) des_cooldown_list_valid = false;
+    }
     if (i.cooldown_active != active && frames.in_item_pass && i.cooldown_changed_epoch != s.timer_pass_epoch) {
         i.cooldown_changed_epoch = s.timer_pass_epoch;
         if (active) i.cooldown_blocked_epoch = s.timer_pass_epoch;

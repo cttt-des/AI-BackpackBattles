@@ -138,7 +138,7 @@ template<class Node> void clear_node(Node& node) {
         node.elapsed = 0; node.next_cell = 2; node.active = false;
     } else node = {};
 }
-inline void copy_item(battle::ItemState& to, const battle::ItemState& from) {
+inline void copy_item(battle::ItemState& to, const battle::ItemState& from, bool copy_metrics = true) {
     // ItemState owns six lists. Never copy their ownership headers or evaluate
     // uninitialized spare timers; copy disjoint POD regions and active timers.
     auto* dst = reinterpret_cast<unsigned char*>(&to);
@@ -151,7 +151,9 @@ inline void copy_item(battle::ItemState& to, const battle::ItemState& from) {
     std::memcpy(dst + start, src + start, offsetof(battle::ItemState, timers) - start);
     std::memcpy(to.timers, from.timers, from.timer_count * sizeof(battle::TimerState));
     constexpr auto tail = offsetof(battle::ItemState, timer_count);
-    std::memcpy(dst + tail, src + tail, sizeof(to) - tail);
+    constexpr auto metrics_off = offsetof(battle::ItemState, item_metrics);
+    const std::size_t tail_end = copy_metrics ? sizeof(to) : metrics_off;
+    std::memcpy(dst + tail, src + tail, tail_end - tail);
 }
 // Statically typed transfers preserve live object bytes, including scalar
 // padding, without inspecting inactive capacity or retaining destinations.
@@ -351,7 +353,8 @@ struct Image {
         battle_.schema_version = s.schema_version; battle_.phase = s.phase; battle_.options = s.options; battle_.training_start = s.training_start; battle_.rng = s.rng;
         for (unsigned i = 0; i < 2; ++i) battle_.characters[i] = s.characters[i];
         require(battle_.items.reset(s.item_count));
-        for (std::size_t i = 0; i < s.item_count; ++i) copy_item(battle_.items[i], s.items[i]);
+        const bool copy_metrics = (s.options.record_per_item != 0);
+        for (std::size_t i = 0; i < s.item_count; ++i) copy_item(battle_.items[i], s.items[i], copy_metrics);
         battle_.item_count = s.item_count;
         for (unsigned i = 0; i < 2; ++i) {
             auto& side = s.sides[i]; auto& saved = battle_.sides[i];
@@ -420,7 +423,8 @@ struct Image {
             for (std::size_t i = battle_.items.size(); i < s.items.size(); ++i) s.items[i].reset_for_reuse();
         }
         require(s.items.prepare_for_overwrite(battle_.items.size()));
-        for (std::size_t i = 0; i < battle_.items.size(); ++i) copy_item(s.items[i], battle_.items[i]);
+        const bool copy_metrics = (battle_.options.record_per_item != 0);
+        for (std::size_t i = 0; i < battle_.items.size(); ++i) copy_item(s.items[i], battle_.items[i], copy_metrics);
         s.item_count = battle_.item_count;
         for (unsigned i = 0; i < 2; ++i) {
             auto& side = s.sides[i]; const auto& saved = battle_.sides[i];

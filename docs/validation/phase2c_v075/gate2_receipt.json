@@ -1,0 +1,24 @@
+{
+  "dll": "output\\_v1110\\static_v1\\phase2c\\artifacts\\kernel-pgo-lto.dll",
+  "n_fights": 5000,
+  "seeds_per_job": 25,
+  "win_diff_mean": -0.0102,
+  "win_diff_ci95": [
+    -0.02218434933206566,
+    0.0017843493320656573
+  ],
+  "combat_time_mean_diff_s": 0.0422533355370156,
+  "end_frame_mean_diff": 2.5351999999998043,
+  "event_count_rel_mean_diff": 0.005118121169526768,
+  "dkw_sup_cdfs": {
+    "combat_time": 0.012199999999999989,
+    "ticks": 0.012199999999999989,
+    "fatigue_counter": 0.0041999999999999815,
+    "event_count": 0.008799999999999919,
+    "total_damage": 0.007199999999999984,
+    "total_healing": 0.008000000000000007,
+    "total_crits": 0.005800000000000027
+  },
+  "max_dkw": 0.012199999999999989,
+  "passed": true
+}
