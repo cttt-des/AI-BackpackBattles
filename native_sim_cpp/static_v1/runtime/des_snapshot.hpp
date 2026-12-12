@@ -1,7 +1,12 @@
 #pragma once
 #include "core_runtime.hpp"
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cstring>
 #include <memory>
 #include <stdexcept>
+#include <vector>
 
 namespace static_v1::kernel_runner::des_snapshot_detail {
 // Explicit instantiation may name private members ([temp.explicit]). Typed
@@ -672,6 +677,298 @@ public:
     }
     bool restore(battle::BattleState& s, kernel::DesRuntime& h, const abi::BattleOptions& options) noexcept {
         return restore(s, h, options, s.sides[0].input.source, s.sides[1].input.source);
+    }
+    bool restore_cached(battle::BattleState& s, kernel::DesRuntime& h, const abi::BattleOptions& options,
+                        const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept {
+        if (!image_ || !player || !opponent || state_ != &s || runtime_ != &h || &h.s != &s || h.des_scheduler)
+            return false;
+        const auto next_options = options; // May alias s.options.
+        try {
+            image_->restore_to(s, h);
+            s.sides[0].input.source = player;
+            s.sides[1].input.source = opponent;
+            s.options = next_options;
+            s.max_time = next_options.max_time > 0 ? next_options.max_time : 180.0;
+            const bool changed = next_options.seed != seed_ ||
+                                 next_options.reseed_after_player_character != reseed_;
+            if (changed && seed_dependent_assembly_) {
+                input::SceneView scene;
+                const bool training = s.training_start, generated = h.generated_backend;
+                const auto validated = input::validate_c_api(player, opponent, &next_options,
+                    {kernel::admitted_kinds, catalog::kDefaultSockets}, input::Limits{}, scene);
+                if (!validated || !battle::begin(scene, s, training))
+                    throw std::logic_error("DES seed-dependent opening rejected");
+                h.reset(generated);
+                if (generated) h.reset_generated_scalar_rules();
+                h.retain_visual_rng = false;
+                h.visuals.initialize(training, training, training && !next_options.label_rng_enabled ? 3 : 0);
+                h.frames.native_frame_rng = false;
+                if (!battle::assemble(scene, s, h) || !h.good())
+                    throw std::logic_error("DES seed-dependent assembly failed");
+                des_snapshot_detail::reset_combat(h);
+                if (!capture(s, h, player, opponent)) { h.valid = false; return false; }
+                return true;
+            }
+            if (changed)
+                des_snapshot_detail::reseed(s);
+            des_snapshot_detail::reset_combat(h);
+            return true;
+        } catch (...) { clear(); h.valid = false; return false; }
+    }
+};
+
+namespace des_snapshot_detail {
+struct SideExtent {
+    std::size_t cell_pairs = 0;
+    std::size_t affected_groups = 0;
+    std::uint64_t digest = 0;
+};
+
+inline void mix_bytes(std::uint64_t& h, const void* ptr, std::size_t bytes) noexcept {
+    const auto* p = static_cast<const unsigned char*>(ptr);
+    for (std::size_t off = 0; off + 8 <= bytes; off += 8) {
+        std::uint64_t v;
+        std::memcpy(&v, p + off, 8);
+        h ^= v + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+    }
+    for (std::size_t off = (bytes & ~std::size_t(7)); off < bytes; ++off) {
+        h ^= std::uint64_t(p[off]) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+    }
+}
+
+template<class T>
+inline void mix_val(std::uint64_t& h, const T& val) noexcept {
+    mix_bytes(h, &val, sizeof(T));
+}
+
+inline bool compute_side_extent(const abi::PackedSide& side, SideExtent& out) noexcept {
+    if (side.n_items < 0 || static_cast<std::uint32_t>(side.n_items) > stage0::packed_input::kMaxItems) return false;
+    if (side.n_activation_order < 0 ||
+        static_cast<std::uint32_t>(side.n_activation_order) > stage0::packed_input::kMaxActivationOrder) return false;
+    if (side.n_items > 0 && !side.items) return false;
+    if (side.n_activation_order > 0 && !side.activation_order) return false;
+
+    std::size_t max_cell_pairs = 0;
+    std::size_t max_groups = 0;
+    for (std::int32_t i = 0; i < side.n_items; ++i) {
+        const auto& item = side.items[i];
+        max_cell_pairs = std::max(max_cell_pairs,
+            static_cast<std::size_t>(item.occupied_off) + static_cast<std::size_t>(item.n_occupied));
+        max_cell_pairs = std::max(max_cell_pairs,
+            static_cast<std::size_t>(item.collision_off) + static_cast<std::size_t>(item.n_collision));
+        max_groups = std::max(max_groups,
+            static_cast<std::size_t>(item.affected_group_off) + static_cast<std::size_t>(item.n_affected_groups));
+    }
+    if (max_groups > stage0::packed_input::kMaxAffectedGroups) return false;
+    if (max_groups > 0 && !side.affected_groups) return false;
+    for (std::size_t i = 0; i < max_groups; ++i) {
+        const auto& grp = side.affected_groups[i];
+        max_cell_pairs = std::max(max_cell_pairs,
+            static_cast<std::size_t>(grp.offset) + static_cast<std::size_t>(grp.count));
+    }
+    if (max_cell_pairs > stage0::packed_input::kMaxCellPairs) return false;
+    if (max_cell_pairs > 0 && !side.cells_xy) return false;
+
+    std::uint64_t h = 0x517cc1b727220a95ULL;
+    mix_val(h, side.char_class);
+    mix_val(h, std::bit_cast<std::uint64_t>(side.health));
+    mix_val(h, std::bit_cast<std::uint64_t>(side.stamina));
+    mix_val(h, std::bit_cast<std::uint64_t>(side.base_max_stamina));
+    mix_val(h, std::bit_cast<std::uint64_t>(side.regen));
+    mix_val(h, std::bit_cast<std::uint64_t>(side.snapshot_stamina));
+    mix_val(h, side.n_items);
+    mix_val(h, side.n_activation_order);
+    if (side.n_items > 0)
+        mix_bytes(h, side.items, static_cast<std::size_t>(side.n_items) * sizeof(abi::PackedItem));
+    if (max_cell_pairs > 0)
+        mix_bytes(h, side.cells_xy, max_cell_pairs * 2 * sizeof(std::int16_t));
+    if (max_groups > 0)
+        mix_bytes(h, side.affected_groups, max_groups * sizeof(abi::PackedAffectedGroup));
+    if (side.n_activation_order > 0)
+        mix_bytes(h, side.activation_order, static_cast<std::size_t>(side.n_activation_order) * sizeof(std::int32_t));
+
+    out.cell_pairs = max_cell_pairs;
+    out.affected_groups = max_groups;
+    out.digest = h;
+    return true;
+}
+
+struct PackedSideContentKey {
+    std::int32_t char_class = 0;
+    std::uint64_t health_bits = 0;
+    std::uint64_t stamina_bits = 0;
+    std::uint64_t base_max_stamina_bits = 0;
+    std::uint64_t regen_bits = 0;
+    std::uint64_t snapshot_stamina_bits = 0;
+    std::int32_t n_items = 0;
+    std::int32_t n_activation_order = 0;
+    std::uint64_t digest = 0;
+    std::vector<abi::PackedItem> items;
+    std::vector<std::int16_t> cells_xy;
+    std::vector<abi::PackedAffectedGroup> affected_groups;
+    std::vector<std::int32_t> activation_order;
+
+    bool assign(const abi::PackedSide& side, const SideExtent& ext) {
+        char_class = side.char_class;
+        health_bits = std::bit_cast<std::uint64_t>(side.health);
+        stamina_bits = std::bit_cast<std::uint64_t>(side.stamina);
+        base_max_stamina_bits = std::bit_cast<std::uint64_t>(side.base_max_stamina);
+        regen_bits = std::bit_cast<std::uint64_t>(side.regen);
+        snapshot_stamina_bits = std::bit_cast<std::uint64_t>(side.snapshot_stamina);
+        n_items = side.n_items;
+        n_activation_order = side.n_activation_order;
+        digest = ext.digest;
+        items.assign(side.items, side.items + side.n_items);
+        cells_xy.assign(side.cells_xy, side.cells_xy + ext.cell_pairs * 2);
+        affected_groups.assign(side.affected_groups, side.affected_groups + ext.affected_groups);
+        activation_order.assign(side.activation_order, side.activation_order + side.n_activation_order);
+        return true;
+    }
+
+    bool equals(const abi::PackedSide& side, const SideExtent& ext) const noexcept {
+        if (digest != ext.digest ||
+            char_class != side.char_class ||
+            health_bits != std::bit_cast<std::uint64_t>(side.health) ||
+            stamina_bits != std::bit_cast<std::uint64_t>(side.stamina) ||
+            base_max_stamina_bits != std::bit_cast<std::uint64_t>(side.base_max_stamina) ||
+            regen_bits != std::bit_cast<std::uint64_t>(side.regen) ||
+            snapshot_stamina_bits != std::bit_cast<std::uint64_t>(side.snapshot_stamina) ||
+            n_items != side.n_items ||
+            n_activation_order != side.n_activation_order ||
+            cells_xy.size() != ext.cell_pairs * 2 ||
+            affected_groups.size() != ext.affected_groups) {
+            return false;
+        }
+        if (n_items > 0 && std::memcmp(items.data(), side.items, static_cast<std::size_t>(n_items) * sizeof(abi::PackedItem)) != 0)
+            return false;
+        if (!cells_xy.empty() && std::memcmp(cells_xy.data(), side.cells_xy, cells_xy.size() * sizeof(std::int16_t)) != 0)
+            return false;
+        if (!affected_groups.empty() &&
+            std::memcmp(affected_groups.data(), side.affected_groups, affected_groups.size() * sizeof(abi::PackedAffectedGroup)) != 0)
+            return false;
+        if (n_activation_order > 0 &&
+            std::memcmp(activation_order.data(), side.activation_order, static_cast<std::size_t>(n_activation_order) * sizeof(std::int32_t)) != 0)
+            return false;
+        return true;
+    }
+
+    void clear() noexcept {
+        digest = 0;
+        items.clear();
+        cells_xy.clear();
+        affected_groups.clear();
+        activation_order.clear();
+    }
+};
+} // namespace des_snapshot_detail
+
+class DesSnapshotCache {
+public:
+    static constexpr std::size_t kCapacity = 16;
+
+private:
+    struct Entry {
+        bool occupied = false;
+        std::uint64_t combined_digest = 0;
+        std::uint64_t stamp = 0;
+        des_snapshot_detail::PackedSideContentKey player_key;
+        des_snapshot_detail::PackedSideContentKey opponent_key;
+        DesOpeningSnapshot snap;
+
+        void clear() noexcept {
+            occupied = false;
+            combined_digest = 0;
+            stamp = 0;
+            player_key.clear();
+            opponent_key.clear();
+            snap.clear();
+        }
+    };
+
+    std::array<Entry, kCapacity> entries_{};
+    std::uint64_t clock_ = 0;
+
+    static std::uint64_t combine_digest(std::uint64_t a, std::uint64_t b) noexcept {
+        return a ^ (b + 0x9e3779b97f4a7c15ULL + (a << 6) + (a >> 2));
+    }
+
+    Entry* find_entry(const abi::PackedSide* player, const abi::PackedSide* opponent,
+                      des_snapshot_detail::SideExtent& p_ext,
+                      des_snapshot_detail::SideExtent& o_ext,
+                      std::uint64_t& combined) const noexcept {
+        if (!player || !opponent) return nullptr;
+        if (!des_snapshot_detail::compute_side_extent(*player, p_ext)) return nullptr;
+        if (!des_snapshot_detail::compute_side_extent(*opponent, o_ext)) return nullptr;
+        combined = combine_digest(p_ext.digest, o_ext.digest);
+        for (const auto& entry : entries_) {
+            if (!entry.occupied || entry.combined_digest != combined) continue;
+            if (entry.player_key.equals(*player, p_ext) && entry.opponent_key.equals(*opponent, o_ext))
+                return const_cast<Entry*>(&entry);
+        }
+        return nullptr;
+    }
+
+public:
+    bool matches(const abi::PackedSide* player, const abi::PackedSide* opponent) const noexcept {
+        des_snapshot_detail::SideExtent p_ext, o_ext;
+        std::uint64_t combined = 0;
+        return find_entry(player, opponent, p_ext, o_ext, combined) != nullptr;
+    }
+
+    bool restore(battle::BattleState& s, kernel::DesRuntime& h, const abi::BattleOptions& options,
+                 const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept {
+        des_snapshot_detail::SideExtent p_ext, o_ext;
+        std::uint64_t combined = 0;
+        Entry* entry = find_entry(player, opponent, p_ext, o_ext, combined);
+        if (!entry) return false;
+        if (!entry->snap.restore_cached(s, h, options, player, opponent)) {
+            entry->clear();
+            return false;
+        }
+        entry->stamp = ++clock_;
+        return true;
+    }
+
+    bool capture(battle::BattleState& s, kernel::DesRuntime& h,
+                 const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept {
+        if (!player || !opponent) return false;
+        des_snapshot_detail::SideExtent p_ext, o_ext;
+        if (!des_snapshot_detail::compute_side_extent(*player, p_ext)) return false;
+        if (!des_snapshot_detail::compute_side_extent(*opponent, o_ext)) return false;
+        const std::uint64_t combined = combine_digest(p_ext.digest, o_ext.digest);
+
+        Entry* target = nullptr;
+        for (auto& entry : entries_) {
+            if (entry.occupied && entry.combined_digest == combined &&
+                entry.player_key.equals(*player, p_ext) && entry.opponent_key.equals(*opponent, o_ext)) {
+                target = &entry;
+                break;
+            }
+            if (!entry.occupied && !target) {
+                target = &entry;
+            }
+        }
+        if (!target) {
+            target = &entries_[0];
+            for (std::size_t i = 1; i < kCapacity; ++i) {
+                if (entries_[i].stamp < target->stamp) target = &entries_[i];
+            }
+        }
+        try {
+            target->player_key.assign(*player, p_ext);
+            target->opponent_key.assign(*opponent, o_ext);
+            if (!target->snap.capture(s, h, player, opponent)) {
+                target->clear();
+                return false;
+            }
+            target->combined_digest = combined;
+            target->occupied = true;
+            target->stamp = ++clock_;
+            return true;
+        } catch (...) {
+            target->clear();
+            return false;
+        }
     }
 };
 } // namespace static_v1::kernel_runner

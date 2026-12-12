@@ -21,6 +21,7 @@ namespace static_v1::assembly::candidate { thread_local State state; }
 #include <atomic>
 #include <bit>
 #include <cmath>
+#include <condition_variable>
 #include <cstdint>
 #include <cstring>
 #include <memory>
@@ -32,6 +33,13 @@ namespace static_v1::assembly::candidate { thread_local State state; }
 #include <utility>
 #include <vector>
 #include <xmmintrin.h>
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
 
 #if defined(_WIN32)
 #define STATIC_API extern "C" __declspec(dllexport)
@@ -597,12 +605,17 @@ inline void destroy_des_snapshot(void* slot) noexcept { destroy_des_snapshot_imp
 inline bool match_des_snapshot(const void* slot,const abi::PackedSide* player,const abi::PackedSide* opponent) noexcept {
     return match_des_snapshot_impl(slot,player,opponent);
 }
+inline void destroy_des_snapshot_cache(void* slot) noexcept { destroy_des_snapshot_cache_impl(slot); }
+inline bool match_des_snapshot_cache(const void* slot,const abi::PackedSide* player,const abi::PackedSide* opponent) noexcept {
+    return match_des_snapshot_cache_impl(slot,player,opponent);
+}
 }
 #endif
 struct Workspace {
     sv::battle::BattleState state;
     void* host=nullptr;
     void* des_host=nullptr;
+    void* des_snapshot_cache=nullptr;
     const sv::events::EventStore* events_ptr=nullptr;
     std::unique_ptr<Writer> log;
     replay::HostDrawTable host_draws;
@@ -614,6 +627,7 @@ struct Workspace {
     ~Workspace() {
         sv::kernel_runner::destroy_strict_a(host);
         sv::kernel_runner::destroy_des_b1(des_host);
+        sv::kernel_runner::destroy_des_snapshot_cache(des_snapshot_cache);
     }
 };
 thread_local std::unique_ptr<Workspace> workspace;
@@ -710,7 +724,7 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
                      bool require_natural,const replay::Request* request,int mode,void** snapshot_slot,
                      std::int32_t& err_out,bool dbg_events,bool dbg_origins,
                      std::uint64_t* log_digest,std::uint64_t* log_bytes,std::uint64_t* log_events,
-                     bool record_logged=true) noexcept {
+                     bool record_logged=true,void** snapshot_cache=nullptr) noexcept {
     err_out=0;
     w.has_state=w.host_current=w.des_current=w.complete=w.encoded=false;
     w.events_ptr=nullptr;w.des_dispatches=w.des_refreshes=0;
@@ -725,8 +739,11 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
     try {
         sv::input::SceneView scene;
         bool generated_backend=false;
-        const bool snap_fast=(mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_slot&&*snapshot_slot&&
+        const bool cache_fast=(mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_cache&&*snapshot_cache&&
+                               sv::kernel_runner::match_des_snapshot_cache(*snapshot_cache,player,opponent));
+        const bool slot_fast=(!cache_fast&&mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_slot&&*snapshot_slot&&
                               sv::kernel_runner::match_des_snapshot(*snapshot_slot,player,opponent));
+        const bool snap_fast=(cache_fast||slot_fast);
         if(snap_fast) {
             const auto effective=[](double value) {
                 return (bits(value)>>63)!=0||sv::rng_entry::argument(value)==sv::rng_entry::Status::ok;
@@ -750,7 +767,7 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
         args.events_ptr=&w.events_ptr;args.des_dispatches=&w.des_dispatches;args.des_refreshes=&w.des_refreshes;
         args.batch_log_digest=log_digest;args.batch_log_bytes=log_bytes;args.batch_log_events=log_events;
         args.encoded=&w.encoded;args.complete=&w.complete;args.has_state=&w.has_state;
-        args.last_error=&err_out;args.snapshot_slot=snapshot_slot;
+        args.last_error=&err_out;args.snapshot_slot=snapshot_slot;args.snapshot_cache=snapshot_cache;
         args.generated_backend=generated_backend;args.training=training;args.mode=mode;
         args.emit_events=emit_events;args.require_natural=require_natural;
         args.debug_events_requested=dbg_events;args.debug_origins_requested=dbg_origins;
@@ -769,7 +786,7 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
 int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi::BattleOptions* options,
         abi::BattleResult* output,bool training,bool emit_events,bool require_natural,
         const replay::Request* request=nullptr,int mode=0,void** snapshot_slot=nullptr,
-        bool record_logged=true) noexcept {
+        bool record_logged=true,bool use_snapshot_cache=false) noexcept {
     ObservationRun observed_run;
     invalidate();
     last_error=0;
@@ -784,105 +801,356 @@ int run(const abi::PackedSide* player,const abi::PackedSide* opponent,const abi:
         if(!workspace)workspace=std::make_unique<Workspace>();
         return run_in_workspace(*workspace,player,opponent,options,output,training,emit_events,require_natural,
                                 request,mode,snapshot_slot,last_error,debug_events_requested,debug_origins_requested,
-                                &batch_log_digest,&batch_log_bytes,&batch_log_events,record_logged);
+                                &batch_log_digest,&batch_log_bytes,&batch_log_events,record_logged,
+                                use_snapshot_cache?&workspace->des_snapshot_cache:nullptr);
     } catch(const std::bad_alloc&) { return fail(resource_failure); }
       catch(...) { return fail(unexpected_failure); }
 }
-std::mutex g_workspace_pool_mu;
-std::vector<std::unique_ptr<Workspace>> g_workspace_pool;
-struct WorkspaceBorrow {
-    std::vector<std::unique_ptr<Workspace>> slots;
-    void acquire(std::size_t n) {
-        std::lock_guard<std::mutex> lk(g_workspace_pool_mu);
-        slots.reserve(n);
-        while(slots.size()<n&&!g_workspace_pool.empty()) {
-            slots.push_back(std::move(g_workspace_pool.back()));
-            g_workspace_pool.pop_back();
+namespace {
+inline std::int32_t detect_physical_cores() noexcept {
+    DWORD bytes = 0;
+    (void)::GetLogicalProcessorInformationEx(RelationProcessorCore, nullptr, &bytes);
+    if (bytes > 0 && ::GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
+        std::vector<unsigned char> buf(bytes);
+        if (::GetLogicalProcessorInformationEx(
+                RelationProcessorCore,
+                reinterpret_cast<PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX>(buf.data()),
+                &bytes)) {
+            std::int32_t cores = 0;
+            DWORD offset = 0;
+            while (offset + sizeof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX) <= bytes) {
+                const auto* info = reinterpret_cast<const SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX*>(buf.data() + offset);
+                if (info->Size == 0 || offset + info->Size > bytes) break;
+                if (info->Relationship == RelationProcessorCore) ++cores;
+                offset += info->Size;
+            }
+            if (cores > 0) return cores;
         }
     }
-    ~WorkspaceBorrow() {
-        std::lock_guard<std::mutex> lk(g_workspace_pool_mu);
-        for(auto& w:slots)if(w)g_workspace_pool.push_back(std::move(w));
+    const auto hw = std::thread::hardware_concurrency();
+    return hw > 0 ? static_cast<std::int32_t>(hw) : 1;
+}
+
+inline std::uint64_t hash_packed_side_content(const abi::PackedSide& side) noexcept {
+    std::uint64_t h = 0x9e3779b97f4a7c15ULL;
+    const auto mix = [&](const void* ptr, std::size_t bytes) noexcept {
+        const auto* p = static_cast<const unsigned char*>(ptr);
+        for (std::size_t off = 0; off + 8 <= bytes; off += 8) {
+            std::uint64_t v;
+            std::memcpy(&v, p + off, 8);
+            h ^= v + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+        }
+        for (std::size_t off = (bytes & ~std::size_t(7)); off < bytes; ++off) {
+            h ^= std::uint64_t(p[off]) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+        }
+    };
+    const auto mix_u64 = [&](std::uint64_t v) noexcept { mix(&v, sizeof(v)); };
+    mix(&side.char_class, sizeof(side.char_class));
+    mix_u64(bits(side.health));
+    mix_u64(bits(side.stamina));
+    mix_u64(bits(side.base_max_stamina));
+    mix_u64(bits(side.regen));
+    mix_u64(bits(side.snapshot_stamina));
+    mix(&side.n_items, sizeof(side.n_items));
+    mix(&side.n_activation_order, sizeof(side.n_activation_order));
+
+    if (side.n_items < 0 || static_cast<std::uint32_t>(side.n_items) > stage0::packed_input::kMaxItems) return h;
+    if (side.n_activation_order < 0 ||
+        static_cast<std::uint32_t>(side.n_activation_order) > stage0::packed_input::kMaxActivationOrder) return h;
+    if (side.n_items > 0 && !side.items) return h;
+    if (side.n_activation_order > 0 && !side.activation_order) return h;
+
+    std::size_t max_cell_pairs = 0;
+    std::size_t max_groups = 0;
+    for (std::int32_t i = 0; i < side.n_items; ++i) {
+        const auto& item = side.items[i];
+        max_cell_pairs = std::max(max_cell_pairs,
+            static_cast<std::size_t>(item.occupied_off) + static_cast<std::size_t>(item.n_occupied));
+        max_cell_pairs = std::max(max_cell_pairs,
+            static_cast<std::size_t>(item.collision_off) + static_cast<std::size_t>(item.n_collision));
+        max_groups = std::max(max_groups,
+            static_cast<std::size_t>(item.affected_group_off) + static_cast<std::size_t>(item.n_affected_groups));
+    }
+    if (max_groups <= stage0::packed_input::kMaxAffectedGroups && (max_groups == 0 || side.affected_groups)) {
+        for (std::size_t i = 0; i < max_groups; ++i) {
+            const auto& grp = side.affected_groups[i];
+            max_cell_pairs = std::max(max_cell_pairs,
+                static_cast<std::size_t>(grp.offset) + static_cast<std::size_t>(grp.count));
+        }
+        if (max_groups > 0)
+            mix(side.affected_groups, max_groups * sizeof(abi::PackedAffectedGroup));
+    }
+    if (side.n_items > 0)
+        mix(side.items, static_cast<std::size_t>(side.n_items) * sizeof(abi::PackedItem));
+    if (max_cell_pairs > 0 && max_cell_pairs <= stage0::packed_input::kMaxCellPairs && side.cells_xy)
+        mix(side.cells_xy, max_cell_pairs * 2 * sizeof(std::int16_t));
+    if (side.n_activation_order > 0)
+        mix(side.activation_order, static_cast<std::size_t>(side.n_activation_order) * sizeof(std::int32_t));
+    return h;
+}
+
+inline std::uint64_t hash_packed_pair(const abi::PackedSide& a, const abi::PackedSide& b) noexcept {
+    const std::uint64_t ha = hash_packed_side_content(a);
+    const std::uint64_t hb = hash_packed_side_content(b);
+    return ha ^ (hb + 0x9e3779b97f4a7c15ULL + (ha << 6) + (ha >> 2));
+}
+
+struct PersistentPool {
+    static constexpr std::int32_t max_workers = 64;
+    struct Worker {
+        std::unique_ptr<Workspace> ws;
+        std::thread thread;
+    };
+    struct Chunk {
+        std::int32_t begin = 0, end = 0;
+    };
+
+    std::mutex dispatch_mu_;
+    std::mutex mu_;
+    std::condition_variable cv_work_;
+    std::condition_variable cv_done_;
+    std::atomic<std::uint64_t> epoch_{0};
+    std::atomic<std::int32_t> active_workers_{0};
+    std::atomic<std::int32_t> remaining_workers_{0};
+    std::vector<std::unique_ptr<Worker>> workers_;
+
+    const abi::PackedSide* players_ = nullptr;
+    const abi::PackedSide* opponents_ = nullptr;
+    const abi::BattleOptions* options_ = nullptr;
+    abi::BattleResult* outputs_ = nullptr;
+    std::int32_t count_ = 0;
+    bool training_ = false, require_natural_ = false, record_logged_ = true, use_snap_ = false;
+    int mode_ = 0;
+
+    std::vector<std::pair<std::uint64_t, std::int32_t>> hashed_idx_;
+    std::vector<std::int32_t> order_;
+    std::vector<Chunk> chunks_;
+    std::vector<Chunk> scratch_chunks_;
+    std::vector<std::int32_t> chunk_owner_;
+    std::vector<std::int32_t> owner_counts_;
+    std::vector<std::int32_t> owner_offsets_;
+    std::array<std::atomic<std::int32_t>, max_workers> w_cur_{};
+    std::array<std::int32_t, max_workers> w_end_{};
+    std::array<std::int32_t, max_workers> fail_idx_{};
+    std::array<std::int32_t, max_workers> fail_err_{};
+
+    void run_worker_slice(std::int32_t wid, Workspace& w) noexcept {
+        std::int32_t local_err = 0;
+        const std::int32_t n_w = active_workers_.load(std::memory_order_relaxed);
+        const auto pop_chunk = [&](std::int32_t owner, Chunk& out) noexcept -> bool {
+            const std::int32_t cidx = w_cur_[std::size_t(owner)].fetch_add(1, std::memory_order_relaxed);
+            if (cidx >= w_end_[std::size_t(owner)]) return false;
+            out = chunks_[std::size_t(cidx)];
+            return true;
+        };
+        Chunk ch{};
+        for (;;) {
+            if (!pop_chunk(wid, ch)) {
+                bool stolen = false;
+                for (std::int32_t step = 1; step < n_w; ++step) {
+                    const std::int32_t victim = (wid + step) % n_w;
+                    if (pop_chunk(victim, ch)) { stolen = true; break; }
+                }
+                if (!stolen) break;
+            }
+            for (std::int32_t pos = ch.begin; pos < ch.end; ++pos) {
+                const std::int32_t i = order_[std::size_t(pos)];
+                const auto status = run_in_workspace(w, players_ + i, opponents_ + i, options_ + i, outputs_ + i,
+                    training_, false, require_natural_, nullptr, mode_, nullptr,
+                    local_err, false, false, nullptr, nullptr, nullptr, record_logged_,
+                    use_snap_ ? &w.des_snapshot_cache : nullptr);
+                if (status < 0) {
+                    if (i < fail_idx_[std::size_t(wid)]) {
+                        fail_idx_[std::size_t(wid)] = i;
+                        fail_err_[std::size_t(wid)] = status;
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    void worker_loop(std::int32_t wid, Worker* self) noexcept {
+        std::uint64_t seen_epoch = 0;
+        for (;;) {
+            std::uint64_t cur = epoch_.load(std::memory_order_acquire);
+            if (cur == seen_epoch) {
+                for (int spin = 0; spin < 2000; ++spin) {
+                    _mm_pause();
+                    cur = epoch_.load(std::memory_order_acquire);
+                    if (cur != seen_epoch) break;
+                }
+                if (cur == seen_epoch) {
+                    std::unique_lock<std::mutex> lk(mu_);
+                    cv_work_.wait(lk, [&] {
+                        return epoch_.load(std::memory_order_acquire) != seen_epoch;
+                    });
+                    cur = epoch_.load(std::memory_order_acquire);
+                }
+            }
+            seen_epoch = cur;
+            if (wid < active_workers_.load(std::memory_order_relaxed)) {
+                run_worker_slice(wid, *self->ws);
+                if (remaining_workers_.fetch_sub(1, std::memory_order_acq_rel) == 1) {
+                    std::lock_guard<std::mutex> lk(mu_);
+                    cv_done_.notify_one();
+                }
+            }
+        }
+    }
+
+    void ensure_workers(std::int32_t workers) {
+        const std::size_t needed = static_cast<std::size_t>(workers - 1);
+        while (workers_.size() < needed) {
+            const auto wid = static_cast<std::int32_t>(workers_.size() + 1);
+            auto w = std::make_unique<Worker>();
+            w->ws = std::make_unique<Workspace>();
+            auto* raw = w.get();
+            w->thread = std::thread([this, wid, raw] { worker_loop(wid, raw); });
+            workers_.push_back(std::move(w));
+        }
+    }
+
+    int execute(Workspace& main_ws, const abi::PackedSide* players, const abi::PackedSide* opponents,
+                const abi::BattleOptions* options, abi::BattleResult* outputs, std::int32_t count,
+                bool training, int mode, bool require_natural, bool record_logged, bool use_snap,
+                std::int32_t workers, std::int32_t& out_failed_idx) {
+        std::lock_guard<std::mutex> dispatch_lk(dispatch_mu_);
+        ensure_workers(workers);
+        players_ = players; opponents_ = opponents; options_ = options; outputs_ = outputs;
+        count_ = count; training_ = training; mode_ = mode;
+        require_natural_ = require_natural; record_logged_ = record_logged; use_snap_ = use_snap;
+
+        order_.resize(static_cast<std::size_t>(count));
+        scratch_chunks_.clear();
+        chunk_owner_.clear();
+
+        if (use_snap) {
+            hashed_idx_.resize(static_cast<std::size_t>(count));
+            for (std::int32_t i = 0; i < count; ++i)
+                hashed_idx_[static_cast<std::size_t>(i)] = {hash_packed_pair(players[i], opponents[i]), i};
+            std::sort(hashed_idx_.begin(), hashed_idx_.end(),
+                [](const auto& x, const auto& y) { return x.first != y.first ? x.first < y.first : x.second < y.second; });
+            for (std::int32_t i = 0; i < count; ++i)
+                order_[static_cast<std::size_t>(i)] = hashed_idx_[static_cast<std::size_t>(i)].second;
+
+            const std::int32_t max_chunk = std::clamp<std::int32_t>(count / (workers * 3), 1, 16);
+            std::int32_t g = 0, pos = 0;
+            while (pos < count) {
+                const auto h = hashed_idx_[static_cast<std::size_t>(pos)].first;
+                std::int32_t end = pos + 1;
+                while (end < count && hashed_idx_[static_cast<std::size_t>(end)].first == h) ++end;
+                const std::int32_t owner = g % workers;
+                for (std::int32_t c = pos; c < end; c += max_chunk) {
+                    scratch_chunks_.push_back({c, std::min(c + max_chunk, end)});
+                    chunk_owner_.push_back(owner);
+                }
+                ++g; pos = end;
+            }
+        } else {
+            for (std::int32_t i = 0; i < count; ++i) order_[static_cast<std::size_t>(i)] = i;
+            for (std::int32_t c = 0; c < count; ++c) {
+                scratch_chunks_.push_back({c, c + 1});
+                chunk_owner_.push_back(c % workers);
+            }
+        }
+
+        owner_counts_.assign(static_cast<std::size_t>(workers), 0);
+        for (const auto own : chunk_owner_) ++owner_counts_[static_cast<std::size_t>(own)];
+        owner_offsets_.resize(static_cast<std::size_t>(workers));
+        std::int32_t total_chunks = 0;
+        for (std::int32_t w = 0; w < workers; ++w) {
+            owner_offsets_[static_cast<std::size_t>(w)] = total_chunks;
+            w_cur_[std::size_t(w)].store(total_chunks, std::memory_order_relaxed);
+            total_chunks += owner_counts_[static_cast<std::size_t>(w)];
+            w_end_[std::size_t(w)] = total_chunks;
+            fail_idx_[std::size_t(w)] = count;
+            fail_err_[std::size_t(w)] = 0;
+        }
+        chunks_.resize(static_cast<std::size_t>(total_chunks));
+        for (std::size_t i = 0; i < scratch_chunks_.size(); ++i) {
+            const auto own = static_cast<std::size_t>(chunk_owner_[i]);
+            chunks_[static_cast<std::size_t>(owner_offsets_[own]++)] = scratch_chunks_[i];
+        }
+
+        active_workers_.store(workers, std::memory_order_relaxed);
+        remaining_workers_.store(workers - 1, std::memory_order_relaxed);
+        {
+            std::lock_guard<std::mutex> lk(mu_);
+            epoch_.fetch_add(1, std::memory_order_release);
+        }
+        cv_work_.notify_all();
+
+        run_worker_slice(0, main_ws);
+
+        if (remaining_workers_.load(std::memory_order_acquire) != 0) {
+            for (int spin = 0; spin < 2000; ++spin) {
+                _mm_pause();
+                if (remaining_workers_.load(std::memory_order_acquire) == 0) break;
+            }
+            if (remaining_workers_.load(std::memory_order_acquire) != 0) {
+                std::unique_lock<std::mutex> lk(mu_);
+                cv_done_.wait(lk, [&] { return remaining_workers_.load(std::memory_order_acquire) == 0; });
+            }
+        }
+
+        std::int32_t best_idx = count, best_err = 0;
+        for (std::int32_t w = 0; w < workers; ++w) {
+            if (fail_idx_[std::size_t(w)] < best_idx) {
+                best_idx = fail_idx_[std::size_t(w)];
+                best_err = fail_err_[std::size_t(w)];
+            }
+        }
+        if (best_idx < count) { out_failed_idx = best_idx; return best_err; }
+        return count;
     }
 };
+
+std::mutex g_persistent_pool_init_mu;
+PersistentPool* g_persistent_pool = nullptr;
+PersistentPool& persistent_pool() {
+    std::lock_guard<std::mutex> lk(g_persistent_pool_init_mu);
+    if (!g_persistent_pool) g_persistent_pool = new PersistentPool();
+    return *g_persistent_pool;
+}
+} // namespace
 int batch(const abi::PackedSide* players,const abi::PackedSide* opponents,const abi::BattleOptions* options,
           abi::BattleResult* outputs,std::int32_t count,bool training,int mode,int emit_events,bool require_natural,
-          std::int32_t n_threads=1,bool record_logged=true) noexcept {
+          std::int32_t n_threads=1,bool record_logged=true,std::int32_t max_count=1024) noexcept {
     last_error=0;failed_index=-1;batch_log_digest=batch_log_bytes=batch_log_events=0;
     invalidate();
     const auto fail=[&](int error) {
         last_error=error;
-        if(outputs&&count>0&&count<=1024)std::memset(outputs,0,std::size_t(count)*sizeof(*outputs));
+        if(outputs&&count>0&&count<=max_count)std::memset(outputs,0,std::size_t(count)*sizeof(*outputs));
         return error;
     };
-    if(count<0||count>1024)return fail(bad_arguments);
+    if(count<0||count>max_count)return fail(bad_arguments);
     if(mode<0||mode>3)return fail(unsupported_mode);
     if(emit_events!=0&&emit_events!=1)return fail(bad_arguments);
     if(!count)return 0;
     if(!players||!opponents||!options||!outputs)return fail(bad_arguments);
     if(!registry_ready())return fail(last_error);
-    struct SnapshotGuard {
-        void* slot=nullptr;
-        ~SnapshotGuard() { sv::kernel_runner::destroy_des_snapshot(slot); }
-    };
-    const bool use_snap=(count>1&&mode==1&&emit_events==0&&!debug_events_requested);
-    if(count<=1||n_threads<=1||emit_events!=0||debug_events_requested||
+    const bool use_snap=(mode==1&&emit_events==0&&!debug_events_requested);
+    static const std::int32_t kPhysicalCores = detect_physical_cores();
+    std::int32_t workers=std::min<std::int32_t>(std::min<std::int32_t>(n_threads,count),64);
+    if(count<=16)workers=std::min<std::int32_t>(workers,std::max<std::int32_t>(1,count/4));
+    else workers=std::min<std::int32_t>(workers,std::max<std::int32_t>(kPhysicalCores*2,2));
+    if(count<=1||workers<=1||emit_events!=0||debug_events_requested||
        sv::observation::state.enabled||sv::assembly::candidate::state.enabled) {
-        SnapshotGuard snap;
         for(std::int32_t i=0;i<count;++i) {
             const auto status=run(players+i,opponents+i,options+i,outputs+i,training,emit_events!=0,require_natural,
-                                  nullptr,mode,use_snap?&snap.slot:nullptr,record_logged);
+                                  nullptr,mode,nullptr,record_logged,use_snap);
             if(status<0){failed_index=i;return fail(status);}
         }
         return count;
     }
-    const std::int32_t workers=std::min<std::int32_t>(std::min<std::int32_t>(n_threads,count),64);
-    std::atomic<std::int32_t> next_idx{0};
     try {
         if(!workspace)workspace=std::make_unique<Workspace>();
-        WorkspaceBorrow borrowed;
-        borrowed.acquire(std::size_t(workers-1));
-        while(borrowed.slots.size()<std::size_t(workers-1))
-            borrowed.slots.push_back(std::make_unique<Workspace>());
-        std::vector<std::int32_t> fail_idx(std::size_t(workers),count);
-        std::vector<std::int32_t> fail_err(std::size_t(workers),0);
-        const auto worker_fn=[&](std::int32_t wid,Workspace& w) noexcept {
-            SnapshotGuard snap;
-            std::int32_t local_err=0;
-            for(;;) {
-                const std::int32_t i=next_idx.fetch_add(1,std::memory_order_relaxed);
-                if(i>=count)break;
-                const auto status=run_in_workspace(w,players+i,opponents+i,options+i,outputs+i,
-                    training,false,require_natural,nullptr,mode,use_snap?&snap.slot:nullptr,
-                    local_err,false,false,nullptr,nullptr,nullptr,record_logged);
-                if(status<0) {
-                    if(i<fail_idx[std::size_t(wid)]) {
-                        fail_idx[std::size_t(wid)]=i;
-                        fail_err[std::size_t(wid)]=status;
-                    }
-                    break;
-                }
-            }
-        };
-        std::vector<std::thread> pool;
-        struct JoinGuard {
-            std::vector<std::thread>& threads;
-            ~JoinGuard() { for(auto& t:threads)if(t.joinable())t.join(); }
-        } guard{pool};
-        pool.reserve(std::size_t(workers-1));
-        for(std::int32_t w=1;w<workers;++w)
-            pool.emplace_back(worker_fn,w,std::ref(*borrowed.slots[std::size_t(w-1)]));
-        worker_fn(0,*workspace);
-        for(auto& t:pool)if(t.joinable())t.join();
-        std::int32_t best_idx=count,best_err=0;
-        for(std::int32_t w=0;w<workers;++w) {
-            if(fail_idx[std::size_t(w)]<best_idx) {
-                best_idx=fail_idx[std::size_t(w)];
-                best_err=fail_err[std::size_t(w)];
-            }
-        }
-        if(best_idx<count){failed_index=best_idx;return fail(best_err);}
-        return count;
+        std::int32_t fail_idx = count;
+        const int rc = persistent_pool().execute(*workspace, players, opponents, options, outputs, count,
+            training, mode, require_natural, record_logged, use_snap, workers, fail_idx);
+        if(rc < 0) { failed_index = fail_idx; return fail(rc); }
+        return rc;
     } catch(const std::bad_alloc&) { return fail(resource_failure); }
       catch(...) { return fail(resource_failure); }
 }
@@ -1128,7 +1396,7 @@ STATIC_API void gd_sim_run_batch(std::int32_t n,const abi::PackedSide* a,const a
 }
 STATIC_API void gd_sim_run_batch_training(std::int32_t n,const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,std::int32_t n_threads) noexcept {
-    (void)batch(a,b,options,output,n,true,1,0,false,n_threads,false);
+    (void)batch(a,b,options,output,n,true,1,0,false,n_threads,false,65536);
 }
 STATIC_API void gd_sim_run_one_replay_v2(const abi::PackedSide* a,const abi::PackedSide* b,
     const abi::BattleOptions* options,abi::BattleResult* output,const replay::RawReplayInitial* initial) noexcept {

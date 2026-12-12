@@ -71,10 +71,16 @@ int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args, bo
         const auto assembled = battle::assemble(*args.scene, state, h);
         if (!assembled) return fail(-200 - int(assembled.error));
         if constexpr (!std::is_same_v<Host, kernel::Runtime>) {
-            if (args.snapshot_slot && args.mode == 1 && !args.request && !args.emit_events && !args.debug_events_requested && h.good()) {
-                if (!*args.snapshot_slot) *args.snapshot_slot = new DesOpeningSnapshot();
-                (void)static_cast<DesOpeningSnapshot*>(*args.snapshot_slot)->capture(
-                    state, h, args.scene->sides[0].source, args.scene->sides[1].source);
+            if (args.mode == 1 && !args.request && !args.emit_events && !args.debug_events_requested && h.good()) {
+                if (args.snapshot_cache) {
+                    if (!*args.snapshot_cache) *args.snapshot_cache = new DesSnapshotCache();
+                    (void)static_cast<DesSnapshotCache*>(*args.snapshot_cache)->capture(
+                        state, h, args.scene->sides[0].source, args.scene->sides[1].source);
+                } else if (args.snapshot_slot) {
+                    if (!*args.snapshot_slot) *args.snapshot_slot = new DesOpeningSnapshot();
+                    (void)static_cast<DesOpeningSnapshot*>(*args.snapshot_slot)->capture(
+                        state, h, args.scene->sides[0].source, args.scene->sides[1].source);
+                }
             }
         }
     }
@@ -159,13 +165,20 @@ template<bool IsStrictA>
 int run_host_impl(void*& slot, battle::BattleState& state, HostRunArgs& args) {
     using Host = kernel::RuntimeImpl<IsStrictA>;
     if constexpr (!IsStrictA) {
-        if (args.snapshot_slot && *args.snapshot_slot && slot && args.mode == 1 &&
-            !args.request && !args.emit_events && !args.debug_events_requested) {
+        if (slot && args.mode == 1 && !args.request && !args.emit_events && !args.debug_events_requested) {
             auto* h = static_cast<Host*>(slot);
-            auto* snap = static_cast<DesOpeningSnapshot*>(*args.snapshot_slot);
-            if (snap->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
-                if (args.has_state) *args.has_state = true;
-                return execute_host_impl(state, *h, args, true);
+            if (args.snapshot_cache && *args.snapshot_cache) {
+                auto* cache = static_cast<DesSnapshotCache*>(*args.snapshot_cache);
+                if (cache->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
+                    if (args.has_state) *args.has_state = true;
+                    return execute_host_impl(state, *h, args, true);
+                }
+            } else if (args.snapshot_slot && *args.snapshot_slot) {
+                auto* snap = static_cast<DesOpeningSnapshot*>(*args.snapshot_slot);
+                if (snap->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
+                    if (args.has_state) *args.has_state = true;
+                    return execute_host_impl(state, *h, args, true);
+                }
             }
         }
     }
@@ -222,6 +235,15 @@ inline void destroy_des_snapshot_impl(void* slot) noexcept {
 inline bool match_des_snapshot_impl(const void* slot, const abi::PackedSide* player,
                                     const abi::PackedSide* opponent) noexcept {
     return slot && static_cast<const DesOpeningSnapshot*>(slot)->matches(player, opponent);
+}
+
+inline void destroy_des_snapshot_cache_impl(void* slot) noexcept {
+    delete static_cast<DesSnapshotCache*>(slot);
+}
+
+inline bool match_des_snapshot_cache_impl(const void* slot, const abi::PackedSide* player,
+                                          const abi::PackedSide* opponent) noexcept {
+    return slot && static_cast<const DesSnapshotCache*>(slot)->matches(player, opponent);
 }
 
 } // namespace static_v1::kernel_runner

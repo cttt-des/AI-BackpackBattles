@@ -44,6 +44,7 @@ struct HostRunArgs {
     bool* has_state = nullptr;
     std::int32_t* last_error = nullptr;
     void** snapshot_slot = nullptr;
+    void** snapshot_cache = nullptr;
     bool generated_backend = false;
     bool training = false;
     int mode = 0;
@@ -62,6 +63,8 @@ void destroy_strict_a(void* slot) noexcept;
 void destroy_des_b1(void* slot) noexcept;
 void destroy_des_snapshot(void* slot) noexcept;
 bool match_des_snapshot(const void* slot, const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept;
+void destroy_des_snapshot_cache(void* slot) noexcept;
+bool match_des_snapshot_cache(const void* slot, const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept;
 #endif
 
 } // namespace kernel_runner
