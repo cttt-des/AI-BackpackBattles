@@ -15,7 +15,9 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import json
+import marshal
 import os
 import random
 import sys
@@ -30,32 +32,61 @@ from trainer.p1_crn_test import load_history_lineups  # noqa: E402
 import trainer.actions as A  # noqa: E402
 
 
-def paired_mean_delta(cand: dict, base_wr: dict, pool, seed_base: int, seeds: int,
-                      workers: int) -> float:
-    """候选 vs 基准的 CRN 配对 Δ̂（基准胜率已缓存）。"""
-    jobs = [(cand, opp, seed_base + oi * 10000 + k)
+class _SearchPool(tuple):
+    """一次搜索私有的有序快照。提案、预筛和日志回调只持有外部原池。"""
+
+    def __new__(cls, pool):
+        snapshot = super().__new__(cls, deepcopy(tuple(pool)))
+        snapshot.token = object()
+        return snapshot
+
+
+def _opponent_rates(lu, pool, seed_base, seeds, workers):
+    jobs = [(lu, opp, seed_base + oi * 10000 + k)
             for oi, opp in enumerate(pool) for k in range(seeds)]
     res = _run_jobs(jobs, workers)
-    ds = []
-    for oi, opp in enumerate(pool):
+    per = []
+    complete = len(res) == len(jobs)
+    for oi in range(len(pool)):
         wins = res[oi * seeds:(oi + 1) * seeds]
         valid = [w for w in wins if w >= 0]
-        wr = sum(valid) / max(len(valid), 1)
-        ds.append(wr - base_wr[oi])
-    return sum(ds) / len(ds)
+        if len(valid) != seeds:
+            complete = False
+        per.append(sum(valid) / max(len(valid), 1))
+    return per, complete
+
+
+def _trial(cand, base_wr, pool, seed_base, seeds, workers, cache=None):
+    """配对差按原对手顺序累加。含无效样本时仍照常评分，但不复用。"""
+    key = None
+    if cache is not None:
+        try:
+            # 搜索私有的池只复制一次。单独调用时需核对可变池的完整内容。
+            pool_key = pool.token if isinstance(pool, _SearchPool) else marshal.dumps(pool, 2)
+            key = (pool_key, marshal.dumps((cand, base_wr), 2), seed_base, seeds, workers,
+                   os.environ.get("BACKPACK_TRAINER_BACKEND", "auto"))
+        except (ValueError, TypeError, OverflowError):
+            pass  # 非标准阵容对象仍走原评估
+        if key in cache:
+            return cache[key]
+    per, complete = _opponent_rates(cand, pool, seed_base, seeds, workers)
+    ds = [wr - base_wr[oi] for oi, wr in enumerate(per)]
+    result = (sum(ds) / len(ds), per if complete else None)
+    if complete and key is not None:
+        cache[key] = result
+    return result
+
+
+def paired_mean_delta(cand: dict, base_wr, pool, seed_base: int, seeds: int,
+                      workers: int) -> float:
+    """候选 vs 基准的 CRN 配对 Δ̂（基准胜率已缓存）。"""
+    return _trial(cand, base_wr, pool, seed_base, seeds, workers)[0]
 
 
 def evaluate_player_wr(lu: dict, pool, seed_base: int, seeds: int,
                        workers: int) -> dict:
     """绝对胜率（per-opponent）+ 聚合（多指标 §5.1）。"""
-    jobs = [(lu, opp, seed_base + oi * 10000 + k)
-            for oi, opp in enumerate(pool) for k in range(seeds)]
-    res = _run_jobs(jobs, workers)
-    per = []
-    for oi, opp in enumerate(pool):
-        wins = res[oi * seeds:(oi + 1) * seeds]
-        valid = [w for w in wins if w >= 0]
-        per.append(sum(valid) / max(len(valid), 1))
+    per, _ = _opponent_rates(lu, pool, seed_base, seeds, workers)
     n = len(per)
     mean = sum(per) / n
     return {"mean": mean,
@@ -111,53 +142,69 @@ def analytic_prefilter(index, cur: dict, cands, topk: int = 3):
 
 
 def search_lineage(index, base: dict, pool, bench_items, bench_bags, cfg, log):
+    """复用时固定搜索开始时的对手及顺序。运行时和评估选项须保持不变。"""
+    if cfg.get("merge_duplicates") or cfg.get("reuse_trials") or cfg.get("reuse_opponents"):
+        pool = _SearchPool(pool)
+    if cfg.get("reuse_opponents", False):
+        from trainer.native_backend import frozen_opponent_pool
+        with frozen_opponent_pool(pool):
+            return _search_lineage(index, base, pool, bench_items, bench_bags, cfg, log)
+    return _search_lineage(index, base, pool, bench_items, bench_bags, cfg, log)
+
+
+def _search_lineage(index, base, pool, bench_items, bench_bags, cfg, log):
     rng = random.Random(cfg["seed"])
     cur = base
-    # 三缓存基准：report + trial + trial2（accept 双种子族确认，压假阳性）
+    n_confirm = cfg.get("confirm", 1)
+    reuse_trials = cfg.get("reuse_trials", False)
+    merge_duplicates = cfg.get("merge_duplicates", False)
+    need_second = n_confirm >= 2 or not reuse_trials
+
+    def baseline(lineup, seed):
+        return evaluate_player_wr(lineup, pool, seed, cfg["seeds"], cfg["workers"])["per"]
+
     cur_wr = evaluate_player_wr(cur, pool, cfg["seed_base"], cfg["seeds"], cfg["workers"])
     trial_seed_base = cfg["seed_base"] + 1_000_000
     trial2_seed_base = cfg["seed_base"] + 2_000_000
-    cur_trial = [x for x in evaluate_player_wr(
-        cur, pool, trial_seed_base, cfg["seeds"], cfg["workers"])["per"]]
-    cur_trial2 = [x for x in evaluate_player_wr(
-        cur, pool, trial2_seed_base, cfg["seeds"], cfg["workers"])["per"]]
+    cur_trial = baseline(cur, trial_seed_base)
+    cur_trial2 = baseline(cur, trial2_seed_base) if need_second else None
     sc0 = analytic_score(index, A._entries_of(cur))
     base_mean = cur_wr["mean"]
     log(f"  base wr={base_mean:.3f} (A+B={sc0['A'] + sc0['B']:.1f})")
     no_improve = 0
     steps = []
-    n_confirm = cfg.get("confirm", 1)
     for it in range(cfg["max_iters"]):
         cands = propose_candidates(index, cur, rng, bench_items, bench_bags,
                                    n=cfg["n_cands"], menu=cfg.get("menu"))
         prefilter = cfg.get("prefilter") or analytic_prefilter
         cands = prefilter(index, cur, cands, cfg["topk"])
         improved = None
+        cache = {} if merge_duplicates else None
         for c in cands:
-            d1 = paired_mean_delta(c, cur_trial, pool,
-                                   trial_seed_base, cfg["seeds"], cfg["workers"])
+            d1, per1 = _trial(c, cur_trial, pool, trial_seed_base,
+                              cfg["seeds"], cfg["workers"], cache)
             if d1 <= cfg["accept"]:
                 continue
+            per2 = None
             if n_confirm >= 2:
-                d2 = paired_mean_delta(c, cur_trial2, pool,
-                                       trial2_seed_base, cfg["seeds"], cfg["workers"])
+                d2, per2 = _trial(c, cur_trial2, pool, trial2_seed_base,
+                                  cfg["seeds"], cfg["workers"], cache)
                 if d2 <= cfg["accept"]:
                     log(f"  iter {it}: cand Δ1={d1:+.3f} but Δ2={d2:+.3f} → reject (noise)")
                     continue
                 d = (d1 + d2) / 2
             else:
                 d = d1
-            improved = (c, d)
+            improved = (c, d, per1, per2)
             break
         if improved:
-            c, d = improved
+            c, d, per1, per2 = improved
             cur = c
             cur_wr = evaluate_player_wr(cur, pool, cfg["seed_base"],
                                         cfg["seeds"], cfg["workers"])
-            cur_trial = [x for x in evaluate_player_wr(
-                cur, pool, trial_seed_base, cfg["seeds"], cfg["workers"])["per"]]
-            cur_trial2 = [x for x in evaluate_player_wr(
-                cur, pool, trial2_seed_base, cfg["seeds"], cfg["workers"])["per"]]
+            cur_trial = per1 if reuse_trials and per1 is not None else baseline(cur, trial_seed_base)
+            if need_second:
+                cur_trial2 = per2 if reuse_trials and per2 is not None else baseline(cur, trial2_seed_base)
             sc = analytic_score(index, A._entries_of(cur))
             log(f"  iter {it}: accept Δ={d:+.3f} → wr={cur_wr['mean']:.3f} "
                 f"(A+B={sc['A'] + sc['B']:.1f}, B_edges={sc['B_edges']})")
@@ -182,6 +229,12 @@ def main():
     ap.add_argument("--topk", type=int, default=3)
     ap.add_argument("--accept", type=float, default=0.02)
     ap.add_argument("--confirm", type=int, default=1)
+    ap.add_argument("--reuse-trials", action="store_true", default=argparse.SUPPRESS,
+                    help="复用完整试验向量，单次确认时跳过第二组基准")
+    ap.add_argument("--merge-duplicates", action="store_true", default=argparse.SUPPRESS,
+                    help="对固定池合并同轮同种子族的完全重复评估")
+    ap.add_argument("--reuse-opponents", action="store_true", default=argparse.SUPPRESS,
+                    help="在一次搜索内复用对手池和当前己方的打包输入")
     ap.add_argument("--patience", type=int, default=6)
     ap.add_argument("--bases", type=int, default=3)
     ap.add_argument("--workers", type=int, default=8)
@@ -224,7 +277,10 @@ def main():
                "seeds": args.seeds, "max_iters": args.max_iters,
                "n_cands": args.n_cands, "topk": args.topk,
                "accept": args.accept, "confirm": args.confirm, "patience": args.patience,
-               "workers": args.workers}
+               "workers": args.workers,
+               "reuse_trials": getattr(args, "reuse_trials", False),
+               "reuse_opponents": getattr(args, "reuse_opponents", False),
+               "merge_duplicates": getattr(args, "merge_duplicates", False)}
         cur, base_mean, final_mean, steps = search_lineage(
             idx, base, poolA, bench_items, bench_bags, cfg, log)
         # 泛化验证（§5.2：验收用 B/C，防对池 A 过拟合）

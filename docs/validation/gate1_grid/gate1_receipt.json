@@ -1,0 +1,17 @@
+{
+  "dll": "D:\\CodexNativeBuilds\\work\\gatefix_lowmem-g1_rows-71560b879244\\gatefix.dll",
+  "dll_sha256": "1418b5606489ff20c9f63dc6eb24ecb936937289558ce774549d4e63a7a76e5b",
+  "n_cases": 200,
+  "strict_vs_v070_mismatch": 0,
+  "inc_vs_full_mismatch": 0,
+  "emit0_vs_emit1_mismatch": 0,
+  "log_validate_fail": 0,
+  "lcs_median": 1.0,
+  "lcs_p5": 1.0,
+  "lcs_min": 1.0,
+  "win_match_rate": 1.0,
+  "end_frame_mean_bias": 0,
+  "event_count_rel_mean_bias": 0.0,
+  "failures": [],
+  "passed": true
+}

@@ -1,0 +1,24 @@
+{
+  "dll": "D:\\CodexNativeBuilds\\work\\gatefix_lowmem-g1_rows-71560b879244\\gatefix.dll",
+  "n_fights": 5000,
+  "seeds_per_job": 25,
+  "win_diff_mean": -0.0154,
+  "win_diff_ci95": [
+    -0.02745680996624366,
+    -0.003343190033756341
+  ],
+  "combat_time_mean_diff_s": 0.02090000109001977,
+  "end_frame_mean_diff": 1.2539999999999054,
+  "event_count_rel_mean_diff": -0.006152682746554849,
+  "dkw_sup_cdfs": {
+    "combat_time": 0.010799999999999976,
+    "ticks": 0.010799999999999976,
+    "fatigue_counter": 0.0021999999999999797,
+    "event_count": 0.009600000000000053,
+    "total_damage": 0.00660000000000005,
+    "total_healing": 0.007600000000000051,
+    "total_crits": 0.005800000000000027
+  },
+  "max_dkw": 0.010799999999999976,
+  "passed": true
+}

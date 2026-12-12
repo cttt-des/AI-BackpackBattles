@@ -7,6 +7,7 @@
 #include "battle_state.hpp"
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <span>
@@ -318,12 +319,18 @@ template<class Host> void physics_tick(Host& h,double dt=delta) {
     h.flush_deferred(); f.phase=Phase::Returned;
 }
 
-template<class Host> Outcome run(Host& h) {
+template<class Host, class Schedule = std::nullptr_t> Outcome run(Host& h, Schedule schedule = nullptr) {
     auto& f=h.frame_state(); auto& b=h.state();
     if (!f.started) { h.frame_fail(Error::NotStarted); return {Stop::NotRun,0,false,false,false,false,false}; }
     const std::int64_t max_ticks=b.options.max_ticks>0?b.options.max_ticks:20000;
     const std::uint64_t gate=b.options.formal_ev_gate>0?static_cast<std::uint64_t>(b.options.formal_ev_gate):25000;
     while (!b.fight_ended && f.driver_ticks<max_ticks) {
+        // Only B1 supplies a scheduler. Leave at least one real tick for the
+        // phase callbacks and the original post-tick budget/terminal checks.
+        if constexpr (requires { schedule(max_ticks,gate); }) {
+            if (!h.good()) break;
+            schedule(max_ticks-f.driver_ticks-1,gate);
+        }
         if constexpr(requires { h.observe_tick(); })h.observe_tick();
         physics_tick(h,delta);
         if (f.replay_host && b.activated) h.apply_host_draws(f.combat_time);

@@ -1,0 +1,48 @@
+{
+  "version": "0.7.7",
+  "isolated_wheel_selftest": "passed",
+  "frozen_exe_selftest": "passed",
+  "selftest": "complex lineup, seeds 42/43, repeated for determinism",
+  "runtime_manifest_checks": "wheel and EXE match all SHA-256 entries",
+  "native_dll_sha256": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+  "existing_event_gate": {
+    "base": {
+      "expected": 914,
+      "recorded": 914,
+      "verified": 914,
+      "passed": 914,
+      "winner_mismatch": 0,
+      "pending": {}
+    },
+    "expand": {
+      "expected": 1690,
+      "recorded": 1690,
+      "verified": 1690,
+      "passed": 1690,
+      "winner_mismatch": 0,
+      "pending": {}
+    }
+  },
+  "assets": {
+    "BackpackSimulator.exe": {
+      "bytes": 65134966,
+      "sha256": "cb5e4700220f21810d6c69e328464224c25fd3516b601b0290223c12330ff5ae"
+    },
+    "backpack_battles_sim-0.7.7-cp314-cp314-win_amd64.whl": {
+      "bytes": 38952386,
+      "sha256": "ba051532cef9e72a4b62b880359f347a9a24371b17c649551da0368fd89c4429"
+    },
+    "native-runtime-1.1.10-v0.7.7.zip": {
+      "bytes": 3370713,
+      "sha256": "d4c795e6391e7912309161f9814d3adb0292f5b6a507af94f001ffc0608cdcf8"
+    }
+  },
+  "static_release_evidence": {
+    "path": "docs/validation/native_phase3_v077_release.json",
+    "sha256": "053345612933ae903a9cf2ab3d3e7420d211df9db84d980389105829f499e33e",
+    "source_files_verified": 204
+  },
+  "source_tree": "531adf9193ee096796ec3fa570f10723844a92a5",
+  "legacy_extensions_from_verified_v061": 671,
+  "legacy_extension_content_checks": "all extension paths and SHA-256 hashes match v0.6.1"
+}

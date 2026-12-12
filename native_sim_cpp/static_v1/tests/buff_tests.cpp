@@ -17,6 +17,7 @@ static void check(bool value, const char* what) {
     ++checks; if (!value) throw std::runtime_error(what);
 }
 struct Host {
+    static constexpr bool strict_a = true; // Keep the original RNG fixtures on the strict path.
     std::unique_ptr<b::BattleState> owned = std::make_unique<b::BattleState>();
     f::Runtime runtime{};
     bool timer_pass = false, native_mode = true, scripted = true;
@@ -95,6 +96,57 @@ struct Host {
         bounds.clear(); flips.clear(); choices.clear(); flip_index = choice_index = 0;
     }
 };
+
+struct DesHost : Host {
+    static constexpr bool strict_a = false;
+    std::vector<b::EntityId> dirty;
+    void des_dirty_entity(b::EntityId id) { dirty.push_back(id); }
+};
+
+static void test_second_tick_membership() {
+    // Permanent stacks isolate character tick membership from start_timer /
+    // stop_timer, which would independently invalidate the same character.
+    for (std::uint8_t side = 0; side < 2; ++side) for (int type : {102,108}) {
+        const std::vector<b::EntityId> expected{side};
+        for (bool used : {false,true}) for (bool itemless : {true,false}) {
+            DesHost h;
+            const auto item = itemless ? f::no_entity : b::EntityId(3 - side);
+            check(bool(h.runtime.gain(h,side,type,2)) && h.dirty == expected,
+                  "first regeneration or poison stack must schedule its owner");
+            h.dirty.clear();
+            const auto remove_one = [&] {
+                return used ? h.runtime.use(h,side,type,1,item) : h.runtime.lose(h,side,type,1,item);
+            };
+            check(bool(remove_one()) && h.buff(side,type).amount == 1 && h.dirty.empty(),
+                  "partial permanent loss must not invalidate character timers");
+            h.clear_trace();
+            bool notified_before_emit = false;
+            h.callback = [&](std::uint8_t, int, std::int64_t, b::EventId) {
+                notified_before_emit = h.dirty == expected && h.buff(side,type).amount == 0;
+            };
+            check(bool(remove_one()) && h.buff(side,type).amount == 0 && h.dirty == expected,
+                  "last regeneration or poison stack must invalidate its owner exactly once");
+            check(itemless ? h.events.empty() && !notified_before_emit : notified_before_emit,
+                  "notify before synchronous listeners or the itemless early return");
+            h.dirty.clear();
+            check(bool(remove_one()) && h.dirty.empty(),"empty stack loss must not invalidate");
+            check(bool(h.runtime.gain(h,side,type,1)) && h.dirty == expected,
+                  "regained stack must restore character tick membership");
+        }
+        DesHost reset;
+        check(bool(reset.runtime.gain(reset,side,type,2)),"prepare permanent stacks for reset");
+        reset.dirty.clear();
+        check(bool(reset.runtime.reset_buff(reset,side,type)) && reset.buff(side,type).amount == 0 &&
+              reset.dirty == expected,"reset of an active tick stack must invalidate its owner");
+        reset.dirty.clear();
+        check(bool(reset.runtime.reset_buff(reset,side,type)) && reset.dirty.empty(),
+              "reset of an empty tick stack must not invalidate");
+    }
+    DesHost other;
+    check(bool(other.runtime.gain(other,1,105,1)) && bool(other.runtime.use(other,1,105,1)) &&
+          bool(other.runtime.reset_buff(other,1,105)) && other.dirty.empty(),
+          "unrelated permanent stack must not invalidate character timers");
+}
 
 static void test_gain_loss_signal_order() {
     Host h;
@@ -342,7 +394,8 @@ int main() {
         test_reset_end_and_fail_closed();
         test_actual_temporary_prefix();
         test_metric_producer_domains();
-        std::cout << "{\"passed\":true,\"checks\":" << checks << ",\"scope\":\"static_v1_buff_semantics_actual_temporary_storage\"}\n";
+        test_second_tick_membership();
+        std::cout << "{\"passed\":true,\"checks\":" << checks << ",\"scope\":\"static_v1_buff_semantics_storage_and_des_second_tick\"}\n";
         return 0;
     } catch (const std::exception& e) {
         std::cerr << "buff checks=" << checks << " failed: " << e.what() << '\n'; return 2;

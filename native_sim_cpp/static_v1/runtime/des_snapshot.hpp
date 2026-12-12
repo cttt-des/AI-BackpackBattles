@@ -1,5 +1,6 @@
 #pragma once
 #include "core_runtime.hpp"
+#include "des_cache_key.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -363,7 +364,13 @@ struct Image {
         battle_.item_count = s.item_count;
         for (unsigned i = 0; i < 2; ++i) {
             auto& side = s.sides[i]; auto& saved = battle_.sides[i];
-            saved.input = side.input; require(saved.inventory.copy_active_from(side.inventory)); require(saved.ordered.copy_active_from(side.ordered));
+            // The source array views expire at the end of the original call.
+            // Preserve validated counts only, even for a persistent cache hit.
+            saved.input.referenced = side.input.referenced;
+            saved.input.placed_count = side.input.placed_count;
+            saved.input.created_gems = side.input.created_gems;
+            saved.input.attached_gems = side.input.attached_gems;
+            require(saved.inventory.copy_active_from(side.inventory)); require(saved.ordered.copy_active_from(side.ordered));
             require(saved.filled_cells.copy_active_from(side.filled_cells)); require(saved.bag_cells.copy_active_from(side.bag_cells));
             saved.cells = side.cells; saved.computed_geometry = side.computed_geometry; saved.cell_count = side.cell_count;
             saved.fast_grid = side.fast_grid; saved.fast_grid_count = side.fast_grid_count;
@@ -421,19 +428,29 @@ struct Image {
         event_limit_ = h.event_limit;
     }
     // Keep the original write order, active-prefix copies, and tail resets.
-    void restore_to(battle::BattleState& s, kernel::DesRuntime& h) const {
+    void restore_to(battle::BattleState& s, kernel::DesRuntime& h, const abi::PackedSide* player,
+                    const abi::PackedSide* opponent, bool record_per_item) const {
         s.schema_version = battle_.schema_version; s.phase = battle_.phase; s.options = battle_.options; s.training_start = battle_.training_start; s.rng = battle_.rng;
         for (unsigned i = 0; i < 2; ++i) s.characters[i] = battle_.characters[i];
         if (s.items.size() > battle_.items.size()) {
             for (std::size_t i = battle_.items.size(); i < s.items.size(); ++i) s.items[i].reset_for_reuse();
         }
         require(s.items.prepare_for_overwrite(battle_.items.size()));
-        const bool copy_metrics = (battle_.options.record_per_item != 0);
+        // Capture without recording leaves the image's freshly reset metric
+        // tail at zero. Restore it when a later caller enables recording.
+        const bool copy_metrics = record_per_item || battle_.options.record_per_item != 0;
         for (std::size_t i = 0; i < battle_.items.size(); ++i) copy_item(s.items[i], battle_.items[i], copy_metrics);
         s.item_count = battle_.item_count;
         for (unsigned i = 0; i < 2; ++i) {
             auto& side = s.sides[i]; const auto& saved = battle_.sides[i];
-            side.input = saved.input; require(side.inventory.copy_active_from(saved.inventory)); require(side.ordered.copy_active_from(saved.ordered));
+            const auto* source = i ? opponent : player;
+            side.input = saved.input;
+            side.input.source = source;
+            side.input.items = {source->items, saved.input.referenced.items};
+            side.input.cells_xy = source->cells_xy;
+            side.input.affected_groups = source->affected_groups;
+            side.input.activation_order = {source->activation_order, saved.input.referenced.activation_order};
+            require(side.inventory.copy_active_from(saved.inventory)); require(side.ordered.copy_active_from(saved.ordered));
             require(side.filled_cells.copy_active_from(saved.filled_cells)); require(side.bag_cells.copy_active_from(saved.bag_cells));
             side.cells = saved.cells; side.computed_geometry = saved.computed_geometry; side.cell_count = saved.cell_count;
             side.fast_grid = saved.fast_grid; side.fast_grid_count = saved.fast_grid_count;
@@ -583,6 +600,10 @@ class DesOpeningSnapshot {
     bool seed_dependent_assembly_ = false;
 public:
     DesOpeningSnapshot() noexcept = default;
+    bool needs_reassembly(const abi::BattleOptions& options) const noexcept {
+        return seed_dependent_assembly_ &&
+            (options.seed != seed_ || options.reseed_after_player_character != reseed_);
+    }
     DesOpeningSnapshot(const DesOpeningSnapshot&) = delete;
     DesOpeningSnapshot& operator=(const DesOpeningSnapshot&) = delete;
     DesOpeningSnapshot(DesOpeningSnapshot&&) noexcept = default;
@@ -640,9 +661,7 @@ public:
         if (!matches(s, h, player, opponent) || h.des_scheduler) return false;
         const auto next_options = options; // May alias s.options.
         try {
-            image_->restore_to(s, h);
-            s.sides[0].input.source = player;
-            s.sides[1].input.source = opponent;
+            image_->restore_to(s, h, player, opponent, next_options.record_per_item != 0);
             s.options = next_options;
             s.max_time = next_options.max_time > 0 ? next_options.max_time : 180.0;
             const bool changed = next_options.seed != seed_ ||
@@ -684,9 +703,7 @@ public:
             return false;
         const auto next_options = options; // May alias s.options.
         try {
-            image_->restore_to(s, h);
-            s.sides[0].input.source = player;
-            s.sides[1].input.source = opponent;
+            image_->restore_to(s, h, player, opponent, next_options.record_per_item != 0);
             s.options = next_options;
             s.max_time = next_options.max_time > 0 ? next_options.max_time : 180.0;
             const bool changed = next_options.seed != seed_ ||
@@ -718,81 +735,6 @@ public:
 };
 
 namespace des_snapshot_detail {
-struct SideExtent {
-    std::size_t cell_pairs = 0;
-    std::size_t affected_groups = 0;
-    std::uint64_t digest = 0;
-};
-
-inline void mix_bytes(std::uint64_t& h, const void* ptr, std::size_t bytes) noexcept {
-    const auto* p = static_cast<const unsigned char*>(ptr);
-    for (std::size_t off = 0; off + 8 <= bytes; off += 8) {
-        std::uint64_t v;
-        std::memcpy(&v, p + off, 8);
-        h ^= v + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
-    }
-    for (std::size_t off = (bytes & ~std::size_t(7)); off < bytes; ++off) {
-        h ^= std::uint64_t(p[off]) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
-    }
-}
-
-template<class T>
-inline void mix_val(std::uint64_t& h, const T& val) noexcept {
-    mix_bytes(h, &val, sizeof(T));
-}
-
-inline bool compute_side_extent(const abi::PackedSide& side, SideExtent& out) noexcept {
-    if (side.n_items < 0 || static_cast<std::uint32_t>(side.n_items) > stage0::packed_input::kMaxItems) return false;
-    if (side.n_activation_order < 0 ||
-        static_cast<std::uint32_t>(side.n_activation_order) > stage0::packed_input::kMaxActivationOrder) return false;
-    if (side.n_items > 0 && !side.items) return false;
-    if (side.n_activation_order > 0 && !side.activation_order) return false;
-
-    std::size_t max_cell_pairs = 0;
-    std::size_t max_groups = 0;
-    for (std::int32_t i = 0; i < side.n_items; ++i) {
-        const auto& item = side.items[i];
-        max_cell_pairs = std::max(max_cell_pairs,
-            static_cast<std::size_t>(item.occupied_off) + static_cast<std::size_t>(item.n_occupied));
-        max_cell_pairs = std::max(max_cell_pairs,
-            static_cast<std::size_t>(item.collision_off) + static_cast<std::size_t>(item.n_collision));
-        max_groups = std::max(max_groups,
-            static_cast<std::size_t>(item.affected_group_off) + static_cast<std::size_t>(item.n_affected_groups));
-    }
-    if (max_groups > stage0::packed_input::kMaxAffectedGroups) return false;
-    if (max_groups > 0 && !side.affected_groups) return false;
-    for (std::size_t i = 0; i < max_groups; ++i) {
-        const auto& grp = side.affected_groups[i];
-        max_cell_pairs = std::max(max_cell_pairs,
-            static_cast<std::size_t>(grp.offset) + static_cast<std::size_t>(grp.count));
-    }
-    if (max_cell_pairs > stage0::packed_input::kMaxCellPairs) return false;
-    if (max_cell_pairs > 0 && !side.cells_xy) return false;
-
-    std::uint64_t h = 0x517cc1b727220a95ULL;
-    mix_val(h, side.char_class);
-    mix_val(h, std::bit_cast<std::uint64_t>(side.health));
-    mix_val(h, std::bit_cast<std::uint64_t>(side.stamina));
-    mix_val(h, std::bit_cast<std::uint64_t>(side.base_max_stamina));
-    mix_val(h, std::bit_cast<std::uint64_t>(side.regen));
-    mix_val(h, std::bit_cast<std::uint64_t>(side.snapshot_stamina));
-    mix_val(h, side.n_items);
-    mix_val(h, side.n_activation_order);
-    if (side.n_items > 0)
-        mix_bytes(h, side.items, static_cast<std::size_t>(side.n_items) * sizeof(abi::PackedItem));
-    if (max_cell_pairs > 0)
-        mix_bytes(h, side.cells_xy, max_cell_pairs * 2 * sizeof(std::int16_t));
-    if (max_groups > 0)
-        mix_bytes(h, side.affected_groups, max_groups * sizeof(abi::PackedAffectedGroup));
-    if (side.n_activation_order > 0)
-        mix_bytes(h, side.activation_order, static_cast<std::size_t>(side.n_activation_order) * sizeof(std::int32_t));
-
-    out.cell_pairs = max_cell_pairs;
-    out.affected_groups = max_groups;
-    out.digest = h;
-    return true;
-}
-
 struct PackedSideContentKey {
     std::int32_t char_class = 0;
     std::uint64_t health_bits = 0;
@@ -909,6 +851,15 @@ private:
     }
 
 public:
+    bool probe(const abi::PackedSide* player, const abi::PackedSide* opponent,
+               des_snapshot_detail::Lookup& lookup) const noexcept {
+        des_snapshot_detail::SideExtent p_ext, o_ext;
+        std::uint64_t combined = 0;
+        const Entry* entry = find_entry(player, opponent, p_ext, o_ext, combined);
+        lookup = {this, player, opponent, entry ? std::size_t(entry - entries_.data()) : kCapacity,
+                  entry ? entry->stamp : 0};
+        return entry != nullptr;
+    }
     bool matches(const abi::PackedSide* player, const abi::PackedSide* opponent) const noexcept {
         des_snapshot_detail::SideExtent p_ext, o_ext;
         std::uint64_t combined = 0;
@@ -916,11 +867,23 @@ public:
     }
 
     bool restore(battle::BattleState& s, kernel::DesRuntime& h, const abi::BattleOptions& options,
-                 const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept {
+                 const abi::PackedSide* player, const abi::PackedSide* opponent,
+                 const des_snapshot_detail::Lookup* lookup = nullptr, bool skip_seed_restore = false) noexcept {
         des_snapshot_detail::SideExtent p_ext, o_ext;
         std::uint64_t combined = 0;
-        Entry* entry = find_entry(player, opponent, p_ext, o_ext, combined);
+        Entry* entry = nullptr;
+        if (lookup) {
+            if (lookup->cache != this || player != lookup->player || opponent != lookup->opponent ||
+                lookup->slot >= kCapacity) return false;
+            entry = &entries_[lookup->slot];
+            if (!entry->occupied || entry->stamp != lookup->stamp) return false;
+        } else {
+            entry = find_entry(player, opponent, p_ext, o_ext, combined);
+        }
         if (!entry) return false;
+        // No state has been touched yet. The caller can cold-assemble and
+        // recapture instead of restoring a graph that would be discarded.
+        if (skip_seed_restore && entry->snap.needs_reassembly(options)) return false;
         if (!entry->snap.restore_cached(s, h, options, player, opponent)) {
             entry->clear();
             return false;

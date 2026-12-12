@@ -1,5 +1,6 @@
 #pragma once
 #include "runtime/abi.hpp"
+#include "runtime/des_cache_key.hpp"
 #include "runtime/compact_events.hpp"
 #include "runtime/input_view.hpp"
 #include "runtime/replay_input.hpp"
@@ -45,6 +46,8 @@ struct HostRunArgs {
     std::int32_t* last_error = nullptr;
     void** snapshot_slot = nullptr;
     void** snapshot_cache = nullptr;
+    const des_snapshot_detail::Lookup* lookup = nullptr;
+    bool skip_seed_restore = false;
     bool generated_backend = false;
     bool training = false;
     int mode = 0;

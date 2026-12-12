@@ -23,7 +23,14 @@ bool prepare_hidden_log(std::span<const EntityId> items) {
     // CoreCombatLog.prepareHiddenLog,shard_05:512. Descriptor string identity
     // is resolved once in the global readonly catalog,never in the hot log.
     hidden_written=hidden_previous=hidden_rendered=0;hidden_next=0;hidden_rows.clear();
-    for(const auto id:items)if(hidden_log_kinds[s.item(id).item_id])return true;
+    for(const auto id:items)if(hidden_log_kinds[s.item(id).item_id]) {
+        // Hidden replay uses every logged row to position its RNG draws. The
+        // count-only activation and stack shortcuts would bypass on_log even
+        // for unrelated items. Keep internal rows for this fight only. The
+        // host resets record_logged on every entry, including snapshot hits.
+        if constexpr (!IsStrictA) event.events.record_logged = true;
+        return true;
+    }
     return false;
 }
 bool prepare_start() { const auto hidden = startup_storage.prepare_start(*this); check_startup(startup_storage.error); return hidden; }

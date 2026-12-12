@@ -1,0 +1,1153 @@
+{
+  "version": "0.7.7",
+  "schema": "static519-phase3-release-v1",
+  "platform": "Windows x64 CPython 3.14",
+  "head_before_release": "9de75f3aa31f5c00b922b8f5d9b6ab010aab8250",
+  "dll_sha256": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+  "reference_v076": "48ebedbe7bc4e29984a62bd8f7df10ed4858a9b1a641406240f1bd113b8b4a3b",
+  "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
+  "source_file_count": 204,
+  "sources": {
+    "native_sim_cpp/static_v1/kernel_api.cpp": "5cfd3318b45551d726f78377af8adbd5f0647d746ea60856807c7dd88e4b6866",
+    "native_sim_cpp/static_v1/catalog/catalog.hpp": "eb01f0575a399b1bd64d28ac19e201f5e62fdaeb43bc1212d97bd04311a804e1",
+    "native_sim_cpp/static_v1/catalog/signals.hpp": "5f3d09a90b2cce9bff94c5a45f7eef14c71d7564050aca2021b183582547bcaa",
+    "native_sim_cpp/static_v1/generator/activation_animation_atoms.inc": "30cd8ac33d338977e57a840f07f10ac688ab995c48c4d3d2d4b6404f749b78c7",
+    "native_sim_cpp/static_v1/generator/affected_nocache_atoms.inc": "50bb6809f392924d87dc73c7489e929a35a8d73d72b5c024ca911f631a0fd8b5",
+    "native_sim_cpp/static_v1/generator/array_atoms.inc": "27f8ed9f925f8897091fe6e731a898a81dea7818cab6053068de212bb7e4a0ce",
+    "native_sim_cpp/static_v1/generator/array_choice_atoms.inc": "9cebd8f424407324210d068c691c974f3f154f2e3eb1efbcf77060822dd5c2a2",
+    "native_sim_cpp/static_v1/generator/array_element_random_atoms.inc": "54ed3a71d4a597458f5af956636d87356da2783f83fd09730add87dd508f1bf4",
+    "native_sim_cpp/static_v1/generator/array_random_atoms.inc": "1e8cee5aaf29417e956fd438944aa6a8eea9a3385845cfbc20bafb1121ad33d6",
+    "native_sim_cpp/static_v1/generator/artifact_fatigue_atoms.inc": "afa828ef9073fac6cc732175e5a7fe1dacb5d936e47475733a3818c4803ded10",
+    "native_sim_cpp/static_v1/generator/attack_effect_damage_atoms.inc": "c68d1878b2f423f0804c81c24f40761db6965b40921952fedbba265d90b445c4",
+    "native_sim_cpp/static_v1/generator/bag_null_truth_atoms.inc": "2de3c10a37b48223b9032321d71fbc4bd623e0518ebe2419bca7caee54637818",
+    "native_sim_cpp/static_v1/generator/bag_stones_atoms.inc": "b4d750fb3f83a4a0e8f3cf729c5aae0c3b3cfc6e1ea39ab2e01020561ee9adef",
+    "native_sim_cpp/static_v1/generator/behavior_atoms.inc": "70a95e6651876f010b215c46bdc874001f02614db35c19d80c175031e0f39a55",
+    "native_sim_cpp/static_v1/generator/bewitchment_atoms.inc": "5b7246312e2b9d7e1d7a67af4cb494b83e5a5cab175363b22740f445041f5031",
+    "native_sim_cpp/static_v1/generator/bewitchment_ref.hpp": "f51924fb40cf569cb0e42ee4b1cdfe5c38bce2ccfe4f693ec27b7aed275f60c6",
+    "native_sim_cpp/static_v1/generator/blinding_idle_atoms.inc": "d84c84041f043a8fc417cc310ad8e41784464cab8bfb31313278697da51b2f23",
+    "native_sim_cpp/static_v1/generator/bomb_stack_atoms.inc": "50159f223086171eb61d8a6831bc36e74d50ec5801c77fe18885be614b76a1ba",
+    "native_sim_cpp/static_v1/generator/buff_fraction_atoms.inc": "c4d7dcec24703f89524ba8846ec62fd35c26e49462cf88185fa692c522a45e41",
+    "native_sim_cpp/static_v1/generator/card_chain_atoms.inc": "10aba5e04c83ae862b7ae1da88badc93e0a1b9681a13d4425631eb022fc4c6cc",
+    "native_sim_cpp/static_v1/generator/card_chain_types.hpp": "b4f83e521dfba0a9c89abca6b042c9e99d7502a77842187f638370790f510a50",
+    "native_sim_cpp/static_v1/generator/card_counts_atoms.inc": "ad07468bd4971fc2a3348e6fb3013d8b5866a2e008c55c237ab3569f3ff6cd24",
+    "native_sim_cpp/static_v1/generator/card_counts_types.hpp": "6e69ad5139ddf216a0d34dcfc9506f55374d029d2dfff2f59895864d4d0a7729",
+    "native_sim_cpp/static_v1/generator/chainsaw_fraction_atoms.inc": "a13835f343ddd81a6766f27cb07d105a7efb2e99175654f0d12ad4fc7e62ff1a",
+    "native_sim_cpp/static_v1/generator/chance_additive_atoms.inc": "978c872cbfdf906584261392316630352f9f43d35f308c8f476bfe2e29fdf2de",
+    "native_sim_cpp/static_v1/generator/chance_bonus_atoms.inc": "a12d63c34cfaa15c19c94cebddbbd43a2153b8b473f21816c0a8296a000e4d10",
+    "native_sim_cpp/static_v1/generator/character_buff_fanout_atoms.inc": "fa88422b082720cceab9c20911970dc9055c438f82b7870a42dc5fd3fe9fb713",
+    "native_sim_cpp/static_v1/generator/character_extra_atoms.inc": "f5ce644fd22944d765a229a88c3deba64688326b3a11d0e86b7708cb5c6b324b",
+    "native_sim_cpp/static_v1/generator/character_invulnerability_atoms.inc": "f7c14f69fc76677d8e0f647cf7f1e41d9f269285a6acca90b07d8c899e91df16",
+    "native_sim_cpp/static_v1/generator/character_modifier_atoms.inc": "a1050aaae57120929f1e893e55680ab958682773ee8ef928537e30a3375ae96b",
+    "native_sim_cpp/static_v1/generator/character_reincarnate_atoms.inc": "370b9f9c4768d045226c6a724abda2e7e7feff4c62d1439030ac444acb8faf09",
+    "native_sim_cpp/static_v1/generator/character_scalar_atoms.inc": "b71223ca45f192c8af69c2a7f4f3794e81add079324d68e9509f44f0adcecc31",
+    "native_sim_cpp/static_v1/generator/character_stun_atoms.inc": "e139ab0322624cc05e46dd346bd220fceda77962b721d4c13c28a1ad89c36bb1",
+    "native_sim_cpp/static_v1/generator/character_tail_atoms.inc": "d5e1fe06d4884bee0d63b288cea48a4db42f975288488be08244731117f78f22",
+    "native_sim_cpp/static_v1/generator/charge_atoms.inc": "d223b06c35deac5b44f047ebeb0709df6951e250b11c29745d3fba66eed909db",
+    "native_sim_cpp/static_v1/generator/charge_ref.hpp": "f80c4a73a14055b7d6a245895d185265ff44c4e51737e31be11eeb1c0e597982",
+    "native_sim_cpp/static_v1/generator/chess_cells_atoms.inc": "610edf1dd0f51a9c4e5ae8f3da925554b4712d9af2c3c58129d2cf2373774803",
+    "native_sim_cpp/static_v1/generator/chess_cells_types.hpp": "5512c6ec7d4483ceeca10422236f7a28cb9d83a5d5ce60b5ebafc4b2f0a926d6",
+    "native_sim_cpp/static_v1/generator/chess_protocol_atoms.inc": "391e5739e2c828e99525e38e17ef005aa85b43510471a9e654e5c82fe387944f",
+    "native_sim_cpp/static_v1/generator/chess_protocol_types.hpp": "f5a816cfbedba6d89a99481bcaf1cf34cd596a2f5381ff0b788332560f8710c5",
+    "native_sim_cpp/static_v1/generator/chess_spatial_atoms.inc": "d4c6bb2b8832c0da653330ef1941daf6caa003ed5d89ee9bb62c6c0f33c2bd64",
+    "native_sim_cpp/static_v1/generator/class_item_atoms.inc": "c816bf43a49634e928b6745bfcb0063661630fd12401eb1f8402e769e216ea90",
+    "native_sim_cpp/static_v1/generator/combat_scalar_atoms.inc": "81b70e04e0bc4146ac92d5bd5a1b621c83c05f9cd408b29bfaea5ff0e0232c33",
+    "native_sim_cpp/static_v1/generator/combat_service_atoms.inc": "bc8a3c350c45bb0512e0b7353dbaa9c91220be54f876c7b6c60f730fca915a53",
+    "native_sim_cpp/static_v1/generator/combat_service_ref.hpp": "95ce1250650e9fa95d9fddcc1f3c3c3ff49ed8d0a02c3eed2871c945816e5a44",
+    "native_sim_cpp/static_v1/generator/combat_tail_atoms.inc": "d305f695a6a8bd0655f3ab2da3153ca322a5b51ebb866e9d04e7f39cf19c2cc4",
+    "native_sim_cpp/static_v1/generator/consume_dispatch_atoms.inc": "8dceeb5cd5b7e3a3d266c920b3f5a9b84c19e0e386db6cbaa9ffe31d5e439f81",
+    "native_sim_cpp/static_v1/generator/context_atoms.inc": "7dfe1cf1b6d4ef0aca171ae1d705c7eca5faa89ea0f64f60898c02c06672f051",
+    "native_sim_cpp/static_v1/generator/context_bool_atoms.inc": "dd96312113a743104769308b86d22397cb1452c2ae4c877de5d94f942597f84e",
+    "native_sim_cpp/static_v1/generator/context_ref.hpp": "bcde98fa79369e6f03ca20bb30ab22bcd8869af8d8b5cf860d9db06fc66383fc",
+    "native_sim_cpp/static_v1/generator/cooldown_more_atoms.inc": "423ba52a77327cbbfc6764a71ab6a3296e5ea9d9680dde0f23211838cf6a880e",
+    "native_sim_cpp/static_v1/generator/core_atoms.inc": "4a70ed3a98d330224fc674c387f9ff44242a5bedc88884eeb2904bdc9beeab71",
+    "native_sim_cpp/static_v1/generator/cupcake_source_atoms.inc": "7d44ffdcafe9414a5e040de1e94b9da5c1e7c5f25f3b3671d7f2648582459ff2",
+    "native_sim_cpp/static_v1/generator/damage_hit_atoms.inc": "fde5b9be00aa78ba3f342b592fdb55fca8a87ac454251874331ae6c2b3d20a55",
+    "native_sim_cpp/static_v1/generator/damage_result_atoms.inc": "e888fd0561646ec758ab4624955ef92ecbfd4fc3547a779229ef846b4b5821bf",
+    "native_sim_cpp/static_v1/generator/damage_source_atoms.inc": "56516ed2ba494c2e3627f9c485e5490f99d5890beab28261e7917a6ff2ce644b",
+    "native_sim_cpp/static_v1/generator/dark_lantern_damage_atoms.inc": "b4f7fbb704cfbabbc0dee4a8de300fa5ee57a727e5a734f4b16aeb7279b2562e",
+    "native_sim_cpp/static_v1/generator/descriptor_atoms.inc": "7697e21d2dc27752dd5d1eaac1b5036bebb4fa9c71c5c401ac5cefa445308162",
+    "native_sim_cpp/static_v1/generator/descriptor_collections.hpp": "df0701c31c065ee2f06936cc219621f517ba8e3e25d070c254ffc1ead571d81e",
+    "native_sim_cpp/static_v1/generator/descriptor_collection_atoms.inc": "8dfa0c0ae0b51ce039f55b6be163173197d4c39434c0ed2ccbd2f3b59b5c79c3",
+    "native_sim_cpp/static_v1/generator/descriptor_inventory_atoms.inc": "944a420f81cda69981747849df8df8676641979f9eda038948292a98087a9866",
+    "native_sim_cpp/static_v1/generator/descriptor_ref.hpp": "2eb30ac441875204cba41df7b5d25dd26f50eba3b4c6108f72ec8203b151ba32",
+    "native_sim_cpp/static_v1/generator/dict_atoms.inc": "d2526e505453edc6e78cb64ebf53fc859935b549f0d8234d0ded3eb8a8836e27",
+    "native_sim_cpp/static_v1/generator/dynamic_type_atoms.inc": "2417f617ceee5706fc91d08646ae8e9665539ecc4fda09410f8f0123a3ed5ce2",
+    "native_sim_cpp/static_v1/generator/effect_damage_atoms.inc": "9e889126b5b248f2227e8975812fd96994a4cf1824133ec2502271e44ee265e5",
+    "native_sim_cpp/static_v1/generator/engineer_box_atoms.inc": "9fcc6ce611a54947a163337597493d1c9453ef069dcb3453117b4988abb22f6a",
+    "native_sim_cpp/static_v1/generator/event_duration_atoms.inc": "11032be6483669460c61838144ac0773ca94133eb283b65046f4d77dec89b361",
+    "native_sim_cpp/static_v1/generator/event_query_atoms.inc": "8d44f933d0b6b057eee9593866b7a6fc6a35416fda0e012ef29b2fe9703b174b",
+    "native_sim_cpp/static_v1/generator/external_activation_callback_atoms.inc": "d04023cefe012baa95258c76224e7ee0476808577309488b69eec22acbc2a674",
+    "native_sim_cpp/static_v1/generator/fatigue_atoms.inc": "73364191ffb39d5a4c20a82968d1eb563e75938a505169a802afc1c54401997d",
+    "native_sim_cpp/static_v1/generator/gem_base.inc": "dc78e4ec744e7a4a6a847ca6ac12286fa9427d5e7a056b9419445ce58a4c8dc7",
+    "native_sim_cpp/static_v1/generator/geometry_extension_atoms.inc": "05d4b4e65d87f89c0bc7661919a1895ee99fb437b9118b7f836f822720fe5d77",
+    "native_sim_cpp/static_v1/generator/geometry_query_atoms.inc": "320c49f5ff0a681393e13393810e0dc59649c5edba1f05db6cc2875201fc78aa",
+    "native_sim_cpp/static_v1/generator/host_methods.inc": "9f699b0f0a358bc236042fa5960ed8692162ec4020d127be55149b34f0f0a9e8",
+    "native_sim_cpp/static_v1/generator/ice_lethal_atoms.inc": "8411b62b2b59440754b0eee3948c0a39761d78a4ec1aca4168adf648305fa393",
+    "native_sim_cpp/static_v1/generator/inventory_atoms.inc": "16efbddf88ec3c961d8ecfbc471be4a116f38dfa8d26dd28c6c6a92d9edd77d9",
+    "native_sim_cpp/static_v1/generator/inventory_iteration_atoms.inc": "daa4bae463829e741d4bd1a9a8c26dee802e48524c40f83ea7b126caea7abbba",
+    "native_sim_cpp/static_v1/generator/item_array_membership_atoms.inc": "fd61eb94289656e9240950582293b7c48a528a6a11d10b0106873ae89bc0b122",
+    "native_sim_cpp/static_v1/generator/item_array_more_atoms.inc": "d7bde8a7aa6bd6b1ba700af89995e369dce8c74d3ae58c91bf388d546150509b",
+    "native_sim_cpp/static_v1/generator/item_modifier_atoms.inc": "bf4464375218186ac1f4575641b620f560446f9d8087945ca373af5b17270a9e",
+    "native_sim_cpp/static_v1/generator/item_modifier_more_atoms.inc": "895b1aa7a03994a941805606661e080fb23067e898bb4a0677db8f677420e919",
+    "native_sim_cpp/static_v1/generator/item_query_atoms.inc": "60c256f05380b722e1fdc17ae5b4f8fd2f9c6a0968243695998fff7b3e8f313b",
+    "native_sim_cpp/static_v1/generator/item_scalar_more_atoms.inc": "05189b0c1240222e650f83ff1318b68af1f1a19a2ea5de622a758d9c75bdc99a",
+    "native_sim_cpp/static_v1/generator/item_trait_atoms.inc": "02a7d5236dee3dd80153d7c8a0abbe5520d17868f9e183a2c388df3847a5ed47",
+    "native_sim_cpp/static_v1/generator/item_view_concat_atoms.inc": "b6a47b2374d931ffb25fee942186603e0bd481b4a0b6418ecae0222ec53608bd",
+    "native_sim_cpp/static_v1/generator/light_origin_condition_atoms.inc": "99741036b9716e2d144ab856e40d786e7eb9ba9d2d364e94419ba5255ff1ecea",
+    "native_sim_cpp/static_v1/generator/lovers_source_atoms.inc": "bf7d384faad585f276eeaa5699c6b4be33c2c4bde4261b9b9ebfc81d02bb2426",
+    "native_sim_cpp/static_v1/generator/lovers_source_types.hpp": "64d8f9a40712108d60c38b479c7adfa148b3522eb1362842d9671aa2fad48df8",
+    "native_sim_cpp/static_v1/generator/metadata_predicate_atoms.inc": "ef46c81751ad0e966908bd8d8a2470e52495b0c9754f546f85c5879cf8e66065",
+    "native_sim_cpp/static_v1/generator/mr_struggles_atoms.inc": "c81919a0a57642c60b350484ab5f9e7944a8e1999c0fb626c4877959538dfaf5",
+    "native_sim_cpp/static_v1/generator/nullable_i64.hpp": "3a8bf8dbafb71c10c4187090b9040155a70f65b8152650e06c611a235cd6ae4e",
+    "native_sim_cpp/static_v1/generator/origin_atoms.inc": "0b4eb0f09bd125bbfe559f3c8be5fc55467bbc2ac07c1879d5e19295101d7ab5",
+    "native_sim_cpp/static_v1/generator/origin_ref.hpp": "74d9f75013b72a4e451d578f6730fcf819f9705f02687034328cd58467573641",
+    "native_sim_cpp/static_v1/generator/owned_effect_source_store.hpp": "bd7b905b478e8759157a74ab7ec6146a9fd3a86480baca2d8d9c660f5a0c4b13",
+    "native_sim_cpp/static_v1/generator/param_base_atoms.inc": "d697b1a85753635b26bf6d539a2eb0fd52a0e738224ea3a3795f1e7c19ff835d",
+    "native_sim_cpp/static_v1/generator/particle_draws_atoms.inc": "763f5c589aad076b47281bdaacf3feeef3b783d4f525a8b2476b2bbebf76de09",
+    "native_sim_cpp/static_v1/generator/perpetuum_atoms.inc": "5d1c7b04ba581924694f3c492375a4337823715e49cc5259eea15a04174f37ff",
+    "native_sim_cpp/static_v1/generator/prepare_dispatch_atoms.inc": "89052b06e91dbf21a53e7431cc9384092766c6570ddb377f940244f8558978d5",
+    "native_sim_cpp/static_v1/generator/priority_steal_atoms.inc": "ce5cb1bc75930bae862a45e278a45ccf45434774ab09fb46c73c4e9c606d2be1",
+    "native_sim_cpp/static_v1/generator/random_stacks_atoms.inc": "a5b661319cbb371f2ff74adf5ddb15550664e60c1a77d70c76b6054bcf8274ba",
+    "native_sim_cpp/static_v1/generator/random_stacks_ref.hpp": "660e4a38ebf63e1cb4615050fe745c3a3364802b99b949b7e63f4786c25b3ef7",
+    "native_sim_cpp/static_v1/generator/random_stack_atoms.inc": "08e296eca1f0580c4eda12ef269ce7ff3ca5caef1add7f9bbd53ecf92eb4e3c0",
+    "native_sim_cpp/static_v1/generator/ranger_extension_atoms.inc": "3095812b262ea878974e629b605223750b2e11a3abcf1db566d18c14d89fa44c",
+    "native_sim_cpp/static_v1/generator/recombobulator_atoms.inc": "7eed6fae7b380fa32c7ec37788906038442882ce1f83617bc10bc3acfe13539e",
+    "native_sim_cpp/static_v1/generator/remove_block_more_atoms.inc": "ded180273931c6054078d62e27c6ed7ac2a78c38b54f64d598fd2dad201b3d51",
+    "native_sim_cpp/static_v1/generator/resist_stack_atoms.inc": "3ced1c2e4463e598e3279225955d05be30b8107b5b0800fe49ab3257111d9e13",
+    "native_sim_cpp/static_v1/generator/ring_backend_probe.inc": "52311e1aa339eb8423277bbd1e7871657c65df70bce311feaac3de74ee37720d",
+    "native_sim_cpp/static_v1/generator/ring_bridge_atoms.inc": "22698a01337aeb6c6093e7a88abd4dc7a8250aec72efa54a6eaa4b42fd35e5ba",
+    "native_sim_cpp/static_v1/generator/ring_effects.hpp": "fbd8c27905dec03a1e680f87fc61e91b7069efe172edc8f49bfbed5551b1eef1",
+    "native_sim_cpp/static_v1/generator/ring_effects_atoms.inc": "fe427b73272d8093437620102d7d0e6aa2f533446079ee6cab1a48fa3c54c7d0",
+    "native_sim_cpp/static_v1/generator/ring_param_atoms.inc": "911c27a9f26766655ee80fb8cbd12e514305887957f374a61e7653e5e1bffa42",
+    "native_sim_cpp/static_v1/generator/ring_param_key.hpp": "785e6cb84d549ddc83cc7c4ba17be9a1aff40519c7adc1fcb60bad0f43b50be2",
+    "native_sim_cpp/static_v1/generator/ring_scaled_param_probe.inc": "849131fb88b5f5d3de983d811db3ca86a86adc5117c523d08e6af6e888ff0f7f",
+    "native_sim_cpp/static_v1/generator/ring_type_table.hpp": "b17ffe41a633771962bb8d34560a40bb8a6433ed01a3af27cce06094173d34d0",
+    "native_sim_cpp/static_v1/generator/rope_ledger_atoms.inc": "697d02e915101678aea38c8c7a504912914adf76e9ac9219b537e784e708f74c",
+    "native_sim_cpp/static_v1/generator/rules.hpp": "95659b49079f46acf9a480454f8e757e5f3224947d8486947ad6925fc58d961f",
+    "native_sim_cpp/static_v1/generator/scalar_common_atoms.inc": "227706a22757ccf86eed5b6e1cf9dc966430758aa71a0c95d4a82eb8e2386d20",
+    "native_sim_cpp/static_v1/generator/scalar_rules.inc": "4d37c1492e35e0ba838ed8ee145142cefb1061b2dfbbd2fe0ba7f10bee40fa89",
+    "native_sim_cpp/static_v1/generator/scalar_views.hpp": "9932e97fb9d6f09a55ce61a3b9a3fdf21a2994190385544c7e5b3f27432ad76c",
+    "native_sim_cpp/static_v1/generator/scalar_view_atoms.inc": "acc0e50f4e30586630f2e0130b2b465c9b82de55ad2804e6e9285df38716dc8a",
+    "native_sim_cpp/static_v1/generator/self_blind_atoms.inc": "4d95e0f275d9d0ab3551230c58b34b43579744aa748ac9ccb5046ebb2ae2de65",
+    "native_sim_cpp/static_v1/generator/serpent_mana_stack_atoms.inc": "f82d8c531ecf348c5a44561ebe93640f1c2df2750362de7f7a422cbfd8b0dcc0",
+    "native_sim_cpp/static_v1/generator/services_atoms.inc": "64693b4a813f29c8e341586ae67b0c2e14d7c3ed01c2bdc76ad5acc335a3382f",
+    "native_sim_cpp/static_v1/generator/services_ref.hpp": "063a4584a0e4c14a98cd7f0f34a8eb3bebdaed366ce92f6c2a47a1769f18ecc9",
+    "native_sim_cpp/static_v1/generator/shared_scalar_tail_atoms.inc": "95fad7d429383d730d4480e79124bf12f5726e878ea9af8fcb9867ed41e5b324",
+    "native_sim_cpp/static_v1/generator/source_identifier_atoms.inc": "0765fd6fa05f3afe04e6e78c4c499bc5857858184a7cca4424db990f3988cc7a",
+    "native_sim_cpp/static_v1/generator/source_item_classes.hpp": "27b4b20f8dab19d41130ebe05a1a2ee98353aedfa71910fa78d0074e12b49a69",
+    "native_sim_cpp/static_v1/generator/source_item_class_atoms.inc": "470194c86e7cb9182406ad04eabf30f8290484d9c4eb9fb21d84a19d83dfcbc5",
+    "native_sim_cpp/static_v1/generator/source_origin_atoms.inc": "547116a252b158781ae4afa8151f1d9e7b1146bc3f6f613122de7e6b9c0f9ac5",
+    "native_sim_cpp/static_v1/generator/spike_inventory_atoms.inc": "da8be2e875a746bf69fe04dd6acadba34184c39f19d5195d30e9cdab4659da29",
+    "native_sim_cpp/static_v1/generator/stack_atoms.inc": "f0b5c0c5384f034073b2d306e5196013aef1cc928b1cbf2053fa70b116a7334a",
+    "native_sim_cpp/static_v1/generator/stack_selection_more_atoms.inc": "b084819bf686afd2f8a34ee1596fb8a94777b535ac3a43cf4e795e95c7870a93",
+    "native_sim_cpp/static_v1/generator/stamina_atoms.inc": "50880dae80a90b53379495f23b0b5bf0a6502d7bed84d494f3346f485f69db5f",
+    "native_sim_cpp/static_v1/generator/stamina_capability_atoms.inc": "9c5727e7bb5f8d832465897ebe478b42c46b1a289db73425096daf5f657d9e28",
+    "native_sim_cpp/static_v1/generator/stamina_explicit_atoms.inc": "295e6c48faed0f7fa178289323be06caf3ad1cab0c21365b67c16135bab407a2",
+    "native_sim_cpp/static_v1/generator/stat_display_prefix_atoms.inc": "79de410139a96bb56b96aa742412ecae0617e796e230433401e2c0e2e1dc24d0",
+    "native_sim_cpp/static_v1/generator/steal_buff_atoms.inc": "86fd1ffda1a6c68ec32e7f6bdfec1c41c4e0c0247b123cca3b2822020bca4c79",
+    "native_sim_cpp/static_v1/generator/steal_buff_selected_atoms.inc": "f79a530c351c8deb988d39c6eefeadd903d4ad1e30016b91a13bc99a2747f1fa",
+    "native_sim_cpp/static_v1/generator/steal_stack_atoms.inc": "94ff904f0b7b06acf41fe5fa0e770f1e6b9195aaeb801c97e1d62a67bec7c774",
+    "native_sim_cpp/static_v1/generator/strong_vampiric_source_atoms.inc": "6c00230a25eb3f91ec23d012288a148af58fbe8450d4adb8f7b446ba3efce860",
+    "native_sim_cpp/static_v1/generator/strong_vampiric_source_types.hpp": "43b2216f87788392cc52fa5503a919fdebb9de3d340b8bbbdf536dc3255350ea",
+    "native_sim_cpp/static_v1/generator/sustain_atoms.inc": "b2da7f0d8304e705d022de1c71581c5df98004585ec606aa44e3b4d51df0d910",
+    "native_sim_cpp/static_v1/generator/targeted_scalar_atoms.inc": "e22f8162cff429f233d784b60c95aa2c26e5c6ac55bfc87e379274cf729243fe",
+    "native_sim_cpp/static_v1/generator/temporary_stack_atoms.inc": "1051c9f58f4d6df1869eda3ac1d03e94c00817bf8646134720b5c9aadda73c52",
+    "native_sim_cpp/static_v1/generator/thor_source_atoms.inc": "e97b6f6efa59ca23805b8c26e30cd19000fe7623d36601d474434eaebd69445e",
+    "native_sim_cpp/static_v1/generator/thunder_charge_atoms.inc": "1cec20ee88fa8007aa5f5170a9a30130f56684c94867ba30b91651d05e04ff0c",
+    "native_sim_cpp/static_v1/generator/thunder_count_atoms.inc": "0d4110a30416907ebcd38db2c1e2472848ab4ebadd5a7795db5a24c1b0aca9a5",
+    "native_sim_cpp/static_v1/generator/typed_arrays.hpp": "ee76b382e776d4d531470e91fcb0a8c1e68ba8e906480b8c5186287fca60b218",
+    "native_sim_cpp/static_v1/generator/typed_dicts.hpp": "bc9052f7dd049ce8d18abafe0ca5fd4fd9dec62f12671bf6419e022c33a0997f",
+    "native_sim_cpp/static_v1/generator/type_count_atoms.inc": "07b26bfd17060008b132c7862902056dd4fd138db83dfbef2e56c61234e1df55",
+    "native_sim_cpp/static_v1/generator/type_count_snapshot.hpp": "9f869591f837d0ce8b045bbd3209eaa6df1991549d4e4d4a1e46277a4c964bb3",
+    "native_sim_cpp/static_v1/generator/wand_source_atoms.inc": "e0ef45dc2f1c9f4408fb5fac7d5fc603b0749976bd28f190e5370ec95a7c874c",
+    "native_sim_cpp/static_v1/generator/wand_source_types.hpp": "4dadc160ac7a75a7a633d46a8a4c39ef4ca56493bb7a36e5696fdf416e8175aa",
+    "native_sim_cpp/static_v1/generator/water_event_truth_atoms.inc": "52be76243f3ac54810fc432c04e9c9299c66e2638fb91c4ac25a98cc2bd15cda",
+    "native_sim_cpp/static_v1/runtime/abi.hpp": "17fb9186e849add3f00b8ac17c7dc93d4c96bdbf5522a130d498dca98df2505e",
+    "native_sim_cpp/static_v1/runtime/active_storage.hpp": "4f766807b0a1047b77f3c92b86ac006e34f699456bb0e7d59b3c5e17abd3e818",
+    "native_sim_cpp/static_v1/runtime/affected_array_cache.hpp": "9c82d931bc9c178f79610283795a47648c3e77ee3f36f5286e87569251d09161",
+    "native_sim_cpp/static_v1/runtime/assembly_bag_socket_null_guard.inc": "6d117479f1aeaf55cdf9c98a6d346efec7bdef2e089ef031e9487fb81466b0b1",
+    "native_sim_cpp/static_v1/runtime/assembly_observation.hpp": "4993562f4b0089fab6fa2f717eb5b607b4d335676a24913fecb91f34e5c940aa",
+    "native_sim_cpp/static_v1/runtime/assembly_oracle.hpp": "e53b1493222d4b778aff620e31840c8c542b69226db97e91cf522d84a71127f7",
+    "native_sim_cpp/static_v1/runtime/assembly_oracle_bag_socket_null.hpp": "3609711fc17643b09c25cd387edf5b84f0ec5bbdd1bab936c65bb228422d1173",
+    "native_sim_cpp/static_v1/runtime/assembly_schema.hpp": "62b49fb3566f506eb3348fc2eedef4c6fb913f5c8bc198029cca44be9189b020",
+    "native_sim_cpp/static_v1/runtime/battle_state.hpp": "70e56da454ed50631b4c9ebbf5c15545de06237ae14e0eae2b4fa31c016f5185",
+    "native_sim_cpp/static_v1/runtime/buff_runtime.hpp": "3cbbb80a0a66249988a7401f6e1148088eed05fc1c1ea191c84b6eed81f43ab0",
+    "native_sim_cpp/static_v1/runtime/compact_events.hpp": "f45a75e0bdb23ee1e09ead72e3dfecf32e74ba5d8f64dddb34a8e4996c303981",
+    "native_sim_cpp/static_v1/runtime/construction.hpp": "7070935166673cf9aac4b441ba79a50756f771f8b1934c10044df4bdc9a3fb7c",
+    "native_sim_cpp/static_v1/runtime/core_des.inc": "c5dbe737df57dbc99832084fc9271e6401b33cedc61340da08cd5b868ea73c20",
+    "native_sim_cpp/static_v1/runtime/core_des_grid.inc": "9087808d7f79ae9392bb2fa7af0b633c6faa8ce1025434cfe2db168db20403f6",
+    "native_sim_cpp/static_v1/runtime/core_frame.inc": "18265fe5a94ca1f4d19fd07c09550854d60e0c12c4644ebd8d9e44496b50a847",
+    "native_sim_cpp/static_v1/runtime/core_lifecycle.inc": "123e8312cd5bc2531b6552402c32e3b7b6113001e2b82a9daaf290734f5b83bb",
+    "native_sim_cpp/static_v1/runtime/core_runtime.hpp": "ab7746de66b26f165012c33a35e13ad0979ff588768b7fdbc42970e8cbc16485",
+    "native_sim_cpp/static_v1/runtime/damage_runtime.hpp": "dc6e657bfb72e2fee9cb53eb7a1e5e1312ae49b16a24f26b46ef2e9de1adb21f",
+    "native_sim_cpp/static_v1/runtime/debug_events.hpp": "fa53ad7823d1bf678f028d2fcc6f939858094fce85ce420050c6247ae77f6564",
+    "native_sim_cpp/static_v1/runtime/des_cache_key.hpp": "375170ec14ccd9f5b28f285676ab7ae154694d88c35dd385afd261c46a6a59b9",
+    "native_sim_cpp/static_v1/runtime/des_runtime.hpp": "b7693a2b71442424c80bbd2a6decd7ea80f9b4634040cdf5114635104212ef59",
+    "native_sim_cpp/static_v1/runtime/des_snapshot.hpp": "386db1962c36535a47888c609d09cae1bc4930ea2639b5629fb331ba49585025",
+    "native_sim_cpp/static_v1/runtime/dynamic_type_ledger.hpp": "d2b66560d4c56c48df39923ac704fa7c2b3f906703438a19f76b9552b84e35f3",
+    "native_sim_cpp/static_v1/runtime/event_bus.hpp": "c35c080c076f6f940d814ecd4dfff957cb32a07b3987c96d5dd3f7486881d651",
+    "native_sim_cpp/static_v1/runtime/event_runtime.hpp": "25bd7d4a470da33a6286a864bf4a45a401a2a8de7de8ff9cd16ace4d1bead778",
+    "native_sim_cpp/static_v1/runtime/frame_runtime.hpp": "3937dc1f31a9bca8b692b308a56861fa4afbd24c9ae0decefec3e6021282949a",
+    "native_sim_cpp/static_v1/runtime/geometry_runtime.hpp": "286c213b3b1fdb4f7f2cdd1fd24355e04319a769fd82697ccb68a6104c01b575",
+    "native_sim_cpp/static_v1/runtime/growing_list.hpp": "59457187f877bca23e99273dc8a45effc65ef404d87a4e00605874508212a375",
+    "native_sim_cpp/static_v1/runtime/host_runner.hpp": "5ad2fbe5b29524c6e3fb40fc2e98832ef366725b5ea6f449cd58aac67833e170",
+    "native_sim_cpp/static_v1/runtime/host_runner_types.hpp": "cbfc51501f8644f2d4d1326f4a2b9201a47fc14114c9674987fea4c8d247f9d6",
+    "native_sim_cpp/static_v1/runtime/input_view.hpp": "eb36f09fc34997975b6e9481f772d73c609999a38f102c5316b43a816b5936b0",
+    "native_sim_cpp/static_v1/runtime/item_array_cache.hpp": "c6221eba8b6b94f135989d6bea5bd831b190ed7ce69bb59124be41718a0201d9",
+    "native_sim_cpp/static_v1/runtime/item_rules.hpp": "3a89a6d5a493dbac871d94cf45983b092b0b17c6559868fde6195e1594c66f10",
+    "native_sim_cpp/static_v1/runtime/kernel_result.hpp": "50f226db279fcc93f058f094935cda26b019e974ade4b8097ae54b58a0724e59",
+    "native_sim_cpp/static_v1/runtime/lifecycle.hpp": "42c42297e22a466fbf1290bf811430b00d363a121a14e2d091c401dd8585b2b0",
+    "native_sim_cpp/static_v1/runtime/numeric.hpp": "3c9560b022b774feddb35a89f7c9e9eba4c94293980d48b1c0a87dd273450994",
+    "native_sim_cpp/static_v1/runtime/numeric_value.hpp": "d279c9fc0045c555b9fd7fb5c8293cfbce272b85eb3483e82d71de099dfdc8a0",
+    "native_sim_cpp/static_v1/runtime/observation.hpp": "3938609ac9bf229a89a2328560a98881baa13a69bdce2c305055604a02eebf9a",
+    "native_sim_cpp/static_v1/runtime/param_runtime.hpp": "c7f4b01b1370266538c5b9c1d62e4ad3bec3d7a608229098e15a80edd2adb7be",
+    "native_sim_cpp/static_v1/runtime/particle_draws_runtime.hpp": "b65526e2230229ababc51e8c7ff4b45cd9c1522cc4c7b8194ab05efa12bbb8b7",
+    "native_sim_cpp/static_v1/runtime/ranger_extension_geometry.hpp": "7c640d3dad58dcf1b6fd2b1c1e6a42a53628df8c477ce937c998328acbc4f1f5",
+    "native_sim_cpp/static_v1/runtime/replay_input.hpp": "e9757bd6773c685cbae4730f2672daea05fc679e62e6a3aa8b6e047abb6d2e7d",
+    "native_sim_cpp/static_v1/runtime/rng.hpp": "b27294ee4c7b2e922968c162ccc08f219ab0662f395efc406620bb94b8923881",
+    "native_sim_cpp/static_v1/runtime/rule_timers.hpp": "a06f024fd87afedcf0037e7552ae60878a4cd99fe687f35d9d2c522a4ef48e76",
+    "native_sim_cpp/static_v1/runtime/startup_runtime.hpp": "6465fca0aeb168de437ce7f814107dd5e2bb814f095c95991ab40d4336be75fb",
+    "native_sim_cpp/static_v1/runtime/types.hpp": "0d5a4dc2dbd94b0e3dae1aa45c4644d4ec089b20c2c9927e06e7a2a4d6685956",
+    "native_sim_cpp/static_v1/runtime/visual_runtime.hpp": "8c022dd3ff4ff9b0b1673f9257fa88b6465a127333389d9064062ffbb76ee8fd",
+    "native_sim_cpp/stage0/packed_input.hpp": "8808bc7b0b8b45f18f5eae0aca6bd13e95e0ec5036c7ad7543d38b18fe69821d",
+    "native_sim_cpp/stage0/rng.hpp": "67c164bbfd09d2890c6a1274b3afc87da558929e8e769fbff4eddbf5c94237e8",
+    "native_sim_cpp/versions/1.1.10/native_godot_sort.hpp": "4571b1a1b44d913b5bd1c03b7e11940e142d1fda63f8c06d7c8c1d17b262ba6b"
+  },
+  "build": {
+    "compiler": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.1.0",
+    "flags": [
+      "-std=c++20",
+      "-O3",
+      "-g0",
+      "-march=skylake",
+      "-mprefer-vector-width=128",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-fno-math-errno",
+      "-fno-trapping-math",
+      "-Wa,-mbig-obj",
+      "-DSTATIC_V1_EXTERN_TEMPLATES",
+      "-static-libgcc",
+      "-static-libstdc++",
+      "--param=ggc-min-expand=15",
+      "--param=ggc-min-heapsize=32768"
+    ],
+    "lto": [
+      "-flto=1",
+      "-flto-partition=balanced",
+      "-fprofile-partial-training",
+      "-fprofile-correction"
+    ],
+    "pgo": {
+      "profile": {
+        "inst_des_b1.gcda": "89d72515c1a06a940295346c22ef041356dab1e97636cb387f579509d4e72567",
+        "inst_strict_a.gcda": "c678fb650e4dde387ee3612aecc1929fab30e54f3433b566b7879cf4906bc5b8",
+        "kernel_api.gcda": "99b150d00776f71a9d66989d3ee02d5179e969b3f292a839b380e64fee12425a"
+      },
+      "training": "1cdd6482d4fdb0eed015f448c07fd7c354248908369caf1e07bb43f3b79bdd6e",
+      "gen": "5c7281b3eca75c078a3e2e2416b5b801e7d8ae17af3d2af64cee203d9f3e2243"
+    }
+  },
+  "inputs": "a28563936c5f912c1d375843457362568941cd91d8c42020d785dd9dc19f1539",
+  "gate_driver_sha256": "386a17d34c014f02af18d458c1f93e89c7f47b194f7e3a7902cdde4180aad04e",
+  "zero_rng": {
+    "mismatches": 0,
+    "passed": true,
+    "details": [
+      {
+        "name": "stamina_weapon_fatigue",
+        "ok": true,
+        "ticks_b1": 2131,
+        "ticks_anv": 2131,
+        "ev_b1": 160,
+        "ev_anv": 160,
+        "inc_vs_full_ok": true
+      },
+      {
+        "name": "heal_poison_timer_speed",
+        "ok": true,
+        "ticks_b1": 2011,
+        "ticks_anv": 2011,
+        "ev_b1": 94,
+        "ev_anv": 94,
+        "inc_vs_full_ok": true
+      }
+    ]
+  },
+  "gate1": {
+    "dll_sha256": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+    "n_cases": 200,
+    "strict_vs_v070_mismatch": 0,
+    "inc_vs_full_mismatch": 0,
+    "emit0_vs_emit1_mismatch": 0,
+    "log_validate_fail": 0,
+    "lcs_median": 1.0,
+    "lcs_p5": 1.0,
+    "lcs_min": 1.0,
+    "win_match_rate": 1.0,
+    "end_frame_mean_bias": 0,
+    "event_count_rel_mean_bias": 0.0,
+    "failures": [],
+    "passed": true
+  },
+  "gate2": {
+    "n_fights": 5000,
+    "seeds_per_job": 25,
+    "win_diff_mean": -0.0154,
+    "win_diff_ci95": [
+      -0.02745680996624366,
+      -0.003343190033756341
+    ],
+    "combat_time_mean_diff_s": 0.02090000109001977,
+    "end_frame_mean_diff": 1.2539999999999054,
+    "event_count_rel_mean_diff": -0.006152682746554849,
+    "dkw_sup_cdfs": {
+      "combat_time": 0.010799999999999976,
+      "ticks": 0.010799999999999976,
+      "fatigue_counter": 0.0021999999999999797,
+      "event_count": 0.009600000000000053,
+      "total_damage": 0.00660000000000005,
+      "total_healing": 0.007600000000000051,
+      "total_crits": 0.005800000000000027
+    },
+    "max_dkw": 0.010799999999999976,
+    "passed": true
+  },
+  "gate2_groups_worst": {
+    "win": {
+      "id": "run1339_r6",
+      "win": -0.32,
+      "ticks": 3.64,
+      "time": 0.06066666983067989,
+      "events": 0.012967200610221274
+    },
+    "ticks": {
+      "id": "run1531_r15",
+      "win": 0.12,
+      "ticks": -214.28,
+      "time": -3.5713335195928813,
+      "events": -0.18238751106169593
+    },
+    "time": {
+      "id": "run1531_r15",
+      "win": 0.12,
+      "ticks": -214.28,
+      "time": -3.5713335195928813,
+      "events": -0.18238751106169593
+    },
+    "events": {
+      "id": "run1531_r15",
+      "win": 0.12,
+      "ticks": -214.28,
+      "time": -3.5713335195928813,
+      "events": -0.18238751106169593
+    }
+  },
+  "strict": {
+    "passed": true,
+    "total_cases": 2604,
+    "failures": [],
+    "original_rows": 3076132,
+    "replay_rows": 3076132,
+    "batch_rows": 3093404,
+    "log_validate_fail": 0,
+    "strict_replay_400B_mismatch": 0,
+    "strict_replay_rng_mismatch": 0,
+    "strict_replay_events_mismatch": 0,
+    "strict_batch_400B_mismatch": 0,
+    "strict_batch_rng_mismatch": 0,
+    "strict_log_digest_mismatch": 0,
+    "strict_batch_log_mismatch": 0,
+    "ids_sha256": "62626e3fc91f2372031f5b02274fe02c4d6ac052d67d10969529b4fcc051957e"
+  },
+  "corpus": {
+    "driver": "a665be2189cff8ac686bad243737a8827017dae8fd93de17c6187f5fe58387e3",
+    "candidate": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+    "reference": "48ebedbe7bc4e29984a62bd8f7df10ed4858a9b1a641406240f1bd113b8b4a3b",
+    "failures": [],
+    "old_b1_changed": 1727,
+    "win_changed": 232,
+    "blocks": [
+      {
+        "start": 0,
+        "n": 400,
+        "old": "37906e01c227488bc6596518fbc2da00f1f46a52f6dc0d872e14f7d47442d768",
+        "candidate": "f595ef520a401ebf84f0bf5f4e2bf4de8b2df8aab6ab64cf338774790017664c",
+        "parallel": "f595ef520a401ebf84f0bf5f4e2bf4de8b2df8aab6ab64cf338774790017664c",
+        "threads8": "f595ef520a401ebf84f0bf5f4e2bf4de8b2df8aab6ab64cf338774790017664c",
+        "expected": "f595ef520a401ebf84f0bf5f4e2bf4de8b2df8aab6ab64cf338774790017664c"
+      },
+      {
+        "start": 400,
+        "n": 400,
+        "old": "79f4e7bb2e825a553bf26ab4b2e61add3cf41e8b75379d4ccb18d2b71b9aa33d",
+        "candidate": "f0a32ff5cda698163efe044b3ae09068da1a5b88a9a6309b172146c26d8ee897",
+        "parallel": "f0a32ff5cda698163efe044b3ae09068da1a5b88a9a6309b172146c26d8ee897",
+        "threads8": "f0a32ff5cda698163efe044b3ae09068da1a5b88a9a6309b172146c26d8ee897",
+        "expected": "f0a32ff5cda698163efe044b3ae09068da1a5b88a9a6309b172146c26d8ee897"
+      },
+      {
+        "start": 800,
+        "n": 400,
+        "old": "83c0ecc3d0b1bee70fb2dba231a045f183907bb07478066895cbbff82e56043e",
+        "candidate": "23b634e1d67c2a6e468dd6c8c206608b5e9470f38f220a7605085b69037a53fb",
+        "parallel": "23b634e1d67c2a6e468dd6c8c206608b5e9470f38f220a7605085b69037a53fb",
+        "threads8": "23b634e1d67c2a6e468dd6c8c206608b5e9470f38f220a7605085b69037a53fb",
+        "expected": "23b634e1d67c2a6e468dd6c8c206608b5e9470f38f220a7605085b69037a53fb"
+      },
+      {
+        "start": 1200,
+        "n": 400,
+        "old": "d8176567224dab2645c7d8d3ab9dfa4cd9582e0b7d02728218611fe2a8537c2c",
+        "candidate": "f6f2882121b7b98f953d096e360ee362b14839d74d0234f885bebd24de21acd2",
+        "parallel": "f6f2882121b7b98f953d096e360ee362b14839d74d0234f885bebd24de21acd2",
+        "threads8": "f6f2882121b7b98f953d096e360ee362b14839d74d0234f885bebd24de21acd2",
+        "expected": "f6f2882121b7b98f953d096e360ee362b14839d74d0234f885bebd24de21acd2"
+      },
+      {
+        "start": 1600,
+        "n": 400,
+        "old": "5d48ad4586da522d04bc395168bfd4f224995eba9f49bc31eb6e64f1b1520c22",
+        "candidate": "ffc52e602f9e9398df8a763802cd6894a3cbae4de1daf052bda49e53f8e84374",
+        "parallel": "ffc52e602f9e9398df8a763802cd6894a3cbae4de1daf052bda49e53f8e84374",
+        "threads8": "ffc52e602f9e9398df8a763802cd6894a3cbae4de1daf052bda49e53f8e84374",
+        "expected": "ffc52e602f9e9398df8a763802cd6894a3cbae4de1daf052bda49e53f8e84374"
+      },
+      {
+        "start": 2000,
+        "n": 400,
+        "old": "c1760dc097dbda2d76cb35f25fb662bf12432161d531990774798799ea1f793d",
+        "candidate": "1364e964865a6a124bbd94ab1cb69f6779193d377dcdd649e62320c9b51228ec",
+        "parallel": "1364e964865a6a124bbd94ab1cb69f6779193d377dcdd649e62320c9b51228ec",
+        "threads8": "1364e964865a6a124bbd94ab1cb69f6779193d377dcdd649e62320c9b51228ec",
+        "expected": "1364e964865a6a124bbd94ab1cb69f6779193d377dcdd649e62320c9b51228ec"
+      },
+      {
+        "start": 2400,
+        "n": 204,
+        "old": "362f9d674ce02e50f550f70cee638ff3ebf30a0053b6405981c489d5116c7897",
+        "candidate": "81fcbe873dcffe4e686c7fd6ff8d44391c90706da28367f945ca92edb7c87d2d",
+        "parallel": "81fcbe873dcffe4e686c7fd6ff8d44391c90706da28367f945ca92edb7c87d2d",
+        "threads8": "81fcbe873dcffe4e686c7fd6ff8d44391c90706da28367f945ca92edb7c87d2d",
+        "expected": "81fcbe873dcffe4e686c7fd6ff8d44391c90706da28367f945ca92edb7c87d2d"
+      }
+    ],
+    "corpus_jobs": "49fd3e2eb468a7a2affc568bcfb13e72f88de857c8b5b99f43bcc5170ff6970a",
+    "corpus_ids": "62626e3fc91f2372031f5b02274fe02c4d6ac052d67d10969529b4fcc051957e"
+  },
+  "gate1_pairs": {
+    "inc-full": {
+      "result": 0,
+      "events": 0,
+      "digest": 0,
+      "rng": 0,
+      "ticks": 0,
+      "winner": 0,
+      "dispatches": 0,
+      "refreshes": 157
+    },
+    "inc-frame": {
+      "result": 0,
+      "events": 0,
+      "digest": 0,
+      "rng": 0,
+      "ticks": 0,
+      "winner": 0,
+      "dispatches": 200,
+      "refreshes": 157
+    },
+    "old_frame-frame": {
+      "result": 0,
+      "events": 0,
+      "digest": 0,
+      "rng": 0,
+      "ticks": 0,
+      "winner": 0,
+      "dispatches": 0,
+      "refreshes": 0
+    },
+    "old_inc-inc": {
+      "result": 124,
+      "events": 162,
+      "digest": 162,
+      "rng": 103,
+      "ticks": 104,
+      "winner": 16,
+      "dispatches": 200,
+      "refreshes": 200
+    },
+    "old_full-inc": {
+      "result": 123,
+      "events": 162,
+      "digest": 162,
+      "rng": 102,
+      "ticks": 103,
+      "winner": 16,
+      "dispatches": 200,
+      "refreshes": 200
+    },
+    "inc": {
+      "ticks": 222057,
+      "dispatches": 109142,
+      "refreshes": 545
+    },
+    "full": {
+      "ticks": 222057,
+      "dispatches": 109142,
+      "refreshes": 23462
+    }
+  },
+  "public": {
+    "passed": true,
+    "checks_by_flag": {
+      "0": 21280,
+      "0b": 12200,
+      "1": 5000,
+      "2": 5000,
+      "3": 5000,
+      "4": 5000,
+      "5": 5000,
+      "6": 5000,
+      "7": 21280,
+      "7b": 12200
+    },
+    "abi": {
+      "0": {
+        "batches": 1052,
+        "comparisons": 37890,
+        "cycles": 1000
+      },
+      "7": {
+        "batches": 1052,
+        "comparisons": 37890,
+        "cycles": 1000
+      }
+    },
+    "selftest": {
+      "version": "0.7.7",
+      "game_version": "1.1.10",
+      "runs": 2,
+      "wins": 1,
+      "win_rate": 0.5,
+      "results": [
+        {
+          "seed": 42,
+          "player_wins": true,
+          "combat_time": 38.61666868068278,
+          "events": 2381,
+          "timed_out": false
+        },
+        {
+          "seed": 43,
+          "player_wins": false,
+          "combat_time": 49.000002555549145,
+          "events": 3211,
+          "timed_out": false
+        }
+      ]
+    },
+    "reference": "48ebedbe7bc4e29984a62bd8f7df10ed4858a9b1a641406240f1bd113b8b4a3b",
+    "selftest_ref_sha256": "106a5e75ea00404f9c48090da5ad5bde6da96074f3494b0d8e04fc5171ce0dcf"
+  },
+  "snapshot": {
+    "passed": true,
+    "checks": 1499,
+    "fights": 74,
+    "result_bytes": 400,
+    "scope": "in-place DES opening snapshot;generated cold/restore parity and directed storage",
+    "source_sha256": "d456cbf93dbfe83a63ef62ef8012c216cc458afd9975b940360c0fcf1a1d3d3a",
+    "flags": [
+      "-std=c++20",
+      "-O1",
+      "-march=skylake",
+      "-mprefer-vector-width=128",
+      "-fno-math-errno",
+      "-fno-trapping-math",
+      "-g0",
+      "-Wa,-mbig-obj",
+      "--param=ggc-min-expand=15",
+      "--param=ggc-min-heapsize=32768",
+      "-ffp-contract=off"
+    ],
+    "nonrelease_probe": {
+      "rc": 3221225477,
+      "instruction": "vmovdqa %ymm0,0x60(%rsp)",
+      "alignment_bytes": 16,
+      "diagnostic": "MinGW -O1 -march=skylake without the release width preference. Reproduced in lookup and grid.",
+      "traces": {
+        "lookup": "9686f1e37441d9105479d224efa92d05046b56badb4f8dc896ad5a47a0443910",
+        "grid": "c671d96ea58fcd6c6cda796a65b4a046e479564e59e59f0090b327534642f71c"
+      },
+      "release_dll_ymm_instructions": 0
+    }
+  },
+  "training": {
+    "passed": true,
+    "inputs": "39febce0e9eec15337f21432d451d26009c811cf5d47898656f0fc17e17358cb",
+    "lineages": 6,
+    "configurations": 5,
+    "summary": {
+      "original": {
+        "counts": {
+          "pack": 14859,
+          "batch": 159,
+          "fights": 29400,
+          "valid": 29400,
+          "err": 0
+        },
+        "traces": [
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "d81f5baec88528329db6b3c51576985c31bb796897b0b3d892ed1cb6cbe6e085",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94",
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "bc16080a04caaaad1ab6dcaaf1ae3757e7ffc8c8ac0b44d0c7406f7c7a271916",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94"
+        ]
+      },
+      "merge_duplicates": {
+        "counts": {
+          "pack": 11021,
+          "batch": 121,
+          "fights": 21800,
+          "valid": 21800,
+          "err": 0
+        },
+        "traces": [
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "d81f5baec88528329db6b3c51576985c31bb796897b0b3d892ed1cb6cbe6e085",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94",
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "bc16080a04caaaad1ab6dcaaf1ae3757e7ffc8c8ac0b44d0c7406f7c7a271916",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94"
+        ]
+      },
+      "reuse_trials": {
+        "counts": {
+          "pack": 14354,
+          "batch": 154,
+          "fights": 28400,
+          "valid": 28400,
+          "err": 0
+        },
+        "traces": [
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "d81f5baec88528329db6b3c51576985c31bb796897b0b3d892ed1cb6cbe6e085",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94",
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "bc16080a04caaaad1ab6dcaaf1ae3757e7ffc8c8ac0b44d0c7406f7c7a271916",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94"
+        ]
+      },
+      "reuse_opponents": {
+        "counts": {
+          "pack": 1904,
+          "batch": 159,
+          "fights": 29400,
+          "valid": 29400,
+          "err": 0
+        },
+        "traces": [
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "d81f5baec88528329db6b3c51576985c31bb796897b0b3d892ed1cb6cbe6e085",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94",
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "bc16080a04caaaad1ab6dcaaf1ae3757e7ffc8c8ac0b44d0c7406f7c7a271916",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94"
+        ]
+      },
+      "combo": {
+        "counts": {
+          "pack": 1904,
+          "batch": 116,
+          "fights": 20800,
+          "valid": 20800,
+          "err": 0
+        },
+        "traces": [
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "d81f5baec88528329db6b3c51576985c31bb796897b0b3d892ed1cb6cbe6e085",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94",
+          "f21c467a9c35e5f97322f2a8150205b31f57a8bcca3f3ea397ec0f89f907021c",
+          "bc16080a04caaaad1ab6dcaaf1ae3757e7ffc8c8ac0b44d0c7406f7c7a271916",
+          "2cde575deeb00879382d70881105c151baedb977c84b1645affd69211fbfab94"
+        ]
+      }
+    },
+    "u100": {
+      "candidates": "fd52bf1358411c9f543abab7f2ef982ccd338031d3bb5b1190e1bec5201b6883",
+      "labels": [
+        "-0x1.1eb851eb851ecp-4",
+        "-0x1.47ae147ae147bp-4",
+        "-0x1.47ae147ae147bp-5",
+        "-0x1.47ae147ae147bp-4",
+        "-0x1.47ae147ae147bp-6",
+        "-0x1.eb851eb851eb8p-6"
+      ],
+      "before": 707,
+      "after": 107
+    }
+  },
+  "timing": {
+    "protocol": [
+      "# v0.7.7 calibration freeze",
+      "",
+      "Use p077_time.py, final unmodified PGO DLL and validated training_inputs.json. Correctness and optimization enablement are distinct. The mandatory B1 grid and safety corrections are not measured as equivalent speedups. All optional switches stay off by default in this candidate.",
+      "",
+      "Two independently calibrated scopes. Native uses all 18 S200 switching batches in recorded order including the changed seed arm, each width 200 and n_threads=8. Trainer uses the first frozen lineage (seed 1000, confirm=1, patience=6, 100×2) plus B/C checking. Both labels load the same release DLL from absolute paths. A/A runs identical code and input (flags 0, original P2). Only after passing that scope, A/B compares 0 vs 7 for native or original vs combined P2 with flags 0. A failed calibration stops formal timing of that scope. Never combine their ratios. Do not promote an optional feature on the basis of individual call counts or an uncontrolled diagnostic window. In particular, promotion of a native replacement also requires a separate pass on the existing D200 and R200 guards.",
+      "",
+      "Each scope has two consecutive sessions of six fresh worker process pairs. Mirror launch order and execute serially. Preheat one full trajectory or full native switching sequence in each new worker, outside measurement. No cross-session state. Four sequences per pair, ABBA and BAAB twice each. Every window must reproduce exact complete results before moving on. Preserve wall time, process CPU, cycles, private usage and peak commit. Interpolate outer log times at both inner real midpoints and average the four log ratios for a pair. Compute savings as 1−exp(−ratio), positive for lower B cost. Report median of 12, both session medians and within-session circular moving block bootstrap 95% percentile intervals, 10000 replicates with seeds 77102/77103 and lengths two and three, combine two resampled sessions for each estimate.",
+      "",
+      "Calibration requires absolute CPU/wall pooled medians ≤1%, session ≤1.5% CPU and ≤2% wall, both intervals contain zero, half-width ≤2% CPU and ≤2.5% wall. A/B requires ≥3% median wall savings, both periods positive, both CPU and wall lower endpoints above the respective largest absolute calibration endpoint or session median, and no >10% peak increase. No resampling failed runs or dropping windows. No other native, build or heavy jobs during formal timing. One measured worker at a time. No timing-based release claim unless all relevant guards pass."
+    ],
+    "P2": {
+      "aa": {
+        "dll": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+        "kind": "P2",
+        "stage": "aa",
+        "source": "8ccabbd050c2fbc5b2d3267e1b92086169fb8615d7922d44726efe0d09b7011c",
+        "pairs": [
+          {
+            "wall": 0.02274580360047085,
+            "cpu": 0.016031823826736846,
+            "cycles": 0.012072951034350465,
+            "memory_ratio": 0.9856010149064384
+          },
+          {
+            "wall": 0.0028744307452721607,
+            "cpu": 0.017145302876663604,
+            "cycles": 0.012751091158443417,
+            "memory_ratio": 1.0030775149067128
+          },
+          {
+            "wall": 0.00571293007174023,
+            "cpu": 0.005934587810408898,
+            "cycles": 0.006284542328189424,
+            "memory_ratio": 1.0003834233313098
+          },
+          {
+            "wall": 0.011191395283032812,
+            "cpu": 0.01255306106366516,
+            "cycles": 0.010731366452527813,
+            "memory_ratio": 1.013629544511475
+          },
+          {
+            "wall": -0.0007411017864018543,
+            "cpu": -0.005465611776081625,
+            "cycles": -0.008582368358620807,
+            "memory_ratio": 1.015767366720517
+          },
+          {
+            "wall": -0.033600292026655376,
+            "cpu": -0.042209279944939615,
+            "cycles": -0.037230186753599126,
+            "memory_ratio": 1.0034199064365221
+          },
+          {
+            "wall": -0.025610502982480465,
+            "cpu": -0.032497351685985,
+            "cycles": -0.017070902214084915,
+            "memory_ratio": 0.9988803941012764
+          },
+          {
+            "wall": 0.008313944856187971,
+            "cpu": 0.028463004443370465,
+            "cycles": 0.01940896762868305,
+            "memory_ratio": 0.9953516508007259
+          },
+          {
+            "wall": -0.0015294800508325324,
+            "cpu": -0.002754089111943969,
+            "cycles": 0.006447815114006383,
+            "memory_ratio": 1.0026894630679088
+          },
+          {
+            "wall": -0.004104679207863393,
+            "cpu": 0.0051281769864748306,
+            "cycles": -0.006212676774304038,
+            "memory_ratio": 1.003017947153819
+          },
+          {
+            "wall": 0.016665612003593067,
+            "cpu": 0.007583128759145907,
+            "cycles": 0.015243196543211934,
+            "memory_ratio": 0.9944273635664873
+          },
+          {
+            "wall": -0.007989526873029451,
+            "cpu": -0.0010088622581183593,
+            "cycles": -0.008271884488450842,
+            "memory_ratio": 1.0003848867791392
+          }
+        ],
+        "raw": "6e2e2f5bba7d63e67212882cd9c84fe27e7220987ca8adf7de4ea10c59e90c27",
+        "wall": {
+          "median": 0.0010666644794351532,
+          "periods": [
+            0.004293680408506195,
+            -0.0028170796293479627
+          ],
+          "ci": [
+            [
+              -0.004759503461930992,
+              0.007013437463964101
+            ],
+            [
+              -0.002557548063878645,
+              0.004293680408506195
+            ]
+          ],
+          "envelope": 0.007013437463964101
+        },
+        "cpu": {
+          "median": 0.005531382398441864,
+          "periods": [
+            0.00924382443703703,
+            0.0020596573641782356
+          ],
+          "ci": [
+            [
+              -0.004109850444012797,
+              0.01255306106366516
+            ],
+            [
+              -0.003237237017099992,
+              0.010580000406605838
+            ]
+          ],
+          "envelope": 0.01255306106366516
+        },
+        "cycles": {
+          "median": 0.006366178721097904,
+          "periods": [
+            0.008507954390358619,
+            0.00011756916985117272
+          ],
+          "ci": [
+            [
+              -0.008427126423535825,
+              0.012072951034350465
+            ],
+            [
+              -0.008271884488450842,
+              0.009260383074178424
+            ]
+          ],
+          "envelope": 0.012072951034350465
+        },
+        "passed": true
+      },
+      "ab": {
+        "dll": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+        "kind": "P2",
+        "stage": "ab",
+        "source": "8ccabbd050c2fbc5b2d3267e1b92086169fb8615d7922d44726efe0d09b7011c",
+        "pairs": [
+          {
+            "wall": 0.5303245456218273,
+            "cpu": 0.37125938877083287,
+            "cycles": 0.3712374300338829,
+            "memory_ratio": 1.0175790085956182
+          },
+          {
+            "wall": 0.5271979170937529,
+            "cpu": 0.36676732361907793,
+            "cycles": 0.365673663387867,
+            "memory_ratio": 1.0068652808378835
+          },
+          {
+            "wall": 0.5223775710615872,
+            "cpu": 0.34667227795501043,
+            "cycles": 0.35922664280972305,
+            "memory_ratio": 1.007877029052524
+          },
+          {
+            "wall": 0.5258373159908213,
+            "cpu": 0.3655405381857002,
+            "cycles": 0.36925428221362055,
+            "memory_ratio": 0.9900702426564496
+          },
+          {
+            "wall": 0.5243541835514617,
+            "cpu": 0.37135598744914267,
+            "cycles": 0.36344447867219154,
+            "memory_ratio": 0.9935873015873016
+          },
+          {
+            "wall": 0.5252988306105137,
+            "cpu": 0.36455106323458775,
+            "cycles": 0.37091449613275007,
+            "memory_ratio": 1.0075118566381258
+          },
+          {
+            "wall": 0.511570786280034,
+            "cpu": 0.33723766222453355,
+            "cycles": 0.3464986599434645,
+            "memory_ratio": 1.0066154982497832
+          },
+          {
+            "wall": 0.5128986902587946,
+            "cpu": 0.3446937238080494,
+            "cycles": 0.347392746572436,
+            "memory_ratio": 1.0196078431372548
+          },
+          {
+            "wall": 0.5154713773683584,
+            "cpu": 0.3462365374936903,
+            "cycles": 0.3550368327796408,
+            "memory_ratio": 1.0195647962807517
+          },
+          {
+            "wall": 0.526787727756379,
+            "cpu": 0.3663197353183495,
+            "cycles": 0.3675788113524715,
+            "memory_ratio": 0.996656689804496
+          },
+          {
+            "wall": 0.5250615851871061,
+            "cpu": 0.36651609348277414,
+            "cycles": 0.3706454911371164,
+            "memory_ratio": 1.0039834238170195
+          },
+          {
+            "wall": 0.5134159361601116,
+            "cpu": 0.34737371790459803,
+            "cycles": 0.3505645324276714,
+            "memory_ratio": 1.0153186862387669
+          }
+        ],
+        "raw": "a943da997a547ee37550acb2ed1dae8fa9ca398bd88f5cbf788edcfc8a24f6f7",
+        "wall": {
+          "median": 0.5247078843692838,
+          "periods": [
+            0.5255680733006676,
+            0.514443656764235
+          ],
+          "ci": [
+            [
+              0.5178967536108494,
+              0.5260432791834464
+            ],
+            [
+              0.5188850598557866,
+              0.5259246564717426
+            ]
+          ],
+          "envelope": 0.5260432791834464
+        },
+        "cpu": {
+          "median": 0.365045800710144,
+          "periods": [
+            0.36615393090238907,
+            0.3468051276991442
+          ],
+          "ci": [
+            [
+              0.3464544077243504,
+              0.3664179144005618
+            ],
+            [
+              0.34667227795501043,
+              0.3664179144005618
+            ]
+          ],
+          "envelope": 0.3664179144005618
+        },
+        "cycles": {
+          "median": 0.36455907103002927,
+          "periods": [
+            0.3674639728007438,
+            0.3528006826036561
+          ],
+          "ci": [
+            [
+              0.3548955876186972,
+              0.36911215124479396
+            ],
+            [
+              0.35700450554993146,
+              0.36841654678304603
+            ]
+          ],
+          "envelope": 0.36911215124479396
+        },
+        "passed": true
+      }
+    },
+    "S200": {
+      "aa": {
+        "dll": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+        "kind": "S200",
+        "stage": "aa",
+        "source": "8ccabbd050c2fbc5b2d3267e1b92086169fb8615d7922d44726efe0d09b7011c",
+        "pairs": [
+          {
+            "wall": -0.017369685694092807,
+            "cpu": -0.011721846929515278,
+            "cycles": -0.005921213158824212,
+            "memory_ratio": 1.0366209386281589
+          },
+          {
+            "wall": -0.00021328250112451208,
+            "cpu": -0.004009265679890017,
+            "cycles": 0.003410899949718438,
+            "memory_ratio": 1.007438834676849
+          },
+          {
+            "wall": 0.0028893985723836835,
+            "cpu": -0.0010891341692538248,
+            "cycles": 0.005816050870546707,
+            "memory_ratio": 1.0070354882459314
+          },
+          {
+            "wall": -0.03207191452806857,
+            "cpu": -0.020352645211090925,
+            "cycles": -0.02548086647533987,
+            "memory_ratio": 1.0291023640252008
+          },
+          {
+            "wall": 0.0068403788160715795,
+            "cpu": 0.005592143484542622,
+            "cycles": 0.00404689763647148,
+            "memory_ratio": 1.0203329268638517
+          },
+          {
+            "wall": -0.0028082281253645203,
+            "cpu": 0.011052008458119378,
+            "cycles": -0.004046814489044204,
+            "memory_ratio": 1.018110566829951
+          },
+          {
+            "wall": 0.011356145328009326,
+            "cpu": 0.02780507258053999,
+            "cycles": 0.00621018139644125,
+            "memory_ratio": 0.9892725728842343
+          },
+          {
+            "wall": 0.006320617607947443,
+            "cpu": 0.02455425144499468,
+            "cycles": 0.011287858997474753,
+            "memory_ratio": 0.9932861189801699
+          },
+          {
+            "wall": -0.0198156187135603,
+            "cpu": -0.015348563635972479,
+            "cycles": -0.018010482436435993,
+            "memory_ratio": 0.9759797724399494
+          },
+          {
+            "wall": 0.0005752111735061183,
+            "cpu": 0.011548399696666656,
+            "cycles": 0.0067006755699378084,
+            "memory_ratio": 0.9920514973411699
+          },
+          {
+            "wall": 0.04053318509926529,
+            "cpu": 0.04241787499861793,
+            "cycles": 0.03689777659925875,
+            "memory_ratio": 1.017994275836663
+          },
+          {
+            "wall": 0.02566708328311762,
+            "cpu": 0.014062224763980335,
+            "cycles": 0.02353759831270208,
+            "memory_ratio": 1.0111459126950535
+          }
+        ],
+        "raw": "734526cc105cf414102a555aa12189ce0fff63a4c871aef59e546273350ba8ae",
+        "wall": {
+          "median": 0.0017323048729449009,
+          "periods": [
+            -0.0015107553132445162,
+            0.008838381467978385
+          ],
+          "ci": [
+            [
+              -0.0028082281253645203,
+              0.009098262072040453
+            ],
+            [
+              -0.0015107553132445162,
+              0.007122771950196505
+            ]
+          ],
+          "envelope": 0.009098262072040453
+        },
+        "cpu": {
+          "median": 0.008322075971331,
+          "periods": [
+            -0.002549199924571921,
+            0.019308238104487507
+          ],
+          "ci": [
+            [
+              -0.004009265679890017,
+              0.012557116611049857
+            ],
+            [
+              -0.002549199924571921,
+              0.012557116611049857
+            ]
+          ],
+          "envelope": 0.019308238104487507
+        },
+        "cycles": {
+          "median": 0.004931474253509094,
+          "periods": [
+            -0.00031795726966288296,
+            0.008994267283706281
+          ],
+          "ci": [
+            [
+              -0.004046814489044204,
+              0.006258363220242258
+            ],
+            [
+              -0.00031795726966288296,
+              0.006013116133493979
+            ]
+          ],
+          "envelope": 0.008994267283706281
+        },
+        "passed": false
+      }
+    }
+  },
+  "local_evidence_sha256": {
+    "asm.json": "0461ab0e3bea7a69d80762369cc90219d283e494ffd29155a012075ba6dd6034",
+    "build.json": "9b1be1a3e8a34404a5a19e7cc08014e5a946be100bd31e8311f1077f96550a3b",
+    "gates/corpus.json": "0813708ad045186f6e2de030c28e27c1323e81af8eb926b0e1186a100e9601bd",
+    "gates/gate1_receipt.json": "2c3bef70b100e58cb66358c13449647d29c783793e5dcac6b1740c10a59eade0",
+    "gates/gate2_receipt.json": "154eafd2938af51c46dac1c15493baba07077ed43bb04e77d6d521121762022b",
+    "gates/groups.json": "2427febed3adb376e1e0e5d41497b7c8bc1140f2b7dbc4f18245bd98ab40dd9f",
+    "gates/hidden.json": "4d8f2fa4651015b0255f6c7e8241591b4b0d84eb8a8fe67b71ad34ca251cc685",
+    "gates/identity.json": "631891d84fa883760e5c36201d73c08815dd8a283dba50fcc6518d1739b63463",
+    "gates/pairwise.json": "6719f75b5731f2e899af29d18a45abd93a73834408297e83f51e27232a426e6f",
+    "gates/zero_rng_receipt.json": "fc1bfbf6b502203dfb67636991b682c5046b3caf91eb3af44e2770078ed20125",
+    "measurement_plan.md": "03b869e760f60b7d9987c201b11f8fc31608bc2f7bf05818fb3734f196cb8f3d",
+    "p2.json": "8c80433a9e419f845db3feb2e12516990504180c279737c0b4bb384b669d69ea",
+    "P2_aa.json": "5e28e3e05b999f7b8174e655f0601066550d5d6851e971439f6f92b4b563bdce",
+    "P2_aa.jsonl": "6e2e2f5bba7d63e67212882cd9c84fe27e7220987ca8adf7de4ea10c59e90c27",
+    "P2_ab.json": "5b32730e6c270f2fe31ac52b9dc1f05ed4ead900d5c7f4656c0e8875335b8cbf",
+    "P2_ab.jsonl": "a943da997a547ee37550acb2ed1dae8fa9ca398bd88f5cbf788edcfc8a24f6f7",
+    "pgo.json": "5e204f1d84933e6a7be4ee37fcd7553d17a55497f0febf1b180efac1e2231fde",
+    "plan.json": "ed79d646dbd946efbee354c80ff0183d025b021452b606718a798a29bedaf65d",
+    "public/matrix_0.json": "2a20ea83620d797e43331b3efda17f7324b4b36062a38de94925fb50374da576",
+    "public/matrix_0b.json": "9f7e5ba037295ae6f1bf607de9e6fa986ab393af8886f267e190da0cb3be9e01",
+    "public/matrix_1.json": "ca9e3ca7a9beec07b838d9293e12f961da79dc83839d96250d42bef7c63d6a6e",
+    "public/matrix_2.json": "0236823580bf8adcc827168beb05ef9af95ffaa14666e3d3260168dba0a39eb7",
+    "public/matrix_3.json": "1268edb700126eb7f59223ce4605531cbc3c38301ff358c8f6283a7e50ba0d5c",
+    "public/matrix_4.json": "79c5ff2f18d491e5fa1f779c6b0fe0f5c05980dba4971f76f03650e62445318f",
+    "public/matrix_5.json": "7d487e8ab042f7f8659e501695c3dee18cdb18cbc81a216aece97c8581a71a86",
+    "public/matrix_6.json": "f768db28fe9a2c3a0893cdcd447c3140dedff9c70f8016f5f2dafaea259f333b",
+    "public/matrix_7.json": "84ec360041b00b7e0c34c4b3a2d0a7468743b1dd09e9aa6e6aff3028b2bf6575",
+    "public/matrix_7b.json": "45c4a4d95718d560327b652dceda99d2c2ad7ec06cf0f47a15da898952e49e0b",
+    "public/reference.json": "e1339bc6acba93c23e924400251fd23e34aae10cb88b6895d769eda419aeee27",
+    "S200_aa.json": "33f483d4f9e274982f40f42a70424816f6ef2fdbe702f79d28055da43b18e114",
+    "S200_aa.jsonl": "734526cc105cf414102a555aa12189ce0fff63a4c871aef59e546273350ba8ae",
+    "snapshot.json": "921497118dcf3a2c5b7c11ac5ebbc22ccc839ed5741a6f408946f1033024a66e",
+    "snapshot_final.json": "1b4bfe2229d9974b7039151c948af12d830d22881ae173a05b1c3bba7614a5e2",
+    "steps.log": "075cd50d583bf78f8ca007552be48f573ba56d4528c7f4dedd750a671e6da06f",
+    "strict.json": "6894ac7b4faae6b99fbb6c1da454959972329f795685dbf98de384159837155f",
+    "u100.json": "e7ec84a27f6b38d689c95d5a0f011e4e9a59fe158e2ae24db5ca99ae901fdb1f"
+  }
+}

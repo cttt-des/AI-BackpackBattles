@@ -48,6 +48,35 @@ def main():
     assert manifest['sha256']['libgdcore.dll'] == gate['dll_sha256']
     assert gate['complete']
     static_evidence = None
+    if version == '0.7.7':
+        assert manifest['kernel'] == 'static519-b1-grid-v077-pgo-lto'
+        reference = gate['phase3_release']
+        proof_path = (ROOT / reference['path']).resolve()
+        assert proof_path.is_relative_to(ROOT.resolve())
+        assert digest(proof_path.read_bytes()) == reference['sha256']
+        proof = json.loads(proof_path.read_bytes())
+        assert proof['schema'] == 'static519-phase3-release-v1'
+        assert proof['version'] == manifest['release_version'] == version
+        assert proof['dll_sha256'] == gate['dll_sha256']
+        assert proof['runtime_data_sha256'] == gate['runtime_data_sha256']
+        assert proof['strict']['passed'] and proof['strict']['total_cases'] == 2604
+        assert not proof['strict']['failures'] and not proof['corpus']['failures']
+        blocks = proof['corpus']['blocks']
+        assert sum(block['n'] for block in blocks) == 2604
+        assert all(b['candidate'] == b['parallel'] == b['threads8'] == b['expected'] for b in blocks)
+        assert proof['gate1']['n_cases'] == 200 and proof['gate2']['n_fights'] == 5000
+        assert all(proof[k]['passed'] for k in ('gate1', 'gate2', 'zero_rng'))
+        assert proof['training']['passed'] and proof['public']['passed']
+        assert proof['public']['selftest'] == expected
+        assert proof['snapshot']['passed']
+        snapshot_test = ROOT / 'native_sim_cpp/static_v1/tests/des_snapshot_tests.cpp'
+        assert digest(snapshot_test.read_bytes()) == proof['snapshot']['source_sha256']
+        assert len(proof['sources']) == proof['source_file_count'] == 204
+        for name, expected_hash in proof['sources'].items():
+            target = (ROOT / name).resolve()
+            assert target.is_relative_to(ROOT.resolve()) and digest(target.read_bytes()) == expected_hash, name
+        static_evidence = dict(path=reference['path'], sha256=reference['sha256'],
+                               source_files_verified=len(proof['sources']))
     if manifest.get('kernel') == 'static519-pgo-lto':
         assert gate.get('static_release'), 'Static kernel requires a release evidence manifest'
     if gate.get('static_release'):
@@ -87,7 +116,9 @@ def main():
     archive = CArchiveReader(str(exe))
     with zipfile.ZipFile(wheel) as package:
         assert legacy_extensions(package) == old_extensions, 'Legacy extension content changed'
-        for name, sha in manifest['sha256'].items():
+        packaged_files = dict(manifest['sha256'])
+        packaged_files['manifest.json'] = digest((ROOT / 'backpack_native/manifest.json').read_bytes())
+        for name, sha in packaged_files.items():
             matches = [p for p in package.namelist()
                        if p == 'backpack_native/' + name or p.endswith('/backpack_native/' + name)]
             assert len(matches) == 1, (name, matches)
@@ -131,6 +162,7 @@ def main():
     }
     native_zip=ROOT/f'dist/native-runtime-1.1.10-v{version}.zip'
     with zipfile.ZipFile(native_zip) as z:
+        assert json.loads(z.read('manifest.json')) == manifest
         for name,expected_hash in manifest['sha256'].items():assert digest(z.read(name))==expected_hash
     report['assets'][native_zip.name]={'bytes':native_zip.stat().st_size,'sha256':digest(native_zip.read_bytes())}
     if static_evidence is not None: report['static_release_evidence'] = static_evidence

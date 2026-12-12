@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import os
 import random
@@ -24,6 +25,7 @@ sys.path.insert(0, ROOT)
 from trainer.layout_rules import (ItemIndex, check_layout, analytic_score,  # noqa: E402
                                   assign_bonuses, occ_of, COLS, ROWS)
 from trainer.evaluator import OpponentPool, _run_jobs  # noqa: E402
+from trainer.native_backend import frozen_opponent_pool  # noqa: E402
 from trainer.p2_search import load_history_lineups_ranked  # noqa: E402
 import trainer.actions as A  # noqa: E402
 
@@ -150,6 +152,8 @@ def main():
     ap.add_argument("--bases", type=int, default=6)
     ap.add_argument("--seed", type=int, default=3300)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--reuse-opponents", action="store_true",
+                    help="在本次数据采集期间复用原生对手输入，保留每个候选的单独批次")
     ap.add_argument("--out", default="trainer/p3_dataset.jsonl")
     args = ap.parse_args()
 
@@ -174,7 +178,8 @@ def main():
     seed_base = 9_000_000
     out_path = os.path.join(ROOT, args.out)
     n_sims = 0
-    with open(out_path, "w", encoding="utf-8") as out:
+    handles = frozen_opponent_pool(poolA) if args.reuse_opponents else nullcontext()
+    with handles, open(out_path, "w", encoding="utf-8") as out:
         for bi, base in enumerate(picked):
             base_entries = A._entries_of(base)
             f_base = layout_features(idx, base_entries)

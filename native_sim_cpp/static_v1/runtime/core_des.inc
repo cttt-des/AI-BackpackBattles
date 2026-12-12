@@ -604,12 +604,16 @@ void des_timeout() {
     des_dirty_global();
 }
 
+#include "core_des_grid.inc"
+
 des::Outcome run_des(bool full_refresh_mode = false) {
     des::Options options{};
     options.max_ticks = s.options.max_ticks > 0 ? static_cast<std::uint64_t>(s.options.max_ticks) : 20000;
     options.event_gate = s.options.formal_ev_gate > 0 ? static_cast<std::uint64_t>(s.options.formal_ev_gate) : 25000;
     options.max_time = s.options.max_time > 0 ? s.options.max_time : 180.0;
     if constexpr (!IsStrictA) {
+        // The nineteen-kind regression backend has its own timer storage.
+        if (generated_backend) return run_grid_des(full_refresh_mode);
         struct SchedulerGuard {
             des::Scheduler*& slot;
             ~SchedulerGuard() noexcept { slot = nullptr; }

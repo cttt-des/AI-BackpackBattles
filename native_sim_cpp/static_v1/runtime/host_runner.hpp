@@ -169,7 +169,8 @@ int run_host_impl(void*& slot, battle::BattleState& state, HostRunArgs& args) {
             auto* h = static_cast<Host*>(slot);
             if (args.snapshot_cache && *args.snapshot_cache) {
                 auto* cache = static_cast<DesSnapshotCache*>(*args.snapshot_cache);
-                if (cache->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {
+                if (cache->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source,
+                                   args.lookup, args.skip_seed_restore)) {
                     if (args.has_state) *args.has_state = true;
                     return execute_host_impl(state, *h, args, true);
                 }

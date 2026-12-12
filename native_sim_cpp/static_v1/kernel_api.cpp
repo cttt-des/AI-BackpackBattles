@@ -6,6 +6,8 @@
 #include "runtime/host_runner_types.hpp"
 #include "runtime/core_runtime.hpp"
 #include "runtime/input_view.hpp"
+#include "runtime/des_cache_key.hpp"
+#include "runtime/des_snapshot.hpp"
 #include "runtime/compact_events.hpp"
 #include "runtime/observation.hpp"
 #include "runtime/assembly_observation.hpp"
@@ -652,17 +654,21 @@ bool registry_ready() noexcept {
     }
     return true;
 }
+bool options_in_domain(const abi::BattleOptions& options) noexcept {
+    // Only max_time has a negative sentinel. Use the same domain on cache hits.
+    return sv::rng_entry::argument(options.custom_health_multiplier)==sv::rng_entry::Status::ok &&
+           ((bits(options.max_time)>>63)!=0 || sv::rng_entry::argument(options.max_time)==sv::rng_entry::Status::ok);
+}
 bool business_domain(const sv::input::SceneView& scene) noexcept {
     const auto bounded=[](double value) {
         return sv::rng_entry::argument(value)==sv::rng_entry::Status::ok;
     };
-    if(!bounded(scene.options->custom_health_multiplier))return false;
+    if(!options_in_domain(*scene.options))return false;
     // Ignore finite negative sentinel values exactly where production does.
     // Classification is integer-only and does not add FP sticky flags.
     const auto effective=[&](double value) {
         return (bits(value)>>63)!=0||bounded(value);
     };
-    if(!effective(scene.options->max_time))return false;
     for(const auto& view:scene.sides) {
         const auto& side=*view.source;
         for(double value:{side.health,side.stamina,side.base_max_stamina,side.regen,side.snapshot_stamina})
@@ -719,6 +725,18 @@ struct ObservationRun {
     ObservationRun() noexcept { sv::observation::begin_run(); sv::assembly::candidate::begin_run(); }
     ~ObservationRun() { sv::observation::end_run(); }
 };
+// Independent experiments, frozen on first use. Default keeps the full
+// 16-entry policy until calibrated end-to-end results justify a switch.
+enum OpeningFlags : unsigned { ShareLookup = 1, SkipSeedRestore = 2, BypassSingleton = 4 };
+unsigned opening_flags() noexcept {
+    static const unsigned flags = []() -> unsigned {
+        char value[2]{};
+        if (GetEnvironmentVariableA("BACKPACK_NATIVE_OPENING", value, sizeof(value)) != 1 ||
+            value[0] < '0' || value[0] > '7') return 0;
+        return unsigned(value[0] - '0');
+    }();
+    return flags;
+}
 int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::PackedSide* opponent,
                      const abi::BattleOptions* options,abi::BattleResult* output,bool training,bool emit_events,
                      bool require_natural,const replay::Request* request,int mode,void** snapshot_slot,
@@ -739,19 +757,19 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
     try {
         sv::input::SceneView scene;
         bool generated_backend=false;
+        const unsigned flags = snapshot_cache && !record_logged ? opening_flags() : 0;
+        sv::kernel_runner::des_snapshot_detail::Lookup lookup;
         const bool cache_fast=(mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_cache&&*snapshot_cache&&
-                               sv::kernel_runner::match_des_snapshot_cache(*snapshot_cache,player,opponent));
+            ((flags & ShareLookup)
+                ? static_cast<const sv::kernel_runner::DesSnapshotCache*>(*snapshot_cache)->probe(player,opponent,lookup)
+                : sv::kernel_runner::match_des_snapshot_cache(*snapshot_cache,player,opponent)));
         const bool slot_fast=(!cache_fast&&mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_slot&&*snapshot_slot&&
                               sv::kernel_runner::match_des_snapshot(*snapshot_slot,player,opponent));
         const bool snap_fast=(cache_fast||slot_fast);
         if(snap_fast) {
-            const auto effective=[](double value) {
-                return (bits(value)>>63)!=0||sv::rng_entry::argument(value)==sv::rng_entry::Status::ok;
-            };
-            if(!std::isfinite(options->custom_health_multiplier)||!std::isfinite(options->max_time))
+            if(!sv::input::finite(options->custom_health_multiplier)||!sv::input::finite(options->max_time))
                 return fail(-100-int(sv::input::Error::non_finite));
-            if(!effective(options->custom_health_multiplier)||!effective(options->max_time))
-                return fail(unsupported_numeric_domain);
+            if(!options_in_domain(*options))return fail(unsupported_numeric_domain);
             scene.sides[0].source=player;scene.sides[1].source=opponent;
             scene.options=options;scene.validated=false;
         } else {
@@ -772,6 +790,8 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
         args.emit_events=emit_events;args.require_natural=require_natural;
         args.debug_events_requested=dbg_events;args.debug_origins_requested=dbg_origins;
         args.record_logged=record_logged;
+        args.lookup=lookup.cache ? &lookup : nullptr;
+        args.skip_seed_restore=(flags & SkipSeedRestore)!=0;
         args.unsupported_numeric_domain=unsupported_numeric_domain;
         if(mode==0) {
             w.host_current=true;w.des_current=false;
@@ -832,61 +852,11 @@ inline std::int32_t detect_physical_cores() noexcept {
 }
 
 inline std::uint64_t hash_packed_side_content(const abi::PackedSide& side) noexcept {
-    std::uint64_t h = 0x9e3779b97f4a7c15ULL;
-    const auto mix = [&](const void* ptr, std::size_t bytes) noexcept {
-        const auto* p = static_cast<const unsigned char*>(ptr);
-        for (std::size_t off = 0; off + 8 <= bytes; off += 8) {
-            std::uint64_t v;
-            std::memcpy(&v, p + off, 8);
-            h ^= v + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
-        }
-        for (std::size_t off = (bytes & ~std::size_t(7)); off < bytes; ++off) {
-            h ^= std::uint64_t(p[off]) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
-        }
-    };
-    const auto mix_u64 = [&](std::uint64_t v) noexcept { mix(&v, sizeof(v)); };
-    mix(&side.char_class, sizeof(side.char_class));
-    mix_u64(bits(side.health));
-    mix_u64(bits(side.stamina));
-    mix_u64(bits(side.base_max_stamina));
-    mix_u64(bits(side.regen));
-    mix_u64(bits(side.snapshot_stamina));
-    mix(&side.n_items, sizeof(side.n_items));
-    mix(&side.n_activation_order, sizeof(side.n_activation_order));
-
-    if (side.n_items < 0 || static_cast<std::uint32_t>(side.n_items) > stage0::packed_input::kMaxItems) return h;
-    if (side.n_activation_order < 0 ||
-        static_cast<std::uint32_t>(side.n_activation_order) > stage0::packed_input::kMaxActivationOrder) return h;
-    if (side.n_items > 0 && !side.items) return h;
-    if (side.n_activation_order > 0 && !side.activation_order) return h;
-
-    std::size_t max_cell_pairs = 0;
-    std::size_t max_groups = 0;
-    for (std::int32_t i = 0; i < side.n_items; ++i) {
-        const auto& item = side.items[i];
-        max_cell_pairs = std::max(max_cell_pairs,
-            static_cast<std::size_t>(item.occupied_off) + static_cast<std::size_t>(item.n_occupied));
-        max_cell_pairs = std::max(max_cell_pairs,
-            static_cast<std::size_t>(item.collision_off) + static_cast<std::size_t>(item.n_collision));
-        max_groups = std::max(max_groups,
-            static_cast<std::size_t>(item.affected_group_off) + static_cast<std::size_t>(item.n_affected_groups));
-    }
-    if (max_groups <= stage0::packed_input::kMaxAffectedGroups && (max_groups == 0 || side.affected_groups)) {
-        for (std::size_t i = 0; i < max_groups; ++i) {
-            const auto& grp = side.affected_groups[i];
-            max_cell_pairs = std::max(max_cell_pairs,
-                static_cast<std::size_t>(grp.offset) + static_cast<std::size_t>(grp.count));
-        }
-        if (max_groups > 0)
-            mix(side.affected_groups, max_groups * sizeof(abi::PackedAffectedGroup));
-    }
-    if (side.n_items > 0)
-        mix(side.items, static_cast<std::size_t>(side.n_items) * sizeof(abi::PackedItem));
-    if (max_cell_pairs > 0 && max_cell_pairs <= stage0::packed_input::kMaxCellPairs && side.cells_xy)
-        mix(side.cells_xy, max_cell_pairs * 2 * sizeof(std::int16_t));
-    if (side.n_activation_order > 0)
-        mix(side.activation_order, static_cast<std::size_t>(side.n_activation_order) * sizeof(std::int32_t));
-    return h;
+    // Grouping is only a scheduling hint. Ineligible shapes still go through
+    // normal validation. Never inspect backing beyond the referenced extents.
+    sv::kernel_runner::des_snapshot_detail::SideExtent extent{};
+    return sv::kernel_runner::des_snapshot_detail::compute_side_extent(side, extent)
+        ? extent.digest : 0;
 }
 
 inline std::uint64_t hash_packed_pair(const abi::PackedSide& a, const abi::PackedSide& b) noexcept {
@@ -903,14 +873,18 @@ struct PersistentPool {
     };
     struct Chunk {
         std::int32_t begin = 0, end = 0;
+        bool bypass_snapshot = false;
     };
 
     std::mutex dispatch_mu_;
     std::mutex mu_;
     std::condition_variable cv_work_;
     std::condition_variable cv_done_;
+    // A sleeping worker may miss an entire batch while inactive. Publish its
+    // membership with the generation, never read a future batch's worker count.
+    static constexpr std::uint64_t worker_mask = 0xff;
+    static_assert(max_workers <= worker_mask);
     std::atomic<std::uint64_t> epoch_{0};
-    std::atomic<std::int32_t> active_workers_{0};
     std::atomic<std::int32_t> remaining_workers_{0};
     std::vector<std::unique_ptr<Worker>> workers_;
 
@@ -934,9 +908,8 @@ struct PersistentPool {
     std::array<std::int32_t, max_workers> fail_idx_{};
     std::array<std::int32_t, max_workers> fail_err_{};
 
-    void run_worker_slice(std::int32_t wid, Workspace& w) noexcept {
+    void run_worker_slice(std::int32_t wid, Workspace& w, std::int32_t n_w) noexcept {
         std::int32_t local_err = 0;
-        const std::int32_t n_w = active_workers_.load(std::memory_order_relaxed);
         const auto pop_chunk = [&](std::int32_t owner, Chunk& out) noexcept -> bool {
             const std::int32_t cidx = w_cur_[std::size_t(owner)].fetch_add(1, std::memory_order_relaxed);
             if (cidx >= w_end_[std::size_t(owner)]) return false;
@@ -955,23 +928,22 @@ struct PersistentPool {
             }
             for (std::int32_t pos = ch.begin; pos < ch.end; ++pos) {
                 const std::int32_t i = order_[std::size_t(pos)];
+                // Hash order and theft do not preserve the caller's order.
+                // A failed worker must still inspect lower original indices.
+                if (i >= fail_idx_[std::size_t(wid)]) continue;
                 const auto status = run_in_workspace(w, players_ + i, opponents_ + i, options_ + i, outputs_ + i,
                     training_, false, require_natural_, nullptr, mode_, nullptr,
                     local_err, false, false, nullptr, nullptr, nullptr, record_logged_,
-                    use_snap_ ? &w.des_snapshot_cache : nullptr);
+                    use_snap_ && !ch.bypass_snapshot ? &w.des_snapshot_cache : nullptr);
                 if (status < 0) {
-                    if (i < fail_idx_[std::size_t(wid)]) {
-                        fail_idx_[std::size_t(wid)] = i;
-                        fail_err_[std::size_t(wid)] = status;
-                    }
-                    return;
+                    fail_idx_[std::size_t(wid)] = i;
+                    fail_err_[std::size_t(wid)] = status;
                 }
             }
         }
     }
 
-    void worker_loop(std::int32_t wid, Worker* self) noexcept {
-        std::uint64_t seen_epoch = 0;
+    void worker_loop(std::int32_t wid, Worker* self, std::uint64_t seen_epoch) noexcept {
         for (;;) {
             std::uint64_t cur = epoch_.load(std::memory_order_acquire);
             if (cur == seen_epoch) {
@@ -989,8 +961,9 @@ struct PersistentPool {
                 }
             }
             seen_epoch = cur;
-            if (wid < active_workers_.load(std::memory_order_relaxed)) {
-                run_worker_slice(wid, *self->ws);
+            const auto workers = static_cast<std::int32_t>(cur & worker_mask);
+            if (wid < workers) {
+                run_worker_slice(wid, *self->ws, workers);
                 if (remaining_workers_.fetch_sub(1, std::memory_order_acq_rel) == 1) {
                     std::lock_guard<std::mutex> lk(mu_);
                     cv_done_.notify_one();
@@ -1001,12 +974,15 @@ struct PersistentPool {
 
     void ensure_workers(std::int32_t workers) {
         const std::size_t needed = static_cast<std::size_t>(workers - 1);
+        if (workers_.size() >= needed) return;
+        workers_.reserve(needed); // no allocation after launching a joinable thread
+        const auto initial = epoch_.load(std::memory_order_relaxed);
         while (workers_.size() < needed) {
             const auto wid = static_cast<std::int32_t>(workers_.size() + 1);
             auto w = std::make_unique<Worker>();
             w->ws = std::make_unique<Workspace>();
             auto* raw = w.get();
-            w->thread = std::thread([this, wid, raw] { worker_loop(wid, raw); });
+            w->thread = std::thread([this, wid, raw, initial] { worker_loop(wid, raw, initial); });
             workers_.push_back(std::move(w));
         }
     }
@@ -1042,7 +1018,10 @@ struct PersistentPool {
                 while (end < count && hashed_idx_[static_cast<std::size_t>(end)].first == h) ++end;
                 const std::int32_t owner = g % workers;
                 for (std::int32_t c = pos; c < end; c += max_chunk) {
-                    scratch_chunks_.push_back({c, std::min(c + max_chunk, end)});
+                    // Group size, not chunk size: a repeated pair may have
+                    // been split into several one-row chunks for stealing.
+                    const bool bypass = !record_logged && end == pos + 1 && (opening_flags() & BypassSingleton);
+                    scratch_chunks_.push_back({c, std::min(c + max_chunk, end), bypass});
                     chunk_owner_.push_back(owner);
                 }
                 ++g; pos = end;
@@ -1073,15 +1052,15 @@ struct PersistentPool {
             chunks_[static_cast<std::size_t>(owner_offsets_[own]++)] = scratch_chunks_[i];
         }
 
-        active_workers_.store(workers, std::memory_order_relaxed);
         remaining_workers_.store(workers - 1, std::memory_order_relaxed);
         {
             std::lock_guard<std::mutex> lk(mu_);
-            epoch_.fetch_add(1, std::memory_order_release);
+            const auto next = (epoch_.load(std::memory_order_relaxed) | worker_mask) + 1;
+            epoch_.store(next | static_cast<std::uint64_t>(workers), std::memory_order_release);
         }
         cv_work_.notify_all();
 
-        run_worker_slice(0, main_ws);
+        run_worker_slice(0, main_ws, workers);
 
         if (remaining_workers_.load(std::memory_order_acquire) != 0) {
             for (int spin = 0; spin < 2000; ++spin) {
@@ -1233,7 +1212,8 @@ STATIC_API std::int32_t stage0_copy_rng(std::uint64_t* output,std::uint32_t coun
 STATIC_API std::int32_t stage0_copy_event(std::uint32_t index,sv::events::Event* output,std::uint32_t size) noexcept {
     if(!workspace||(!workspace->host_current&&!workspace->des_current)||!workspace->events_ptr||!output||size!=sizeof(*output))return 0;
     const auto& store=*workspace->events_ptr;
-    if(index>=store.logged_count)return 0;
+    // A public training call may count rows without retaining their IDs.
+    if(index>=store.logged_count || store.logged.size()!=store.logged_count)return 0;
     const auto& e=*store.get(store.logged[index]);
     // Expose semantic fields only; zero padding instead of exporting heap bytes.
     std::memset(output,0,sizeof(*output));

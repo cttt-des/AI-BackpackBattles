@@ -13,6 +13,7 @@
 namespace {
 using namespace static_v1;
 using kernel_runner::DesOpeningSnapshot;
+using kernel_runner::DesSnapshotCache;
 unsigned checks=0, fights=0;
 void check(bool value,const char* why) { ++checks; if(!value)throw std::runtime_error(why); }
 template<class R> auto need(R result) { check(bool(result),"fixture allocation/operation"); return result.value; }
@@ -113,6 +114,118 @@ struct Workspace {
         ++fights;return kernel::extract(*host);
     }
 };
+void grid_limits() {
+    Lineup lineup({251,119,135,473},{128,186,245},true);
+    Workspace original,scheduled;
+    for(int limit=0;limit<3;++limit) {
+        auto o=options();
+        if(limit==0)o.max_ticks=163;
+        if(limit==1)o.max_time=12*frame::delta;
+        if(limit==2)o.formal_ev_gate=1;
+        original.assemble(lineup,o);
+        auto& ref=*original.host;
+        ref.install(startup::ReplayConfig{});
+        frame::start(ref);
+        const auto terminal=frame::run(ref);
+        const auto expected=kernel::extract(ref);
+        check(ref.good()&&(limit==0?terminal.max_ticks_hit:limit==1?terminal.timed_out:terminal.event_capped),
+              "frame reference reaches requested grid budget");
+        for(bool full:{false,true}) {
+            scheduled.assemble(lineup,o);
+            auto& h=*scheduled.host;
+            h.install(startup::ReplayConfig{});
+            const auto out=h.run_des(full);
+            const auto got=kernel::extract(h);
+            check(h.good()&&out.error==des::Error::None&&terminal.stop==h.frames.stop&&
+                  !std::memcmp(&expected,&got,sizeof(got)),"grid budget stop and 400B parity");
+            same_rng(*scheduled.state,RngImage(*original.state),"grid budget RNG parity");
+        }
+    }
+}
+void grid_boundaries() {
+    grid_limits();
+    {
+        Lineup hidden({281,251,119,135,473},{128,186,245},true);
+        Workspace logged,training;
+        const auto run=[&](Workspace& w,bool record) {
+            w.assemble(hidden,options());
+            auto& host=*w.host;
+            host.event.events.record_logged=record;
+            const auto result=w.fight();
+            check(host.frames.track_hidden_log&&host.hidden_written>0&&
+                  host.hidden_written==host.event.events.logged_count,
+                  "all rows contribute to hidden replay, including unobserved activations");
+            return result;
+        };
+        const auto a=run(logged,true),b=run(training,false);
+        check(!std::memcmp(&a,&b,sizeof(a))&&logged.host->hidden_rows==training.host->hidden_rows,
+              "hidden row positions and results independent of public logging");
+        same_rng(*training.state,RngImage(*logged.state),"hidden replay RNG parity");
+    }
+    constexpr double dt=frame::delta;
+    Lineup lineup({251},{128},true);
+    Workspace fast,ref;
+    const auto setup=[&](Workspace& w) {
+        w.assemble(lineup,options());
+        auto& h=*w.host;auto& s=*w.state;
+        s.activated=true;h.frames.fatigue_next=5.0;
+        s.characters[0].cur_stamina=0.25;
+        s.characters[0].stunned_duration=4*dt;
+        const auto owner=s.sides[0].inventory[0],gem=s.item(owner).gems[0];
+        check(gem!=no_entity&&!s.item(gem).placed,"attached gem ticks at unit speed");
+        h.activate_cooldown(gem);s.item(gem).trigger_time=4*dt;
+        auto& timers=h.generated_timers;
+        const auto make=[&]() {
+            const auto result=timers.new_item_timer(h,owner,62000,rule_timers::no_callback);
+            check(bool(result),"create grid timer");return result.id;
+        };
+        const auto old=make(),live=make();
+        check(old!=live&&timers.start(h,old,dt)==rule_timers::Status::ok&&
+              timers.start(h,live,8*dt)==rule_timers::Status::ok,"restart removed alias and live replacement");
+        timers.state(live)->first_pass=2;
+        return std::array{old,live};
+    };
+    const auto ids=setup(fast);
+    check(ids==setup(ref),"same cold timer identities");
+    auto& h=*fast.host;auto& s=*fast.state;
+    auto& timers=h.generated_timers;
+    const auto gem=s.item(s.sides[0].inventory[0]).gems[0];
+    kernel::DesRuntime::GridSources sources;
+    h.grid_refresh(sources);
+    const auto tick=[](Workspace& w) {
+        frame::physics_tick(*w.host);
+        w.state->tick_count=++w.host->frames.driver_ticks;
+        check(w.host->good(),"real boundary tick");
+    };
+    h.grid_advance(sources,12);
+    check(s.tick_count==0&&timers.state(ids[1])->left==8*dt,"future first_pass forces original frame");
+    tick(fast);tick(ref);
+    check(timers.state(ids[1])->left==8*dt,"ineligible timer untouched by first pass");
+    h.grid_advance(sources,12);
+    tick(ref);tick(ref);
+    check(s.tick_count==3&&s.characters[0].stunned_duration==dt&&s.item(gem).trigger_time==4*dt,
+          "stop before stun expires without ticking gem");
+    check(timers.state(ids[0])->left==dt&&timers.state(ids[1])->left==6*dt,
+          "tick live replacement only, ignoring restarted alias");
+    tick(fast);tick(ref);
+    check(s.characters[0].stunned_duration==0&&s.item(gem).trigger_time==3*dt,
+          "gem advances on the stun expiry frame");
+    h.grid_advance(sources,12);
+    tick(ref);tick(ref);
+    check(s.tick_count==6&&s.item(gem).trigger_time==dt,"cooldown equality is a real boundary");
+    check(s.frame_counter==ref.state->frame_counter&&s.timer_pass_epoch==ref.state->timer_pass_epoch&&
+          bits(s.time)==bits(ref.state->time)&&bits(s.combat_time)==bits(ref.state->combat_time)&&
+          bits(s.characters[0].cur_stamina)==bits(ref.state->characters[0].cur_stamina)&&
+          bits(h.frames.fatigue_next)==bits(ref.host->frames.fatigue_next),"passive prefix matches real ticks");
+    same_rng(s,RngImage(*ref.state),"passive prefix stream parity");
+    h.deactivate_cooldown(gem);h.grid_refresh(sources);
+    h.grid_advance(sources,12);
+    check(s.tick_count==9&&timers.state(ids[1])->left==0&&timers.state(ids[1])->fire_count==0,
+          "timer equality is passive");
+    tick(fast);
+    check(timers.state(ids[1])->fire_count==1&&timers.state(ids[0])->fire_count==0,
+          "strict negative timeout fires only the live timer");
+}
 void clean_opening(const Workspace& w,const abi::BattleOptions& o) {
     const auto& s=*w.state;const auto& h=*w.host;
     check(s.phase==battle::Phase::AfterAssembly&&s.schema_version==1,"restored assembly phase/schema");
@@ -194,6 +307,166 @@ void replace_lineup() {
     const auto expected=cold.fight(),actual=reused.fight();
     check(std::memcmp(&expected,&actual,sizeof(actual))==0,"replacement second-lineup 400B parity");
     same_rng(*reused.state,RngImage(*cold.state),"replacement second-lineup final RNG parity");
+}
+
+void compare_cold_fight(Workspace& cold,Workspace& reused) {
+    same_rng(*reused.state,RngImage(*cold.state),"cached opening RNG");
+    const auto expected=cold.fight(),actual=reused.fight();
+    for(unsigned side=0;side<2;++side) {
+        const auto& a=cold.state->sides[side].ordered;
+        const auto& b=reused.state->sides[side].ordered;
+        check(a.count==b.count,"cached activation length");
+        for(std::size_t i=0;i<a.count;++i)check(a[i]==b[i],"cached activation order differs from cold");
+    }
+    check(std::memcmp(&expected,&actual,sizeof(actual))==0,"cached result differs from cold 400B result");
+    same_rng(*reused.state,RngImage(*cold.state),"cached final RNG");
+    const auto& a=cold.host->event.events;
+    const auto& b=reused.host->event.events;
+    check(a.count==b.count&&a.logged_count==b.logged_count&&a.logged==b.logged,"cached event sequence");
+    for(std::size_t i=0;i<a.count;++i) {
+        const auto& x=a.values[i];const auto& y=b.values[i];
+        check(bits(x.timestamp)==bits(y.timestamp)&&x.id==y.id&&x.parent==y.parent&&
+              x.type==y.type&&x.target==y.target&&x.origin.kind==y.origin.kind&&
+              x.origin.entity==y.origin.entity&&x.origin.stack==y.origin.stack&&x.params==y.params&&
+              x.integer==y.integer&&bits(x.real)==bits(y.real)&&x.was_reflected==y.was_reflected&&
+              x.was_used==y.was_used&&x.was_protected==y.was_protected&&x.was_resisted==y.was_resisted&&
+              x.parameter_item==y.parameter_item,"cached event payload differs from cold");
+    }
+}
+
+void cache_views() {
+    // Keep the first backing alive and valid, but change its contents AFTER
+    // its borrow ends. The second call uses the original values at new addresses.
+    Lineup old({516,68},{68,516}),next({516,68},{68,516});
+    std::int32_t original[]{0,1},current[]{0,1};
+    for(auto* side:{&old.player,&old.opponent}) {
+        side->packed.n_activation_order=2;side->packed.activation_order=original;
+    }
+    for(auto* side:{&next.player,&next.opponent}) {
+        side->packed.n_activation_order=2;side->packed.activation_order=current;
+    }
+    Workspace reused,cold;DesSnapshotCache cache;const auto o=options();
+    reused.assemble(old,o);
+    check(cache.capture(*reused.state,*reused.host,&old.player.packed,&old.opponent.packed),"capture old backing");
+    reused.fight();
+    std::swap(original[0],original[1]);
+    check(!cache.matches(&old.player.packed,&old.opponent.packed),"reject in-place activation order change");
+    for(auto* lineup:{&next,&old}) {
+        if(lineup==&old)std::swap(original[0],original[1]);
+        const auto* player=&lineup->player.packed;
+        const auto* opponent=&lineup->opponent.packed;
+        check(cache.matches(player,opponent),"value match independent of backing address");
+        cold.assemble(*lineup,o);
+        check(cache.restore(*reused.state,*reused.host,o,player,opponent),"restore equal contents");
+        compare_cold_fight(cold,reused);
+        for(unsigned side=0;side<2;++side) {
+            const auto& view=reused.state->sides[side].input;
+            const auto* source=side?opponent:player;
+            check(view.source==source&&view.items.data()==source->items&&view.cells_xy==source->cells_xy&&
+                  view.affected_groups==source->affected_groups&&view.activation_order.data()==source->activation_order,
+                  "all SideView borrows must belong to this call");
+        }
+    }
+    next.player.cells[0]+=1;
+    check(!cache.matches(&next.player.packed,&next.opponent.packed),"reject mutated cells");
+    next.player.cells[0]-=1;
+    next.opponent.groups[0].color+=1;
+    check(!cache.matches(&next.player.packed,&next.opponent.packed),"reject mutated groups");
+    next.opponent.groups[0].color-=1;
+    next.player.items[0].rotation=90;
+    check(!cache.matches(&next.player.packed,&next.opponent.packed),"reject mutated items");
+}
+
+void cache_metrics() {
+    Lineup lineup({516,68},{68,516});
+    const auto* a=&lineup.player.packed;const auto* b=&lineup.opponent.packed;
+    Workspace reused,cold;DesSnapshotCache cache;
+    auto o=options();o.record_per_item=0;
+    reused.assemble(lineup,o);
+    check(cache.capture(*reused.state,*reused.host,a,b),"capture without metrics");
+    reused.fight();
+    for(unsigned n=0;n<4;++n) {
+        o.record_per_item=(n%2==0);
+        o.label_rng_enabled=n<2;
+        o.reseed_after_player_character=n>=2;
+        o.has_rng_state=n>=2;o.rng_state=n>=2?0x123456789abcdef0ULL:0;
+        cold.assemble(lineup,o);
+        check(cache.restore(*reused.state,*reused.host,o,a,b),"cache hit after options change");
+        if(o.record_per_item)
+            check(reused.state->items[0].item_metrics[4]==0,"stale activation count on re-enabling metrics");
+        compare_cold_fight(cold,reused);
+        if(o.record_per_item)
+            check(reused.state->items[0].item_metrics[4]>0,"fixture must exercise recorded activation");
+    }
+}
+
+void cache_eviction() {
+    Lineup lineup({516,68},{68,516});
+    auto* a=&lineup.player.packed;const auto* b=&lineup.opponent.packed;
+    Workspace reused,cold;DesSnapshotCache cache;const auto o=options();
+    static_assert(DesSnapshotCache::kCapacity==16);
+    for(int i=0;i<=16;++i) {
+        a->snapshot_stamina=i*0.25;
+        check(!cache.matches(a,b),"new stamina snapshot must miss");
+        reused.assemble(lineup,o);
+        check(cache.capture(*reused.state,*reused.host,a,b),"capture stamina key");
+        if(i==15) {
+            a->snapshot_stamina=0;
+            check(cache.restore(*reused.state,*reused.host,o,a,b),"touch first of sixteen entries");
+            cold.assemble(lineup,o);compare_cold_fight(cold,reused);
+        }
+    }
+    a->snapshot_stamina=0.25;
+    check(!cache.matches(a,b),"seventeenth entry evicts least recently restored key");
+    a->snapshot_stamina=0;
+    check(cache.restore(*reused.state,*reused.host,o,a,b),"recently touched key survives eviction");
+    cold.assemble(lineup,o);compare_cold_fight(cold,reused);
+}
+
+void cache_lookup_lifetime() {
+    using kernel_runner::des_snapshot_detail::Lookup;
+    Lineup lineup({273,251,119},{186,245});
+    auto* a=&lineup.player.packed;auto* b=&lineup.opponent.packed;
+    Workspace reused,cold;DesSnapshotCache cache;
+    const auto o=options(42);
+    reused.assemble(lineup,o);
+    auto& s=*reused.state;auto& h=*reused.host;
+    Lookup hit;
+    check(cache.capture(s,h,a,b)&&cache.probe(a,b,hit),"verified pair");
+    check(!cache.restore(s,h,o,b,a,&hit),"lookup belongs to this ordered pair");
+    check(cache.capture(s,h,a,b)&&!cache.restore(s,h,o,a,b,&hit),"old generation rejected");
+    check(cache.probe(a,b,hit)&&cache.restore(s,h,o,a,b,&hit,true),"same seed can reuse");
+    check(!cache.restore(s,h,o,a,b,&hit),"restore advances slot stamp");
+    cold.assemble(lineup,o);compare_cold_fight(cold,reused);
+    const auto ticks=s.tick_count;
+    const RngImage terminal(s);
+    for(auto changed:{options(43),options(42,true)}) {
+        Lookup next;
+        check(cache.probe(a,b,next)&&!cache.restore(s,h,changed,a,b,&next,true),
+              "seed-dependent assembly bypasses image restoration");
+        check(s.tick_count==ticks,"rejected probe preserves previous battle");
+        same_rng(s,terminal,"rejected probe preserves both streams and adapters");
+    }
+    check(cache.probe(a,b,hit)&&cache.restore(s,h,o,a,b,&hit,true),"bypass retains original entry");
+    cold.assemble(lineup,o);compare_cold_fight(cold,reused);
+}
+
+void cache_extent() {
+    using namespace kernel_runner::des_snapshot_detail;
+    // No reads from absent backing, even with large dead offsets.
+    abi::PackedItem items[2]{};abi::PackedSide side{};SideExtent ext{};
+    side.items=items;side.n_items=2;
+    items[0].occupied_off=items[0].collision_off=items[0].affected_group_off=65535;
+    items[1].storage=1;items[1].n_occupied=items[1].n_affected_groups=1;
+    check(compute_side_extent(side,ext)&&ext.cell_pairs==0&&ext.affected_groups==0,"dead geometry must not require backing");
+    abi::PackedAffectedGroup groups[]{{0,0,65535},{1,1,65535},{2,0,0}};
+    side.affected_groups=groups;items[0].n_affected_groups=1;items[0].affected_group_off=0;
+    check(compute_side_extent(side,ext)&&ext.cell_pairs==0&&ext.affected_groups==1,"empty group offset must not require cells");
+    items[0].affected_group_off=2;
+    // A sparse prefix may decline caching. The unused middle group's offset
+    // must never be interpreted as a requirement for a coordinate buffer.
+    const bool cacheable=compute_side_extent(side,ext);
+    check(!cacheable||(ext.cell_pairs==0&&ext.affected_groups==3),"irrelevant group cannot enlarge backing");
 }
 
 void artificial_storage_and_transients() {
@@ -349,9 +622,21 @@ void recapture_storage_and_value_keys() {
 }
 } // namespace
 
-int main() {
+int main(int argc,char** argv) {
     static_assert(sizeof(abi::BattleResult)==400);
     try {
+        if(argc==2) {
+            if(!std::strcmp(argv[1],"views"))cache_views();
+            else if(!std::strcmp(argv[1],"metrics"))cache_metrics();
+            else if(!std::strcmp(argv[1],"eviction"))cache_eviction();
+            else if(!std::strcmp(argv[1],"lookup"))cache_lookup_lifetime();
+            else if(!std::strcmp(argv[1],"extent"))cache_extent();
+            else if(!std::strcmp(argv[1],"grid"))grid_boundaries();
+            else throw std::runtime_error("unknown snapshot fixture");
+            std::printf("{\"passed\":true,\"checks\":%u,\"fights\":%u,\"scope\":\"%s\"}\n",checks,fights,argv[1]);
+            return 0;
+        }
+        cache_views();cache_metrics();cache_eviction();cache_lookup_lifetime();cache_extent();grid_boundaries();
         Workspace reused;
         Lineup empty({},{});parity_sequence(reused,empty,true);
         Lineup anchored({251,119,135,473},{128,186,245},true);parity_sequence(reused,anchored,false);

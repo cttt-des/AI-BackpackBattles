@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "v0.7.6 MT-1 persistent thread pool + work-stealing + MT-2 Workspace 16-slot content-keyed DesSnapshotCache LRU + adaptive small-batch concurrency + 65536 training batch limit on top of v0.7.5; 2604/2604 zero-mismatch vs v0.7.5 and MT-2 targeted verification passed",
-  "dll_sha256": "48ebedbe7bc4e29984a62bd8f7df10ed4858a9b1a641406240f1bd113b8b4a3b",
+  "scope": "v0.7.7 static519. Strict A checked against 2604 original recordings and v0.7.6. Corrected B1 checked against the v0.7.6 no-visual frame reference and the corrected grid baseline.",
+  "dll_sha256": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {
@@ -36,5 +36,9 @@
   "phase2c_release": {
     "path": "docs/validation/native_phase2c_v073_release.json",
     "sha256": "1511044df38fb2e96970251a572e79d85cf71b550cb1ddaaeb87f6a098f15f39"
+  },
+  "phase3_release": {
+    "path": "docs/validation/native_phase3_v077_release.json",
+    "sha256": "053345612933ae903a9cf2ab3d3e7420d211df9db84d980389105829f499e33e"
   }
 }

@@ -154,6 +154,11 @@ struct Runtime {
         const auto change = b.amount < amount ? b.amount : amount;
         if (change <= 0) return success();
         b.amount -= change;
+        // An empty regen/poison clock advances passively. Retire its queued
+        // second tick before any callback (including the no-item return).
+        if ((type == 102 || type == 108) && b.amount == 0) {
+            if constexpr (requires { h.des_dirty_entity(EntityId{}); }) h.des_dirty_entity(static_cast<EntityId>(side));
+        }
         if (type == 107 || type == 110) {
             if constexpr (requires { h.des_dirty_side_speed(std::uint8_t{}); }) h.des_dirty_side_speed(side);
             else if constexpr (requires { h.des_dirty_side(std::uint8_t{}); }) h.des_dirty_side(side);
@@ -426,7 +431,12 @@ struct Runtime {
     template<class Host> Outcome reset_buff(Host& h, std::uint8_t side, std::int32_t type) {
         if (!validate(h, side, type)) return success();
         auto& b = h.state().characters[side].buff[type - 100];
-        b.amount = 0; h.buff_counter(side, type);
+        const bool retire_tick = (type == 102 || type == 108) && b.amount > 0;
+        b.amount = 0;
+        if (retire_tick) {
+            if constexpr (requires { h.des_dirty_entity(EntityId{}); }) h.des_dirty_entity(static_cast<EntityId>(side));
+        }
+        h.buff_counter(side, type);
         b.resist_stacks = 0; b.resist_chance_percent = 0.0;
         b.cleanse_protection_chance_percent = 0.0; b.reflect_chance_percent = 0.0;
         // Source does NOT clear permanent/temporary stacks or stop this timer.
