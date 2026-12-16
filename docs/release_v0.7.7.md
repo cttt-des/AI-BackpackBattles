@@ -38,4 +38,4 @@
 
 DLL SHA-256 为 `1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c`。
 
-[发布验收与计时数据](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.7.7/docs/validation/native_phase3_v077_release.json) · [安装包校验和](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.7.7/docs/release_v0.7.7_verification.json) · [Gate 1 历史分歧分析](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.7.7/docs/validation/gate1_grid/README.md)
+[发布验收与计时数据](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.7.7/docs/validation/native_phase3_v077_release.json) · [安装包校验和](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.7.7/docs/release_v0.7.7_verification.json) · [Gate 1 历史分歧分析](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.7.7/docs/validation/gate1_grid/README.md)

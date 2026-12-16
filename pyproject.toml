@@ -12,7 +12,7 @@ license = { text = "仅供学习研究使用" }
 authors = [{ name = "cttt-des" }]
 
 [project.urls]
-Homepage = "https://github.com/cttt-des/AI-BackpackBattles"
+Homepage = "https://github.com/cttt-des/BackpackBattles-Simulator"
 
 [tool.setuptools.packages.find]
 # 只打包运行内核与模拟器；不含逆向产物/工具/语料

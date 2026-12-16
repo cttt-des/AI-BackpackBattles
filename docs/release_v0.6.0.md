@@ -26,7 +26,7 @@ Windows x64 战斗模拟器，支持阵容对战、批量胜率和逐场结果 J
 - wheel 需要 CPython 3.14、Windows x64。原生 DLL 使用本机 i5-8265U 编译选项，建议具有 AVX2 的处理器。
 
 ```bash
-pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.6.0/backpack_battles_sim-0.6.0-cp314-cp314-win_amd64.whl"
+pip install "https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.6.0/backpack_battles_sim-0.6.0-cp314-cp314-win_amd64.whl"
 ```
 
 ```python

@@ -1,4 +1,4 @@
-# Backpack Battles AI（背包乱斗 AI）
+# Backpack Battles Simulator（背包乱斗模拟器）
 
 面向 Windows 的《背包乱斗》工具集，支持读取游戏状态、记录对局、导出真实战报、模拟战斗和启发式自动游玩。当前原生模拟器发布版本为 **v0.7.8**，战斗内核面向游戏 **1.1.10**。
 
@@ -42,7 +42,7 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 ## 项目能力与当前进度
 
-自动游玩使用启发式策略。战斗模拟器接收双方阵容并计算结果，仓库不提供摆盘或商店决策的模型训练流程。
+自动游玩使用启发式策略。战斗模拟器接收双方阵容并计算结果，摆盘与商店决策的模型训练研究由独立项目 [BackpackBattles-AI](https://github.com/cttt-des/BackpackBattles-AI) 维护。
 
 | 模块 | 入口 | 状态与适用范围 |
 |---|---|---|
@@ -136,29 +136,29 @@ B1 批量模拟使用网格推进和两行任务块。换种子时，需要重�
 
 ## 下载与运行
 
-独立 EXE 无需安装 Python。历史发布包见 [GitHub Releases](https://github.com/cttt-des/AI-BackpackBattles/releases)。
+独立 EXE 无需安装 Python。历史发布包见 [GitHub Releases](https://github.com/cttt-des/BackpackBattles-Simulator/releases)。
 
 | 组件 | 下载与用途 |
 |---|---|
-| **v0.7.8 原生模拟器** | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/backpack_battles_sim-0.7.8-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/native-runtime-1.1.10-v0.7.8.zip) |
-| v0.7.7 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/backpack_battles_sim-0.7.7-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/native-runtime-1.1.10-v0.7.7.zip) |
-| v0.7.6 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.6/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.6/backpack_battles_sim-0.7.6-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（MT-1 持久化线程池 + MT-2 16 槽位跨批 LRU 快照缓存） |
-| v0.7.5 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.5/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.5/backpack_battles_sim-0.7.5-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（DES 活跃冷却剪枝、回调指针表化与 `ItemState` 快照瘦身） |
-| v0.7.4 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/backpack_battles_sim-0.7.4-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（Batch A+B 单核与调度器深度优化，StrictA 零偏移） |
-| v0.7.3 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.3/backpack_battles_sim-0.7.3-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（含 Phase 2C 单核深度优化与多线程/快照复用） |
-| v0.7.2 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.2/backpack_battles_sim-0.7.2-cp314-cp314-win_amd64.whl)；Phase 2B 批内多线程与开局快照复用 |
-| v0.7.1 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.1/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.1/backpack_battles_sim-0.7.1-cp314-cp314-win_amd64.whl)；Phase 2A B1 DES 批量模拟加速 |
-| v0.7.0 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.0/backpack_battles_sim-0.7.0-cp314-cp314-win_amd64.whl)；Phase 1 静态内核 |
-| v0.5.4 旧模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.5.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.5.4/backpack_battles_sim-0.5.4-cp314-cp314-win_amd64.whl)；旧 Python/Cython 内核及游戏格式战报 |
-| v0.4.0 自动游玩 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.4.0/BackpackAI.exe)；历史 GUI 发布包 |
-| v0.3.1 战报导出器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.3.1/BackpackCombatLog_v0.3.1.exe)；真实战斗日志与阵容导出 |
+| **v0.7.8 原生模拟器** | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.8/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.8/backpack_battles_sim-0.7.8-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.8/native-runtime-1.1.10-v0.7.8.zip) |
+| v0.7.7 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.7/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.7/backpack_battles_sim-0.7.7-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.7/native-runtime-1.1.10-v0.7.7.zip) |
+| v0.7.6 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.6/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.6/backpack_battles_sim-0.7.6-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（MT-1 持久化线程池 + MT-2 16 槽位跨批 LRU 快照缓存） |
+| v0.7.5 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.5/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.5/backpack_battles_sim-0.7.5-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（DES 活跃冷却剪枝、回调指针表化与 `ItemState` 快照瘦身） |
+| v0.7.4 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.4/backpack_battles_sim-0.7.4-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（Batch A+B 单核与调度器深度优化，StrictA 零偏移） |
+| v0.7.3 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.3/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.3/backpack_battles_sim-0.7.3-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（含 Phase 2C 单核深度优化与多线程/快照复用） |
+| v0.7.2 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.2/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.2/backpack_battles_sim-0.7.2-cp314-cp314-win_amd64.whl)；Phase 2B 批内多线程与开局快照复用 |
+| v0.7.1 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.1/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.1/backpack_battles_sim-0.7.1-cp314-cp314-win_amd64.whl)；Phase 2A B1 DES 批量模拟加速 |
+| v0.7.0 原生模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.0/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.0/backpack_battles_sim-0.7.0-cp314-cp314-win_amd64.whl)；Phase 1 静态内核 |
+| v0.5.4 旧模拟器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.5.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.5.4/backpack_battles_sim-0.5.4-cp314-cp314-win_amd64.whl)；旧 Python/Cython 内核及游戏格式战报 |
+| v0.4.0 自动游玩 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.4.0/BackpackAI.exe)；历史 GUI 发布包 |
+| v0.3.1 战报导出器 | [EXE](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.3.1/BackpackCombatLog_v0.3.1.exe)；真实战斗日志与阵容导出 |
 
 v0.7.8 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
 
 打开原生模拟器 EXE，选择双方 v3/v4 阵容 JSON、起始种子与场数，即可计算胜率并保存逐场结果。Python 调用方式：
 
 ```powershell
-pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/backpack_battles_sim-0.7.8-cp314-cp314-win_amd64.whl"
+pip install "https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.8/backpack_battles_sim-0.7.8-cp314-cp314-win_amd64.whl"
 ```
 
 ```python
@@ -188,7 +188,7 @@ python -m simulator.simulate player.json opponent.json --runs 100
 
 旧内核支持事件 JSON、中英文游戏格式战报、`run_mc_pool` 和 `run_mc_mem`；构建见 [Cython 用法](docs/build_cython_用法.md)。
 
-从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/native-runtime-1.1.10-v0.7.8.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。原生 GUI 和 Python API 使用 `backpack_native/`。两份运行时均须与发布清单的哈希一致。DLL 不再作为 Git 源码提交。
+从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/BackpackBattles-Simulator/releases/download/v0.7.8/native-runtime-1.1.10-v0.7.8.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。原生 GUI 和 Python API 使用 `backpack_native/`。两份运行时均须与发布清单的哈希一致。DLL 不再作为 Git 源码提交。
 
 ## 采集与记录
 

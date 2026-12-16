@@ -17,4 +17,4 @@
 
 DLL SHA-256：`cea3c1c81a9294e05f0aac3b609ee4e474aa7019a1bf766ad12c22d876fe4b52`。
 
-未声明与 v0.6.1 相比的统一提速百分比；不同轮负载拟合不能作为代码收益。完整结果见 [发布包验证](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.6.2/docs/release_v0.6.2_verification.json) 和 [内核逐事件验收](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.6.2/docs/validation/native_1_1_10_full_gate.json)。
+未声明与 v0.6.1 相比的统一提速百分比；不同轮负载拟合不能作为代码收益。完整结果见 [发布包验证](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.6.2/docs/release_v0.6.2_verification.json) 和 [内核逐事件验收](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.6.2/docs/validation/native_1_1_10_full_gate.json)。

@@ -21,4 +21,4 @@
 
 DLL SHA-256：`3539cf4415f7f96053a3635417354801e5e9076b77a8cf67c92149bbc66920a5`。
 
-完整结果见 [发布包验证](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.6.3/docs/release_v0.6.3_verification.json) 和 [内核逐事件验收](https://github.com/cttt-des/AI-BackpackBattles/blob/v0.6.3/docs/validation/native_1_1_10_full_gate.json)。
+完整结果见 [发布包验证](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.6.3/docs/release_v0.6.3_verification.json) 和 [内核逐事件验收](https://github.com/cttt-des/BackpackBattles-Simulator/blob/v0.6.3/docs/validation/native_1_1_10_full_gate.json)。
