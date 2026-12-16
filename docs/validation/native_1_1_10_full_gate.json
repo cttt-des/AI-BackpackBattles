@@ -1,7 +1,7 @@
 {
   "complete": true,
-  "scope": "v0.7.7 static519. Strict A checked against 2604 original recordings and v0.7.6. Corrected B1 checked against the v0.7.6 no-visual frame reference and the corrected grid baseline.",
-  "dll_sha256": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+  "scope": "v0.7.8 static519. Strict A checked against 2604 original recordings. B1 checked against the frozen v0.7.6 no-visual frame reference.",
+  "dll_sha256": "caed4ee15a31f52ae4f51788b4691dd3e3f855e474e6ee766c2b36d06cdd9a40",
   "runtime_data_sha256": "55bdd068cf3308547de78b45abbed4bf4f57e8253fbec82313a99578defa00ae",
   "cohorts": {
     "base": {
@@ -38,7 +38,7 @@
     "sha256": "1511044df38fb2e96970251a572e79d85cf71b550cb1ddaaeb87f6a098f15f39"
   },
   "phase3_release": {
-    "path": "docs/validation/native_phase3_v077_release.json",
-    "sha256": "053345612933ae903a9cf2ab3d3e7420d211df9db84d980389105829f499e33e"
+    "path": "docs/validation/native_phase3_v078_release.json",
+    "sha256": "9e17d2d9daf85965e867b31ca7f253039b4c6ec703e6f8fcc3c44a36f2bfb493"
   }
 }

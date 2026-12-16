@@ -1,6 +1,6 @@
 # Backpack Battles AI（背包乱斗 AI）
 
-面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.7**，战斗内核面向游戏 **1.1.10**。
+面向 Windows 的《背包乱斗》工具集：读取游戏状态、导出真实战报、记录对局、运行战斗模拟，以及研究摆盘搜索与训练。当前原生模拟器发布版本为 **v0.7.8**，战斗内核面向游戏 **1.1.10**。
 
 ## 原版解包源码在哪里
 
@@ -44,7 +44,7 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 模块 | 入口 | 状态与适用范围 |
 |---|---|---|
-| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.7，游戏 1.1.10。支持 Strict A 回放、B1 多线程批处理与跨批快照复用 |
+| 原生战斗模拟 | `backpack_native/`、`native_simulator.py` | v0.7.8，游戏 1.1.10。支持 Strict A 回放、B1 多线程批处理与跨批快照复用 |
 | 自动游玩 | `launcher.py`、`core/`、`gui/` | 游戏状态读取、启发式操作与桌面面板；升级游戏后需复核内存布局 |
 | 真实战报导出 | `combatlog_exporter.py` | 从运行中游戏读取事件和阵容，输出游戏格式战报与 JSON |
 | 对局操作记录 | `core/recorder.py`、`core/store.py`、`tools/corpus_*.py` | 记录并折叠买卖、刷新、锁定、合成与开战状态 |
@@ -52,13 +52,19 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 | 摆盘搜索与训练 | `trainer/` | 合法性检查、随机种子共用评估、搜索、学习预筛和分层实验，仍在研究阶段 |
 | 旧模拟器 | `simulator/`、`gd_core*`、`native_sim_cpp/` | 保留旧 Python/GDScript/Cython 管线；与新版原生运行时各有版本和输入 |
 
-静态内核覆盖 **519 种物品**。v0.7.7 的 PGO+LTO DLL 通过 **2,604/2,604** 场 Strict A 原始录制逐事件验证（914 基线、1,690 扩展），共 3,076,132 条事件。对照 v0.7.6 的 Strict A 回放和批量模式，400 字节结果、事件和导出随机流均一致。
+静态内核覆盖 **519 种物品**。v0.7.8 的 PGO+LTO DLL 通过 **2,604/2,604** 场 Strict A 原始录制逐事件验证（914 基线、1,690 扩展），共 3,076,132 条事件。对照 v0.7.6 的 Strict A 回放和批量模式，400 字节结果、事件和导出随机流均一致。
 
 `run_mc`、原生 GUI 的蒙特卡洛模拟和训练评估使用 B1。批量接口支持多线程，小批次可能使用较少线程。下列结论限于已核对的输入、种子和选项。
 
-[v0.7.7 验收证据](docs/validation/native_phase3_v077_release.json) · [逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [优化经验](docs/C++模拟器优化经验总结.md)
+[v0.7.8 验收证据](docs/validation/native_phase3_v078_release.json) · [逐事件总账](docs/validation/native_1_1_10_full_gate.json) · [优化经验](docs/C++模拟器优化经验总结.md)
 
 历史“1690 场三方对齐”指旧管线的 914 基线加 776 扩样；新版的 2604 场是 914 基线加 1690 扩展。
+
+## v0.7.8 批量模拟与开局快照
+
+B1 训练批量路径使用网格推进和两行任务块。换种子时，需要重新装配的开局会保留原快照，连续再次请求替换种子才捕获新快照。公开批量接口对 2,604 场的 1、3、8 线程结果与 v0.7.7 一致。另提供仓库内可选的 [PreparedBatch](native_sim_cpp/prepared_batch.py)，方便固定阵容重复换种。
+
+[发布说明与本机吞吐](docs/release_v0.7.8.md) · [性能数据](docs/validation/native_v078_throughput.json) · [优化筛选记录](docs/r16_native_p0_p1.md)
 
 ## v0.7.7 修正 B1 事件顺序，增加 Phase 3 搜索复用选项
 
@@ -134,7 +140,8 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 
 | 组件 | 下载与用途 |
 |---|---|
-| **v0.7.7 原生模拟器** | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/backpack_battles_sim-0.7.7-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/native-runtime-1.1.10-v0.7.7.zip) |
+| **v0.7.8 原生模拟器** | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/backpack_battles_sim-0.7.8-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/native-runtime-1.1.10-v0.7.8.zip) |
+| v0.7.7 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/backpack_battles_sim-0.7.7-cp314-cp314-win_amd64.whl) · [源码运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/native-runtime-1.1.10-v0.7.7.zip) |
 | v0.7.6 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.6/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.6/backpack_battles_sim-0.7.6-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（MT-1 持久化线程池 + MT-2 16 槽位跨批 LRU 快照缓存） |
 | v0.7.5 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.5/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.5/backpack_battles_sim-0.7.5-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（DES 活跃冷却剪枝、回调指针表化与 `ItemState` 快照瘦身） |
 | v0.7.4 原生模拟器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/BackpackSimulator.exe) · [wheel](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.4/backpack_battles_sim-0.7.4-cp314-cp314-win_amd64.whl)；1.1.10 C++ 内核（Batch A+B 单核与调度器深度优化，StrictA 零偏移） |
@@ -146,12 +153,12 @@ New-Item -ItemType Junction -Path output/_v1110/decompiled -Target (Resolve-Path
 | v0.4.0 自动游玩 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.4.0/BackpackAI.exe)；历史 GUI 发布包 |
 | v0.3.1 战报导出器 | [EXE](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.3.1/BackpackCombatLog_v0.3.1.exe)；真实战斗日志与阵容导出 |
 
-v0.7.7 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
+v0.7.8 wheel 适用于 **CPython 3.14、Windows x64**，DLL 使用本机 skylake 编译选项，建议使用支持 AVX2 的处理器。自动游玩和导出器的历史包需另外验证当前游戏兼容性。
 
 打开原生模拟器 EXE，选择双方 v3/v4 阵容 JSON、起始种子与场数，即可计算胜率并保存逐场结果。Python 调用方式：
 
 ```powershell
-pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/backpack_battles_sim-0.7.7-cp314-cp314-win_amd64.whl"
+pip install "https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/backpack_battles_sim-0.7.8-cp314-cp314-win_amd64.whl"
 ```
 
 ```python
@@ -181,7 +188,7 @@ python -m simulator.simulate player.json opponent.json --runs 100
 
 旧内核支持事件 JSON、中英文游戏格式战报、`run_mc_pool` 和 `run_mc_mem`；构建见 [Cython 用法](docs/build_cython_用法.md)。
 
-从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.7/native-runtime-1.1.10-v0.7.7.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。训练后端默认从前一目录加载，原生 GUI 从后一目录加载；二者必须与清单哈希一致。DLL 不再作为 Git 源码提交。
+从源码运行时，先下载 [原生运行时 ZIP](https://github.com/cttt-des/AI-BackpackBattles/releases/download/v0.7.8/native-runtime-1.1.10-v0.7.8.zip)，解压到 `dist/native_1_1_10/`，再将其中四个文件一并复制到 `backpack_native/`。训练后端默认从前一目录加载，原生 GUI 从后一目录加载；二者必须与清单哈希一致。DLL 不再作为 Git 源码提交。
 
 ## 采集、记录与训练
 
@@ -234,7 +241,7 @@ assets/、lineups/             运行时资源与示例阵容
 tools/、docs/                 当前工具和文档入口分别见各自 README
 docs/archive/simulator/      必要原始证据报告与历史总台账
 output/_v1110/               30份受版本控制的支持源码；大体积录制/实验仍仅本地
-native_sim_cpp/static_v1/     v0.7.7 静态内核、生成器、契约与组件测试
+native_sim_cpp/static_v1/     v0.7.8 静态内核、生成器、契约与组件测试
 native_sim_cpp/versions/1.1.10/  v0.6.3动态参照源码快照
 dist/                        本机发布包及训练运行时
 _archive/20261119/           本机历史工程与旧包归档
@@ -242,7 +249,7 @@ _archive/20261119/           本机历史工程与旧包归档
 
 ## 构建与维护
 
-原生发布包需要版本匹配的 DLL、绑定和运行数据。构建前，从已验收的 `dist/native_1_1_10` 同步至 `backpack_native/` 并核对 `manifest.json` 的 SHA-256；当前 C++ 源码保存在 `native_sim_cpp/static_v1/`，逐文件哈希见[静态发布清单](docs/validation/native_phase3_v077_release.json)。普通重建与正式 PGO 发布二进制的哈希不保证相同，新 DLL 需要重新验收。
+原生发布包需要版本匹配的 DLL、绑定和运行数据。构建前，从已验收的 `dist/native_1_1_10` 同步至 `backpack_native/` 并核对 `manifest.json` 的 SHA-256；当前 C++ 源码保存在 `native_sim_cpp/static_v1/`，逐文件哈希见[静态发布清单](docs/validation/native_phase3_v078_release.json)。普通重建与正式 PGO 发布二进制的哈希不保证相同，新 DLL 需要重新验收。
 
 ```powershell
 # 需要 setuptools、wheel、PyInstaller 和对应本地运行时
@@ -270,6 +277,6 @@ python output/_v1110/run_native_managed.py tools/verify_native_release.py
 | 训练与样本 | [训练路径](docs/训练路径规划.md)、[初步报告](trainer/训练初步报告.md)、[标尺任务](docs/摆盘标尺样本采集_开发任务书.md) |
 | 格式与记录器 | [架构](docs/simulator_architecture.md)、[语料格式](docs/corpus_official_format.md)、[记录器](docs/recorder_design.md) |
 | 机制与历史验证 | [gd_core 真值](docs/gd_core_truth.md)、[机制真值](docs/engine_truth.md)、[RNG](docs/rng_truth.md)、[np24](docs/np24_fix.md) |
-| 构建与发布 | [v0.7.7](docs/release_v0.7.7.md)、[v0.7.7 包校验](docs/release_v0.7.7_verification.json)、[v0.7.6](docs/release_v0.7.6.md)、[v0.7.3](docs/release_v0.7.3.md)、[v0.7.2](docs/release_v0.7.2.md)、[v0.7.0](docs/release_v0.7.0.md)、[v0.7.0 验收](docs/release_v0.7.0_verification.json)、[v0.6.2](docs/release_v0.6.2.md)、[Cython](docs/build_cython_用法.md) |
+| 构建与发布 | [v0.7.8](docs/release_v0.7.8.md)、[v0.7.8 包校验](docs/release_v0.7.8_verification.json)、[v0.7.7](docs/release_v0.7.7.md)、[v0.7.6](docs/release_v0.7.6.md)、[v0.7.3](docs/release_v0.7.3.md)、[v0.7.2](docs/release_v0.7.2.md)、[v0.7.0](docs/release_v0.7.0.md)、[v0.7.0 验收](docs/release_v0.7.0_verification.json)、[v0.6.2](docs/release_v0.6.2.md)、[Cython](docs/build_cython_用法.md) |
 
 历史文档保留当时的版本和结论。本项目用于学习研究。

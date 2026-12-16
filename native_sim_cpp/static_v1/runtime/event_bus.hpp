@@ -155,7 +155,34 @@ public:
         const auto mapping = entry(emitter, key);
         return mapping.epoch == connection_epoch_ && !lists_[mapping.list].values.empty();
     }
-    void restore_from(const EventBus& src) {
+    // A snapshot cannot dispatch. In particular it does not own a copy of
+    // index_: restore rebuilds the dense table using the new connection epoch.
+    class Snapshot {
+        friend class EventBus;
+        std::vector<Registration> registrations_;
+        std::vector<List> lists_;
+        std::vector<std::array<std::uint64_t, 2>> signal_masks_;
+        std::vector<ActiveEntry> active_entries_;
+        std::size_t entity_count_ = 0, signal_key_count_ = 0, list_count_ = 0;
+        std::uint64_t battle_epoch_ = 0;
+        std::int32_t signal_count_ = 0;
+    public:
+        void capture(const EventBus& src) {
+            entity_count_ = src.entity_count_;
+            signal_key_count_ = src.signal_key_count_;
+            list_count_ = src.list_count_;
+            battle_epoch_ = src.battle_epoch_;
+            signal_count_ = src.signal_count_;
+            registrations_.assign(src.registrations_.begin(), src.registrations_.begin() + signal_key_count_);
+            signal_masks_.assign(src.signal_masks_.begin(), src.signal_masks_.begin() + entity_count_);
+            active_entries_ = src.active_entries_;
+            // disconnect_all can leave holes. Preserve list identities,
+            // including the current mapping of a list emptied by remove_at.
+            lists_.resize(list_count_);
+            for (const auto& act : active_entries_) lists_[act.list] = src.lists_[act.list];
+        }
+    };
+    void restore_from(const Snapshot& src) {
         const auto needed = src.entity_count_ * src.signal_key_count_;
         if (index_.size() < needed) index_.resize(needed);
         if (registrations_.size() < src.signal_key_count_) registrations_.resize(src.signal_key_count_);

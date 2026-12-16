@@ -1,0 +1,1564 @@
+{
+  "date": "2026-12-15",
+  "scope": "R15 development screen only. Isolated O1 after cleanup for correctness only. No deployment, trainer changes or early rejection.",
+  "head": "fab35d328a5b04c1a2aebc612d9951f6cd9f3fdc",
+  "active": "1aecf95f89b66b7f7188e42145562cd45e52df4e9716cd33f2b096a6171cfd5c",
+  "baseline": {
+    "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+    "inputs": 597,
+    "plan": "3d8b6d17a47f5f996c3971a76bb96aee1545e9b410d7d6c5be4969e9f47c5f7c"
+  },
+  "jobs": "a28563936c5f912c1d375843457362568941cd91d8c42020d785dd9dc19f1539",
+  "candidate": {
+    "dll": "e4249bf026d1659735222b181273f95e96c8c965ec6f51ecbedd35f97cf6f4be",
+    "identity": "c0a9b1d8956d4be09b751c1d1d7e1a115882d1dd461fc45f8708153bd4c22e83",
+    "inputs": 208,
+    "flags": [
+      "-std=c++20",
+      "-O1",
+      "-g0",
+      "-march=skylake",
+      "-mprefer-vector-width=128",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-fno-math-errno",
+      "-fno-trapping-math",
+      "-Wa,-mbig-obj",
+      "-DSTATIC_V1_EXTERN_TEMPLATES",
+      "-static-libgcc",
+      "-static-libstdc++",
+      "--param=ggc-min-expand=15",
+      "--param=ggc-min-heapsize=32768"
+    ]
+  },
+  "checks": {
+    "check2": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "placement": "2",
+      "cases": 2604,
+      "threads": [
+        1,
+        8
+      ],
+      "trace": "246eec831aeb753d431b86bf8172950b6142c302374148d1627bb42a660a06d7",
+      "zero_rng_mismatches": 0,
+      "mxcsr": {
+        "states": 32,
+        "fights": 640,
+        "sha256": "dc959e734caff5453582f45717859e6415764d56ad9c56c84dfc6d684c1910fd"
+      }
+    },
+    "check3": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "placement": "3",
+      "cases": 2604,
+      "threads": [
+        1,
+        8
+      ],
+      "trace": "246eec831aeb753d431b86bf8172950b6142c302374148d1627bb42a660a06d7",
+      "zero_rng_mismatches": 0,
+      "mxcsr": {
+        "states": 32,
+        "fights": 640,
+        "sha256": "e1efb5595eabad545ce893e97598f79f5fd85e3da3e0ee8f595182f927a760b4"
+      }
+    },
+    "final_check": {
+      "dll": "e4249bf026d1659735222b181273f95e96c8c965ec6f51ecbedd35f97cf6f4be",
+      "placement": null,
+      "cases": 2604,
+      "threads": [
+        1,
+        8
+      ],
+      "trace": "246eec831aeb753d431b86bf8172950b6142c302374148d1627bb42a660a06d7",
+      "zero_rng_mismatches": 0,
+      "mxcsr": {
+        "states": 32,
+        "fights": 640,
+        "sha256": "a6e64acde92df8632312b648deeeafc033a7b6116a8bb6377c0421dc04bb9f34"
+      }
+    }
+  },
+  "timing": {
+    "00": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "D200",
+      "stage": "aa",
+      "source": "fd7eb748c69e97b5d461f81ce4aac5c42d15d5a7e869986a41a6e1358b54edfd",
+      "pairs": [
+        {
+          "wall": -0.013555759113555554,
+          "cpu": -0.0033679954729062267,
+          "cycles": -0.01280807263461825,
+          "memory_ratio": 1.0043017868960953
+        },
+        {
+          "wall": 0.012760535936226836,
+          "cpu": 0.13149598270759844,
+          "cycles": 0.029054960344988223,
+          "memory_ratio": 1.0100446023860463
+        },
+        {
+          "wall": 0.0010280573794175796,
+          "cpu": -0.05276558799618125,
+          "cycles": 0.0003321808114514768,
+          "memory_ratio": 1.013270517154571
+        },
+        {
+          "wall": 0.10830705581804834,
+          "cpu": 0.06912014103932429,
+          "cycles": 0.025541636019308922,
+          "memory_ratio": 0.9867975875257429
+        },
+        {
+          "wall": -0.06811617847348495,
+          "cpu": -0.07913739369042583,
+          "cycles": -0.03758370510266018,
+          "memory_ratio": 1.005311160763342
+        },
+        {
+          "wall": 0.05184993237251545,
+          "cpu": -0.009943476710185584,
+          "cycles": 0.020930297924344865,
+          "memory_ratio": 0.9805913295846181
+        },
+        {
+          "wall": 0.24715283094670482,
+          "cpu": -0.001859172193443559,
+          "cycles": 0.019095699489959483,
+          "memory_ratio": 1.0265039041020565
+        },
+        {
+          "wall": 0.023764082507892748,
+          "cpu": 0.10707155495329634,
+          "cycles": -0.010104747013049087,
+          "memory_ratio": 1.0051489109497704
+        },
+        {
+          "wall": 0.08719562780344436,
+          "cpu": -0.056636443518055524,
+          "cycles": 0.03104363479482053,
+          "memory_ratio": 0.9817806432917995
+        },
+        {
+          "wall": -0.009172080676102423,
+          "cpu": -0.05969696706263994,
+          "cycles": -0.006556474367819698,
+          "memory_ratio": 0.9823391853687481
+        },
+        {
+          "wall": -0.13650321231377216,
+          "cpu": 0.0016300181856176987,
+          "cycles": 0.008797095552807388,
+          "memory_ratio": 1.0264418681198113
+        },
+        {
+          "wall": -0.1050781194207786,
+          "cpu": 0.0030604301747716445,
+          "cycles": -0.004797105865940177,
+          "memory_ratio": 1.0313213943547792
+        }
+      ],
+      "raw": "d714c3b0860a9b3a44f31960147680d59cf6844c8f766ba58a154dce6700c199",
+      "wall": {
+        "median": 0.006894296657822208,
+        "periods": [
+          0.006894296657822208,
+          0.007296000915895162
+        ],
+        "ci": [
+          [
+            -0.04083596879352025,
+            0.0378070074402041
+          ],
+          [
+            -0.038644129574793684,
+            0.0378070074402041
+          ]
+        ],
+        "envelope": 0.04083596879352025
+      },
+      "cpu": {
+        "median": -0.002613583833174893,
+        "periods": [
+          -0.006655736091545905,
+          -0.00011457700391293013
+        ],
+        "ci": [
+          [
+            -0.05470101575711839,
+            0.0023452241801946716
+          ],
+          [
+            -0.05276558799618125,
+            0.0023452241801946716
+          ]
+        ],
+        "envelope": 0.05470101575711839
+      },
+      "cycles": {
+        "median": 0.004564638182129432,
+        "periods": [
+          0.010631239367898171,
+          0.0019999948434336057
+        ],
+        "ci": [
+          [
+            0.001120310592493845,
+            0.00971394015070548
+          ],
+          [
+            -0.005676790116879937,
+            0.020012998707152174
+          ]
+        ],
+        "envelope": 0.020012998707152174
+      },
+      "left": "0",
+      "right": "0",
+      "plan": "69b90abd1ee38fced5d0f451cfae60bbf4f7fa987095dd7c0d99bc115572c669",
+      "A": {
+        "fights": 38400,
+        "fps": 3157.108211873598,
+        "median": 3428.3986783940627,
+        "peak": 117354496
+      },
+      "B": {
+        "fights": 38400,
+        "fps": 3275.576754640953,
+        "median": 3659.3943473981317,
+        "peak": 115404800
+      }
+    },
+    "02": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "D200",
+      "stage": "ab",
+      "source": "fd7eb748c69e97b5d461f81ce4aac5c42d15d5a7e869986a41a6e1358b54edfd",
+      "pairs": [
+        {
+          "wall": -0.025895078544020178,
+          "cpu": -0.01888627644867169,
+          "cycles": 0.007184694883832776,
+          "memory_ratio": 1.0096665580536548
+        },
+        {
+          "wall": 0.04515280364315799,
+          "cpu": -0.009756519139674014,
+          "cycles": 0.04244342934427203,
+          "memory_ratio": 1.0216110019646365
+        },
+        {
+          "wall": -0.0944752619863054,
+          "cpu": -0.10885939750662388,
+          "cycles": -0.007425348563266043,
+          "memory_ratio": 1.018607162137844
+        },
+        {
+          "wall": 0.12553456877423408,
+          "cpu": 0.05792018692580947,
+          "cycles": 0.030058926707332345,
+          "memory_ratio": 0.9655866082333501
+        },
+        {
+          "wall": 0.024109967938343413,
+          "cpu": 0.006839488974742625,
+          "cycles": 0.018704738984683944,
+          "memory_ratio": 0.9845816587504567
+        },
+        {
+          "wall": 0.02112974589250005,
+          "cpu": -0.06580611225316724,
+          "cycles": 0.030777426902560023,
+          "memory_ratio": 1.0154981549815498
+        }
+      ],
+      "raw": "d1ec49f5bebb7557f478b8b34d5a10c7f649a9a968e3b87bf750f37448f5f763",
+      "wall": {
+        "median": 0.022619856915421732,
+        "periods": [
+          -0.025895078544020178,
+          0.024109967938343413
+        ]
+      },
+      "cpu": {
+        "median": -0.014321397794172852,
+        "periods": [
+          -0.01888627644867169,
+          0.006839488974742625
+        ]
+      },
+      "cycles": {
+        "median": 0.024381832846008145,
+        "periods": [
+          0.007184694883832776,
+          0.030058926707332345
+        ]
+      },
+      "left": "0",
+      "right": "2",
+      "plan": "69b90abd1ee38fced5d0f451cfae60bbf4f7fa987095dd7c0d99bc115572c669",
+      "noise": 0.04083596879352025,
+      "passed": false,
+      "A": {
+        "fights": 19200,
+        "fps": 3696.2168681323037,
+        "median": 3647.3585548561746,
+        "peak": 114024448
+      },
+      "B": {
+        "fights": 19200,
+        "fps": 3739.4553202866855,
+        "median": 3640.859745309651,
+        "peak": 115924992
+      }
+    },
+    "23": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "D200",
+      "stage": "ab",
+      "source": "fd7eb748c69e97b5d461f81ce4aac5c42d15d5a7e869986a41a6e1358b54edfd",
+      "pairs": [
+        {
+          "wall": -0.034199299721161314,
+          "cpu": 0.1034311157603246,
+          "cycles": 0.024357378337736213,
+          "memory_ratio": 0.9821573112792539
+        },
+        {
+          "wall": 0.05049208774116787,
+          "cpu": 0.011236009452845086,
+          "cycles": 0.07088160307983393,
+          "memory_ratio": 0.9934362377380266
+        },
+        {
+          "wall": -0.06161615030593781,
+          "cpu": 0.011415338463133473,
+          "cycles": 0.03924305619971746,
+          "memory_ratio": 1.0070104606349788
+        },
+        {
+          "wall": 0.10445821928747001,
+          "cpu": 0.07914841974222997,
+          "cycles": 0.06541972669973894,
+          "memory_ratio": 1.0101999927142908
+        },
+        {
+          "wall": 0.11028227239396216,
+          "cpu": -0.04618048709754974,
+          "cycles": 0.03652017074903113,
+          "memory_ratio": 1.0153778397621755
+        },
+        {
+          "wall": 0.01656970703427474,
+          "cpu": -0.09291548425031992,
+          "cycles": 0.056677484923904675,
+          "memory_ratio": 1.0383076467101364
+        }
+      ],
+      "raw": "91b4c02b61fa911836ca8480d6e8a157b1f5f9cc247db678eeadd666654d09e1",
+      "wall": {
+        "median": 0.0335308973877213,
+        "periods": [
+          -0.034199299721161314,
+          0.10445821928747001
+        ]
+      },
+      "cpu": {
+        "median": 0.01132567395798928,
+        "periods": [
+          0.011415338463133473,
+          -0.04618048709754974
+        ]
+      },
+      "cycles": {
+        "median": 0.04796027056181107,
+        "periods": [
+          0.03924305619971746,
+          0.056677484923904675
+        ]
+      },
+      "left": "2",
+      "right": "3",
+      "plan": "69b90abd1ee38fced5d0f451cfae60bbf4f7fa987095dd7c0d99bc115572c669",
+      "noise": 0.04083596879352025,
+      "passed": false,
+      "A": {
+        "fights": 19200,
+        "fps": 3846.46274978293,
+        "median": 4240.363779517379,
+        "peak": 116387840
+      },
+      "B": {
+        "fights": 19200,
+        "fps": 4015.119434119105,
+        "median": 4259.9358400851,
+        "peak": 114794496
+      }
+    },
+    "AA": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "Short20",
+      "stage": "aa",
+      "source": "e387385549bb1cfcb75399d183aff495581dfae097f98ea30c12e88de8d5a5fb",
+      "pairs": [
+        {
+          "wall": 0.00031514129276377645,
+          "cpu": -0.013421922974801825,
+          "cycles": 0.00040204932876353183,
+          "memory_ratio": 1.0007369690473
+        },
+        {
+          "wall": 0.025045027208254633,
+          "cpu": -0.04056516439248781,
+          "cycles": 0.013627889788888958,
+          "memory_ratio": 1.009914165945838
+        },
+        {
+          "wall": 0.007700652241415584,
+          "cpu": 0.06930136358367134,
+          "cycles": -0.0025901635471561324,
+          "memory_ratio": 1.0119856428662992
+        },
+        {
+          "wall": 0.022395220407597782,
+          "cpu": -0.055685118790893995,
+          "cycles": 0.025353953967937604,
+          "memory_ratio": 0.9856166150670794
+        },
+        {
+          "wall": -0.03714288424980383,
+          "cpu": -0.011063290032895523,
+          "cycles": -0.0354726779097041,
+          "memory_ratio": 1.0440918298446995
+        },
+        {
+          "wall": 0.03318921223341831,
+          "cpu": 0.05478471350876146,
+          "cycles": 0.0344972889493379,
+          "memory_ratio": 0.9642116529533749
+        },
+        {
+          "wall": 0.010502173718002217,
+          "cpu": 0.014132897174355508,
+          "cycles": 0.009410120952847989,
+          "memory_ratio": 0.9755501222493888
+        },
+        {
+          "wall": -0.013749260487403658,
+          "cpu": -0.17538476680621007,
+          "cycles": -0.03105120161675945,
+          "memory_ratio": 1.039250669045495
+        },
+        {
+          "wall": -0.008706802146538628,
+          "cpu": 0.06488817743621567,
+          "cycles": -0.011793435570534694,
+          "memory_ratio": 0.9680864836872087
+        },
+        {
+          "wall": -0.06000954791872992,
+          "cpu": -0.186463257340721,
+          "cycles": -0.0442136959787327,
+          "memory_ratio": 1.08406121165537
+        },
+        {
+          "wall": -0.05664902468059263,
+          "cpu": -0.08494086539696588,
+          "cycles": -0.04779456144147587,
+          "memory_ratio": 1.0170371909412008
+        },
+        {
+          "wall": -0.021860882474357357,
+          "cpu": 0.1081565108629029,
+          "cycles": -0.018889623480853768,
+          "memory_ratio": 1.0322218322218322
+        }
+      ],
+      "raw": "e3f366f86660d002093068a1f8f9da436fef1ccdc0be493054011f551771379f",
+      "wall": {
+        "median": -0.004195830426887426,
+        "periods": [
+          0.015047936324506683,
+          -0.017805071480880508
+        ],
+        "ci": [
+          [
+            -0.029501883362080594,
+            0.0091014129797089
+          ],
+          [
+            -0.02292484319817123,
+            0.0091014129797089
+          ]
+        ],
+        "envelope": 0.029501883362080594
+      },
+      "cpu": {
+        "median": -0.012242606503848674,
+        "periods": [
+          -0.012242606503848674,
+          -0.03540398411130519
+        ],
+        "ci": [
+          [
+            -0.055685118790893995,
+            0.034458805341558485
+          ],
+          [
+            -0.0481251415916909,
+            0.0015348035707299923
+          ]
+        ],
+        "envelope": 0.055685118790893995
+      },
+      "cycles": {
+        "median": -0.007191799558845413,
+        "periods": [
+          0.007014969558826245,
+          -0.02497041254880661
+        ],
+        "ci": [
+          [
+            -0.03105120161675945,
+            0.00490608514080576
+          ],
+          [
+            -0.02497041254880661,
+            0.00490608514080576
+          ]
+        ],
+        "envelope": 0.03105120161675945
+      },
+      "impl": "aa00a55273a1b6233eecb30dd618847aea7719e8e94a4a44f36f7a3c2e68cb52",
+      "worker": "4cb055482ef7f326b14a69047ddf7f5d911ad4931c9865eece364139e726b8ba",
+      "left": "A",
+      "right": "A",
+      "plan": "8b8472dbeb9c32c292d74e9837a6f08febfe4da2f0024b341da5b79e2da3312d",
+      "A": {
+        "fights": 9600,
+        "fps": 398.85590013136857,
+        "median": 409.2311985939449,
+        "peak": 63905792
+      },
+      "B": {
+        "fights": 9600,
+        "fps": 396.35025982761925,
+        "median": 420.19161340231557,
+        "peak": 64671744
+      }
+    },
+    "AB": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "Short20",
+      "stage": "ab",
+      "source": "e387385549bb1cfcb75399d183aff495581dfae097f98ea30c12e88de8d5a5fb",
+      "pairs": [
+        {
+          "wall": 0.836321348043672,
+          "cpu": 0.6197301379059996,
+          "cycles": 0.7000594089361318,
+          "memory_ratio": 1.0405260332796564
+        },
+        {
+          "wall": 0.8544879985447325,
+          "cpu": 0.7820396686331608,
+          "cycles": 0.7195925026314665,
+          "memory_ratio": 1.057705597788528
+        },
+        {
+          "wall": 0.8383041844832844,
+          "cpu": 0.7188229719071251,
+          "cycles": 0.7183118649862632,
+          "memory_ratio": 1.006460920838038
+        },
+        {
+          "wall": 0.8684740904042573,
+          "cpu": 0.7738711513491843,
+          "cycles": 0.7445237434610837,
+          "memory_ratio": 1.0127010467194282
+        },
+        {
+          "wall": 0.8527324833758453,
+          "cpu": 0.7191815377276451,
+          "cycles": 0.7149359895144805,
+          "memory_ratio": 0.9830879426979705
+        },
+        {
+          "wall": 0.8621816271768529,
+          "cpu": 0.7945266127672224,
+          "cycles": 0.7176182031750364,
+          "memory_ratio": 1.0679343984165135
+        }
+      ],
+      "raw": "dba26db9005032d4b9a3f81b4afa36003b62b537c7de91ac806914f6bf4c8018",
+      "wall": {
+        "median": 0.8536102409602888,
+        "periods": [
+          0.8383041844832844,
+          0.8621816271768529
+        ]
+      },
+      "cpu": {
+        "median": 0.7465263445384147,
+        "periods": [
+          0.7188229719071251,
+          0.7738711513491843
+        ]
+      },
+      "cycles": {
+        "median": 0.7179650340806498,
+        "periods": [
+          0.7183118649862632,
+          0.7176182031750364
+        ]
+      },
+      "impl": "aa00a55273a1b6233eecb30dd618847aea7719e8e94a4a44f36f7a3c2e68cb52",
+      "worker": "4cb055482ef7f326b14a69047ddf7f5d911ad4931c9865eece364139e726b8ba",
+      "left": "A",
+      "right": "B",
+      "plan": "8b8472dbeb9c32c292d74e9837a6f08febfe4da2f0024b341da5b79e2da3312d",
+      "noise": 0.029501883362080594,
+      "passed": true,
+      "A": {
+        "fights": 4800,
+        "fps": 400.8133571852909,
+        "median": 442.2120560660936,
+        "peak": 65298432
+      },
+      "B": {
+        "fights": 4800,
+        "fps": 2706.70438835163,
+        "median": 2847.9433588803495,
+        "peak": 65720320
+      }
+    },
+    "HH": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "Short20",
+      "stage": "aa",
+      "source": "e387385549bb1cfcb75399d183aff495581dfae097f98ea30c12e88de8d5a5fb",
+      "pairs": [
+        {
+          "wall": 0.0067067329397720865,
+          "cpu": -0.2570000546805855,
+          "cycles": 0.004771768635327911,
+          "memory_ratio": 0.9568522970953278
+        },
+        {
+          "wall": 0.015175053247050818,
+          "cpu": 0.38010773055636005,
+          "cycles": 0.011080328473070278,
+          "memory_ratio": 0.9978337050015929
+        },
+        {
+          "wall": -0.05888736769195457,
+          "cpu": 0.33866100510251285,
+          "cycles": -0.0359074137609845,
+          "memory_ratio": 0.9816495659037096
+        },
+        {
+          "wall": 0.061927487840198414,
+          "cpu": -0.5395377492625915,
+          "cycles": 0.030224819320157525,
+          "memory_ratio": 1.004393556117694
+        },
+        {
+          "wall": -0.003820769018806125,
+          "cpu": -0.19736910143553166,
+          "cycles": -0.013038924887183834,
+          "memory_ratio": 0.9597973417554941
+        },
+        {
+          "wall": -0.005895524094285287,
+          "cpu": 0.2160375312187598,
+          "cycles": -0.01389018089928018,
+          "memory_ratio": 1.0176258512484977
+        },
+        {
+          "wall": 0.007150884434979687,
+          "cpu": 0.17001668953872773,
+          "cycles": 0.006870758555953427,
+          "memory_ratio": 1.0050434667197559
+        },
+        {
+          "wall": 0.027985005869303303,
+          "cpu": -0.5302620096916093,
+          "cycles": 0.012244423643907543,
+          "memory_ratio": 1.0026874672260095
+        },
+        {
+          "wall": 0.020720487423760314,
+          "cpu": -0.1859279965257048,
+          "cycles": 0.009724146984000481,
+          "memory_ratio": 0.9662104079878331
+        },
+        {
+          "wall": 0.022158650473409258,
+          "cpu": 0.4064139771516253,
+          "cycles": 0.018923405668709092,
+          "memory_ratio": 1.011248136603876
+        },
+        {
+          "wall": -0.06727180677155054,
+          "cpu": 0.05753296246356043,
+          "cycles": -0.024857191466066242,
+          "memory_ratio": 1.0347953776415757
+        },
+        {
+          "wall": -0.05140710151438466,
+          "cpu": 0.3444267182362395,
+          "cycles": -0.024646667547573164,
+          "memory_ratio": 1.0068135212012965
+        }
+      ],
+      "raw": "cd7bf876d8a8c0173ec234f3f45accd40a22fcc004d2d05d27ddfe632c9154ed",
+      "wall": {
+        "median": 0.006928808687375887,
+        "periods": [
+          0.0014429819604829808,
+          0.01393568592937
+        ],
+        "ci": [
+          [
+            -0.028651312804334972,
+            0.020720487423760314
+          ],
+          [
+            -0.022350184287306285,
+            0.020720487423760314
+          ]
+        ],
+        "envelope": 0.028651312804334972
+      },
+      "cpu": {
+        "median": 0.11377482600114408,
+        "periods": [
+          0.009334214891614068,
+          0.11377482600114408
+        ],
+        "ci": [
+          [
+            -0.19736910143553166,
+            0.33866100510251285
+          ],
+          [
+            -0.19164854898061823,
+            0.33866100510251285
+          ]
+        ],
+        "envelope": 0.33866100510251285
+      },
+      "cycles": {
+        "median": 0.005821263595640669,
+        "periods": [
+          -0.004133578125927961,
+          0.008297452769976954
+        ],
+        "ci": [
+          [
+            -0.019268424223426672,
+            0.01040223772853538
+          ],
+          [
+            -0.013464552893232007,
+            0.01040223772853538
+          ]
+        ],
+        "envelope": 0.019268424223426672
+      },
+      "impl": "aa00a55273a1b6233eecb30dd618847aea7719e8e94a4a44f36f7a3c2e68cb52",
+      "worker": "4cb055482ef7f326b14a69047ddf7f5d911ad4931c9865eece364139e726b8ba",
+      "left": "H",
+      "right": "H",
+      "plan": "8b8472dbeb9c32c292d74e9837a6f08febfe4da2f0024b341da5b79e2da3312d",
+      "A": {
+        "fights": 9600,
+        "fps": 2890.044030121845,
+        "median": 3084.136863782814,
+        "peak": 64286720
+      },
+      "B": {
+        "fights": 9600,
+        "fps": 2883.818002005575,
+        "median": 3106.452082175024,
+        "peak": 66387968
+      }
+    },
+    "HB": {
+      "dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "second": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+      "kind": "Short20",
+      "stage": "ab",
+      "source": "e387385549bb1cfcb75399d183aff495581dfae097f98ea30c12e88de8d5a5fb",
+      "pairs": [
+        {
+          "wall": 0.028029854366933504,
+          "cpu": 0.2299775690837842,
+          "cycles": 0.014916439621956656,
+          "memory_ratio": 0.957205465326115
+        },
+        {
+          "wall": 0.010880151266271065,
+          "cpu": -0.2744793880502925,
+          "cycles": -0.002542389057528238,
+          "memory_ratio": 0.9934099039728864
+        },
+        {
+          "wall": 0.08679152421063963,
+          "cpu": 0.1597712681328728,
+          "cycles": 0.035012787614558394,
+          "memory_ratio": 0.9787981584686213
+        },
+        {
+          "wall": -0.017548364082050627,
+          "cpu": -0.5302061641261446,
+          "cycles": -0.010816698671131997,
+          "memory_ratio": 1.0485044462409054
+        },
+        {
+          "wall": 0.049872581174696395,
+          "cpu": 0.16466180868881464,
+          "cycles": 0.040332129724100274,
+          "memory_ratio": 1.0379099008024262
+        },
+        {
+          "wall": -0.027962305393570475,
+          "cpu": 0.2088246563612618,
+          "cycles": -0.037136722892119334,
+          "memory_ratio": 1.0142279163857046
+        }
+      ],
+      "raw": "b2fa748875962fe35907d25ba5975843f7464058d8f8beb1386e1d487e5eddfa",
+      "wall": {
+        "median": 0.019455002816602285,
+        "periods": [
+          0.028029854366933504,
+          -0.017548364082050627
+        ]
+      },
+      "cpu": {
+        "median": 0.1622165384108437,
+        "periods": [
+          0.1597712681328728,
+          0.16466180868881464
+        ]
+      },
+      "cycles": {
+        "median": 0.006187025282214209,
+        "periods": [
+          0.014916439621956656,
+          -0.010816698671131997
+        ]
+      },
+      "impl": "aa00a55273a1b6233eecb30dd618847aea7719e8e94a4a44f36f7a3c2e68cb52",
+      "worker": "4cb055482ef7f326b14a69047ddf7f5d911ad4931c9865eece364139e726b8ba",
+      "left": "H",
+      "right": "B",
+      "plan": "8b8472dbeb9c32c292d74e9837a6f08febfe4da2f0024b341da5b79e2da3312d",
+      "noise": 0.028651312804334972,
+      "passed": false,
+      "A": {
+        "fights": 4800,
+        "fps": 2543.289435451208,
+        "median": 2629.1044581543356,
+        "peak": 67616768
+      },
+      "B": {
+        "fights": 4800,
+        "fps": 2603.799800993751,
+        "median": 2659.632886739184,
+        "peak": 67284992
+      }
+    }
+  },
+  "short_truth": [
+    123,
+    "2019a24abbe2c20be43bd26687cfe8c5973076e980b87696090b2f6710cdfd48"
+  ],
+  "cache": {
+    "datasets": {
+      "R": {
+        "active_workers_by_batch": {
+          "R": [
+            8,
+            8,
+            8,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "Rw": [
+            8
+          ]
+        },
+        "dependent_keys": 0,
+        "models": {
+          "global128": {
+            "R": {
+              "cold": 0,
+              "evict": 0,
+              "gained_true": 14,
+              "hit": 2400,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 2400,
+              "new_hits": 14,
+              "rebuild": 0,
+              "trueHit": 2400
+            },
+            "Rw": {
+              "cold": 13,
+              "evict": 0,
+              "gained_true": 11,
+              "hit": 187,
+              "in_flight_miss": 3,
+              "lost_true": 0,
+              "n": 200,
+              "new_hits": 11,
+              "rebuild": 0,
+              "trueHit": 187
+            }
+          },
+          "global256": {
+            "R": {
+              "cold": 0,
+              "evict": 0,
+              "gained_true": 14,
+              "hit": 2400,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 2400,
+              "new_hits": 14,
+              "rebuild": 0,
+              "trueHit": 2400
+            },
+            "Rw": {
+              "cold": 13,
+              "evict": 0,
+              "gained_true": 11,
+              "hit": 187,
+              "in_flight_miss": 3,
+              "lost_true": 0,
+              "n": 200,
+              "new_hits": 11,
+              "rebuild": 0,
+              "trueHit": 187
+            }
+          },
+          "local16": {
+            "R": {
+              "cold": 14,
+              "evict": 0,
+              "gained_true": 0,
+              "hit": 2386,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 2400,
+              "new_hits": 0,
+              "rebuild": 0,
+              "trueHit": 2386
+            },
+            "Rw": {
+              "cold": 24,
+              "evict": 0,
+              "gained_true": 0,
+              "hit": 176,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 200,
+              "new_hits": 0,
+              "rebuild": 0,
+              "trueHit": 176
+            }
+          },
+          "local32": {
+            "R": {
+              "cold": 14,
+              "evict": 0,
+              "gained_true": 0,
+              "hit": 2386,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 2400,
+              "new_hits": 0,
+              "rebuild": 0,
+              "trueHit": 2386
+            },
+            "Rw": {
+              "cold": 24,
+              "evict": 0,
+              "gained_true": 0,
+              "hit": 176,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 200,
+              "new_hits": 0,
+              "rebuild": 0,
+              "trueHit": 176
+            }
+          }
+        },
+        "other_workers_unbounded": {
+          "R": {
+            "cold": 14,
+            "compatible": 14,
+            "completed_remote": 14,
+            "same_batch": 9
+          },
+          "Rw": {
+            "cold": 24,
+            "compatible": 11,
+            "completed_remote": 11,
+            "same_batch": 11
+          }
+        },
+        "unique_keys": 10
+      },
+      "S": {
+        "active_workers_by_batch": {
+          "S": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "dependent_keys": 220,
+        "models": {
+          "global128": {
+            "S": {
+              "cold": 1200,
+              "evict": 1072,
+              "gained_true": 32,
+              "hit": 2400,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 3600,
+              "new_hits": 73,
+              "rebuild": 880,
+              "trueHit": 1520
+            }
+          },
+          "global256": {
+            "S": {
+              "cold": 1200,
+              "evict": 944,
+              "gained_true": 32,
+              "hit": 2400,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 3600,
+              "new_hits": 73,
+              "rebuild": 880,
+              "trueHit": 1520
+            }
+          },
+          "local16": {
+            "S": {
+              "cold": 1273,
+              "evict": 1145,
+              "gained_true": 0,
+              "hit": 2327,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 3600,
+              "new_hits": 0,
+              "rebuild": 839,
+              "trueHit": 1488
+            }
+          },
+          "local32": {
+            "S": {
+              "cold": 1260,
+              "evict": 1004,
+              "gained_true": 0,
+              "hit": 2340,
+              "in_flight_miss": 0,
+              "lost_true": 0,
+              "n": 3600,
+              "new_hits": 13,
+              "rebuild": 852,
+              "trueHit": 1488
+            }
+          }
+        },
+        "other_workers_unbounded": {
+          "S": {
+            "cold": 1273,
+            "compatible": 88,
+            "completed_remote": 120,
+            "same_batch": 0
+          }
+        },
+        "unique_keys": 600
+      }
+    },
+    "diagnostic_dll_sha256_from_receipts": "683d6efdf8670544d51b958c7753b804d6ab715a33381747a183c49ad7429ed4",
+    "inputs_sha256": {
+      "p077_public.py": "67cabfc8919f1ce3bc76ef297511c891e0d0c41296ff33ad891a7a6eebb2a42a",
+      "r14/base/plan.json": "cf973a178a17fae343528e84a75067498c861d6a82035f34c0f372173172c94f",
+      "r14/probe14b/build.json": "d3b8da2fc2735e919c6dd2e5d5032177469fc739c9c66ed9b1632b87299ae7f3",
+      "r14/probe14b/coverage.json": "005a453ded31339e8fd71d1106811d08e701c5680290bcbe1eccd7b57fa9b4d7",
+      "r14/probe14b/rows.jsonl": "6a34b6973789a53129785ce8802daf8ca1b770fae58c32e26b0e4687433d4fb1",
+      "r14/probe14b/s_rows.jsonl": "db30ab247f256c7290e4e630ce3f4f4ed96999266ecfe2819a6f709ea3215e0e",
+      "r14_resume.py": "cc057775223260d0f1d143f210a9bd090ebabc6432282f72d2c339510c249d12",
+      "r14_trace.py": "ba1511048e54f3c40fd0b859f0738b74fbafe2906123b844c00d2564f40e7dd0",
+      "rel077/public/reference.json": "e1339bc6acba93c23e924400251fd23e34aae10cb88b6895d769eda419aeee27",
+      "training_inputs.json": "39febce0e9eec15337f21432d451d26009c811cf5d47898656f0fc17e17358cb"
+    },
+    "scope": [
+      "R14 probe14b, not a new run or the final R14 binary. No CPU, memory or wall savings inferred.",
+      "R and S start empty separately. Rw is one warm-up feeding R (12 batches). S includes all 18 batches.",
+      "Fixed original workers and start order, ties by input index. Digest equality assumed, not an ABI validation.",
+      "Local caches per wid. Shared caches idealize free relocation and synchronization. LRU touched/reserved at start.",
+      "A copy is usable only after finish. No waiting or coalescing. R is seed-independent and fits all models.",
+      "S uses the original seed and reseed_after_player_character. Key dependence checked across captures.",
+      "Other-workers bound keeps all completed remote rows forever, including all seeds. Not a finite cache."
+    ],
+    "script_sha256": "df3cb0eeae9bbbf5e09acffe6e456fe77ac7f6ac10c8130fc0eaa6093ca24c54"
+  },
+  "screening": [
+    {
+      "part": 0,
+      "contracts": {
+        "strict": {
+          "missed": [],
+          "regret": 0,
+          "threshold": 39,
+          "worse": 0,
+          "cascade": 14.535851699998602
+        },
+        "grid": {
+          "missed": [],
+          "regret": 0,
+          "threshold": 38,
+          "worse": 0,
+          "cascade": 11.85651539999526
+        }
+      },
+      "times": {
+        "strict": 9.516103200032376,
+        "grid": 1.4852613999973983,
+        "continuous": 11.565770799992606,
+        "frame": 8.652711499948055,
+        "rerank_grid": 0.2907446000026539,
+        "rerank_strict": 2.9700809000059962
+      },
+      "unique_results": {
+        "strict": 19,
+        "grid": 19,
+        "continuous": 19,
+        "frame": 19,
+        "rerank_grid": 8,
+        "rerank_strict": 8
+      },
+      "files": {
+        "output\\_v1110\\native_perf50\\stage0_impl_finite_20261203\\kernel_api_ab_v2\\candidate.dll": "97e097cb9776cd914fad8f10539e950d5b4437b3a4cf979185e19e5b119b95ac",
+        "output\\_v1110\\static_v1\\scalar_after_v076\\phase3\\r14\\final\\libgdcore.dll": "f28cb500a179d412726efa610bcb2252b91c6c950ba6dd53c39ea9091d0b9e53",
+        "output\\_v1110\\native_perf50\\stage0_impl_finite_20261203\\statistics_transport_v2\\variants.json": "406640d5cf8e71ff534ecffb9ab85e678e58c4fbd54c06ec06c8ca9a4eb0647b",
+        "output\\_v1110\\native_perf50\\stage0_impl_finite_20261203\\statistics_transport_v2\\seeds.json": "b18f424d35df07874a953e787758ed36940d0acfc45370bb46633e0a03779137",
+        "output\\_v1110\\native_perf50\\stage0_impl_finite_20261203\\statistics_transport_v2\\physical_inputs.json": "1535d22d916e1eb6029423e55fdc0aaa0049aa4c3f2f19c12abab9b86a1aad7b",
+        "backpack_native\\sim.py": "725039482d7da42a742b7febc934e6f6fd73607718a17f63e4ddfa0654f92e4a",
+        "backpack_native\\gd_core_runtime.json": "850d14676efdc5b17f2fc0d8bcac2c1e4a7cf9b40c456ff48c6d9d082adfda4e",
+        "output\\_v1110\\static_v1\\scalar_after_v076\\phase3\\r15\\rank_plan.md": "fc3eacb4c65b4c7527e2dba10fecc62a0364fcc2129c0c88e21b0405a0ab9686",
+        "output\\_v1110\\static_v1\\scalar_after_v076\\phase3\\r15\\rank_v2.md": "ea68ff1dccc2640e44a03decfbf803fd7d176acdcb8c1f33d080458dfc711f8f",
+        "output\\_v1110\\static_v1\\scalar_after_v076\\phase3\\r15_audit.py": "a6af028b356bfc1b6838a76f97d864761c6b22f9dcfcf22fdf457c7b94134b9a"
+      },
+      "strict": {
+        "top10": [
+          0,
+          5,
+          6,
+          19,
+          11,
+          21,
+          2,
+          3,
+          8,
+          22
+        ],
+        "wins": 45
+      },
+      "grid": {
+        "top10": [
+          0,
+          5,
+          6,
+          11,
+          19,
+          21,
+          1,
+          2,
+          3,
+          4
+        ],
+        "wins": 43
+      }
+    },
+    {
+      "part": 1,
+      "contracts": {
+        "strict": {
+          "missed": [],
+          "regret": 0,
+          "threshold": 39,
+          "worse": 0,
+          "cascade": 14.214795299922116,
+          "holdout_regret": 3,
+          "holdout_missed": []
+        },
+        "grid": {
+          "missed": [],
+          "regret": 0,
+          "threshold": 34,
+          "worse": 0,
+          "cascade": 12.111601699958555,
+          "holdout_regret": 0,
+          "holdout_missed": []
+        }
+      },
+      "times": {
+        "strict": 9.696424399968237,
+        "grid": 1.2813043999485672,
+        "continuous": 11.805020799976774,
+        "frame": 9.33556060004048,
+        "rerank_grid": 0.30658089998178184,
+        "rerank_strict": 2.4097744999453425
+      },
+      "unique_results": {
+        "strict": 19,
+        "grid": 19,
+        "continuous": 19,
+        "frame": 19,
+        "rerank_grid": 7,
+        "rerank_strict": 7
+      },
+      "files": null,
+      "strict": {
+        "top10": [
+          11,
+          21,
+          0,
+          5,
+          6,
+          19,
+          1,
+          4,
+          7,
+          9
+        ],
+        "wins": 48
+      },
+      "grid": {
+        "top10": [
+          0,
+          5,
+          6,
+          19,
+          11,
+          21,
+          1,
+          2,
+          3,
+          4
+        ],
+        "wins": 46
+      }
+    }
+  ],
+  "fixture": {
+    "rc": 0,
+    "exe": "4f8a39cc13b91cfb4b5287124af767ffe17c9e4ce8c7815e2197054627fbe9df",
+    "stdout": "{\"passed\":true,\"checks\":27187,\"fights\":160,\"result_bytes\":400,\"scope\":\"in-place DES opening snapshot;generated cold/restore parity and directed storage\"}\r\n",
+    "stderr": ""
+  },
+  "matrix": {
+    "dll": "e4249bf026d1659735222b181273f95e96c8c965ec6f51ecbedd35f97cf6f4be",
+    "driver": "99bd39d6b7983771571ab97734b61e9f168dd1dcbbee266d5cb0924d73597f6e",
+    "prepare": "67cabfc8919f1ce3bc76ef297511c891e0d0c41296ff33ad891a7a6eebb2a42a",
+    "ref": "e1339bc6acba93c23e924400251fd23e34aae10cb88b6895d769eda419aeee27",
+    "runs": [
+      [
+        "D200",
+        0,
+        -1,
+        "ebae2d11a3c99a9ec91f2532d492cda129aa70bbe22abdfa14e8cbe49f1d7a6e"
+      ],
+      [
+        "R200",
+        0,
+        -1,
+        "0a505580ed8fc4c92b78fbb8c89115367b479d942454938e2f102f9308dfe1a5"
+      ],
+      [
+        "R200_hot",
+        0,
+        -1,
+        "0a505580ed8fc4c92b78fbb8c89115367b479d942454938e2f102f9308dfe1a5"
+      ],
+      [
+        "S200_0",
+        0,
+        -1,
+        "654a20ad2d27642fb35431dc078bee8269117c9fc8eebf08428b5d50e38405b2"
+      ],
+      [
+        "S200_1",
+        0,
+        -1,
+        "654a20ad2d27642fb35431dc078bee8269117c9fc8eebf08428b5d50e38405b2"
+      ],
+      [
+        "S200_2",
+        0,
+        -1,
+        "9af35725e1eef6a1fc3d2405be1df477bbee81b94b0b61c4bde8fc3c962335b5"
+      ],
+      [
+        "S200_3",
+        0,
+        -1,
+        "716b6536c5dbb3ae5a216785ca3c490a21153a8f9013dc9ad4cec21fbc8e743a"
+      ],
+      [
+        "S200_4",
+        0,
+        -1,
+        "716b6536c5dbb3ae5a216785ca3c490a21153a8f9013dc9ad4cec21fbc8e743a"
+      ],
+      [
+        "S200_5",
+        0,
+        -1,
+        "da0fe55b3fceb094de1ae231e109127655cd90e4e325276592fe97fdc9849c25"
+      ],
+      [
+        "S200_6",
+        0,
+        -1,
+        "4f9ddf614f626cf911256281df5b9300243056d9a29b3e2995c94e9a577295e8"
+      ],
+      [
+        "S200_7",
+        0,
+        -1,
+        "4f9ddf614f626cf911256281df5b9300243056d9a29b3e2995c94e9a577295e8"
+      ],
+      [
+        "S200_8",
+        0,
+        -1,
+        "2e03e417ec3b6c2290100d5cb4e291516c6501add60b05a41fb7ca5db6de8b90"
+      ],
+      [
+        "S200_switch_0",
+        0,
+        -1,
+        "a18e6c768bb8087482abeff4a66e1579f0410c6592be20685aadbd5fbda12c26"
+      ],
+      [
+        "S200_switch_1",
+        0,
+        -1,
+        "a18e6c768bb8087482abeff4a66e1579f0410c6592be20685aadbd5fbda12c26"
+      ],
+      [
+        "S200_switch_2",
+        0,
+        -1,
+        "5c0392d027268a650dccbe84a60d4138afc13063dfedaadaeaf2bbab54f90151"
+      ],
+      [
+        "S200_switch_3",
+        0,
+        -1,
+        "38e47a589d160186691fa833d39d019cf1b7594a126eba710a9ab0926656cc58"
+      ],
+      [
+        "S200_switch_4",
+        0,
+        -1,
+        "38e47a589d160186691fa833d39d019cf1b7594a126eba710a9ab0926656cc58"
+      ],
+      [
+        "S200_switch_5",
+        0,
+        -1,
+        "6e11f9e0475d5a3890405aab3df3bebd30d2e14802811174e53401e80464d933"
+      ],
+      [
+        "S200_switch_6",
+        0,
+        -1,
+        "7804287388bbc4fa16296c2a2c5d4cbffa17cf927220567ca034ef08645f3e90"
+      ],
+      [
+        "S200_switch_7",
+        0,
+        -1,
+        "7804287388bbc4fa16296c2a2c5d4cbffa17cf927220567ca034ef08645f3e90"
+      ],
+      [
+        "S200_switch_8",
+        0,
+        -1,
+        "963f4d761e715c8baaa0efe000ff4759499548100fede013f0c90cba753b4f71"
+      ]
+    ],
+    "count": 4200,
+    "ok": true
+  },
+  "prepared": {
+    "ok": true,
+    "dll": "e4249bf026d1659735222b181273f95e96c8c965ec6f51ecbedd35f97cf6f4be",
+    "case": "5562620e5556c1b6e98397f5c6ad3ef992fe5f7fd46e0b3a7e32c23b515339d8",
+    "rows": 8,
+    "lazy_rows": 20,
+    "unique_sides": 3,
+    "unique_options": 3,
+    "result_bytes": 400,
+    "matched_batches": 16,
+    "threads": [
+      1,
+      8
+    ],
+    "training": [
+      false,
+      true
+    ],
+    "native_errors": [
+      "Native batch failed (-104), batch index 1",
+      "Native batch failed (-104), batch index 1",
+      "Native batch failed (-104), batch index 1",
+      "Native batch failed (-104), batch index 1"
+    ]
+  },
+  "earlier_failures": [
+    "rank.log: mode 0 visual RNG differs from mode 1. Report separate strict and nonvisual comparisons in audit0/1.",
+    "fixture/compile.log: removed Hooks parameters in error, restored before fixture2 and build."
+  ],
+  "paths_relative_to_root": {
+    "native_sim_cpp/prepared_batch.py": "aa00a55273a1b6233eecb30dd618847aea7719e8e94a4a44f36f7a3c2e68cb52",
+    "native_sim_cpp/static_v1/tests/des_snapshot_tests.cpp": "f1cd34fbbc82a0dbfd8937c6dcbc4736b320c831c647da8c29eaa397b141fc8d",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/audit.log": "92f91d898af8382ca87fcd8525c0aedf48265461f2aef25d0eceb458e69daf82",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/audit0.json": "ad1244ce5a61c67c8c738ba4fc5726f5edac24d86bdf8a0993299d12d6cc6196",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/audit1.json": "53a4138f14625c1cc82feb04bbbc467e78cd846c71ebb3d7eaa703ce03795654",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/boundary_AA.log": "e7116932d0f6425f247ee29c7250c097d331693f18d81686686f8a193fc33779",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/boundary_AB.log": "a5cbe624877c241167a87948120094f2a962121a66e4d48d49848ab1eacea4f3",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/boundary_HB.log": "f3d754439b203570392c3fbd56b1c26567f03d2a3774d13b1e572b83c1c3736f",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/boundary_HH.log": "02e634131d8ecb4c23a5b1c26f87bc5758672ba1cdb4461c1417106b74d3194c",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/boundary_tests.log": "68f3c246e138f861124f41778e9cbd482a88b01f1e4b715131e63f85b87188c1",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/build.log": "692d23136617620cb1054d1d46a5a0dbc0d61a36aeaaec162d74da9ec794d8b7",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/cache.json": "37e1217222d360bb401969c78db8a0d4406e4ef1114a4be9a50ba0a919f3cf5d",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/cand/build.json": "afca0711014bc1ed07dcadd7b2b9037407de2410da54541d73d253369bc6ad0d",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/cand/identity.json": "c0a9b1d8956d4be09b751c1d1d7e1a115882d1dd461fc45f8708153bd4c22e83",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/cand/steps.log": "65be040c0e24531db2ec1e00a8984646a56add2f68615926708760487d22a768",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check2/csr.json": "dc959e734caff5453582f45717859e6415764d56ad9c56c84dfc6d684c1910fd",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check2/gates/zero_rng_receipt.json": "08f7034872cf3b0f6925148c601be27e7c9b59e165a881b155860e69655ec266",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check2/plan.json": "844c5ccf0c38e8cb8c262e9f85d99459a703a1b69b7ad76084e9d760bc4111e9",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check2/summary.json": "66ee18f00559f82c4a164ed723db7ea02588fbaa326a1830b1e7545ba5378d86",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check2.log": "c08d0f3e7c33fd08ba7a1ce5123578848662b02ed25c13824e424fd2ad9b9273",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check3/csr.json": "e1efb5595eabad545ce893e97598f79f5fd85e3da3e0ee8f595182f927a760b4",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check3/gates/zero_rng_receipt.json": "08f7034872cf3b0f6925148c601be27e7c9b59e165a881b155860e69655ec266",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check3/plan.json": "eb42d2b7ba9ff9088c68518809edb808062849c9b0e1e088d9306f57277b6847",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check3/summary.json": "a914dc94be8a4783ab381c56d434511a08759a76caefa3eb5e0d93cc41791be4",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/check3.log": "d33afb941e28b374365678985d5214bd586c2c4d4695ca96286ee32c4cd10d26",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/D20000.log": "423699ea3667eb8b627a423eeec5d66fb0157dfb47b019b73979669a27e5b566",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/D20002.log": "33ec8b248e98627edddb226a566cfb572972bfc805844c9ec604bd532c95492f",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/D20023.log": "96d87206e0fac916cc086cb91aaefe1a1bdf09b28f6737d35ebf9261376898c3",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/final_check/csr.json": "a6e64acde92df8632312b648deeeafc033a7b6116a8bb6377c0421dc04bb9f34",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/final_check/gates/zero_rng_receipt.json": "d0a2babff04ec5951d52c587b4b1b49626a7e406c8291289ecfd10788990f556",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/final_check/plan.json": "cdfd627f0d9b1026fe5a927b66950dc6e0585c0b70ab5fbeb38aaac9eeaf537d",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/final_check/summary.json": "082a09ec1e94e30a8ee7326b1830d0cab8a84653c2d8c5cd49ace175c02cc04d",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/fixture/compile.log": "f8f1dcd7ce1ad0cdf57fc0bc4a947b8e7158fb44ee57a409a61f0fa9025e50a7",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/fixture/identity.json": "ddee45a6a4aceb83d492ce4413d247ed722002080ba30871faf810fc396b1cfe",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/fixture2/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/fixture2/fixture.json": "0e5eba90b8c97f3a6b4849c1320d764dcb5a016a0d0b0904f1a52d05d0a52e23",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/fixture2/identity.json": "72bd4a6233e2025445a9f8c10637fc59deea3a073f5913bfc0858a2d6fccb006",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/matrix.json": "480a5209f9c00adcb65b0b3e841b9a98bd2bc76e442e0b00c25f2b5a4254221a",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/matrix.log": "a6a7867644afcda041b6b3910d1d56de5bda3d7eb156cbcd33b1bc515ce635a2",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/noise_clean/D200_aa.json": "24251f5ce3c28ac33751fbd072044a713136e747bfe2b4eecaf93b1ca29e5d4a",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/noise_clean/D200_aa.jsonl": "d714c3b0860a9b3a44f31960147680d59cf6844c8f766ba58a154dce6700c199",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/kernel_api.cpp": "63e1e53dd3f86ba161c7bc3ec850a297e84bb07ee3e43b853fc935947a81825a",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/core_runtime.hpp": "d2a1967241f6c727672de99a9ae7767d3bfc64d831fef3e2092da18ea14ec660",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/des_snapshot.hpp": "e8ad40622039f10317ebc7ab64857cc53a23e4c0a668865f3b02317ef58f35af",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/host_runner.hpp": "01a6d996506e8ccf88c10d61cbacba6ca07d3c660e23c527288d90f05f4c151b",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/host_runner_types.hpp": "7b5ce9300af99e8795b52fabed06afef41ed658439761c44dd637d7f8be86bca",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/lifecycle.hpp": "8d1984de54d04e4e4fa92e43868a621fbded8067b44166281cac40ec133dabaf",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/placement_plan.hpp": "30d2cf68100aa7d55c33673955df1a3537dc3ed453fa3e4f0cc18cb35040a31e",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/runtime/placement_routes.hpp": "35f9d9085bfb3610d51a427babb8d6ebd427c867d352588e146132e6ee8861d2",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/tests/des_snapshot_tests.cpp": "2b823d97e1ce18410fc08ab914ad7656e8a35713a4528eb7dfbbed12bbb3728b",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/original/tests/placement_plan_tests.cpp": "cc5fefdb12476f4c2ac861a11779003f0dd7319f80c949031bf0f5e9151effd3",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/p02/D200_ab.json": "9200996b875a123b84ea38ad7a27fccb15bcb5d3b34f302aff5fd39375537b7c",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/p02/D200_ab.jsonl": "d1ec49f5bebb7557f478b8b34d5a10c7f649a9a968e3b87bf750f37448f5f763",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/p23/D200_ab.json": "fdabbee7cffb9ea71584adcfbd6f8ffd2a0d3fb8f3791a9288dc2d64231807b9",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/p23/D200_ab.jsonl": "91b4c02b61fa911836ca8480d6e8a157b1f5f9cc247db678eeadd666654d09e1",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/plan.md": "69b90abd1ee38fced5d0f451cfae60bbf4f7fa987095dd7c0d99bc115572c669",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/prepared.log": "72c3720bbc033d93cffe341fce4b7d84b308def9057cec665285453bc3437f4b",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/rank.log": "3b867d53af64d6f41c8edd1eeb111f0ab7d13a59fb5af6c80eec61cea43e7e60",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/rank_plan.md": "fc3eacb4c65b4c7527e2dba10fecc62a0364fcc2129c0c88e21b0405a0ab9686",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/rank_v2.md": "ea68ff1dccc2640e44a03decfbf803fd7d176acdcb8c1f33d080458dfc711f8f",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_AA/Short20_aa.json": "dd46e6dc71dfaea09a4a83e7b519051d5d71299089eab72deee08cdaedfb6c02",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_AA/Short20_aa.jsonl": "e3f366f86660d002093068a1f8f9da436fef1ccdc0be493054011f551771379f",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_AB/Short20_ab.json": "2ad19fdd7722ecf11362a73de82a8a5ee0e51e9a43890bd26e3332dad3f0046a",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_AB/Short20_ab.jsonl": "dba26db9005032d4b9a3f81b4afa36003b62b537c7de91ac806914f6bf4c8018",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_HB/Short20_ab.json": "fd43aa17ba20eee82fa73a915be10107d03f45a9d0c3478954bc912befe28c24",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_HB/Short20_ab.jsonl": "b2fa748875962fe35907d25ba5975843f7464058d8f8beb1386e1d487e5eddfa",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_HH/Short20_aa.json": "d727d7031d12564d04f199e4304666a51b6950e0a92a9d68d2878500677157c2",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_HH/Short20_aa.jsonl": "cd7bf876d8a8c0173ec234f3f45accd40a22fcc004d2d05d27ddfe632c9154ed",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/short_plan.md": "8b8472dbeb9c32c292d74e9837a6f08febfe4da2f0024b341da5b79e2da3312d",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/units.log": "989525843f213bb8199c4f3b12751d711f113bbcbc52c5ddb170d6ad09739ea5",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/units2.log": "c497f937da65726ce964b4ef2f52c6bce86de2147abd0ef01316abd61ba4f397",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15/verify.log": "7dc767fbd2e5f5e35f2bfd0d5f1fe1e940a42077cda426a7146b2e0f61ca863f",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_audit.py": "a6af028b356bfc1b6838a76f97d864761c6b22f9dcfcf22fdf457c7b94134b9a",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_boundary_tests.py": "62e6fc2feaf8402c68b2b3aeeefd47216d214d0d2f76325a305162b2800ce650",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_build.py": "6331dc6b014a787fb1dba417038ada0cc1cda8d7f7ea4b0e297abfefbedf90d5",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_cache.py": "df3cb0eeae9bbbf5e09acffe6e456fe77ac7f6ac10c8130fc0eaa6093ca24c54",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_final_check.py": "b2a5f38d7512fadf118bb884fed0074f2e5ed5e52e72f9514e37c720cdb641fe",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_finish.py": "63cdd4020192e9d07858075f3426d637071a9401653bfc102db2a76bd240eddf",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_fixture.py": "9b78483305466f95a9d21f240fe0f30a05c0f847a9d457d7a9bf87ef5e889558",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_jobs.py": "54388b57b413a8a01eb9929fbc048e52ba9b68edff1422de2a80f64f6af0e954",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_late.py": "e4fcdbf9d89df6fe654f4665b80c5d3bd884b7806eaa85a73bf665837801e5a7",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_matrix.py": "99bd39d6b7983771571ab97734b61e9f168dd1dcbbee266d5cb0924d73597f6e",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_queue.py": "8a125672e77e20d109f8bcee9c4ea28a65e759c88d5bd3ea055d237e2beef852",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_rank.py": "fc11a115a5c7d4f30ac2913d8b63331b67c9be931badc4869c804b6e94bfdd4e",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_retry.py": "550003781a409283af8787871c3f9f53e20d00a7eb1c403e6b3149fad436cebc",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_series.py": "91125d10a65eecc69b68032c81c739f70d7a4a97edc3ddd4c14bd786f0dfaccf",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_short.py": "e387385549bb1cfcb75399d183aff495581dfae097f98ea30c12e88de8d5a5fb",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_short_worker.txt": "4cb055482ef7f326b14a69047ddf7f5d911ad4931c9865eece364139e726b8ba",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_summary.py": "9b8a5113343987fa3f1486aec8cedb1807848bece8784ad41996ab956ef7c40e",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_time.py": "fd7eb748c69e97b5d461f81ce4aac5c42d15d5a7e869986a41a6e1358b54edfd",
+    "output/_v1110/static_v1/scalar_after_v076/phase3/r15_verify.py": "10bdaab1ce7d0ff40ba451fae84046138442e717437272a9266b15539a463c60",
+    "tools/verify_native_placement.py": "85778eca92447eb9197cb7c6f7bde597212eb42e43a29cf2a8481d59736dd47f",
+    "tools/verify_native_prepared.py": "663f4cddce8896d812b0d2826d804e74341c3c348fb42c82bfdd7ff6b1903448"
+  }
+}

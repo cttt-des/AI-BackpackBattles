@@ -33,6 +33,8 @@ def legacy_extensions(package):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Release verification requires Python assertions")
     psutil.Process().nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
     version=json.loads((ROOT/'backpack_native/selftest_case.json').read_bytes())['expected']['version']
     exe = ROOT / 'dist/BackpackSimulator.exe'
@@ -48,9 +50,12 @@ def main():
     assert manifest['sha256']['libgdcore.dll'] == gate['dll_sha256']
     assert gate['complete']
     static_evidence = None
-    if version == '0.7.7':
-        assert manifest['kernel'] == 'static519-b1-grid-v077-pgo-lto'
+    phase3_versions = {'0.7.7': ('v077', 204), '0.7.8': ('v078', 208)}
+    if version in phase3_versions or 'phase3_release' in gate:
+        tag, source_count = phase3_versions[version]
+        assert manifest['kernel'] == f'static519-b1-grid-{tag}-pgo-lto'
         reference = gate['phase3_release']
+        assert reference['path'] == f'docs/validation/native_phase3_{tag}_release.json'
         proof_path = (ROOT / reference['path']).resolve()
         assert proof_path.is_relative_to(ROOT.resolve())
         assert digest(proof_path.read_bytes()) == reference['sha256']
@@ -58,6 +63,10 @@ def main():
         assert proof['schema'] == 'static519-phase3-release-v1'
         assert proof['version'] == manifest['release_version'] == version
         assert proof['dll_sha256'] == gate['dll_sha256']
+        assert proof['corpus']['candidate'] == proof['dll_sha256']
+        if version == '0.7.8':
+            previous = json.loads((ROOT / 'docs/release_v0.7.7_verification.json').read_bytes())
+            assert proof['reference_v077'] == previous['native_dll_sha256']
         assert proof['runtime_data_sha256'] == gate['runtime_data_sha256']
         assert proof['strict']['passed'] and proof['strict']['total_cases'] == 2604
         assert not proof['strict']['failures'] and not proof['corpus']['failures']
@@ -71,7 +80,7 @@ def main():
         assert proof['snapshot']['passed']
         snapshot_test = ROOT / 'native_sim_cpp/static_v1/tests/des_snapshot_tests.cpp'
         assert digest(snapshot_test.read_bytes()) == proof['snapshot']['source_sha256']
-        assert len(proof['sources']) == proof['source_file_count'] == 204
+        assert len(proof['sources']) == proof['source_file_count'] == source_count
         for name, expected_hash in proof['sources'].items():
             target = (ROOT / name).resolve()
             assert target.is_relative_to(ROOT.resolve()) and digest(target.read_bytes()) == expected_hash, name

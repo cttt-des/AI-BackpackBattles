@@ -216,7 +216,12 @@ void item_timer_tick(EntityId id, double dt) {
         }
     }
 }
+#include "core_grid_index.inc"
+
 void item_timers(std::uint8_t side, double dt) {
+    if constexpr (!IsStrictA) {
+        if (grid_frame.enabled) return grid_indexed_pass<true>(grid_frame.timers[side], side, dt);
+    }
     for (auto id : s.sides[side].inventory) {
         item_timer_tick(id, dt);
         for (auto gem : gems(id)) if (gem != no_entity) item_timer_tick(gem, dt);
@@ -248,7 +253,10 @@ bool des_cooldown_list_valid = false;
 void set_cooldown_active(EntityId id, bool active) {
     auto& i = s.item(id);
     if constexpr (!IsStrictA) {
-        if (i.cooldown_active != active) des_cooldown_list_valid = false;
+        if (i.cooldown_active != active) {
+            des_cooldown_list_valid = false;
+            grid_frame.cooldowns[0].valid = grid_frame.cooldowns[1].valid = false;
+        }
     }
     if (i.cooldown_active != active && frames.in_item_pass && i.cooldown_changed_epoch != s.timer_pass_epoch) {
         i.cooldown_changed_epoch = s.timer_pass_epoch;
@@ -304,6 +312,9 @@ void item_tick(EntityId id, double dt) {
     if (i.trigger_time <= 0) trigger(id);
 }
 void items_tick(std::uint8_t side, double dt) {
+    if constexpr (!IsStrictA) {
+        if (grid_frame.enabled) return grid_indexed_pass<false>(grid_frame.cooldowns[side], side, dt);
+    }
     for (auto id : s.sides[side].inventory) {
         item_tick(id, dt);
         for (auto gem : gems(id)) if (gem != no_entity) item_tick(gem, dt);

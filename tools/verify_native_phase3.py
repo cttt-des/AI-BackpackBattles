@@ -33,7 +33,9 @@ def check(sim, cycles=1000):
         results = (BattleResult*n)()
         ct.memset(results, 0xA5, ct.sizeof(results))
         for i in bad:
-            a[i].n_items = 999999
+            # The pointer ABI has no allocation length. A fabricated large
+            # count would ask the validator to walk beyond the item buffer.
+            a[i].n_items = -1
         lib.gd_sim_run_batch_training(n, a, b, opts, results, nt)
         error = lib.gd_sim_last_error()
         failed = lib.stage0_failed_index()
@@ -84,6 +86,22 @@ def check(sim, cycles=1000):
         reference.append(bytes(result))
     for nt in (1, 8, 3, 1):
         expect(alternating + alternating[::-1], nt, reference + reference[::-1])
+    # Exercise a one-off seed, return to the original, then request the
+    # replacement three times. Explicit combat RNG state can vary on a hit.
+    switches = []
+    switch_reference = []
+    for i, seed in enumerate((900, 901, 900, 902, 902, 902, 900)):
+        opt = sim.make_options(seed=seed, reseed_after_player_character=seed == 902,
+                               rng_state=0x123456789ABCDEF0 + i,
+                               formal_ev_gate=500000, max_time=90.0)
+        result = BattleResult()
+        if modes(ct.byref(player.side), ct.byref(opponent.side), ct.byref(opt),
+                 ct.byref(result), 1, 2, 0) != 1:
+            raise AssertionError("seed switch frame reference failed")
+        switches.append((player, opponent, opt))
+        switch_reference.append(bytes(result))
+    for nt in (1, 8, 1):
+        expect(switches * 4, nt, switch_reference * 4)
     # A fresh allocation of identical contents must supersede all old borrows.
     order = list(range(player.side.n_items))
     first = sim.pack_side(case["player"], activation_order=order)
@@ -105,9 +123,19 @@ def check(sim, cycles=1000):
         raise AssertionError(("short batch", rc))
     for nt in (2, 3, 2, 3, 2, 4, 8, 2):
         expect(rows, nt, expected)
+    # Unlike invalid side counts, option errors keep every row in the
+    # same digest group. Stealing must preserve the first original error.
+    faulty = rows.copy()
+    faulty[3] = (player, opponent, sim.make_options(max_time=float("nan")))
+    for i in (7, 15, 23, 31):
+        faulty[i] = (player, opponent, invalid)
+    for nt in (1, 2, 3, 8):
+        if batch(faulty, nt)[:2] != (-104, 3):
+            raise AssertionError(("same-group failure order", nt))
+        expect(rows, nt, expected)
     for bad in ((3, 7), (3, 7, 15, 23, 31), tuple(range(3, 32))):
         reference = batch(rows, 1, bad=bad)
-        if reference[0] >= 0 or reference[1] != 3:
+        if reference[:2] != (-105, 3):  # -100 - input::Error::item_count
             raise AssertionError(("serial failure", reference[:2]))
         for nt in (2, 4, 8):
             if batch(rows, nt, bad=bad) != reference:

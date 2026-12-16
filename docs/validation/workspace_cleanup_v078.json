@@ -1,0 +1,548 @@
+[
+  {
+    "path": "output/_v1110/scratch_tests/affected_array_cache_tests.exe",
+    "bytes": 567613,
+    "sha256": "ba083025228b223d6cd20da97fcc514c7aa832ebabab07bdadd73c9c2b8270a6",
+    "reason": "obsolete test executable, source retained"
+  },
+  {
+    "path": "output/_v1110/scratch_tests/des_runtime_tests.exe",
+    "bytes": 693205,
+    "sha256": "8cc3bbb25f890b8ef9d93b471acd84aeb1dc07c75adda5b5494b9a5bc5fc861d",
+    "reason": "obsolete test executable, source retained"
+  },
+  {
+    "path": "output/_v1110/scratch_tests/des_snapshot_tests.exe",
+    "bytes": 22312478,
+    "sha256": "4e02c95cf9286de344534ed7792c46d3fc093a6ea18a069060b412931ac5d47f",
+    "reason": "obsolete test executable, source retained"
+  },
+  {
+    "path": "output/_v1110/scratch_tests/runtime_tests.exe",
+    "bytes": 2111679,
+    "sha256": "cb02863a495fb7d748b3c227647fb81d828eb04d1095892a0d861bc32c598622",
+    "reason": "obsolete test executable, source retained"
+  },
+  {
+    "path": "output/_v1110/scratch_tests/startup_tests.exe",
+    "bytes": 616121,
+    "sha256": "463224533a75dbbe766a5b55435daa21e5c1432d00bef8850ca67a289b4f4522",
+    "reason": "obsolete test executable, source retained"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/drivers42.py",
+    "bytes": 2310,
+    "sha256": "59486d951a9a9421d19dea03385a31481118d6eb5014b94f808efab724862303",
+    "reason": "one-off historical text transformation or diagnostic driver, outputs retained"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/prepare42.py",
+    "bytes": 2516,
+    "sha256": "e8603824f17e3eaf7c736e553d85b04c941df9d9fbeaa8033c21661a243667d9",
+    "reason": "one-off historical text transformation or diagnostic driver, outputs retained"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/p077_docs.py",
+    "bytes": 4052,
+    "sha256": "0bbe960f3defb74b77122e24ea4174a0d2caf7c7d1a4e9dd8a4d4e1ea9573fdd",
+    "reason": "one-off historical text transformation or diagnostic driver, outputs retained"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/p077_stack_probe.py",
+    "bytes": 1400,
+    "sha256": "d7340d68f6feb98b4dd7b48ad63bfba6aaf91fca1e0aff8213730370d9af5682",
+    "reason": "one-off historical text transformation or diagnostic driver, outputs retained"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/p077_debug.py",
+    "bytes": 1432,
+    "sha256": "405da5fa71d19558dfca7eb84a111681fd78a3de12cddea69bf2362140a6ea6b",
+    "reason": "one-off historical text transformation or diagnostic driver, outputs retained"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/g1_rip.py",
+    "bytes": 1339,
+    "sha256": "12870bb9ca35df8344ec4ebd6326b924d6dcde1f3993c7b86c049bbc5d11e2f0",
+    "reason": "one-off historical text transformation or diagnostic driver, outputs retained"
+  },
+  {
+    "path": "output/_v1110/full_coordinator.pid",
+    "bytes": 5,
+    "sha256": "1b9a38d8bf52031f55ae804c194230e62e4956e75880ede08e08b3942f2f016a",
+    "reason": "expired PID marker"
+  },
+  {
+    "path": "output/_v1110/record_all.pid",
+    "bytes": 7,
+    "sha256": "2bfed05b1b8e8a6f2aa4fe3159ccfce4e74b40313a82894bcc9f1b694bb19c5f",
+    "reason": "expired PID marker"
+  },
+  {
+    "path": "output/_v1110/native_lovers_probe__q2lgrux/Godot_v3.6-stable_win64.exe",
+    "bytes": 66296952,
+    "sha256": "aa19acae5bbc67bd7b79e20328ae2d7e2c2bb8589a2934c43c9126d742f60c97",
+    "reason": "duplicate retained under sim/output/godot36 and sim_native/output/godot36"
+  },
+  {
+    "path": "ai/__pycache__/_diag_tmp.cpython-314.pyc",
+    "bytes": 4592,
+    "sha256": "5962885d5ae504438e27ab160f237e51037681d1e176f86857c533b6e921aad3",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/_sweep_tmp.cpython-314.pyc",
+    "bytes": 2890,
+    "sha256": "8aa3e9816975dfabdd253094c453e0a2f36062eff51ee2cc5a8eaac1932ffd97",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/compare_gd_truth.cpython-314.pyc",
+    "bytes": 13717,
+    "sha256": "9f6b9f39d2f906dbe57e078c365203b459328736d571b1469d01b73e41edaa98",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/dump_gd_outcomes.cpython-314.pyc",
+    "bytes": 5830,
+    "sha256": "86f18d2c007685b226fdcd61f4da10660fd711f8f0b3dcdc77466a121dcebf11",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/encoding.cpython-314.pyc",
+    "bytes": 28563,
+    "sha256": "42e1dfb7633d42b728ed511dcded65e578164432b4fc0856810c33bd621cb4f3",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/eval_report.cpython-314.pyc",
+    "bytes": 20480,
+    "sha256": "6ae3a1c7a16db21ba803e2d366e5aa8fbffd8a20b06dfa1624cdaff4f1035ced",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/eval.cpython-314.pyc",
+    "bytes": 36966,
+    "sha256": "18e7010dc60744edeae927f718d34345862215d1942158e55e466b17d5ceb97a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/gen_dataset.cpython-314.pyc",
+    "bytes": 42337,
+    "sha256": "ed171398f99508b6581237f4b37256071fbb751a09ad325e1cb56f0c1bff0e24",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/kernel_reset.cpython-314.pyc",
+    "bytes": 5098,
+    "sha256": "aee64b21dba2beca1a2448b6dc8ac7120478fc0445b7b727124ef740df5c0cbe",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/model.cpython-314.pyc",
+    "bytes": 23617,
+    "sha256": "50ccf7a486342c088e5898e17096deed8f61c584833986cc866f274e668f5b15",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/placer.cpython-314.pyc",
+    "bytes": 58080,
+    "sha256": "08e7a92725d7430fe7f692c54ebca609f2de220757500f54ef784c1741086f2a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/probe_kernel_drift.cpython-314.pyc",
+    "bytes": 5672,
+    "sha256": "91b536b08b8ce9c3c75e2db907a91aaeffcd1e67f62577f02d00d27bf4580da4",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/train.cpython-314.pyc",
+    "bytes": 54466,
+    "sha256": "92d38ec0a4a125dbb2ffbccec6ba42a7ff08d2377652dbf07f886b257d54ed1b",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/__pycache__/verify_weights_reeval.cpython-314.pyc",
+    "bytes": 8630,
+    "sha256": "accf7c0cc67e458c0fcf0db4838cd9269c29913fdc2dfdee3b6d6f197e65601a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/tests/__pycache__/smoke_placer.cpython-314.pyc",
+    "bytes": 35276,
+    "sha256": "fdf1045ff900bba1a1d54019cfdfa5791e8616d3613e62963d625ccbac39b080",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/tests/__pycache__/test_corpus_fold.cpython-314.pyc",
+    "bytes": 17295,
+    "sha256": "bf6b83de0a155be68fc0373d7f8d467df2a617b1a151643cfb852e2de45b59ae",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/tests/__pycache__/test_encoding.cpython-314.pyc",
+    "bytes": 35320,
+    "sha256": "b29ff6a5530792c05d77fee401843b1caf570eadb9d89838c183bab8ee3ce131",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/tests/__pycache__/test_kernel_reset.cpython-314.pyc",
+    "bytes": 16256,
+    "sha256": "16ce436db625d203bd6360febd16dde6729aaf0d5f085b5bb23684004a53e64b",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/tests/__pycache__/test_recorder_lifecycle.cpython-314.pyc",
+    "bytes": 13680,
+    "sha256": "c03245f268ea97e200c55b1ed2eb24f9924c73ad09949b0f5ea90fb33c4dd53e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "ai/tests/__pycache__/test_recorder.cpython-314.pyc",
+    "bytes": 18810,
+    "sha256": "ec98a87d3c905572b064506271c972ac7d60c98b3fd9c8b578e61048f037443d",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "backpack_native/__pycache__/__init__.cpython-314.pyc",
+    "bytes": 3778,
+    "sha256": "4b0da7c6bacef469d7098ecd81effa0e0ecc62dad13c1bd45e52a091a901290a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "backpack_native/__pycache__/gui.cpython-314.pyc",
+    "bytes": 7926,
+    "sha256": "bf059bb1dec53c30d1c21f323f2e66e1d8e637001665635eea0da71f8d773331",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "backpack_native/__pycache__/sim.cpython-314.pyc",
+    "bytes": 54268,
+    "sha256": "3ff68d846afc8fae7ebbba0d45468fea67282b49d7d7bb8c6fb3ca3edef550ed",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/__init__.cpython-314.pyc",
+    "bytes": 969,
+    "sha256": "70eb0f6e5e69355511c7e68db7786066b3a1eca4389bbcf8e109ecb4d86bc4a1",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/actions.cpython-314.pyc",
+    "bytes": 13148,
+    "sha256": "7fa55f9e650d51fb5d40bb5f6b64be21738043d29c0a971f098d503fc6187214",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/ai_interface.cpython-314.pyc",
+    "bytes": 14699,
+    "sha256": "27dcba9c9290f3dc2b7f784b74a04e1dbaed245fe8190994fde34f89c0143eb0",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/bot.cpython-314.pyc",
+    "bytes": 39385,
+    "sha256": "3bd23ec9de2836e70f54024aa02c4e19ffc0506217cec3cf962d24e32343fa8e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/build_history.cpython-314.pyc",
+    "bytes": 26136,
+    "sha256": "3d9c8b92302e3ebfe89e77fd605a9407251f18a0343d6b8e52690ee571d406b3",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/godot_probe.cpython-314.pyc",
+    "bytes": 23219,
+    "sha256": "43fcacb05fb32d91c43874e19ead311092ad2f7f5db0db5fb210ea4d36a19a3e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/godot_reader.cpython-314.pyc",
+    "bytes": 54750,
+    "sha256": "a50ff407d2a0df144c9372ff964ae00b09187b8cf05857cc2426f78fd0993a23",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/item_db.cpython-314.pyc",
+    "bytes": 16621,
+    "sha256": "f085f4ebc063336ba11310de09570e6d2b8a993b3236783b63f4e322b5353641",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/item_reader.cpython-314.pyc",
+    "bytes": 39903,
+    "sha256": "359ff19705d844b5bacbbe4a6ebaf59f12a55e323e4ae507a4a7cb35a52f12d5",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/lineup.cpython-314.pyc",
+    "bytes": 12222,
+    "sha256": "a07e7612e6a8f2429ed40318ba55322bdc075df2b59cded6d6f8849a6683d318",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/memory_reader.cpython-314.pyc",
+    "bytes": 26052,
+    "sha256": "a11659ba9b0174eaf8aa6fc613f9b95c3dfc4b23a3eed50806bf2c17d01e4b2a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/paths.cpython-314.pyc",
+    "bytes": 2576,
+    "sha256": "388d32f41759c4eec33a90f8aae38d4406a9e4501320c303c6471fa81933554a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/recorder.cpython-314.pyc",
+    "bytes": 80843,
+    "sha256": "7194dff9eee10acf782f015b17a16295e81eeb0cb59a954314b5f1fc994170d7",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/state_tracker.cpython-314.pyc",
+    "bytes": 19668,
+    "sha256": "52177d373fc2331dc2598d6daf88254abde2d0e46af60ed0515adaaf245cb6df",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/store.cpython-314.pyc",
+    "bytes": 24486,
+    "sha256": "4bbed1cbbafb6cd2a79ad64ef78b30c405f1cf6e7084451cd3631ef4554ac069",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "core/__pycache__/window_manager.cpython-314.pyc",
+    "bytes": 13771,
+    "sha256": "c34b3a1231d8b8fa0d6d95f390850b890e90bc031c8b2ce192e778485ec1b695",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "gd_core_py/__pycache__/__init__.cpython-314.pyc",
+    "bytes": 162,
+    "sha256": "2b06104f7617d1d84f3a477d87e031bddd08b702305c9b073dd8f7c1de60187b",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "gd_core_py/__pycache__/_bootstrap.cpython-314.pyc",
+    "bytes": 331876,
+    "sha256": "62b8b9435de87340920bd929a7ef641778b92e7fa6712f89d8d12a768357d49b",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "gd_core_py/__pycache__/_colors.cpython-314.pyc",
+    "bytes": 10020,
+    "sha256": "9ed89b38e5d0d4e0c26a11efeeb1201122f1a241c9ccbc2bfbedee17b56f7cd9",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "gd_core_py/__pycache__/_registry.cpython-314.pyc",
+    "bytes": 8704,
+    "sha256": "5e40c3dd4475d53dfeaba0961a1302a2f4b7ef7b4bd52b5cf74a197a2316b2dc",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "native_sim_cpp/__pycache__/prepared_batch.cpython-314.pyc",
+    "bytes": 5512,
+    "sha256": "ad9e297ca7b3e4d2e2c579f2d741f4dc18dd17582ed2b280ae938d2a064ae373",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "native_sim_cpp/tools/__pycache__/_cmp_events.cpython-314.pyc",
+    "bytes": 12532,
+    "sha256": "88cbb709daa568d319a1e8b127c79491d0a3d8549aa53aa68859a4de2f89a8f3",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "native_sim_cpp/tools/__pycache__/gd_to_cpp.cpython-314.pyc",
+    "bytes": 123158,
+    "sha256": "67875445bbcfd02895f49cc97e851d028d1f427475182da5d6117b18a423c83b",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "native_sim_cpp/tools/__pycache__/rebuild_native_1110.cpython-314.pyc",
+    "bytes": 46941,
+    "sha256": "9e5470b0e7072bfb59ca5e224af73938d2148ee04df0e6e7f3eec59535cb992e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "simulator/__pycache__/__init__.cpython-314.pyc",
+    "bytes": 1045,
+    "sha256": "29f1b1e31c9cfc172da4fad34ee6835139055988839fb2df21030de07208d5dc",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "simulator/__pycache__/gd_core_engine.cpython-314.pyc",
+    "bytes": 76625,
+    "sha256": "893f0df6bbbb625288a23373b8b1f7cc5579c7b1d65602e94b48015c9aea0e2e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "tools/__pycache__/native_stage0_oracle.cpython-314.pyc",
+    "bytes": 36992,
+    "sha256": "adac659badf5391a66c21fc662c903831f0a6ccd452c3dffc209498fa4bd8d15",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "tools/__pycache__/verify_native_phase3.cpython-314.pyc",
+    "bytes": 12970,
+    "sha256": "7a2f4fba3bc2dcc0393e0620fb7919c88930d24b244a90f0652c657c83256492",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "tools/__pycache__/verify_oracle.cpython-314.pyc",
+    "bytes": 109601,
+    "sha256": "48abb053dcacb936ff6c082c403d9b931afac291a5b8839f5bfd858b9cfad076",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "trainer/__pycache__/evaluator.cpython-314.pyc",
+    "bytes": 26588,
+    "sha256": "d5df79748f3f3d9c8239d52d085b31115398ad3765f04ff98989e35130fdf495",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "trainer/__pycache__/layout_rules.cpython-314.pyc",
+    "bytes": 33752,
+    "sha256": "24f0ccf22750e88091c0683dfcdd55f0de0947ae0f5ed653b74ca0f749dae79e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "trainer/__pycache__/native_backend.cpython-314.pyc",
+    "bytes": 7556,
+    "sha256": "fbd5fbbe4fd0394f039f9e18646f08c9b267e2b113070ad537cf1b7313d6327c",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/bench_native_corpus.cpython-314.pyc",
+    "bytes": 73679,
+    "sha256": "0f63ce64f89c6c5ab74d77d9b394b211906ac632076fd023d31f7dce3f22d560",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/check_native_corpus_gate.cpython-314.pyc",
+    "bytes": 15333,
+    "sha256": "424cf18ec0116790295244f545335f80964333b3cdde5dd2c0ead2dd593d32e7",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/damage_domain_prototype.cpython-314.pyc",
+    "bytes": 37267,
+    "sha256": "a96977796ca64b894dcede5bef4bcaa5660d57a6eee5f7555284817d877b3589",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/measure_damage_independent_pairs.cpython-314.pyc",
+    "bytes": 23788,
+    "sha256": "fc2ec824a15c183bf5df098519f60f2db50e0a07be70f808763628a080860714",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/measurement_platform.cpython-314.pyc",
+    "bytes": 5445,
+    "sha256": "57f7a37e02e8f3d012a7bfb61113d2e813318b52d638aef359c74cc2787ba9f1",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/native_build_storage.cpython-314.pyc",
+    "bytes": 14920,
+    "sha256": "48d4ea991c514ade9dd0726bd5fe4fa226210631fe074abcd530ddd823efc22e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/native_build_storage.cpython-39.pyc",
+    "bytes": 7365,
+    "sha256": "5467f7c2c968da10e79ac4490901644a7d94c2e2e6679ad0f8767653a2369d8e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/native_ring_placement_input.cpython-314.pyc",
+    "bytes": 3896,
+    "sha256": "4c228627cf1f1b91a1f1a34ba256551ea96d71e24a36afe409f5c9f96977726c",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/profile_native_windows.cpython-314.pyc",
+    "bytes": 16927,
+    "sha256": "8bc60e5282ea34809f5c1ebbed224663e9bdb78d68cc59f44df75d7699ca0cfe",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/__pycache__/time_damage_domain_mirrored.cpython-314.pyc",
+    "bytes": 18343,
+    "sha256": "ff1ab0bf26ed92fa59c41304494eac752ab8c11b8407770a008e2c8bf9422713",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/native_storage_hook/__pycache__/sitecustomize.cpython-314.pyc",
+    "bytes": 774,
+    "sha256": "26b6d68a736ab9ee3f7fc18ad4566f478679f251c15ea566477f962428fb496e",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/native_storage_hook/__pycache__/sitecustomize.cpython-39.pyc",
+    "bytes": 523,
+    "sha256": "34b71e8886085b18d964cef77cf0bc7481aeefd6d323ff3dd19940dfde54c3d4",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/phase2a_b1/__pycache__/verify_phase2a.cpython-314.pyc",
+    "bytes": 49641,
+    "sha256": "16bc2a065fe4307f7234317084b559a31f6313c2e416ff6076c59c949c821386",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/phase2b/__pycache__/verify_phase2b.cpython-314.pyc",
+    "bytes": 18508,
+    "sha256": "8081fc77790f619027d3f31215b812af861ac1d7c727ab64ba84905e56eaa989",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/phase2c/__pycache__/build_pgo.cpython-314.pyc",
+    "bytes": 8808,
+    "sha256": "2b5fb5fe0fb991a7a48f85db328350ab764f011a1055fe0145bbdc9f10d3674f",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/__pycache__/baseline.cpython-314.pyc",
+    "bytes": 9774,
+    "sha256": "15ff93de2b768b0df97b4f8b888e030833bf557e6a7a9488305255e1c20b4913",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/__pycache__/p077_public.cpython-314.pyc",
+    "bytes": 15298,
+    "sha256": "f5df64cc82ea8d12a158498ddf18e1de223fddf17f7ed9f4651e9acb4f163429",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/__pycache__/r14_schedule.cpython-314.pyc",
+    "bytes": 4364,
+    "sha256": "2c92c94fb106cb908e00c8e02d487fca9e388cb24af4af50cc8632db11e86b62",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/__pycache__/r14_series.cpython-314.pyc",
+    "bytes": 4050,
+    "sha256": "3967fb7a293ea693be93b1e72a68c6c4b3dd43bb95898858a11ecb80d32ddc9a",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/__pycache__/r14_trace.cpython-314.pyc",
+    "bytes": 5223,
+    "sha256": "9f5e7621d779c724c97ad86466913ee7c0969cf7836c13492d3ee16624614aed",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/__pycache__/r15_series.cpython-314.pyc",
+    "bytes": 3439,
+    "sha256": "70f8e32cdbac26bc4fce72d24b37eef5424f0e58d32cccdae17fe0c9d5281e86",
+    "reason": "regenerable Python bytecode"
+  },
+  {
+    "path": "output/_v1110/static_v1/scalar_after_v076/phase3/r16/preliminary.json",
+    "bytes": 17594,
+    "sha256": "ca1fbd3ce844ae55cd33e648cb0848b36b7a043a769847cb19216b5fc5cbddf3",
+    "reason": "superseded derived summary, final R16 report retained"
+  }
+]

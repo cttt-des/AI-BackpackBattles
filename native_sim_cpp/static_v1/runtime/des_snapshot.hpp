@@ -349,7 +349,7 @@ struct Image {
     std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().particle_mega_literal)> particle_mega_literal_;
     std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().fatigue_source)> fatigue_source_;
     std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().published_fatigue_min_damage)> published_fatigue_min_damage_;
-    std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().event.bus)> event_bus_;
+    events::Bus::Snapshot event_bus_;
     std::remove_cvref_t<decltype(std::declval<kernel::DesRuntime&>().event_limit)> event_limit_;
     std::vector<ring_effects::Record> ring_records_;
     std::vector<std::uint16_t> non_empty_pools_;
@@ -424,7 +424,7 @@ struct Image {
         copy_active(bag_slots_, field<bag_slots>(h.generated_bag_arrays)); copy_active(affected_slots_, field<affected_slots>(h.generated_affected_arrays));
         context_cube_advanced_ = h.context_cube_advanced; context_rope_speedups_ = h.context_rope_speedups; generated_dict_status_ = h.generated_dict_status;
         generated_sandbag_active_ = h.generated_sandbag_active; particle_draw_state_ = h.particle_draw_state; particle_mega_literal_ = h.particle_mega_literal;
-        fatigue_source_ = h.fatigue_source; published_fatigue_min_damage_ = h.published_fatigue_min_damage; event_bus_ = h.event.bus;
+        fatigue_source_ = h.fatigue_source; published_fatigue_min_damage_ = h.published_fatigue_min_damage; event_bus_.capture(h.event.bus);
         event_limit_ = h.event_limit;
     }
     // Keep the original write order, active-prefix copies, and tail resets.
@@ -735,6 +735,43 @@ public:
 };
 
 namespace des_snapshot_detail {
+// Dense, owning values only. Item and group offsets are relative to these
+// buffers. No EntityId, runtime handle, caller pointer or mutable battle state.
+// Populate only while filling a local cache slot, then use const comparisons.
+class PackedLayout {
+    friend struct PackedSideContentKey;
+    std::vector<abi::PackedItem> items;
+    std::vector<std::int16_t> cells_xy;
+    std::vector<abi::PackedAffectedGroup> affected_groups;
+
+    void assign(const abi::PackedSide& side, const SideExtent& ext) {
+        if (side.n_items) items.assign(side.items, side.items + side.n_items);
+        else items.clear();
+        if (ext.cell_pairs) cells_xy.assign(side.cells_xy, side.cells_xy + ext.cell_pairs * 2);
+        else cells_xy.clear();
+        if (ext.affected_groups)
+            affected_groups.assign(side.affected_groups, side.affected_groups + ext.affected_groups);
+        else affected_groups.clear();
+    }
+
+    void clear() noexcept {
+        items.clear();
+        cells_xy.clear();
+        affected_groups.clear();
+    }
+
+public:
+    bool equals(const abi::PackedSide& side, const SideExtent& ext) const noexcept {
+        return items.size() == static_cast<std::size_t>(side.n_items) &&
+               cells_xy.size() == ext.cell_pairs * 2 &&
+               affected_groups.size() == ext.affected_groups &&
+               (items.empty() || !std::memcmp(items.data(), side.items, items.size() * sizeof(abi::PackedItem))) &&
+               (cells_xy.empty() || !std::memcmp(cells_xy.data(), side.cells_xy, cells_xy.size() * sizeof(std::int16_t))) &&
+               (affected_groups.empty() || !std::memcmp(affected_groups.data(), side.affected_groups,
+                                                         affected_groups.size() * sizeof(abi::PackedAffectedGroup)));
+    }
+};
+
 struct PackedSideContentKey {
     std::int32_t char_class = 0;
     std::uint64_t health_bits = 0;
@@ -742,12 +779,8 @@ struct PackedSideContentKey {
     std::uint64_t base_max_stamina_bits = 0;
     std::uint64_t regen_bits = 0;
     std::uint64_t snapshot_stamina_bits = 0;
-    std::int32_t n_items = 0;
-    std::int32_t n_activation_order = 0;
     std::uint64_t digest = 0;
-    std::vector<abi::PackedItem> items;
-    std::vector<std::int16_t> cells_xy;
-    std::vector<abi::PackedAffectedGroup> affected_groups;
+    PackedLayout layout;
     std::vector<std::int32_t> activation_order;
 
     bool assign(const abi::PackedSide& side, const SideExtent& ext) {
@@ -757,13 +790,11 @@ struct PackedSideContentKey {
         base_max_stamina_bits = std::bit_cast<std::uint64_t>(side.base_max_stamina);
         regen_bits = std::bit_cast<std::uint64_t>(side.regen);
         snapshot_stamina_bits = std::bit_cast<std::uint64_t>(side.snapshot_stamina);
-        n_items = side.n_items;
-        n_activation_order = side.n_activation_order;
         digest = ext.digest;
-        items.assign(side.items, side.items + side.n_items);
-        cells_xy.assign(side.cells_xy, side.cells_xy + ext.cell_pairs * 2);
-        affected_groups.assign(side.affected_groups, side.affected_groups + ext.affected_groups);
-        activation_order.assign(side.activation_order, side.activation_order + side.n_activation_order);
+        layout.assign(side, ext);
+        if (side.n_activation_order)
+            activation_order.assign(side.activation_order, side.activation_order + side.n_activation_order);
+        else activation_order.clear();
         return true;
     }
 
@@ -775,30 +806,19 @@ struct PackedSideContentKey {
             base_max_stamina_bits != std::bit_cast<std::uint64_t>(side.base_max_stamina) ||
             regen_bits != std::bit_cast<std::uint64_t>(side.regen) ||
             snapshot_stamina_bits != std::bit_cast<std::uint64_t>(side.snapshot_stamina) ||
-            n_items != side.n_items ||
-            n_activation_order != side.n_activation_order ||
-            cells_xy.size() != ext.cell_pairs * 2 ||
-            affected_groups.size() != ext.affected_groups) {
+            activation_order.size() != static_cast<std::size_t>(side.n_activation_order) ||
+            !layout.equals(side, ext)) {
             return false;
         }
-        if (n_items > 0 && std::memcmp(items.data(), side.items, static_cast<std::size_t>(n_items) * sizeof(abi::PackedItem)) != 0)
-            return false;
-        if (!cells_xy.empty() && std::memcmp(cells_xy.data(), side.cells_xy, cells_xy.size() * sizeof(std::int16_t)) != 0)
-            return false;
-        if (!affected_groups.empty() &&
-            std::memcmp(affected_groups.data(), side.affected_groups, affected_groups.size() * sizeof(abi::PackedAffectedGroup)) != 0)
-            return false;
-        if (n_activation_order > 0 &&
-            std::memcmp(activation_order.data(), side.activation_order, static_cast<std::size_t>(n_activation_order) * sizeof(std::int32_t)) != 0)
+        if (!activation_order.empty() &&
+            std::memcmp(activation_order.data(), side.activation_order, activation_order.size() * sizeof(std::int32_t)) != 0)
             return false;
         return true;
     }
 
     void clear() noexcept {
         digest = 0;
-        items.clear();
-        cells_xy.clear();
-        affected_groups.clear();
+        layout.clear();
         activation_order.clear();
     }
 };
@@ -811,6 +831,11 @@ public:
 private:
     struct Entry {
         bool occupied = false;
+        // A second request for the same replacement seed justifies a new image.
+        // These fields only decide admission, never whether a hit is valid.
+        bool deferred = false;
+        std::int32_t deferred_reseed = 0;
+        std::uint64_t deferred_seed = 0;
         std::uint64_t combined_digest = 0;
         std::uint64_t stamp = 0;
         des_snapshot_detail::PackedSideContentKey player_key;
@@ -819,6 +844,7 @@ private:
 
         void clear() noexcept {
             occupied = false;
+            deferred = false;
             combined_digest = 0;
             stamp = 0;
             player_key.clear();
@@ -830,18 +856,14 @@ private:
     std::array<Entry, kCapacity> entries_{};
     std::uint64_t clock_ = 0;
 
-    static std::uint64_t combine_digest(std::uint64_t a, std::uint64_t b) noexcept {
-        return a ^ (b + 0x9e3779b97f4a7c15ULL + (a << 6) + (a >> 2));
-    }
-
     Entry* find_entry(const abi::PackedSide* player, const abi::PackedSide* opponent,
                       des_snapshot_detail::SideExtent& p_ext,
                       des_snapshot_detail::SideExtent& o_ext,
-                      std::uint64_t& combined) const noexcept {
+                      std::uint64_t& combined,
+                      const des_snapshot_detail::PairExtent* prepared = nullptr) const noexcept {
         if (!player || !opponent) return nullptr;
-        if (!des_snapshot_detail::compute_side_extent(*player, p_ext)) return nullptr;
-        if (!des_snapshot_detail::compute_side_extent(*opponent, o_ext)) return nullptr;
-        combined = combine_digest(p_ext.digest, o_ext.digest);
+        if (!des_snapshot_detail::read_extents(*player, *opponent, prepared, p_ext, o_ext)) return nullptr;
+        combined = des_snapshot_detail::combine_digest(p_ext.digest, o_ext.digest);
         for (const auto& entry : entries_) {
             if (!entry.occupied || entry.combined_digest != combined) continue;
             if (entry.player_key.equals(*player, p_ext) && entry.opponent_key.equals(*opponent, o_ext))
@@ -852,10 +874,11 @@ private:
 
 public:
     bool probe(const abi::PackedSide* player, const abi::PackedSide* opponent,
-               des_snapshot_detail::Lookup& lookup) const noexcept {
+               des_snapshot_detail::Lookup& lookup,
+               const des_snapshot_detail::PairExtent* prepared = nullptr) const noexcept {
         des_snapshot_detail::SideExtent p_ext, o_ext;
         std::uint64_t combined = 0;
-        const Entry* entry = find_entry(player, opponent, p_ext, o_ext, combined);
+        const Entry* entry = find_entry(player, opponent, p_ext, o_ext, combined, prepared);
         lookup = {this, player, opponent, entry ? std::size_t(entry - entries_.data()) : kCapacity,
                   entry ? entry->stamp : 0};
         return entry != nullptr;
@@ -868,7 +891,9 @@ public:
 
     bool restore(battle::BattleState& s, kernel::DesRuntime& h, const abi::BattleOptions& options,
                  const abi::PackedSide* player, const abi::PackedSide* opponent,
-                 const des_snapshot_detail::Lookup* lookup = nullptr, bool skip_seed_restore = false) noexcept {
+                 const des_snapshot_detail::Lookup* lookup = nullptr, bool skip_seed_restore = false,
+                 bool* defer_capture = nullptr) noexcept {
+        if (defer_capture) *defer_capture = false;
         des_snapshot_detail::SideExtent p_ext, o_ext;
         std::uint64_t combined = 0;
         Entry* entry = nullptr;
@@ -883,22 +908,34 @@ public:
         if (!entry) return false;
         // No state has been touched yet. The caller can cold-assemble and
         // recapture instead of restoring a graph that would be discarded.
-        if (skip_seed_restore && entry->snap.needs_reassembly(options)) return false;
+        if ((skip_seed_restore || defer_capture) && entry->snap.needs_reassembly(options)) {
+            if (defer_capture) {
+                // Keep the original image across a stream of one-off seeds.
+                // A repeated replacement seed goes through ordinary cold capture.
+                *defer_capture = !entry->deferred || entry->deferred_seed != options.seed ||
+                                 entry->deferred_reseed != options.reseed_after_player_character;
+                entry->deferred = true;
+                entry->deferred_seed = options.seed;
+                entry->deferred_reseed = options.reseed_after_player_character;
+            }
+            return false;
+        }
         if (!entry->snap.restore_cached(s, h, options, player, opponent)) {
             entry->clear();
             return false;
         }
+        entry->deferred = false;
         entry->stamp = ++clock_;
         return true;
     }
 
     bool capture(battle::BattleState& s, kernel::DesRuntime& h,
-                 const abi::PackedSide* player, const abi::PackedSide* opponent) noexcept {
+                 const abi::PackedSide* player, const abi::PackedSide* opponent,
+                 const des_snapshot_detail::PairExtent* prepared = nullptr) noexcept {
         if (!player || !opponent) return false;
         des_snapshot_detail::SideExtent p_ext, o_ext;
-        if (!des_snapshot_detail::compute_side_extent(*player, p_ext)) return false;
-        if (!des_snapshot_detail::compute_side_extent(*opponent, o_ext)) return false;
-        const std::uint64_t combined = combine_digest(p_ext.digest, o_ext.digest);
+        if (!des_snapshot_detail::read_extents(*player, *opponent, prepared, p_ext, o_ext)) return false;
+        const std::uint64_t combined = des_snapshot_detail::combine_digest(p_ext.digest, o_ext.digest);
 
         Entry* target = nullptr;
         for (auto& entry : entries_) {
@@ -924,6 +961,7 @@ public:
                 target->clear();
                 return false;
             }
+            target->deferred = false;
             target->combined_digest = combined;
             target->occupied = true;
             target->stamp = ++clock_;

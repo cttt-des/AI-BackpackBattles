@@ -7,6 +7,7 @@
 #include "runtime/core_runtime.hpp"
 #include "runtime/input_view.hpp"
 #include "runtime/des_cache_key.hpp"
+#include "runtime/worker_limits.hpp"
 #include "runtime/des_snapshot.hpp"
 #include "runtime/compact_events.hpp"
 #include "runtime/observation.hpp"
@@ -737,12 +738,41 @@ unsigned opening_flags() noexcept {
     }();
     return flags;
 }
+// Read once per process. Unknown bits or malformed values leave B1 unchanged.
+unsigned grid_options() noexcept {
+    static const unsigned options = []() -> unsigned {
+        char value[3]{};
+        const auto n = GetEnvironmentVariableA("BACKPACK_NATIVE_GRID", value, sizeof(value));
+        if (!n) return 31;
+        if (n >= sizeof(value)) return 0;
+        unsigned bits = 0;
+        for (unsigned i = 0; i < n; ++i) {
+            if (value[i] < '0' || value[i] > '9') return 0;
+            bits = 10 * bits + unsigned(value[i] - '0');
+        }
+        return bits <= 31 ? bits : 0;
+    }();
+    return options;
+}
+enum BatchFlags : unsigned { ShareExtents = 1, ShortChunks = 2 };
+unsigned batch_flags() noexcept {
+    static const unsigned flags = []() -> unsigned {
+        char value[2]{};
+        const auto n = GetEnvironmentVariableA("BACKPACK_NATIVE_BATCH_REUSE", value, sizeof(value));
+        if (!n) return unsigned(ShareExtents | ShortChunks);
+        if (n != 1 ||
+            value[0] < '0' || value[0] > '3') return 0;
+        return unsigned(value[0] - '0');
+    }();
+    return flags;
+}
 int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::PackedSide* opponent,
                      const abi::BattleOptions* options,abi::BattleResult* output,bool training,bool emit_events,
                      bool require_natural,const replay::Request* request,int mode,void** snapshot_slot,
                      std::int32_t& err_out,bool dbg_events,bool dbg_origins,
                      std::uint64_t* log_digest,std::uint64_t* log_bytes,std::uint64_t* log_events,
-                     bool record_logged=true,void** snapshot_cache=nullptr) noexcept {
+                     bool record_logged=true,void** snapshot_cache=nullptr,
+                     const sv::kernel_runner::des_snapshot_detail::PairExtent* prepared=nullptr) noexcept {
     err_out=0;
     w.has_state=w.host_current=w.des_current=w.complete=w.encoded=false;
     w.events_ptr=nullptr;w.des_dispatches=w.des_refreshes=0;
@@ -760,8 +790,8 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
         const unsigned flags = snapshot_cache && !record_logged ? opening_flags() : 0;
         sv::kernel_runner::des_snapshot_detail::Lookup lookup;
         const bool cache_fast=(mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_cache&&*snapshot_cache&&
-            ((flags & ShareLookup)
-                ? static_cast<const sv::kernel_runner::DesSnapshotCache*>(*snapshot_cache)->probe(player,opponent,lookup)
+            ((prepared || (flags & ShareLookup))
+                ? static_cast<const sv::kernel_runner::DesSnapshotCache*>(*snapshot_cache)->probe(player,opponent,lookup,prepared)
                 : sv::kernel_runner::match_des_snapshot_cache(*snapshot_cache,player,opponent)));
         const bool slot_fast=(!cache_fast&&mode==1&&!request&&!emit_events&&!dbg_events&&snapshot_slot&&*snapshot_slot&&
                               sv::kernel_runner::match_des_snapshot(*snapshot_slot,player,opponent));
@@ -791,7 +821,11 @@ int run_in_workspace(Workspace& w,const abi::PackedSide* player,const abi::Packe
         args.debug_events_requested=dbg_events;args.debug_origins_requested=dbg_origins;
         args.record_logged=record_logged;
         args.lookup=lookup.cache ? &lookup : nullptr;
+        args.prepared=prepared;
         args.skip_seed_restore=(flags & SkipSeedRestore)!=0;
+        // A snapshot hit bypasses backend selection above. The restored host
+        // selects the generated path in run_des, just as a cold host does.
+        if (mode == 1) args.grid_options = grid_options();
         args.unsupported_numeric_domain=unsupported_numeric_domain;
         if(mode==0) {
             w.host_current=true;w.des_current=false;
@@ -831,19 +865,13 @@ inline std::int32_t detect_physical_cores() noexcept {
     DWORD bytes = 0;
     (void)::GetLogicalProcessorInformationEx(RelationProcessorCore, nullptr, &bytes);
     if (bytes > 0 && ::GetLastError() == ERROR_INSUFFICIENT_BUFFER) {
-        std::vector<unsigned char> buf(bytes);
-        if (::GetLogicalProcessorInformationEx(
+        std::unique_ptr<unsigned char[]> buf(new (std::nothrow) unsigned char[bytes]);
+        if (buf && ::GetLogicalProcessorInformationEx(
                 RelationProcessorCore,
-                reinterpret_cast<PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX>(buf.data()),
+                reinterpret_cast<PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX>(buf.get()),
                 &bytes)) {
-            std::int32_t cores = 0;
-            DWORD offset = 0;
-            while (offset + sizeof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX) <= bytes) {
-                const auto* info = reinterpret_cast<const SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX*>(buf.data() + offset);
-                if (info->Size == 0 || offset + info->Size > bytes) break;
-                if (info->Relationship == RelationProcessorCore) ++cores;
-                offset += info->Size;
-            }
+            static_assert(RelationProcessorCore == 0 && offsetof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX, Size) == 4);
+            const auto cores = sv::workers::count_cores(buf.get(), bytes);
             if (cores > 0) return cores;
         }
     }
@@ -862,7 +890,7 @@ inline std::uint64_t hash_packed_side_content(const abi::PackedSide& side) noexc
 inline std::uint64_t hash_packed_pair(const abi::PackedSide& a, const abi::PackedSide& b) noexcept {
     const std::uint64_t ha = hash_packed_side_content(a);
     const std::uint64_t hb = hash_packed_side_content(b);
-    return ha ^ (hb + 0x9e3779b97f4a7c15ULL + (ha << 6) + (ha >> 2));
+    return sv::kernel_runner::des_snapshot_detail::combine_digest(ha, hb);
 }
 
 struct PersistentPool {
@@ -894,9 +922,11 @@ struct PersistentPool {
     abi::BattleResult* outputs_ = nullptr;
     std::int32_t count_ = 0;
     bool training_ = false, require_natural_ = false, record_logged_ = true, use_snap_ = false;
+    bool debug_origins_ = false;
     int mode_ = 0;
 
     std::vector<std::pair<std::uint64_t, std::int32_t>> hashed_idx_;
+    std::vector<sv::kernel_runner::des_snapshot_detail::PairExtent> batch_extents_;
     std::vector<std::int32_t> order_;
     std::vector<Chunk> chunks_;
     std::vector<Chunk> scratch_chunks_;
@@ -933,8 +963,9 @@ struct PersistentPool {
                 if (i >= fail_idx_[std::size_t(wid)]) continue;
                 const auto status = run_in_workspace(w, players_ + i, opponents_ + i, options_ + i, outputs_ + i,
                     training_, false, require_natural_, nullptr, mode_, nullptr,
-                    local_err, false, false, nullptr, nullptr, nullptr, record_logged_,
-                    use_snap_ && !ch.bypass_snapshot ? &w.des_snapshot_cache : nullptr);
+                    local_err, false, debug_origins_, nullptr, nullptr, nullptr, record_logged_,
+                    use_snap_ && !ch.bypass_snapshot ? &w.des_snapshot_cache : nullptr,
+                    batch_extents_.empty() || ch.bypass_snapshot ? nullptr : &batch_extents_[i]);
                 if (status < 0) {
                     fail_idx_[std::size_t(wid)] = i;
                     fail_err_[std::size_t(wid)] = status;
@@ -996,21 +1027,41 @@ struct PersistentPool {
         players_ = players; opponents_ = opponents; options_ = options; outputs_ = outputs;
         count_ = count; training_ = training; mode_ = mode;
         require_natural_ = require_natural; record_logged_ = record_logged; use_snap_ = use_snap;
+        // Publish the caller's thread-local debug policy with this batch.
+        debug_origins_ = debug_origins_requested;
 
         order_.resize(static_cast<std::size_t>(count));
         scratch_chunks_.clear();
         chunk_owner_.clear();
 
+        batch_extents_.clear();
         if (use_snap) {
+            const unsigned flags = training && !record_logged && !debug_origins_ ? batch_flags() : 0;
             hashed_idx_.resize(static_cast<std::size_t>(count));
-            for (std::int32_t i = 0; i < count; ++i)
-                hashed_idx_[static_cast<std::size_t>(i)] = {hash_packed_pair(players[i], opponents[i]), i};
+            if (flags & ShareExtents) {
+                using namespace sv::kernel_runner::des_snapshot_detail;
+                // Construct before publishing the epoch. Readers address rows
+                // by original index even after sorting and work stealing.
+                batch_extents_.resize(static_cast<std::size_t>(count));
+                for (std::int32_t i = 0; i < count; ++i) {
+                    auto& row = batch_extents_[i];
+                    row.player = PairExtent::prepare(players, i, i ? &batch_extents_[i-1].player : nullptr);
+                    row.opponent = PairExtent::prepare(opponents, i, i ? &batch_extents_[i-1].opponent : nullptr);
+                    hashed_idx_[i] = {combine_digest(row.player.digest, row.opponent.digest), i};
+                }
+            } else {
+                for (std::int32_t i = 0; i < count; ++i)
+                    hashed_idx_[static_cast<std::size_t>(i)] = {hash_packed_pair(players[i], opponents[i]), i};
+            }
             std::sort(hashed_idx_.begin(), hashed_idx_.end(),
                 [](const auto& x, const auto& y) { return x.first != y.first ? x.first < y.first : x.second < y.second; });
             for (std::int32_t i = 0; i < count; ++i)
                 order_[static_cast<std::size_t>(i)] = hashed_idx_[static_cast<std::size_t>(i)].second;
 
-            const std::int32_t max_chunk = std::clamp<std::int32_t>(count / (workers * 3), 1, 16);
+            // Keep each pair on its preferred queue, but let idle workers
+            // take two rows at a time instead of waiting on a long tail.
+            const std::int32_t max_chunk = (flags & ShortChunks) ? 2
+                : std::clamp<std::int32_t>(count / (workers * 3), 1, 16);
             std::int32_t g = 0, pos = 0;
             while (pos < count) {
                 const auto h = hashed_idx_[static_cast<std::size_t>(pos)].first;
@@ -1111,9 +1162,7 @@ int batch(const abi::PackedSide* players,const abi::PackedSide* opponents,const 
     if(!registry_ready())return fail(last_error);
     const bool use_snap=(mode==1&&emit_events==0&&!debug_events_requested);
     static const std::int32_t kPhysicalCores = detect_physical_cores();
-    std::int32_t workers=std::min<std::int32_t>(std::min<std::int32_t>(n_threads,count),64);
-    if(count<=16)workers=std::min<std::int32_t>(workers,std::max<std::int32_t>(1,count/4));
-    else workers=std::min<std::int32_t>(workers,std::max<std::int32_t>(kPhysicalCores*2,2));
+    const std::int32_t workers=sv::workers::batch_workers(n_threads,count,kPhysicalCores);
     if(count<=1||workers<=1||emit_events!=0||debug_events_requested||
        sv::observation::state.enabled||sv::assembly::candidate::state.enabled) {
         for(std::int32_t i=0;i<count;++i) {

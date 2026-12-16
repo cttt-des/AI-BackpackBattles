@@ -128,7 +128,16 @@ struct Bus {
     bool has_listeners(EntityId source,std::uint16_t signal) const noexcept {
         return source!=null_source&&impl.has_listeners(emitter(source),signal);
     }
-    void restore_from(const Bus& src) {
+    struct Snapshot {
+        static_v1::EventBus::Snapshot impl;
+        EntityId global=0,context=1,null_source=2;
+        Error error=Error::none;
+        void capture(const Bus& src) {
+            impl.capture(src.impl);
+            global=src.global; context=src.context; null_source=src.null_source; error=src.error;
+        }
+    };
+    void restore_from(const Snapshot& src) {
         impl.restore_from(src.impl);
         global=src.global; context=src.context; null_source=src.null_source; error=src.error;
     }

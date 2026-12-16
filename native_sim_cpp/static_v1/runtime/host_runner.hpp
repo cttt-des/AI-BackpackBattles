@@ -75,7 +75,7 @@ int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args, bo
                 if (args.snapshot_cache) {
                     if (!*args.snapshot_cache) *args.snapshot_cache = new DesSnapshotCache();
                     (void)static_cast<DesSnapshotCache*>(*args.snapshot_cache)->capture(
-                        state, h, args.scene->sides[0].source, args.scene->sides[1].source);
+                        state, h, args.scene->sides[0].source, args.scene->sides[1].source, args.prepared);
                 } else if (args.snapshot_slot) {
                     if (!*args.snapshot_slot) *args.snapshot_slot = new DesOpeningSnapshot();
                     (void)static_cast<DesOpeningSnapshot*>(*args.snapshot_slot)->capture(
@@ -107,7 +107,7 @@ int execute_host_impl(battle::BattleState& state, Host& h, HostRunArgs& args, bo
     bool terminal_natural = false;
     frame::Stop terminal_stop = frame::Stop::NotRun;
     if (args.mode == 1 || args.mode == 3) {
-        const auto des_out = h.run_des(args.mode == 3);
+        const auto des_out = h.run_des(args.mode == 3, args.grid_options);
         *args.des_dispatches = des_out.dispatches;
         *args.des_refreshes = des_out.refreshes;
         if (!h.good()) return fail(-300 - 1000 * int(h.failure.domain) - int(h.failure.code));
@@ -169,11 +169,17 @@ int run_host_impl(void*& slot, battle::BattleState& state, HostRunArgs& args) {
             auto* h = static_cast<Host*>(slot);
             if (args.snapshot_cache && *args.snapshot_cache) {
                 auto* cache = static_cast<DesSnapshotCache*>(*args.snapshot_cache);
+                bool defer_capture = false;
+                const bool adaptive = args.training && !args.record_logged && !args.debug_origins_requested &&
+                                      !args.snapshot_slot && !args.skip_seed_restore;
                 if (cache->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source,
-                                   args.lookup, args.skip_seed_restore)) {
+                                   args.lookup, args.skip_seed_restore, adaptive ? &defer_capture : nullptr)) {
                     if (args.has_state) *args.has_state = true;
                     return execute_host_impl(state, *h, args, true);
                 }
+                // Only suppress capture for this invocation. Revalidate the current
+                // input and rebuild through the normal cold path below.
+                if (defer_capture) args.snapshot_cache = nullptr;
             } else if (args.snapshot_slot && *args.snapshot_slot) {
                 auto* snap = static_cast<DesOpeningSnapshot*>(*args.snapshot_slot);
                 if (snap->restore(state, *h, *args.options, args.scene->sides[0].source, args.scene->sides[1].source)) {

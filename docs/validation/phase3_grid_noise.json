@@ -1,0 +1,143 @@
+{
+  "identity": {
+    "old": "ac8ba3ef1868f294eb2537b3a86667e1d16db87534ca6d5a6e45bea0b21eb4e6",
+    "aa": "ad008759ca3f94520d3b88bda1a698220c16a33c726eefd1b3331ef205df5e5a",
+    "plan": "ecd0a0cd94c7f9cc215e70b55fe6f78ad72d6f5031c02c622e56cbc657225518",
+    "driver": "1d1e9e0b8e69386262540b5dbbb999dcb11dea2502262943baa3ecc474b4a456",
+    "worker": "b972f03d1cbd1e5c2d334fcc5e4dffe23c7873a57094b3843bcff2e472bbc5de",
+    "base": "29c492caafd16625612e116a397e3dfb3b2e79c6d631a566d655be45c41f6c7b",
+    "candidate": "74b1b0a3c10c29e493ebf47bfcc9005d7cc5b1aa17570a72e665c8344319efa0"
+  },
+  "scope": "S200 8 threads. Ordinary O3 baseline grid 0 vs ordinary O3 candidate grid 31. Opening 0.",
+  "jobs": "a28563936c5f912c1d375843457362568941cd91d8c42020d785dd9dc19f1539",
+  "inputs": "39febce0e9eec15337f21432d451d26009c811cf5d47898656f0fc17e17358cb",
+  "threads": 8,
+  "windows_per_arm": 96,
+  "batches_per_window": 18,
+  "fights_per_batch": 200,
+  "measured_fights_per_arm": 345600,
+  "warmup_fights_per_arm": 43200,
+  "decision": "Primary paired median wall saving > max absolute A/A period median or block interval endpoint. Compare CPU separately. No bias subtraction.",
+  "files": {
+    "S200_aa.jsonl": "748d6c47b37785b30da137479647b12e87a0baaf3d5594fedf038b0579dc1417",
+    "S200_aa.json": "ad008759ca3f94520d3b88bda1a698220c16a33c726eefd1b3331ef205df5e5a",
+    "S200_ab.jsonl": "b326ccca28971b95a4a24c0db20195eedd0e792ef2aaa0b30a49f7b379b65bfe",
+    "S200_ab.json": "081df834c32fe952e2b996efb88718b6ddc1bb475e170c425c28efb913424217",
+    "guard.jsonl": "92028ca0b69f184cc0fa3f216ec8339ff889563a0f44d60552f9ff741b2a8093",
+    "guard.json": "bd85966fd20c3b5fc1b3d609e48a282272376aa91535ee2c7a3409e7c9a67aa5"
+  },
+  "throughput": {
+    "A": {
+      "seconds": 229.5941434,
+      "fights_per_second": 1505.2648768914546,
+      "median_pair_fights_per_second": 1502.0092480481562,
+      "mean_batch_ms": 132.86698113425925
+    },
+    "B": {
+      "seconds": 148.5772343,
+      "fights_per_second": 2326.0629505471957,
+      "median_pair_fights_per_second": 2353.710637102183,
+      "mean_batch_ms": 85.98219577546297
+    }
+  },
+  "peak_max_pair_ratio": 1.0465666030588705,
+  "aa_fixed_thresholds_passed": false,
+  "ab_original_robustness_passed": true,
+  "wall": {
+    "noise": 0.06168518511243831,
+    "median_saving": 0.35582021152510535,
+    "speedup_from_median": 1.5523616510345895,
+    "periods": [
+      0.35004323095181483,
+      0.3611355580713116
+    ],
+    "ci": [
+      [
+        0.34072091353762524,
+        0.3647053224276472
+      ],
+      [
+        0.34072091353762524,
+        0.36228617258889656
+      ]
+    ],
+    "above_noise": true,
+    "both_ci_lower_bounds_above_noise": true,
+    "positive_pairs": 12
+  },
+  "cpu": {
+    "noise": 0.024165600155743094,
+    "median_saving": 0.36689498212204924,
+    "speedup_from_median": 1.5795167811997644,
+    "periods": [
+      0.3627637764302258,
+      0.37324935021810607
+    ],
+    "ci": [
+      [
+        0.36132445176217376,
+        0.37324935021810607
+      ],
+      [
+        0.36132445176217376,
+        0.37324935021810607
+      ]
+    ],
+    "above_noise": true,
+    "both_ci_lower_bounds_above_noise": true,
+    "positive_pairs": 12
+  },
+  "cycles": {
+    "noise": 0.019266226406709774,
+    "median_saving": 0.36548519759404924,
+    "speedup_from_median": 1.576007362173749,
+    "periods": [
+      0.35964832191058427,
+      0.37133332159839383
+    ],
+    "ci": [
+      [
+        0.36053019173073403,
+        0.37133332159839383
+      ],
+      [
+        0.36212003564062484,
+        0.37133332159839383
+      ]
+    ],
+    "above_noise": true,
+    "both_ci_lower_bounds_above_noise": true,
+    "positive_pairs": 12
+  },
+  "primary_passed": true,
+  "D200": {
+    "medians": {
+      "ratio": 1.2232586328100288,
+      "cpu_ratio": 1.1908983451536643,
+      "A_fps": 2676.7864979895176,
+      "B_fps": 2846.8706062642414
+    },
+    "mean": 1.2139930391870264,
+    "ci": [
+      1.1135179117858138,
+      1.314468166588239
+    ],
+    "passed": true
+  },
+  "R200": {
+    "medians": {
+      "ratio": 1.3415024594314828,
+      "cpu_ratio": 1.110671936758893,
+      "A_fps": 8615.62055867392,
+      "B_fps": 10586.367885522914
+    },
+    "mean": 2.544030577472639,
+    "ci": [
+      0.048027046602363566,
+      5.040034108342914
+    ],
+    "passed": false
+  },
+  "guard_driver": "0f65641eb1aa677e29a1dce0d68fba5a913b7282fd9ccfa1ab98d7bc7b09cd34",
+  "analysis": "eff56562339f1b4e239d4414257fae5d103f9be0acc04910aad89593ce54c154"
+}

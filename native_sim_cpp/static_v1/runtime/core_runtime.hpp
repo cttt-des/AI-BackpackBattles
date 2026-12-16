@@ -1,5 +1,9 @@
 // Ported common source: frozen stage0/core_runtime.hpp; new layout/rule admission is separately gated.
 #pragma once
+#include <bit>
+#if defined(__SSE__) || defined(_M_X64)
+#include <xmmintrin.h>
+#endif
 #include "construction.hpp"
 #include "event_runtime.hpp"
 #include "damage_runtime.hpp"

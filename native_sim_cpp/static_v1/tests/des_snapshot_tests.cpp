@@ -90,6 +90,7 @@ abi::BattleOptions options(std::uint64_t seed=42,bool reseed=false) {
 struct Workspace {
     std::unique_ptr<battle::BattleState> state=std::make_unique<battle::BattleState>();
     std::unique_ptr<kernel::DesRuntime> host;
+    bool unlogged = false;
     void assemble(Lineup& lineup,const abi::BattleOptions& o,bool training=true) {
         input::SceneView scene;
         check(bool(input::validate_c_api(&lineup.player.packed,&lineup.opponent.packed,&o,
@@ -99,14 +100,15 @@ struct Workspace {
         host->reset_generated_scalar_rules(); // execute_host_impl does this before assemble.
         host->visuals.initialize(training,training,training&&!o.label_rng_enabled?3:0);
         host->retain_visual_rng=false;host->frames.native_frame_rng=false;
+        if(unlogged)host->event.events.record_logged=false;
         const auto assembled=battle::assemble(scene,*state,*host);
         if(!assembled || !host->good())std::fprintf(stderr,"assembly domain=%u code=%u entity=%u\n",
             unsigned(host->failure.domain),host->failure.code,unsigned(host->failure.entity));
         check(bool(assembled)&&host->good(),"generated cold assemble");
     }
-    abi::BattleResult fight() {
+    abi::BattleResult fight(unsigned grid_options=0) {
         host->install(startup::ReplayConfig{});check(host->good(),"install opening");
-        const auto out=host->run_des();
+        const auto out=host->run_des(false,grid_options);
         if(!host->good())std::fprintf(stderr,"DES domain=%u code=%u entity=%u stop=%u error=%u\n",
             unsigned(host->failure.domain),host->failure.code,unsigned(host->failure.entity),unsigned(out.stop),unsigned(out.error));
         check(host->good() && out.error==des::Error::None,"generated DES fight succeeds");
@@ -114,6 +116,140 @@ struct Workspace {
         ++fights;return kernel::extract(*host);
     }
 };
+void placement_state(const Workspace& ref,const Workspace& test,const char* stage) {
+    const auto& a=*ref.state;const auto& b=*test.state;
+    const auto& x=*ref.host;const auto& y=*test.host;
+    check(x.good()&&y.good()&&a.phase==b.phase&&a.item_count==b.item_count&&
+          a.items.size()==b.items.size()&&a.item_count==a.items.size(),stage);
+    same_rng(b,RngImage(a),stage);
+    const auto ids=[&](const auto& l,const auto& r) {
+        check(l.count==r.count,stage);
+        for(std::size_t i=0;i<l.count;++i)check(l[i]==r[i],stage);
+    };
+    const auto spatial=[&](const auto& l,const auto& r) {
+        check(l.count==r.count,stage);
+        for(std::size_t i=0;i<l.count;++i)
+            check(l[i].cell==r[i].cell&&l[i].entity==r[i].entity,stage);
+    };
+    const auto array=[&](arrays::ItemArray l,arrays::ItemArray r) {
+        check(l.is_null()==r.is_null(),stage);
+        if(l.is_null())return;
+        check(l.node->length==r.node->length,stage);
+        for(std::size_t i=0;i<l.node->length;++i)check(l.node->slots[i]==r.node->slots[i],stage);
+    };
+    for(unsigned side=0;side<2;++side) {
+        const auto& l=a.sides[side];const auto& r=b.sides[side];
+        ids(l.inventory,r.inventory);ids(l.ordered,r.ordered);ids(a.ordered_items[side],b.ordered_items[side]);
+        spatial(l.filled_cells,r.filled_cells);spatial(l.bag_cells,r.bag_cells);
+        check(l.cells==r.cells&&l.cell_count==r.cell_count&&l.fast_grid==r.fast_grid&&
+              l.fast_grid_count==r.fast_grid_count&&l.computed_geometry.size()==r.computed_geometry.size(),stage);
+        for(std::size_t i=0;i<l.computed_geometry.size();++i) {
+            const auto& p=l.computed_geometry[i];const auto& q=r.computed_geometry[i];
+            check(p.cache_materialized==q.cache_materialized,stage);
+            for(unsigned c=0;c<4;++c) {
+                const auto& u=p.cached_points[c];const auto& v=q.cached_points[c];
+                check(u.size()==v.size(),stage);
+                for(std::size_t j=0;j<u.size();++j)
+                    check(bits(u[j].x)==bits(v[j].x)&&bits(u[j].y)==bits(v[j].y),stage);
+            }
+        }
+        const auto& p=a.characters[side];const auto& q=b.characters[side];
+        check(bits(p.max_stamina)==bits(q.max_stamina)&&bits(p.cur_stamina)==bits(q.cur_stamina)&&
+              p.stamina_update_queued==q.stamina_update_queued&&bits(p.cur_health)==bits(q.cur_health),stage);
+    }
+    const auto span=[](battle::Span l,battle::Span r){return l.offset==r.offset&&l.count==r.count;};
+    for(std::size_t n=0;n<a.item_count;++n) {
+        const auto& l=a.items[n];const auto& r=b.items[n];
+        check(l.id==r.id&&l.item_id==r.item_id&&l.input_index==r.input_index&&l.side==r.side&&
+              l.placed==r.placed&&l.host==r.host&&l.socket_count==r.socket_count&&l.socket_index==r.socket_index&&
+              l.types==r.types&&l.tags==r.tags&&l.computed_geometry_slot==r.computed_geometry_slot&&
+              span(l.occupied,r.occupied)&&span(l.collision,r.collision)&&l.inside_cached==r.inside_cached&&
+              l.affected_cached==r.affected_cached&&bits(l.speed_scale)==bits(r.speed_scale)&&
+              bits(l.bonus_damage_factor)==bits(r.bonus_damage_factor)&&
+              bits(l.stamina_factor)==bits(r.stamina_factor)&&l.cooldown_active==r.cooldown_active&&
+              bits(l.trigger_time)==bits(r.trigger_time),stage);
+        for(unsigned slot=0;slot<8;++slot)check(l.gems[slot]==r.gems[slot],stage);
+        ids(l.inside_items,r.inside_items);ids(l.affected_inside_items,r.affected_inside_items);
+        array(x.generated_bag_arrays.inside(n),y.generated_bag_arrays.inside(n));
+        array(x.generated_bag_arrays.affected_inside(n),y.generated_bag_arrays.affected_inside(n));
+        check(x.generated_affected_arrays.mask(n)==y.generated_affected_arrays.mask(n),stage);
+        for(unsigned c=0;c<4;++c) {
+            check(span(l.affected_cells[c],r.affected_cells[c]),stage);
+            ids(l.affected[c],r.affected[c]);
+            array(x.generated_affected_arrays.value(n,c),y.generated_affected_arrays.value(n,c));
+        }
+    }
+    const auto left=kernel::extract(x),right=kernel::extract(y);
+    check(!std::memcmp(&left,&right,sizeof(left)),stage);
+}
+
+void placement_cases() {
+    Workspace reference,test;
+    // Logging must not change placement, RNG or terminal state.
+    test.unlogged=true;
+    const auto compare=[&](Lineup& lineup) {
+        auto o=options(42,true);o.record_per_item=0;
+        reference.assemble(lineup,o);
+        test.assemble(lineup,o);
+        placement_state(reference,test,"placement after assembly");
+        auto& a=*reference.host;auto& b=*test.host;
+        a.install_empty();b.install_empty();
+        frame::start(a);frame::start(b);
+        placement_state(reference,test,"placement after prepare");
+        const auto left=frame::run(a),right=frame::run(b);
+        check(left.stop==right.stop&&(left.natural||left.timed_out),"placement terminal");
+        placement_state(reference,test,"placement terminal state");
+        fights+=2;
+    };
+    // Existing snapshot lineups include all four colors, the item itself,
+    // attached and excess gems, a computed Bag of Stones and Deck of Cards.
+    Lineup anchored({251,119,135,473},{128,186,245},true);
+    Lineup rich({469,376,39,380,273,459,129,0,30,495},{96,84,233,259,385,218,432,119});
+    compare(anchored);compare(rich);
+    // An empty-color bag sees one overlapping weapon. The other two share
+    // its low coordinate bits but are not inside. A single-color Lamp points
+    // to the first sword before the sword has been placed.
+    Lineup collision({168,135,516,516,68},{251,119,135,473});
+    auto& p=collision.player;
+    for(auto& item:p.items)item.n_affected_groups=0;
+    p.items[1].n_affected_groups=1;
+    p.groups[p.items[1].affected_group_off]={0,1,2};
+    p.cells={-1,-1, 0,0, -1,-1, 7,-1, 63,-1};
+    p.packed.cells_xy=p.cells.data();
+    compare(collision);
+    const auto& side=test.state->sides[0];
+    const auto& inv=side.inventory;
+    check(inv.count==5&&test.state->item(inv[1]).affected[0].contains(inv[2]),"single-color later weapon");
+    const auto bag=test.state->item(inv[0]).occupied;
+    for(unsigned i=2;i<5;++i)
+        check(battle::cell_intersection(side,bag,test.state->item(inv[i]).occupied)==(i==2),
+              "exact geometry despite bucket collision");
+    // Check both sides of the old 64-item boundary across empty fights.
+    Lineup empty({},{});
+    for(unsigned size:{64u,65u}) {
+        Lineup edge({119},{});
+        auto& e=edge.player;
+        const auto blank=e.items.front();
+        e.items.assign(size,blank);e.cells.clear();e.groups.clear();
+        for(unsigned i=0;i<size;++i) {
+            auto& item=e.items[i];
+            item.occupied_off=item.collision_off=static_cast<std::uint16_t>(i);
+            item.n_affected_groups=0;item.affected_group_off=0;
+            e.cells.push_back(static_cast<std::int16_t>(i));e.cells.push_back(0);
+        }
+        e.items[0].item_id=135;e.items[0].n_affected_groups=1;
+        e.groups.push_back({0,1,static_cast<std::uint16_t>(size-1)});
+        e.items.back().item_id=516;
+        e.packed.n_items=static_cast<std::int32_t>(size);e.packed.items=e.items.data();
+        e.packed.cells_xy=e.cells.data();e.packed.affected_groups=e.groups.data();
+        compare(edge);
+        const auto& inventory=test.state->sides[0].inventory;
+        check(inventory.count==size&&test.state->item(inventory[0]).affected[0].contains(inventory[size-1]),
+              "last weapon reached across 64-item boundary");
+        compare(empty);
+    }
+}
+
 void grid_limits() {
     Lineup lineup({251,119,135,473},{128,186,245},true);
     Workspace original,scheduled;
@@ -142,8 +278,449 @@ void grid_limits() {
         }
     }
 }
+void grid_recovery() {
+    using Host = kernel::DesRuntime;
+    constexpr double dt = frame::delta;
+    Lineup lineup({251,119,135,473},{128,186,245},true);
+    Workspace fast, reference;
+    // A cap immediately before, on or after either delayed callback must
+    // preserve the clocks as well as the externally returned result.
+    for (bool training : {false,true}) {
+        for (int limit : {1, 59, 60, 61, 62, 149, 150, 151, 152, 163, 600}) {
+            auto o = options();
+            o.max_ticks = limit;
+            reference.assemble(lineup,o,training);
+            auto& ref = *reference.host;
+            ref.install(startup::ReplayConfig{});
+            frame::start(ref);
+            const auto terminal = frame::run(ref);
+            const auto expected = kernel::extract(ref);
+            fast.assemble(lineup,o,training);
+            auto& h = *fast.host;
+            h.install(startup::ReplayConfig{});
+            const auto out = h.run_des(false,31);
+            const auto actual = kernel::extract(h);
+            check(ref.good() && h.good() && terminal.stop==h.frames.stop &&
+                  !std::memcmp(&actual,&expected,sizeof(actual)),"grid startup boundary 400B");
+            check(h.s.frame_counter==ref.s.frame_counter && bits(h.s.time)==bits(ref.s.time) &&
+                  bits(h.frames.combat_time)==bits(ref.frames.combat_time) &&
+                  h.visuals.host_timed.size()==ref.visuals.host_timed.size(),"grid wait clock parity");
+            for (std::size_t i=0;i<h.visuals.host_timed.size();++i)
+                check(bits(h.visuals.host_timed[i].left)==bits(ref.visuals.host_timed[i].left),
+                      "grid pending delay parity");
+            if (limit==59) check(out.dispatches<out.virtual_ticks,"startup folding exercised");
+            same_rng(h.s,RngImage(ref.s),"grid startup RNG parity");
+            check(!h.grid_frame.enabled,"index borrow ends on terminal");
+            fights+=2;
+        }
+    }
+    fast.assemble(lineup,options());
+    auto& h=*fast.host;
+    auto owner=h.s.sides[0].inventory[0];
+    auto gem=h.s.item(owner).gems[0];
+    check(gem!=no_entity,"index gem");
+    {
+        Host::GridFrameScope scope(h,true);
+        h.items_tick(0,dt);
+        h.item_timers(0,dt);
+        h.activate_cooldown(gem);
+        h.s.item(gem).trigger_time=4*dt;
+        h.items_tick(0,dt);
+        check(h.s.item(gem).trigger_time==3*dt,"indexed cooldown added after empty pass");
+        h.deactivate_cooldown(gem);
+        h.items_tick(0,dt);
+        check(h.s.item(gem).trigger_time==3*dt,"indexed cooldown removed");
+        auto& timers=h.generated_timers;
+        const auto timer=timers.new_item_timer(h,gem,62000,rule_timers::no_callback);
+        check(bool(timer),"new indexed timer");
+        h.item_timers(0,dt);
+        check(timers.start(h,timer.id,8*dt)==rule_timers::Status::ok,"start indexed timer");
+        ++h.s.timer_pass_epoch;
+        h.item_timers(0,dt);
+        check(timers.state(timer.id)->left==7*dt,"stopped owner retained");
+        const auto replacement=timers.new_item_timer(h,gem,62000,rule_timers::no_callback);
+        check(bool(replacement) && replacement.id!=timer.id,"replace indexed timer");
+        check(timers.start(h,replacement.id,4*dt)==rule_timers::Status::ok,"start replacement");
+        ++h.s.timer_pass_epoch;
+        h.item_timers(0,dt);
+        check(timers.state(replacement.id)->left==3*dt,"new indexed timer ticks once");
+        // Force membership changes while visiting the current occurrence.
+        // A rebuild from zero would tick the gem twice. Using the old suffix
+        // would miss a later inventory entry that was absent from the index.
+        const auto later=h.s.sides[0].inventory[1];
+        int seen=0, suffix=0;
+        h.grid_visit_index<true>(h.grid_frame.timers[0],0,[&](auto id) {
+            h.item_timer_tick(id,dt);
+            if (id==gem) {
+                ++seen;
+                check(bool(timers.new_item_timer(h,later,61999,rule_timers::no_callback)),
+                      "callback adds later timer");
+            }
+            if (id==later) ++suffix;
+        });
+        check(seen==1 && suffix==1 && timers.state(replacement.id)->left==3*dt-dt,
+              "one live timer suffix");
+        h.activate_cooldown(gem);
+        check(!h.s.item(later).cooldown_active,"later cooldown initially absent");
+        h.s.item(later).trigger_time=4*dt;
+        const auto after_tick=4*dt-dt*(h.s.item(later).placed ? h.get_speed(later) : 1.0);
+        seen=suffix=0;
+        h.grid_visit_index<false>(h.grid_frame.cooldowns[0],0,[&](auto id) {
+            h.item_tick(id,dt);
+            if (id==gem) { ++seen; h.deactivate_cooldown(gem); h.activate_cooldown(later); }
+            if (id==later) ++suffix;
+        });
+        check(seen==1 && suffix==1 && h.s.item(later).trigger_time==after_tick,"one live cooldown suffix");
+        h.deactivate_cooldown(later);
+        h.activate_cooldown(gem);
+        h.frames.in_item_pass=true;
+        h.grid_visit_index<false>(h.grid_frame.cooldowns[0],0,[&](auto id) {
+            if (id==gem) { h.deactivate_cooldown(gem); h.activate_cooldown(later); }
+            h.item_tick(id,dt);
+        });
+        h.frames.in_item_pass=false;
+        check(h.s.item(later).cooldown_blocked_epoch==h.s.timer_pass_epoch &&
+              h.s.item(later).trigger_time==after_tick,"same-pass activation blocked in suffix");
+        h.deactivate_cooldown(later);
+    }
+    // Same arithmetic as the live timer pass. A shortened prefix and a
+    // different step/threshold on the next call must invalidate any suffix.
+    Host::GridCountdown::Forecast forecast;
+    double left=210*dt;
+    for (int i=0;i<95;++i) {
+        if (i==45) left=5*dt;
+        const bool inclusive=i>40 && (i%9==1);
+        const double delta=i>40 && i%19==3 ? dt/2 : dt;
+        std::int64_t n=60;
+        forecast.limit(left,delta,inclusive,n);
+        auto probe=left;
+        std::int64_t safe=0;
+        for (;safe<60;++safe) {
+            probe-=delta;
+            if (inclusive ? probe<=0 : probe<0) break;
+        }
+        check(n==safe,"forecast exact deadline");
+        n=std::min<std::int64_t>(n,2);
+        for (std::int64_t j=0;j<n;++j) left-=delta;
+        check(bits(forecast.commit(n))==bits(left),"forecast shortened endpoint");
+        left-=delta;
+        if (left<=0) left=300*dt;
+    }
+#if defined(__SSE__) || defined(_M_X64)
+    const auto original=_mm_getcsr();
+    auto charge=h.generated_charge_storage.make();
+    charge.value->inventory_cells.resize(2);
+    const double step=Host::grid_charge_step(0);
+    charge.value->callback_delays={Host::grid_charge_step(Host::grid_charge_step(step))};
+    h.rule_register_charge_motion(owner,charge);
+    std::int64_t n=12;
+    _mm_setcsr((original | _MM_MASK_INEXACT) & ~_MM_EXCEPT_INEXACT);
+    check(!h.grid_charge_limit(n) && charge.value->elapsed==0,"clean precision flag fallback");
+    _mm_setcsr(original | _MM_MASK_INEXACT | _MM_EXCEPT_INEXACT);
+    check(h.grid_charge_limit(n) && n==2,"stop before charge equality");
+    h.grid_charge_commit(1);
+    check(bits(charge.value->elapsed)==bits(step) && charge.value->next_cell==2,
+          "shorter charge commit without entry");
+    h.rule_register_charge_motion(owner,charge);
+    n=12;
+    check(!h.grid_charge_limit(n) && bits(charge.value->elapsed)==bits(step),"duplicate charge fallback");
+    // Both the third charge step and a strict-negative timer expiry belong
+    // to the same real frame. The passive prefix may commit just two ticks.
+    h.visuals.charge_motions.pop_back();
+    charge.value->elapsed=0;
+    h.s.activated=true;
+    h.frames.fatigue_next=5.0;
+    const auto expiry=h.generated_timers.new_item_timer(h,gem,62000,rule_timers::no_callback);
+    check(bool(expiry) && h.generated_timers.start(h,expiry.id,2.5*dt)==rule_timers::Status::ok,
+          "install simultaneous timer");
+    Host::GridSources sources;
+    Host::GridFrameScope indexed(h,true);
+    sources.options=31;
+    h.grid_refresh(sources);
+    h.grid_advance(sources,12);
+    check(h.frames.driver_ticks==2 && charge.value->next_cell==2 &&
+          h.generated_timers.state(expiry.id)->fire_count==0,"no early charge or timeout");
+    frame::physics_tick(h);
+    check(h.good() && h.grid_frame.timers[0].valid && h.visuals.charge_motions.empty() && charge.value->next_cell==3 &&
+          h.generated_timers.state(expiry.id)->fire_count==1,"shared charge and timeout boundary");
+    _mm_setcsr(original);
+#endif
+}
+void grid_placed_cooldowns() {
+    using Host=kernel::DesRuntime;
+    struct Restore { unsigned csr=_mm_getcsr(); ~Restore(){_mm_setcsr(csr);} } restore;
+    constexpr double dt=frame::delta;
+    Lineup lineup({251,251,251,251,251,251},{251,251,251,251,251,251});
+    Workspace ref,fast;
+    ref.unlogged=fast.unlogged=true;
+    for(unsigned mode=0;mode<32;++mode) {
+        const unsigned csr=0x1f80u|((mode&3)<<13)|((mode&4)?0x8000:0)|
+                          ((mode&8)?0x40:0)|((mode&16)?0x3f:0);
+        Host::GridSources a,b;
+        a.options=0;b.options=31;
+        const auto setup=[&](Workspace& w,Host::GridSources& g) {
+            _mm_setcsr(restore.csr);
+            w.assemble(lineup,options());
+            auto& h=*w.host;auto& s=h.s;
+            s.activated=true;h.frames.fatigue_next=5.0;
+            for(int side:{1,0}) {
+                s.characters[side].buff[7].amount=side?3:0;
+                s.characters[side].buff[10].amount=side?0:5;
+                int n=0;
+                for(auto id:s.sides[side].inventory) {
+                    auto& i=s.item(id);
+                    check(i.placed,"placed speed fixture");
+                    h.activate_cooldown(id);
+                    i.trigger_time=20.125;
+                    i.speed_scale=n==2?-20.0:n==3?20.0:0.0625;
+                    i.stat_display_override_mask=n==4?8:0;
+                    i.stat_display_overrides[3]=0.875;
+                    ++n;
+                }
+            }
+            h.grid_refresh(g);
+        };
+        setup(ref,a);setup(fast,b);
+        const auto advance=[&](int budget) {
+            _mm_setcsr(csr);
+            ref.host->grid_advance(a,budget);
+            const auto expected=_mm_getcsr();
+            _mm_setcsr(csr);
+            fast.host->grid_advance(b,budget);
+            const auto actual=_mm_getcsr();
+            _mm_setcsr(restore.csr);
+            check(expected==actual,"placed cooldown MXCSR including sticky flags");
+            auto& x=*ref.state;auto& y=*fast.state;
+            check(ref.host->good()&&fast.host->good()&&x.tick_count==y.tick_count&&
+                  x.timer_pass_epoch==y.timer_pass_epoch&&x.frame_counter==y.frame_counter&&
+                  bits(x.time)==bits(y.time)&&bits(x.combat_time)==bits(y.combat_time)&&
+                  ref.host->frames.phase==fast.host->frames.phase,"placed cooldown phase and clocks");
+            for(std::size_t i=0;i<x.item_count;++i)
+                check(bits(x.items[i].trigger_time)==bits(y.items[i].trigger_time),"placed countdown bits");
+            same_rng(y,RngImage(x),"placed countdown RNG");
+        };
+        advance(60);
+        check(ref.state->tick_count==60,"long passive placed interval");
+        for(auto w:{&ref,&fast}) {
+            auto& s=*w->state;
+            s.characters[0].stunned_duration=2*dt;
+            s.characters[1].buff[7].amount=0;
+            for(auto id:s.sides[1].inventory) s.item(id).speed_scale=-0.0;
+        }
+        advance(8);
+        check(ref.state->tick_count==61,"passive span ends before stun expiry");
+        for(auto w:{&ref,&fast}) {
+            auto& s=*w->state;
+            s.characters[0].buff[10].amount=0;
+            for(auto id:s.sides[0].inventory) s.item(id).speed_scale=0.0;
+            frame::physics_tick(*w->host);
+            s.tick_count=++w->host->frames.driver_ticks;
+            check(s.characters[0].stunned_duration==0,"stun expiry with speed change");
+        }
+        for(int n=0;n<5;++n) advance(1);
+        // The last two placed items are beyond the forecast slots. Force
+        // coincident deadlines and change the preceding override back to zero.
+        for(double left:{-0.0,std::bit_cast<double>(std::uint64_t{1}<<63|1),std::bit_cast<double>(std::uint64_t{1}),
+                         std::bit_cast<double>(bits(dt)-1),dt,std::bit_cast<double>(bits(dt)+1),3*dt}) {
+            for(auto w:{&ref,&fast}) {
+                auto& s=*w->state;
+                for(int k:{4,5}) {
+                    auto& i=s.item(s.sides[0].inventory[k]);
+                    i.stat_display_overrides[3]=0;
+                    i.trigger_time=left;
+                }
+            }
+            const auto before=ref.state->tick_count;
+            advance(8);
+            check(ref.state->tick_count-before==(bits(left)==bits(3*dt)?2:bits(left)==bits(dt)+1?1:0),
+                  "inclusive placed cooldown boundary");
+        }
+    }
+}
+void grid_alias_and_timeout() {
+    struct Restore { unsigned csr=_mm_getcsr(); ~Restore(){_mm_setcsr(csr);} } restore;
+    constexpr double dt=frame::delta;
+    Lineup lineup({251},{128},true);
+    for(unsigned mask:{0u,31u}) {
+        _mm_setcsr(0x1f80u);
+        Workspace w;
+        w.assemble(lineup,options());
+        auto& h=*w.host;auto& s=h.s;
+        s.activated=true;
+        const auto owner=s.sides[0].inventory[0],gem=s.item(owner).gems[0];
+        check(gem!=no_entity&&!s.item(gem).placed,"unit speed alias fixture");
+        h.activate_cooldown(gem);h.activate_cooldown(owner);
+        auto& first=s.item(gem);auto& last=s.item(owner);
+        first.trigger_time=20.125;
+        last.stat_display_override_mask=8;
+        last.stat_display_overrides[3]=1.0;
+        last.trigger_time=2.5*dt;
+        kernel::DesRuntime::GridSources sources;
+        sources.options=mask;
+        h.grid_refresh(sources);
+        // The final deadline shortens all earlier previews. Aliases straddle
+        // both the forecast slots and the inline storage boundary.
+        h.des_cooldown_items.assign(80,gem);
+        h.des_cooldown_items.push_back(owner);
+        h.frames.fatigue_next=10.0;
+        h.frames.combat_time=s.combat_time=1.0;
+        h.frames.max_time=10.0;
+        double expected=first.trigger_time;
+        for(int i=0;i<80;++i)for(int k=0;k<2;++k)expected-=dt;
+        h.grid_advance(sources,60);
+        check(h.good()&&s.tick_count==2&&bits(first.trigger_time)==bits(expected)&&
+              bits(last.trigger_time)==bits(2.5*dt-dt-dt),"shortened alias sequence");
+        const auto stale=bits(last.trigger_time);
+        h.des_cooldown_items.assign(1,gem);
+        h.grid_advance(sources,3);
+        for(int k=0;k<3;++k)expected-=dt;
+        check(s.tick_count==5&&bits(first.trigger_time)==bits(expected)&&
+              bits(last.trigger_time)==stale,"small prefix ignores previous countdown tail");
+    }
+    // Independently count exact binary64 additions. A cancelled prefix still
+    // exposes precision raised by the timeout probe when it started clear.
+    for(unsigned sticky:{0u,unsigned(_MM_EXCEPT_INEXACT)}) {
+        for(int mode=0;mode<4;++mode) {
+            _mm_setcsr(0x1f80u);
+            Workspace w;
+            w.assemble(lineup,options());
+            auto& h=*w.host;auto& s=h.s;
+            s.activated=true;
+            // Crossing 2 on the first addition drops the low bit even
+            // when delta is a promoted float. The probe must raise PE.
+            constexpr double start=0x1.fffffffffffffp0;
+            h.frames.combat_time=s.combat_time=start;
+            h.frames.fatigue_next=mode==3?0.0:10.0;
+            double deadline=start;
+            for(int k=0;k<5;++k)deadline+=dt;
+            h.frames.max_time=mode==0?deadline:mode==1?std::bit_cast<double>(bits(deadline)-1):4.0;
+            const int ticks=mode==0?5:mode==1?4:mode==2?60:0;
+            double expected=start;
+            for(int k=0;k<ticks;++k)expected+=dt;
+            kernel::DesRuntime::GridSources sources;
+            sources.options=31;
+            _mm_setcsr(0x1f80u|sticky);
+            h.grid_advance(sources,60);
+            const auto csr=_mm_getcsr();
+            check(s.tick_count==ticks&&bits(s.combat_time)==bits(expected)&&
+                  bits(h.frames.combat_time)==bits(expected),"timeout equality, predecessor and distant prefix");
+            check(csr==(0x1f80u|_MM_EXCEPT_INEXACT),"timeout precision including cancelled prefix");
+        }
+    }
+}
+void grid_snapshot_lineup_changes() {
+    Lineup large({469,376,39,380,273,459,129,0,30,495},{96,84,233,259,385,218,432,119});
+    Lineup small({251},{128});
+    Workspace w;
+    w.unlogged=true;
+    const auto initial=options();
+    for(auto* lineup:{&large,&small,&large}) {
+        w.assemble(*lineup,initial);
+        DesOpeningSnapshot snap;
+        check(snap.capture(*w.state,*w.host),"capture after lineup change");
+        for(unsigned seed:{42u,17u,17u}) {
+            const auto o=options(seed);
+            Workspace cold;cold.unlogged=true;cold.assemble(*lineup,o);
+            check(snap.restore(*w.state,*w.host,o),"restore after lineup change");
+            w.host->event.events.record_logged=false;
+            const auto expected=cold.fight(0);
+            const auto actual=w.fight(31);
+            check(std::memcmp(&expected,&actual,sizeof(actual))==0,"grid restored full result");
+            same_rng(*w.state,RngImage(*cold.state),"grid restored terminal RNG");
+        }
+    }
+}
+void grid_hidden_replay() {
+    Lineup lineup({281,251,119,135,473},{128,186,245},true);
+    {
+        Workspace single;
+        single.unlogged=true;
+        single.assemble(lineup,options());
+        auto& h=*single.host;
+        h.s.activated=true;h.frames.track_hidden_log=true;
+        h.hidden_previous=9;h.hidden_rendered=3;
+        h.hidden_rows={2,4,5,9};h.hidden_next=1;
+        h.s.rng.core.set_state(0); // first flip succeeds and consumes an extra integer
+        // A new log row before deferred replay postpones the draw by one frame.
+        for(int written:{10,11}) {
+            h.hidden_written=written;
+            h.replay_hidden_log();
+            check(h.hidden_previous==written&&h.hidden_rendered==3&&h.hidden_next==1&&
+                  h.s.rng.core.get_state()==0,"new log row delays the draw");
+        }
+        auto expected=h.s.rng.core;
+        std::size_t cursor=1;
+        for(int row=4;row<=11;++row) {
+            if(row==4||row==5||row==9) {
+                ++cursor;
+                const bool draw=expected.flip(0.001);
+                if(row==4)check(draw,"forced hidden extra integer");
+                if(draw) { std::int64_t value=0;check(expected.randi_range(0,3,value),"integer bounds"); }
+            }
+            h.replay_hidden_log();
+            check(h.hidden_rendered==row&&h.hidden_next==cursor&&
+                  h.s.rng.core.get_state()==expected.get_state(),"hidden row cursor and RNG");
+        }
+        h.replay_hidden_log();
+        check(h.hidden_rendered==11&&h.hidden_next==h.hidden_rows.size()&&
+              h.s.rng.core.get_state()==expected.get_state(),"hidden ordinary suffix drained");
+    }
+
+    // Run generated combat with real activation, callbacks and deferred replay.
+    Workspace ref,fast;
+    ref.unlogged=fast.unlogged=true;
+    struct Restore { unsigned csr=_mm_getcsr(); ~Restore(){_mm_setcsr(csr);} } restore;
+    for(int cutoff:{152,175,245,420,1200}) {
+        auto o=options(42);o.max_ticks=cutoff;
+        const auto execute=[&](Workspace& w,unsigned mask) {
+            _mm_setcsr(restore.csr);
+            w.assemble(lineup,o);
+            w.host->install_empty();
+            _mm_setcsr(0x1f80u|_MM_EXCEPT_INEXACT);
+            const auto outcome=w.host->run_des(false,mask);
+            const auto csr=_mm_getcsr();
+            _mm_setcsr(restore.csr);
+            check(w.host->good()&&outcome.error==des::Error::None&&w.state->activated&&
+                  w.host->frames.track_hidden_log,"real activated hidden combat");
+            ++fights;
+            return std::pair{outcome,csr};
+        };
+        const auto [x,xc]=execute(ref,0);
+        const auto [y,yc]=execute(fast,31);
+        const auto& a=*ref.host;const auto& b=*fast.host;
+        check(xc==yc&&x.stop==y.stop&&x.virtual_ticks==y.virtual_ticks&&
+              a.s.frame_counter==b.s.frame_counter&&a.s.timer_pass_epoch==b.s.timer_pass_epoch&&
+              bits(a.s.time)==bits(b.s.time)&&bits(a.s.combat_time)==bits(b.s.combat_time)&&
+              a.frames.phase==b.frames.phase,"hidden combat clocks, stop and MXCSR");
+        check(a.hidden_written==b.hidden_written&&a.hidden_previous==b.hidden_previous&&
+              a.hidden_rendered==b.hidden_rendered&&a.hidden_next==b.hidden_next&&
+              a.hidden_rows==b.hidden_rows&&!a.hidden_log_pending&&!b.hidden_log_pending,
+              "hidden replay cursor, row order and pending flag");
+        same_rng(b.s,RngImage(a.s),"hidden replay named RNG");
+        const auto left=kernel::extract(a),right=kernel::extract(b);
+        check(!std::memcmp(&left,&right,sizeof(left)),"hidden combat 400-byte result");
+        const auto& l=a.event.events;const auto& r=b.event.events;
+        check(l.logged==r.logged&&l.logged_count==r.logged_count&&l.count==r.count&&
+              a.hidden_written==l.logged_count,"hidden combat log ordering");
+        for(std::size_t i=0;i<l.count;++i) {
+            const auto& p=l.values[i];const auto& q=r.values[i];
+            check(bits(p.timestamp)==bits(q.timestamp)&&p.id==q.id&&p.parent==q.parent&&
+                  p.type==q.type&&p.target==q.target&&p.origin.kind==q.origin.kind&&
+                  p.origin.entity==q.origin.entity&&p.origin.stack==q.origin.stack&&
+                  p.params==q.params&&p.integer==q.integer&&bits(p.real)==bits(q.real)&&
+                  p.was_reflected==q.was_reflected&&p.was_used==q.was_used&&
+                  p.was_protected==q.was_protected&&p.was_resisted==q.was_resisted&&
+                  p.parameter_item==q.parameter_item,"hidden combat event fields");
+        }
+    }
+}
 void grid_boundaries() {
+    grid_alias_and_timeout();
+    grid_hidden_replay();
+    grid_snapshot_lineup_changes();
+    grid_placed_cooldowns();
     grid_limits();
+    grid_recovery();
     {
         Lineup hidden({281,251,119,135,473},{128,186,245},true);
         Workspace logged,training;
@@ -151,7 +728,7 @@ void grid_boundaries() {
             w.assemble(hidden,options());
             auto& host=*w.host;
             host.event.events.record_logged=record;
-            const auto result=w.fight();
+            const auto result=w.fight(record ? 0 : 31);
             check(host.frames.track_hidden_log&&host.hidden_written>0&&
                   host.hidden_written==host.event.events.logged_count,
                   "all rows contribute to hidden replay, including unobserved activations");
@@ -449,6 +1026,34 @@ void cache_lookup_lifetime() {
     }
     check(cache.probe(a,b,hit)&&cache.restore(s,h,o,a,b,&hit,true),"bypass retains original entry");
     cold.assemble(lineup,o);compare_cold_fight(cold,reused);
+
+    // Probe-only seed switches must not restore or displace a useful image.
+    // Validate the admission decision as well as parity after the cold fallback.
+    const auto request = [&](abi::BattleOptions next, bool expected_hit, bool expected_defer) {
+        Lookup lookup;
+        check(cache.probe(a,b,lookup),"adaptive key retained");
+        bool defer = !expected_defer;
+        const RngImage before(s);
+        const auto previous_ticks=s.tick_count;
+        const bool restored=cache.restore(s,h,next,a,b,&lookup,false,&defer);
+        check(restored==expected_hit&&defer==expected_defer,"seed admission decision");
+        if(!restored) {
+            same_rng(s,before,"cold fallback starts before image writes");
+            check(s.tick_count==previous_ticks,"cold fallback preserves terminal state");
+            reused.assemble(lineup,next);
+            if(!defer) check(cache.capture(s,h,a,b),"capture repeated replacement");
+        }
+        cold.assemble(lineup,next);compare_cold_fight(cold,reused);
+    };
+    request(options(43),false,true);
+    request(options(44),false,true);
+    request(o,true,false);
+    request(options(44),false,true);
+    request(options(44,true),false,true);
+    request(options(44,true),false,false);
+    request(options(44,true),true,false);
+    request(o,false,true);
+    request(options(44,true),true,false);
 }
 
 void cache_extent() {
@@ -467,6 +1072,27 @@ void cache_extent() {
     // must never be interpreted as a requirement for a coordinate buffer.
     const bool cacheable=compute_side_extent(side,ext);
     check(!cacheable||(ext.cell_pairs==0&&ext.affected_groups==3),"irrelevant group cannot enlarge backing");
+
+    // Deliberately hold the digest fixed as if two layouts collided.
+    std::int16_t xy[]{2,3};
+    side.cells_xy=xy;items[0].affected_group_off=0;groups[0]={0,1,0};
+    check(compute_side_extent(side,ext)&&ext.cell_pairs==1,"dense owned layout");
+    PackedSideContentKey key;
+    key.assign(side,ext);
+    const auto copy=key.layout;
+    check(key.equals(side,ext),"same owned layout");
+    xy[1]=4;
+    check(!key.equals(side,ext),"changed coordinate despite equal digest");
+    xy[1]=3;groups[0].color=1;
+    check(!key.equals(side,ext),"changed group despite equal digest");
+    groups[0].color=0;items[0].rotation=90;
+    check(!key.equals(side,ext),"changed item despite equal digest");
+    items[0].rotation=0;key.clear();
+    check(copy.equals(side,ext),"layout independent of cleared slot");
+    side={};
+    check(compute_side_extent(side,ext),"empty side extent");
+    key.assign(side,ext);
+    check(key.equals(side,ext),"null empty backing after slot reuse");
 }
 
 void artificial_storage_and_transients() {
@@ -632,11 +1258,12 @@ int main(int argc,char** argv) {
             else if(!std::strcmp(argv[1],"lookup"))cache_lookup_lifetime();
             else if(!std::strcmp(argv[1],"extent"))cache_extent();
             else if(!std::strcmp(argv[1],"grid"))grid_boundaries();
+            else if(!std::strcmp(argv[1],"placement"))placement_cases();
             else throw std::runtime_error("unknown snapshot fixture");
             std::printf("{\"passed\":true,\"checks\":%u,\"fights\":%u,\"scope\":\"%s\"}\n",checks,fights,argv[1]);
             return 0;
         }
-        cache_views();cache_metrics();cache_eviction();cache_lookup_lifetime();cache_extent();grid_boundaries();
+        cache_views();cache_metrics();cache_eviction();cache_lookup_lifetime();cache_extent();grid_boundaries();placement_cases();
         Workspace reused;
         Lineup empty({},{});parity_sequence(reused,empty,true);
         Lineup anchored({251,119,135,473},{128,186,245},true);parity_sequence(reused,anchored,false);

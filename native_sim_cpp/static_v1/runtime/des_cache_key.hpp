@@ -100,4 +100,39 @@ inline bool compute_side_extent(const abi::PackedSide& side, SideExtent& out) no
     return true;
 }
 
+// Owned by the dispatching pool. No borrowed pointers survive in this table.
+// A non-dense side still groups under digest zero, but must use the normal
+// validation path. A valid digest may itself be zero.
+struct PairExtent {
+    SideExtent player, opponent;
+    static constexpr std::size_t invalid = stage0::packed_input::kMaxCellPairs + 1;
+
+    bool valid() const noexcept {
+        return player.cell_pairs != invalid && opponent.cell_pairs != invalid;
+    }
+
+    static SideExtent prepare(const abi::PackedSide* rows, std::size_t i,
+                              const SideExtent* previous) noexcept {
+        // Includes backing pointers, lengths, class and exact scalar bits.
+        // Different padding can only cause an extra hash. The caller owns
+        // immutable backing for this batch, never reuse row 0 across calls.
+        if (i && previous && std::memcmp(rows + i, rows + i - 1, sizeof(*rows)) == 0)
+            return *previous;
+        SideExtent extent;
+        if (!compute_side_extent(rows[i], extent)) extent.cell_pairs = invalid;
+        return extent;
+    }
+};
+
+inline std::uint64_t combine_digest(std::uint64_t a, std::uint64_t b) noexcept {
+    return a ^ (b + 0x9e3779b97f4a7c15ULL + (a << 6) + (a >> 2));
+}
+
+inline bool read_extents(const abi::PackedSide& player, const abi::PackedSide& opponent,
+                         const PairExtent* prepared, SideExtent& p, SideExtent& o) noexcept {
+    if (!prepared) return compute_side_extent(player, p) && compute_side_extent(opponent, o);
+    p = prepared->player;
+    o = prepared->opponent;
+    return prepared->valid();
+}
 } // namespace static_v1::kernel_runner::des_snapshot_detail

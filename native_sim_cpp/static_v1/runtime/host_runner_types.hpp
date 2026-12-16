@@ -47,7 +47,9 @@ struct HostRunArgs {
     void** snapshot_slot = nullptr;
     void** snapshot_cache = nullptr;
     const des_snapshot_detail::Lookup* lookup = nullptr;
+    const des_snapshot_detail::PairExtent* prepared = nullptr;
     bool skip_seed_restore = false;
+    unsigned grid_options = 0;
     bool generated_backend = false;
     bool training = false;
     int mode = 0;
