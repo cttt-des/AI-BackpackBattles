@@ -1,3 +1,6 @@
+# 本地独立的 AI 训练仓库
+/BackpackBattles-AI/
+
 # ============ Python ============
 __pycache__/
 *.py[cod]
