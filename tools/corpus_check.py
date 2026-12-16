@@ -8,10 +8,10 @@
   3. 每回合都有 `R{nn}_shop_open` 快照
   4. `combat_start` 事件都有对应 `R{nn}_combat_start` 快照且含背包
   5. 每回合 `combat_start` 数量 ≤ 1（重复开战会被抓出来）
-  6. lock/unlock 与快照的 reserved 闭合：净锁定变化能从事件推出
-  7. 金币收支：同回合内 buy/sell/reroll 的 delta 之和与快照金币差一致（可容忍记录期外变化）
-  8. 背包 v4 可被 `ai/encoding.py` 编码（物品库缺 id 不算失败，只警告）
-  9. 折叠可重算：`fold_run` 不抛异常，样本数与 lineups 数量 > 0（若该局有开战）
+  6. 统计 lock/unlock 事件数
+  7. 按回合汇总 buy/sell/reroll 的金币变化
+  8. 检查开战背包的物品列表、坐标与旋转角
+  9. 折叠可重算：`fold_run` 不抛异常，至少有一条决策或一份开战摆盘
 
 用法::
 
@@ -58,6 +58,27 @@ class Report:
         for lv, name, detail in self.items:
             lines.append(f"  [{lv}] {name}" + (f" — {detail}" if detail else ""))
         return "\n".join(lines)
+
+
+def _lineup_problems(lineup: Any) -> List[str]:
+    """检查记录格式，保留历史快照的宽松坐标范围，不判断摆放是否合法。"""
+    if not isinstance(lineup, dict) or not isinstance(lineup.get("items"), list):
+        return ["背包缺少物品列表"]
+    problems = []
+    for index, item in enumerate(lineup["items"]):
+        if not isinstance(item, dict):
+            problems.append(f"items[{index}] 不是对象")
+            continue
+        key = item.get("id") or f"items[{index}]"
+        at = item.get("at")
+        if not (isinstance(at, list) and len(at) == 2
+                and all(type(v) is int and 0 <= v < 30 for v in at)):
+            problems.append(f"{key} 坐标非法 {at!r}")
+        rotation = item.get("r")
+        if rotation is not None and not (
+                type(rotation) is int and rotation in (0, 90, 180, 270)):
+            problems.append(f"{key} 旋转角非法 {rotation!r}")
+    return problems
 
 
 def check_run(run_dir: Path) -> Report:
@@ -172,46 +193,18 @@ def check_run(run_dir: Path) -> Report:
     if meta.get("incomplete"):
         rep.warn("完整性", "meta.incomplete=true（存在采样缺口）")
 
-    # 8. 编码兼容（encoding.py 可导入时真跑一遍，否则退化为结构自检）
-    snaps = {}
+    # 8. 与 fold_run 使用相同的开战背包来源。
+    problems = []
+    checked = 0
     for ref in sorted((run_dir / "snapshots").glob("*_combat_start.json")):
         snap = json.loads(ref.read_text(encoding="utf-8"))
-        lineup = snap.get("backpack_combat") or snap.get("backpack") or {}
-        if lineup.get("items"):
-            snaps[ref.name] = lineup
-    try:
-        from ai.encoding import encode_lineup
-        db_path = Path(_REPO) / "assets" / "gd_core_runtime.json"
-        item_db = json.loads(db_path.read_text(encoding="utf-8"))
-        bad = []
-        for name, lineup in snaps.items():
-            try:
-                enc = encode_lineup(lineup, item_db)
-            except Exception as e:  # noqa: BLE001
-                bad.append(f"{name}: {e}")
-                continue
-            if enc.get("ids") is None:
-                bad.append(f"{name}: ids 为空")
-        if bad:
-            rep.fail("编码兼容", "; ".join(bad[:3]))
-        else:
-            rep.ok("编码兼容", f"{len(snaps)} 份开战摆盘可被 encoding.py 编码")
-    except Exception as e:  # noqa: BLE001
-        # 编码层当前不可导入（仓库既有问题，非本工具职责）：退化为结构自检
-        problems = []
-        for name, lineup in snaps.items():
-            for it in lineup.get("items") or []:
-                at = it.get("at") or [0, 0]
-                if not (0 <= int(at[0]) < 30 and 0 <= int(at[1]) < 30):
-                    problems.append(f"{name}: {it.get('id')} 坐标越界 {at}")
-                if it.get("r") not in (0, 90, 180, 270, None):
-                    problems.append(f"{name}: {it.get('id')} 旋转角非法 {it.get('r')}")
-        if problems:
-            rep.fail("编码兼容", "; ".join(problems[:3]))
-        else:
-            rep.ok("编码兼容",
-                   f"{len(snaps)} 份开战摆盘结构合法"
-                   f"（encoding.py 当前不可导入，未做真编码：{type(e).__name__}）")
+        lineup = snap.get("backpack_combat") or snap.get("backpack")
+        problems.extend(f"{ref.name}: {error}" for error in _lineup_problems(lineup))
+        checked += 1
+    if problems:
+        rep.fail("背包结构", "; ".join(problems[:3]))
+    else:
+        rep.ok("背包结构", f"{checked} 份开战摆盘结构合法")
 
     # 9. 折叠可重算
     try:

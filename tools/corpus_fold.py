@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""corpus_fold.py — 把原始记录折叠成训练语料（decisions / lineups）
+"""corpus_fold.py — 把原始记录折叠成决策与阵容记录（decisions / lineups）
 
 原始层（raw/）如实记录每一次摆放、每一次锁定切换。本工具负责**压缩**：
 
@@ -14,7 +14,7 @@
 输出（写进 <run>/corpus/）::
 
     decisions.jsonl   每行 = 一个决策点（state + actions + next_state + label）
-    lineups.jsonl     每行 = 一个回合的开战摆盘（摆盘 AI 的主数据）
+    lineups.jsonl     每行 = 一个回合的开战摆盘
 
 用法::
 
@@ -40,7 +40,7 @@ from core.store import iter_run_events, load_meta, load_snapshot  # noqa: E402
 # 决策点事件（切段）
 DECISION_TYPES = {"round_start", "buy", "sell", "reroll", "combine", "combat_start"}
 # 过程事件（只更新状态，不切段）
-# gem_socket 是"散装宝石镶进宿主"，零花费、纯摆盘动作 → 归过程事件，交给 RL；
+# gem_socket 是"散装宝石镶进宿主"，零花费、纯摆盘动作 → 归过程事件；
 # 段内净零时随段一起丢弃（换一颗再换回来不会留下样本）。
 PROCESS_TYPES = {"place", "move", "rotate", "gems_change", "gem_socket",
                  "storage_in", "storage_put", "lock", "unlock"}
@@ -310,7 +310,7 @@ class FoldOptions:
     """折叠参数（与 config.yaml 的 recorder.fold 对应）。"""
 
     drop_zero_net: bool = True     # 净零过程段丢弃（反复摆盘/反复锁定的过滤器）
-    export_traces: bool = False    # 额外导出摆盘搜索轨迹（RL 热启动用）
+    export_traces: bool = False    # 额外导出摆盘过程轨迹
     merge_qty: bool = False        # 预留：连续同名同价买入合并为 qty（当前未实现）
 
     @classmethod
@@ -326,7 +326,7 @@ def fold_run(run_dir: Path, options: Optional[FoldOptions] = None
              ) -> Tuple[List[dict], List[dict], FoldStats, List[dict]]:
     """把一个对局目录折叠成 (decisions, lineups, stats, traces)。
 
-    `traces` 仅在 `options.export_traces` 为真时非空（摆盘搜索轨迹，RL 热启动用）。
+    `traces` 仅在 `options.export_traces` 为真时非空（摆盘过程轨迹）。
     """
     run_dir = Path(run_dir)
     opts = options or FoldOptions()
@@ -351,7 +351,7 @@ def fold_run(run_dir: Path, options: Optional[FoldOptions] = None
         * 段内净零 → 整段丢弃；
         * 净锁定变化非空 → 产出一条只含 set_reserved 的决策样本
           （锁定是真实决策：零花费、影响下回合可购买集合）；
-        * 只有摆盘净变化 → 不产样本（摆盘交给 RL），状态继续累积。
+        * 只有摆盘净变化 → 不产生决策样本，状态继续累积。
         """
         nonlocal pending, pending_state_start, last_decision
         if not pending:
@@ -525,7 +525,7 @@ def _trace_record(meta: dict, rnd: Optional[int],
                   seg: "Segment") -> dict:
     """摆盘搜索轨迹（仅 trace 导出时生成）：段内每一次过程操作。
 
-    与决策样本严格分开：轨迹**不是**决策数据，只给 RL 做行为预训练/预热。
+    轨迹记录摆盘的中间步骤，与折叠后的决策样本分开保存。
     """
     return {
         "run_id": meta.get("run_id"),
@@ -638,13 +638,13 @@ def _dump_jsonl(path: Path, rows: List[dict]) -> None:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="把原始对局记录折叠成训练语料")
+    ap = argparse.ArgumentParser(description="把原始对局记录折叠成决策与阵容记录")
     ap.add_argument("runs", nargs="*", help="对局目录（可多个）")
     ap.add_argument("--all", metavar="ROOT", help="递归折叠 ROOT 下所有对局目录")
     ap.add_argument("--out", help="输出目录（默认写到 <run>/corpus）")
     ap.add_argument("--dry-run", action="store_true", help="只统计，不写文件")
     ap.add_argument("--traces", action="store_true",
-                    help="额外导出 traces.jsonl（摆盘搜索轨迹，RL 热启动用）")
+                    help="额外导出 traces.jsonl（摆盘过程轨迹）")
     ap.add_argument("--keep-zero-net", action="store_true",
                     help="不丢弃净零过程段（保留反复尝试的痕迹，样本会变多）")
     ap.add_argument("--json", action="store_true", help="以 JSON 输出统计")

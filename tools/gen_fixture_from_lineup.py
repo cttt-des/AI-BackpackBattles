@@ -10,12 +10,12 @@ gen_fixture_from_lineup.py — 真值实录阵容 → lineups/*.json 夹具
 再由 gen_lineup_fixture.py 编译进 gd_core_test/LineupFixture.gd，
 供 gd_core_test/TruthBattle.gd 在 Godot 无头内核里复现这一场。
 
-转换规则（与 simulator/lineup.py::_normalize_v4 / ai/encoding.py 口径一致）：
+转换规则（参见 simulator/lineup.py::_normalize_v4）：
   * v4 `at=[row,col]`、`r` 旋转、`gems` 逐条直转；真值平铺导出允许根物品
     坐标压叠（袋内物品与袋同格），引擎装配照单全收（gd_core_py CoreGrid.addItem）。
   * 宝石若不在 assets/battle_items.json（如 GoldCounter——不可装配的内部件），
     **剔除并告警**：两条引擎路线（Godot 夹具 / gd_core_engine）都会对无转译
-    脚本的物品抛错，仓库既有口径是剔除（ai/encoding.py unknown_ids）。
+    脚本的物品抛错。
     剔除清单会打出来，保证双方阵容变换完全一致。
 
 用法：

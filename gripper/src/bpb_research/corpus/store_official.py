@@ -1,7 +1,7 @@
 """语料入库：基于官方解码器的完整 schema。
 
-相比早期版本，这里保留**逐轮棋盘快照**（rounds）与物品宝石（g/gems），
-这是训练摆盘 AI 真正需要的数据。schema：
+相比早期版本，这里保留**逐轮棋盘快照**（rounds）与物品宝石（g/gems）。
+表结构如下。
 
   corpus_runs     : 一局一行（rating/class/版本/来源/逐轮价值…）
   corpus_rounds   : 一局的一轮一行（health/stamina/物品数）

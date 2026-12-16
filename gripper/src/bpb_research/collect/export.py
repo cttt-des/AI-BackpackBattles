@@ -1,4 +1,4 @@
-"""从 staging.sqlite 导出训练用数据集。
+"""从 staging.sqlite 导出历史对局、物品与统计数据。
 
 产物：
 - runs.jsonl     每场一行：{run_id, source, rounds:[{round, health, stamina, items:[...]}]}
@@ -78,7 +78,7 @@ def export(conn: sqlite3.Connection, out_dir: Path, *, min_rounds: int = 6) -> d
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="导出训练数据集")
+    parser = argparse.ArgumentParser(description="导出历史对局数据")
     root = Path(__file__).resolve().parents[4]
     parser.add_argument("--database", type=Path, default=root / "database" / "staging.sqlite")
     parser.add_argument("--out", type=Path, default=root / "database" / "dataset")

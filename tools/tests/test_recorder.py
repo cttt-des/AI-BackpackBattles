@@ -6,7 +6,7 @@
 
 直接运行::
 
-    python -X utf8 ai/tests/test_recorder.py
+    python -X utf8 tools/tests/test_recorder.py
     python -X utf8 -m unittest tools.tests.test_recorder -v
 
 覆盖：
@@ -35,6 +35,7 @@ if _ROOT not in sys.path:
 
 from core.recorder import (Frame, PHASE_COMBAT, PHASE_SHOP, diff_frames,
                            normalize)
+from tools.corpus_check import _lineup_problems
 
 
 def _bp(*items):
@@ -302,6 +303,19 @@ class TestGemSocket(unittest.TestCase):
         sock = next(e for e in ev if e["type"] == "gem_socket")
         self.assertEqual(sock["action"]["id"], "Chipped Topaz")
         self.assertEqual(sock["action"]["from"], "backpack")
+
+
+class TestLineupCheck(unittest.TestCase):
+    def test_optional_rotation_and_unknown_id(self):
+        lineup = {"items": [{"id": "Unknown", "at": [0, 1]}, {"at": [1, 2], "r": 270}]}
+        self.assertEqual(_lineup_problems(lineup), [])
+
+    def test_invalid_coordinates_and_rotation_are_reported(self):
+        for at in (None, [1], "12", [True, 1], [1, 2.5], [-1, 0], [0, 30]):
+            with self.subTest(at=at):
+                problems = _lineup_problems({"items": [{"at": at, "r": 45}]})
+                self.assertIn("坐标非法", problems[0])
+                self.assertIn("旋转角非法", problems[1])
 
 
 class TestNormalize(unittest.TestCase):

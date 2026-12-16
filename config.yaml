@@ -69,7 +69,7 @@ godot:
   variant_size: 24
   cowdata_size_back_off: 4       # Vector 元素个数在 _ptr-4（uint32）
 
-# 对局语料记录（训练 AI 用的真人操作日志）
+# 对局记录（操作日志和开战快照）
 # 设计见 docs/recorder_design.md：raw/ 原样层 + corpus/ 折叠层两层结构。
 # 人类手动游玩时只需初始化 + 打开记录；不需要点「开始」挂机。
 recorder:
@@ -89,7 +89,7 @@ recorder:
   gap_threshold_ms: 5000
   save_frames: false      # 调试用：把每帧原始状态也写进事件流
   fold:
-    export_traces: false  # 是否额外导出摆盘搜索轨迹（RL 热启动用）
+    export_traces: false  # 是否额外导出摆盘过程轨迹
     merge_qty: false      # 连续同名同价买入是否合并为 qty
     drop_zero_net: true   # 净零段丢弃（反复摆盘/反复锁定的过滤器）
     engine_winrate: false # 是否调模拟器重算标签胜率

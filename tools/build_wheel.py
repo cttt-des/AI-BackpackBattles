@@ -2,7 +2,7 @@
 """build_wheel.py — 构建可分发的 wheel（含 664 个 .pyd）。
 
 为什么需要：pyd 是**构建产物**（与 cp314-win_amd64 ABI 绑定，84MB），不适合进 git；
-但只发 GUI exe 又满足不了「用模拟器训练 AI」的需求——训练要的是可 import 的编程接口。
+Python 调用方还需要可直接导入的模拟器接口。
 wheel 满足两者：pip 安装即得编译态内核 + 数据 + 示例阵容。
 
 用法：

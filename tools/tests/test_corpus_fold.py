@@ -124,7 +124,7 @@ class TestFoldZeroNet(unittest.TestCase):
         run = _make_run(self.tmp, events, snapshots={"R01_shop_open": snap})
         _d, _l, stats, _t = fold_run(run)
         self.assertEqual(stats.dropped_zero_segments, 0)
-        # 摆盘净变化不产决策样本（交给摆盘 AI / lineups），但段被记录下来
+        # 摆盘净变化不产决策样本，但段被记录下来
         self.assertEqual(stats.decisions, 0)
         self.assertEqual(stats.placement_only_segments, 1)
 

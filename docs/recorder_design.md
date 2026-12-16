@@ -1,7 +1,7 @@
 # 对局语料记录器设计 v4（原样层 + 折叠层）
 
-> 目标：纯外置只读地记录整局对局，产出两路真人语料——**局内决策**与**摆盘**，
-> 分别对接两条 AI 训练路径。反复摆盘与反复切换锁定在**折叠层**归零，不进训练集。
+> 记录器以外置只读方式记录整局对局，分别导出**局内决策**与**开战摆盘**。
+> 反复摆盘与切换锁定若未产生净变化，折叠时会被丢弃。
 
 ---
 
@@ -9,22 +9,21 @@
 
 | 维度 | 决定 |
 | --- | --- |
-| 架构 | **双层**：`raw/`（原样、审计、可重放） + `corpus/`（折叠、直接喂模型） |
+| 架构 | **双层**：`raw/`（原样、审计、可重放） + `corpus/`（折叠、统计与复盘） |
 | 摆盘 | 只保留**开战瞬时快照**；拖动/移动/旋转过程在折叠层全部丢弃 |
 | 锁定 | 原样层逐条记 `lock/unlock`；折叠层归并为每槽一条 `set_reserved(slot, final)`，净零则整段丢弃 |
 | 买入/卖出/刷新/合成 | 真实资源消耗决策，**不压缩**（同名连续买可合并数量） |
-| 训练路径 | 摆盘 → RL（模拟器自产为主，真人分布做基准/热启动）；决策 → 行为克隆 + 价值加权 |
-| 状态表示 | 背包一律 v4 阵容（可直接 `ai/encoding.py`），决策侧另加商店/资源通道 |
+| 状态表示 | 背包一律使用 v4 阵容，决策记录另含商店与资源状态 |
 
 ---
 
 ## 1. 设计原则
 
 1. **原始层永不失真**：所有采样与推断到的变化都落盘，出错可回查、可重放。
-2. **折叠层只留决策**：训练集里每一条都对应"一个人做出的选择"，不含量化抖动、拖动轨迹、切换反复。
+2. **折叠层只留决策**：每条决策记录对应一次选择，不含量化抖动、拖动轨迹、切换反复。
 3. **每个样本自洽**：折叠后每条样本内嵌完整 `state`，不依赖前一行的状态。
 4. **一条链可验证**：`snapshots` 锚点 + 原样事件 → 能重建任意时刻；折叠层产物能从原始层重算。
-5. **两路 AI 共用编码**：摆盘与决策都用 v4 背包表示，避免两套几何。
+5. **两类记录共用阵容格式**：摆盘与决策都用 v4 背包表示，避免两套几何。
 
 ---
 
@@ -33,7 +32,7 @@
 ```
 output/records/<run_id>/              run_id = 20261028_180642_r01
 ├── meta.json
-├── raw/                              ① 原样层（append-only，审计用，不进训练）
+├── raw/                              ① 原样层（append-only，审计与回放）
 │   ├── R01.jsonl                     回合分片，逐事件 flush
 │   ├── R01.jsonl.xz                  归档后压缩（标准库 lzma）
 │   └── ...
@@ -43,7 +42,7 @@ output/records/<run_id>/              run_id = 20261028_180642_r01
 └── corpus/                           ③ 折叠层（`tools/corpus_fold.py` 从 raw 重算，可随时重生成）
     ├── decisions.jsonl               局内决策样本
     ├── lineups.jsonl                 摆盘样本
-    └── traces.jsonl                  可选：摆盘搜索轨迹（仅用于 RL 热启动）
+    └── traces.jsonl                  可选的摆盘操作轨迹
 ```
 
 **关键**：`corpus/` 是派生物，删了能重建；`raw/` 是唯一真值。
@@ -126,7 +125,7 @@ output/records/<run_id>/              run_id = 20261028_180642_r01
 
 ---
 
-## 4. 折叠层格式（训练集）
+## 4. 折叠层格式
 
 折叠由 `tools/corpus_fold.py` 从 `raw/` + `snapshots/` 重算，**幂等**。
 
@@ -191,8 +190,8 @@ output/records/<run_id>/              run_id = 20261028_180642_r01
 ```jsonc
 {
   "run_id":"...","round":7,"character":"Ranger",
-  "lineup":{"version":4,"grid":[7,9],"items":[...]},     // 开战瞬时摆盘（可直接 encoding）
-  "pool":{                                              // 该回合可用资源（RL 输入/curriculum）
+  "lineup":{"version":4,"grid":[7,9],"items":[...]},     // 开战瞬时摆盘
+  "pool":{                                              // 该回合可用资源
     "gold_at_start":12,"shop_at_start":[...],"storage_at_start":[...]
   },
   "context":{"hp":22,"round":7,"wins":3,"losses":2},
@@ -200,12 +199,10 @@ output/records/<run_id>/              run_id = 20261028_180642_r01
 }
 ```
 
-**这是摆盘 AI 的主训练/评估数据**：状态=阵容，标签=结果/胜率。
+### 4.5 traces.jsonl（可选）
 
-### 4.5 traces.jsonl（可选，仅 RL 热启动）
-
-只在 `export_traces:true` 时生成。压缩规则：保留**净变化单调段**（同一物品的连续微调只留首末），并标注 `noisy:true`。
-用途：给 RL 一个"人类可行域"的先验，**不进决策集**。
+使用 `--traces` 可单独导出每段的起止状态与操作序列。轨迹中可能包含反复试摆，
+用 `noisy:true` 标记，方便复查折叠前后的变化。
 
 ### 4.6 体积
 
@@ -219,7 +216,7 @@ output/records/<run_id>/              run_id = 20261028_180642_r01
 
 ## 5. 状态表示
 
-- 背包一律 **v4 阵容**：`{"version":4,"grid":[7,9],"items":[{"id","at","r","gems","in"}]}`，与 `ai/encoding.py` 输入一致；
+- 背包一律 **v4 阵容**：`{"version":4,"grid":[7,9],"items":[{"id","at","r","gems","in"}]}`；
 - 实例身份 = `(id, at, r, gems, in)` **多重集**（`core/lineup.py::item_signature`）；
 - **不引入节点地址**：差分只靠规范元组，`ItemInfo` 保持原样（实现时去掉了原计划里的
   `node_addr`，理由：格子互斥已足够区分，地址会随节点重建漂移且无法落盘）；
@@ -243,7 +240,7 @@ core/bot.py            [改] get_state 加锁 + character/wins/losses/game_state
 gui/app.py             [改] 「开始记录 / 停止记录」按钮 + 状态行 + 「目录」按钮
 config.yaml            [改] recorder: 段（含 fold 子段）
 tools/corpus_fold.py        折叠：raw → corpus（decisions / lineups / traces）
-tools/corpus_check.py       校验：快照/序号/金币/锁定/编码结构/可折叠
+tools/corpus_check.py       校验：快照/序号/金币/锁定/背包结构/可折叠
 tools/corpus_stats.py       统计：样本数、动作分布、物品覆盖、每回合样本
 tools/tests/test_recorder.py        差分层 + normalize（22 例）
 tools/tests/test_corpus_fold.py     折叠层（8 例）
@@ -332,37 +329,12 @@ recorder:
 
 ---
 
-## 7. 两条 AI 训练路径
+## 7. 开战快照校验
 
-### 7.1 摆盘 AI（强化学习）
-
-**现状**：`ai/placer.py` 已是"形状类置换 + 宝石重挂"的搜索器，`ai/model.py` 是胜率代理，`ai/gen_dataset.py` 用 `GDCoreEngine` 自产数据。
-
-| 环节 | 用真人数据做什么 |
-| --- | --- |
-| 状态/动作空间 | 沿用现有：状态=v4 阵容（`encoding.py`），动作=置换/换向/宝石重挂 |
-| 环境 | 模拟器 `GDCoreEngine`（已有），可无限试错 |
-| 训法 | RL（PPO 或自对弈），奖励=模拟胜率；真人数据**不直接用来训策略** |
-| `lineups.jsonl` 用途 | ① **分布基准**：真人终局阵容的占格数/稀有度/宝石数分布，用于 curriculum 初态与采样校准；② **OOD 告警**：RL 产出的布局若与人类可行域偏离过大，提示可能过拟合模拟器漏洞；③ **评估集**：真人布局作为 held-out 对手池 |
-| `traces.jsonl` 用途 | 仅热启动（行为预训练），必须与 RL 自我探索分开记录，便于今后消融 |
-
-**为什么不学人类摆盘过程**：人类的试摆是低效搜索，RL 要学的是"摆放空间中的最优解"，不是"人怎么摸索"。
-
-### 7.2 局内决策 AI（行为克隆 → 价值加权）
-
-| 环节 | 内容 |
-| --- | --- |
-| 输入 | 新增 `ai/encode_decision.py`：背包走 `encoding.py` 得到张量，商店 5 槽（id one-hot + 价格 + 打折 + 锁定 + 已购）与资源标量（金币/HP/回合/胜负数）拼成额外通道 |
-| 动作空间 | `{buy(slot), sell(item), set_reserved(slot,bool), reroll, end_shop}`，离散、定长；摆盘**不在**动作空间（交给摆盘 AI） |
-| 训法 | ① 先 **BC**（`decisions.jsonl` 的 actions 作监督）；② 再 **价值加权/优势加权**（`outcome` 作粗标签）；③ 保险起见用 `engine_winrate` 或回合胜负在模拟器中重算，减少人类运气噪声 |
-| 样本过滤 | `confidence < 0.8`、`unknown_change` 段、`incomplete` 局的样本默认不参与训练 |
-| 数据量 | 一局约 450 决策样本 → 50 局约 2.2 万条，够做小规模 BC 验证 |
-
-### 7.3 分布偏移对策（务必写进训练脚本注释）
-
-1. 决策器只训 **价值/优势估计**，不做长期直接模仿；摆盘由 RL 独立产出；
-2. 真人语料与 RL 摆盘的状态分布不一致，训练决策器时**混入一部分 RL 布局**作为状态增强；
-3. 标签优先用"最终摆盘在模拟器中的胜率"，其次用回合胜负——真人胜负含运气与对手强度噪声。
+`tools/corpus_check.py` 与折叠工具都优先读取 `backpack_combat`，缺失时使用 `backpack`。
+校验器检查物品列表、坐标和旋转角。坐标采用历史快照的宽松范围，行列都应为 0 到 29 的整数。
+旋转角可省略或为 `null`，填写时应为 0、90、180 或 270。
+错误会标出快照文件和物品。结构校验不检查物品库、占格冲突或战斗效果。
 
 ---
 
@@ -370,12 +342,12 @@ recorder:
 
 | 工具 | 内容 |
 | --- | --- |
-| `corpus_check.py <run>` | raw 的 seq/t 单调；每回合有 `shop_open` 与 `combat_start` 快照；金币收支与买卖价/reroll 成本一致；lock/unlock 与 `reserved` 闭合；`corpus/` 可由 raw 重算且逐字节一致 |
+| `corpus_check.py <run>` | 检查序号、时间、快照与背包结构，统计锁定事件和金币流水，尝试重算折叠结果 |
 | `corpus_fold.py <run>` | 生成 `corpus/`；输出丢弃统计（净零段数、折叠掉的锁定切换数）——用来验证"噪声确实被过滤" |
 | `corpus_stats.py <run|dir>` | 样本数、物品/动作覆盖、各动作占比、per-round 样本分布 |
 | `test_recorder.py` | 合成帧覆盖：buy/sell/place/move/rotate/reroll/lock/unlock/combine/unknown；**反复摆盘归零**、**反复锁定归零**、锁→解锁→锁折叠为一条、撕裂帧、round 回落、phase 往返 |
 
-**验收**：单测全绿；实机 5 局（含袋内物品、宝石、合成、卖储物箱件、连续刷新、锁定 3 回合、掉血、中途关闭）；抽查 20 条样本与画面一致；`corpus_fold` 的丢弃统计能对上人工预期；`decisions` 可直接被 `encode_decision.py` 读入。
+**验收**：单测全绿；实机 5 局（含袋内物品、宝石、合成、卖储物箱件、连续刷新、锁定 3 回合、掉血、中途关闭）；抽查 20 条样本与画面一致；`corpus_fold` 的丢弃统计能对上人工预期。
 
 ---
 
@@ -386,7 +358,6 @@ recorder:
 | M1 | `core/lineup.py` + `core/store.py` + `core/recorder.py`（采样/差分/写盘）+ 单测 | 合成帧全部单测通过；实机 1 局能出完整 raw |
 | M2 | `tools/corpus_fold.py` + `corpus_check.py` + `corpus_stats.py` | 折叠幂等；净零段正确丢弃；check 全绿 |
 | M3 | GUI 开关 + config + 实机 5 局 | 无需干预自动分局；抽查通过 |
-| M4 | 导出对接：`lineups.jsonl` 直接喂 `encoding.py`；`decisions.jsonl` 的最小 BC 脚本（可后置） | 编码无报错；BC 能跑通 1 epoch |
 
 ---
 
@@ -418,10 +389,9 @@ recorder:
 | `tools/corpus_stats.py` | ✅ 样本量/动作分布/每回合分布/高频物品 | — |
 | 端到端 | ✅ 假 bot → raw 分片 → 回合归档 → 折叠 | `test_recorder_lifecycle.py` 3 例 |
 
-跑测试（测试放在 `tools/tests/` 而不是 `ai/tests/`：仓库的 .gitignore 里有 `/ai/`，
-放那里的测试不会进版本库）：
+从仓库根目录运行记录器与折叠测试
 
-    python -X utf8 -m unittest tools.tests.test_recorder ai.tests.test_corpus_fold ai.tests.test_recorder_lifecycle
+    python -X utf8 -m unittest tools.tests.test_recorder tools.tests.test_corpus_fold tools.tests.test_recorder_lifecycle
 
 ### 11.2 与 §1–§10 设计相比的偏差（都是有意的）
 
@@ -429,7 +399,7 @@ recorder:
    只提交首帧，会丢动作；去抖只延迟一个采样周期。
 2. **折叠层把"净锁定变化"单独成一条决策样本**：真人"锁不锁这个物品"是真实决策
    （免费、跨回合生效、影响下回合可购买集合），丢掉它会让决策集不完整。
-   摆盘净变化仍不产样本（交给 RL），只作为下一个决策的 `state`。
+   摆盘净变化不单独产生决策样本，只作为下一个决策的 `state`。
 3. **只有摆盘变化的段不打断前一个决策**：其 `next_state` 仍是下一个决策点前的状态，
    因此"买完再摆盘"的样本里，`next_state.backpack` 已含摆放结果。
 4. **`node_addr` 未加入 `ItemInfo`**（§5）：差分改用规范元组多重集。
@@ -442,11 +412,10 @@ recorder:
 
 | 问题 | 影响 | 处置 |
 | --- | --- | --- |
-| `ai/encoding.py` 第 358 行 `for color, cells in geo["affected"].items():` 缺循环体，**当前无法 import** | `corpus_check` 的"编码兼容"退化为结构自检；`lineups.jsonl` 暂时无法直接喂编码层 | 属既有问题（本功能未改动该文件）。修复后检查项自动升级为真编码 |
 | `member_wins`=66 / `member_losses`=67 为推定值（由 `curRound`=65 的位置推得，未活体标定） | 语料里的胜负计数标签可能是 `null` | `read_combat_stats` 做值域校验，不合理即返回 `None`；标定后可改 config |
 | `member_state` 默认 -1（未标定） | 阶段判定少一路信号 | 退回 CombatLog + 场景启发式，功能可用；标定方法见 §11.4 |
 | `rerollsThisRound` 未读取 | `reroll` 事件的 `cost` 取金币差值，同日多次刷新后仍是 `-1/-2` 的真值，但不区分"第几次刷新" | 需要时从 Shop 节点成员读（已定位到 Shop.gd 成员序），非必需 |
-| `Game.tries` 与 `member_hp`=68 同槽 | `hp` 标签语义是"剩余生命次数"而非战斗血量 | meta.notes 已注明，训练侧按 `tries` 用 |
+| `Game.tries` 与 `member_hp`=68 同槽 | `hp` 标签语义是"剩余生命次数"而非战斗血量 | meta.notes 已注明，按 `tries` 解读 |
 
 ### 11.4 如何标定 `member_state`
 

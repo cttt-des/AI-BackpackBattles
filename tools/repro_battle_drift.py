@@ -1,40 +1,36 @@
 # -*- coding: utf-8 -*-
-"""repro_battle_drift.py —— 引擎「同进程跨场状态泄漏」最小复现（6.1）
+"""repro_battle_drift.py —— 检查引擎同进程跨场状态泄漏
+
+使用 backpack_native/selftest_case.json 的固定 v3 阵容和旧脚本的种子。
+阵容已从历史库抽样改为仓库自带样例，指纹不能与旧报告直接比较。
 
 用法:
-    python tools/repro_battle_drift.py            # 三组对照实验
+    python tools/repro_battle_drift.py            # 两组同进程对照
     python tools/repro_battle_drift.py --once     # 只跑一场（供外部循环）
 
-预期（修复前）:
-    A 同进程连跑 4 次  → 4 个不同指纹
-    B 每场前 _bind_battle(seed) → 4 个相同指纹
-    C 每个进程只跑 1 场 → 8 次进程调用全同
-
-预期（修复后）:
-    A 也应收敛为 1 个指纹
+可设置 GD_PURE_PY=1 验证纯 Python 版本。预期各组与独立进程的 --once 结果一致。
 """
 import hashlib
 import json
 import os
+from pathlib import Path
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-from trainer.evaluator import OpponentPool, _to_engine_form  # noqa: E402
+if os.environ.get("GD_PURE_PY") == "1":
+    import tools._purepy_arm  # noqa: F401
+
 from simulator.gd_core_engine import GDCoreEngine  # noqa: E402
 import gd_core_py._rt as RT  # noqa: E402
 
-IDX = 9
-SEED = 12345
-BAND = (450, 650)
+SEED = 12354
 
 
 def _pair():
-    pool = OpponentPool()
-    opps = pool.sample(BAND, 100, seed=1)
-    p = _to_engine_form(opps[0])
-    o = _to_engine_form(opps[IDX % len(opps)])
-    return p, o, SEED + IDX
+    case = json.loads((ROOT / "backpack_native/selftest_case.json").read_bytes())
+    return case["player"], case["opponent"], SEED
 
 
 def _fp(p, o, seed):
@@ -53,11 +49,11 @@ def main(argv):
         print(h, t, n)
         return 0
 
-    print("A 原样连跑 4 次（修复前每场不同）:")
+    print("A 原样连跑 4 次:")
     for _ in range(4):
         print("   ", _fp(p, o, seed))
 
-    print("B 每场前手动 _bind_battle(seed)（修复前即收敛）:")
+    print("B 每场前手动 _bind_battle(seed):")
     for _ in range(4):
         RT._bind_battle(seed)
         print("   ", _fp(p, o, seed))

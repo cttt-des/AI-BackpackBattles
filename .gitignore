@@ -115,8 +115,7 @@ Thumbs.db
 # 改为真实目录+同步，不入库（内容与主树 gd_core_items 同源）
 gd_core_test/gd_core_items/
 
-# ============ AI 训练相关（暂不入库）============
-/ai/
+# ============ 本地桥接工具 ============
 /bridge/
 /build_bridge_injector.py
 /.workbuddy/
